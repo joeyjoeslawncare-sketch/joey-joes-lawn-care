@@ -168,33 +168,40 @@
   </div>
 </div>
 
-<form id="estimateForm" name="joey-joes-estimate-request" method="POST" data-netlify="true" netlify-honeypot="bot-field">
-  <input type="hidden" name="form-name" value="joey-joes-estimate-request">
-  <p style="display:none;"><label>Don’t fill this out: <input name="bot-field"></label></p>
-  <input type="hidden" id="hiddenRoughEstimate" name="rough_estimate_quoted" value="$0">
-  <input type="hidden" id="hiddenSelectedServices" name="selected_services" value="None selected">
-  <input type="hidden" id="hiddenRadiusStatus" name="radius_status" value="Inside 7-Mile Wexford Radius">
+<form id="estimateForm">
+  <input type="hidden" name="_subject" id="hiddenSubject" value="New Estimate Request — Joey Joe's Lawn Care">
+  <input type="hidden" name="_template" value="table">
+  <input type="hidden" name="_captcha" value="false">
+  <input type="hidden" id="hiddenRoughEstimate" name="Rough_Estimate_Quoted" value="$0">
+  <input type="hidden" id="hiddenSelectedServices" name="Selected_Services" value="None selected">
+  <input type="hidden" id="hiddenRadiusStatus" name="Radius_Status" value="Pending Address Lookup">
+  <input type="hidden" id="hiddenMeasuredLot" name="Measured_Lot_Size" value="Not yet measured">
 
   <div class="container">
     <div>
       <div class="card gold-accent">
-        <h2>1. Property &amp; Contact Info</h2>
+        <h2>1. Property &amp; Auto Lot Lookup</h2>
         <div class="row-2">
           <div>
             <label for="customerName">Customer Name *</label>
-            <input id="customerName" name="customer_name" type="text" required placeholder="e.g., Alex Morgan">
+            <input id="customerName" name="Customer_Name" type="text" required placeholder="e.g., Alex Morgan">
           </div>
           <div>
             <label for="customerPhone">Best Phone Number for Text/Call *</label>
-            <input id="customerPhone" name="customer_phone" type="tel" required placeholder="e.g., (412) 555-0199">
+            <input id="customerPhone" name="Customer_Phone" type="tel" required placeholder="e.g., (412) 555-0199">
           </div>
         </div>
 
-        <label for="addressInput">Street Address / City / ZIP (7-Mile Wexford Check) *</label>
-        <input id="addressInput" name="property_address" type="text" required value="" placeholder="Enter street address, city, or ZIP">
+        <label for="addressInput">Street Address, City &amp; ZIP *</label>
+        <input id="addressInput" name="Property_Address" type="text" required value="" placeholder="e.g., 186 Pine Meadow Rd, Wexford, PA 15090">
 
-        <label for="zoneSelect">Route Distance from Wexford (7-Mile Target)</label>
-        <select id="zoneSelect" name="route_distance">
+        <div class="btn-row" style="margin-bottom:10px;">
+          <button class="btn" id="measureBtn" type="button">Look Up &amp; Measure Lot</button>
+          <span class="small" id="lookupStatus">Enter an address and click "Look Up &amp; Measure Lot".</span>
+        </div>
+
+        <label for="zoneSelect">Distance from Wexford (Auto-Updated or Select)</label>
+        <select id="zoneSelect" name="Route_Distance">
           <option value="2.5" selected>Within 3 miles of Wexford (~2.5 mi — Core Route)</option>
           <option value="5.5">3 to 7 miles out — Gibsonia / Allison Park / Warrendale (~5.5 mi)</option>
           <option value="9.5">7 to 12 miles out — Cranberry / Butler corridor (~9.5 mi — Edge Check)</option>
@@ -235,11 +242,20 @@
         <div class="service-box">
           <label class="service-head"><input type="checkbox" id="svcMowing"> Lawn Mowing</label>
           <div id="fuMowing" class="followup">
+            <label for="lotSize">Lot Size Tier (Auto-Filled on Lookup or Override Manually)</label>
+            <select id="lotSize">
+              <option value="small">Small / Tight Lot (up to ~0.25 acre — 1.0x)</option>
+              <option value="medium" selected>Standard Lot (~0.25 – 0.5 acre — 1.25x)</option>
+              <option value="large">Large Lot (~0.5 – 1.0 acre — 1.75x)</option>
+              <option value="oneToTwoAcres">1 – 2 Acre Lot (2.4x)</option>
+              <option value="twoPlusAcres">2+ Acre Property (3.2x)</option>
+            </select>
+
             <label for="grassHeight">How tall/overgrown is the grass right now?</label>
             <select id="grassHeight">
-              <option value="45">Standard maintenance height ($45)</option>
-              <option value="65">Slightly tall / missed a week ($65)</option>
-              <option value="90">Overgrown / heavy cut ($90)</option>
+              <option value="45">Standard maintenance height (base $45)</option>
+              <option value="65">Slightly tall / missed a week (base $65)</option>
+              <option value="90">Overgrown / heavy cut (base $90)</option>
             </select>
           </div>
         </div>
@@ -292,11 +308,11 @@
         <div class="row-2">
           <div>
             <label for="schedDate">Preferred Date</label>
-            <input id="schedDate" name="preferred_date" type="date" value="">
+            <input id="schedDate" name="Preferred_Date" type="date" value="">
           </div>
           <div>
             <label for="schedWindow">Preferred Window</label>
-            <select id="schedWindow" name="preferred_window">
+            <select id="schedWindow" name="Preferred_Window">
               <option value="Morning (7:00 AM – 10:00 AM)" selected>Morning (7:00 AM – 10:00 AM)</option>
               <option value="Midday (10:00 AM – 1:00 PM)">Midday (10:00 AM – 1:00 PM)</option>
               <option value="Afternoon (1:00 PM – 4:00 PM)">Afternoon (1:00 PM – 4:00 PM)</option>
@@ -305,7 +321,7 @@
           </div>
         </div>
         <label for="schedNotes">Gate / Driveway / Access Notes</label>
-        <input id="schedNotes" name="access_notes" type="text" placeholder="e.g., Gate code, pets, driveway slope, or special instructions">
+        <input id="schedNotes" name="Access_Notes" type="text" placeholder="e.g., Gate code, pets, driveway slope, or special instructions">
         <div class="btn-row">
           <button class="btn" id="bookBtn" type="submit">Proceed &amp; Alert Joe</button>
           <button class="btn secondary" id="icsBtn" type="button">Download Calendar (.ics)</button>
@@ -321,6 +337,7 @@
         <div class="small">ROUGH ESTIMATE (UPDATES LIVE)</div>
         <div class="quote-price" id="quoteRange">$0</div>
         <div class="small" id="quoteBreakdown">Select a service to see a rough estimate.</div>
+        <div class="small" id="lotSummaryLine" style="margin-top:8px; color:#e2e8f0;">Lot measurement: Not yet run</div>
         <p class="small" style="margin-top:10px; margin-bottom:10px;">
           <strong>Payment &amp; Invoice Terms:</strong> Payment due upon completion via card, cash, check, or debit. Approved exception invoices require a card on file and have a <strong>3-day payment window</strong>. Questions? Call/Text <strong>(724) 321-1833</strong>.
         </p>
@@ -332,7 +349,7 @@
           Happy with your snow clearing or lawn service? Tap below to leave a review for <strong>JoeyJoe's Lawn Care</strong> directly on Google.
         </div>
         <div class="btn-row">
-          <a class="btn" href="https://g.page/r/CemLdKpQCOF-EBM/review" target="_blank" rel="noopener noreferrer">
+          <a class="btn" href="https://g.page/r/CW72X0k0a7s9EBM/review" target="_blank" rel="noopener noreferrer">
             Leave a Google Review
           </a>
         </div>
@@ -358,7 +375,7 @@
       </div>
     </div>
     <div class="btn-row" style="margin-top:14px;">
-      <a class="btn" href="https://g.page/r/CemLdKpQCOF-EBM/review" target="_blank" rel="noopener noreferrer">
+      <a class="btn" href="https://g.page/r/CW72X0k0a7s9EBM/review" target="_blank" rel="noopener noreferrer">
         Write a Review on Google
       </a>
       <a class="btn secondary" href="tel:7243211833">
@@ -369,15 +386,143 @@
 </div>
 
 <script>
+const WEXFORD_LAT = 40.6317;
+const WEXFORD_LON = -80.0562;
+
 const ids = [
   "customerName","customerPhone","addressInput","zoneSelect","svcSnow","drivewaySize","snowArea","saltBags",
-  "svcMowing","grassHeight","svcCleanup","cleanupType","svcShrubs","shrubCount","svcMulch","mulchSupply","mulchYards",
+  "svcMowing","lotSize","grassHeight","svcCleanup","cleanupType","svcShrubs","shrubCount","svcMulch","mulchSupply","mulchYards",
   "schedDate","schedWindow","schedNotes"
 ];
 
 let latestQuoteText = "$0";
 let latestPartsText = "None selected";
 let latestMiles = 2.5;
+let latestLotLabel = "Not yet measured";
+
+function haversineMiles(lat1, lon1, lat2, lon2) {
+  const toRad = d => (d * Math.PI) / 180;
+  const R = 3958.8;
+  const dLat = toRad(lat2 - lat1);
+  const dLon = toRad(lon2 - lon1);
+  const a =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+function polygonAreaSqFt(rings) {
+  if (!Array.isArray(rings) || !rings.length) return 0;
+  const ring = rings[0];
+  if (!Array.isArray(ring) || ring.length < 3) return 0;
+  const avgLatRad =
+    (ring.reduce((sum, pt) => sum + pt[1], 0) / ring.length) * (Math.PI / 180);
+  const metersPerDegLat = 111132.954 - 559.822 * Math.cos(2 * avgLatRad);
+  const metersPerDegLon = 111319.491 * Math.cos(avgLatRad);
+
+  let areaSqMeters = 0;
+  for (let i = 0; i < ring.length - 1; i++) {
+    const x1 = ring[i][0] * metersPerDegLon;
+    const y1 = ring[i][1] * metersPerDegLat;
+    const x2 = ring[i + 1][0] * metersPerDegLon;
+    const y2 = ring[i + 1][1] * metersPerDegLat;
+    areaSqMeters += x1 * y2 - x2 * y1;
+  }
+  areaSqMeters = Math.abs(areaSqMeters) / 2;
+  return areaSqMeters * 10.7639104;
+}
+
+async function measureLotFromAddress() {
+  const addrInput = document.getElementById("addressInput");
+  const statusEl = document.getElementById("lookupStatus");
+  const btn = document.getElementById("measureBtn");
+  const queryText = addrInput.value.trim();
+
+  if (!queryText) {
+    statusEl.textContent = "Please enter an address first.";
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = "Measuring...";
+  statusEl.textContent = "Looking up address and county parcel...";
+
+  try {
+    const hasStateOrZip = /\b(pa|pennsylvania|\d{5})\b/i.test(queryText);
+    const fullQuery = hasStateOrZip ? queryText : `${queryText}, Wexford, PA`;
+    const geoUrl = `https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=us&q=${encodeURIComponent(fullQuery)}`;
+    const geoRes = await fetch(geoUrl, { headers: { "Accept": "application/json" } });
+    const geoData = await geoRes.json();
+
+    if (!Array.isArray(geoData) || !geoData.length) {
+      statusEl.textContent = "Address not found automatically. Select a lot tier manually below.";
+      return;
+    }
+
+    const lat = parseFloat(geoData[0].lat);
+    const lon = parseFloat(geoData[0].lon);
+    const distMiles = haversineMiles(WEXFORD_LAT, WEXFORD_LON, lat, lon);
+    latestMiles = Number(distMiles.toFixed(1));
+
+    const zoneSel = document.getElementById("zoneSelect");
+    if (latestMiles <= 3.0) {
+      zoneSel.value = "2.5";
+    } else if (latestMiles <= 7.0) {
+      zoneSel.value = "5.5";
+    } else {
+      zoneSel.value = "9.5";
+    }
+
+    const parcelBase = "https://gisdata.alleghenycounty.us/arcgis/rest/services/OPENDATA/Parcels/MapServer";
+    const layerMetaRes = await fetch(`${parcelBase}?f=json`);
+    const layerMeta = await layerMetaRes.json();
+    const layerId = (layerMeta.layers && layerMeta.layers.length) ? layerMeta.layers[0].id : 0;
+
+    const queryUrl = `${parcelBase}/${layerId}/query?f=geojson&outSR=4326&returnGeometry=true&spatialRel=esriSpatialRelIntersects&geometryType=esriGeometryPoint&geometry=${encodeURIComponent(`${lon},${lat}`)}&inSR=4326`;
+    const parcelRes = await fetch(queryUrl);
+    const parcelGeo = await parcelRes.json();
+
+    if (parcelGeo && Array.isArray(parcelGeo.features) && parcelGeo.features.length) {
+      const geom = parcelGeo.features[0].geometry;
+      const rings = geom.type === "Polygon"
+        ? geom.coordinates
+        : (geom.type === "MultiPolygon" && geom.coordinates[0] ? geom.coordinates[0] : []);
+      const sqFt = polygonAreaSqFt(rings);
+      const acres = sqFt / 43560;
+
+      if (acres > 0.01) {
+        const lotSel = document.getElementById("lotSize");
+        if (acres <= 0.26) {
+          lotSel.value = "small";
+        } else if (acres <= 0.55) {
+          lotSel.value = "medium";
+        } else if (acres <= 1.05) {
+          lotSel.value = "large";
+        } else if (acres <= 2.05) {
+          lotSel.value = "oneToTwoAcres";
+        } else {
+          lotSel.value = "twoPlusAcres";
+        }
+
+        latestLotLabel = `${acres.toFixed(2)} acres (${Math.round(sqFt).toLocaleString()} sq ft) • ~${latestMiles} mi from Wexford`;
+        document.getElementById("hiddenMeasuredLot").value = latestLotLabel;
+        statusEl.textContent = `Measured: ${acres.toFixed(2)} ac (${Math.round(sqFt).toLocaleString()} sq ft), ~${latestMiles} mi from Wexford.`;
+        calculateEstimate();
+        return;
+      }
+    }
+
+    latestLotLabel = `Parcel outline unavailable • ~${latestMiles} mi from Wexford`;
+    document.getElementById("hiddenMeasuredLot").value = latestLotLabel;
+    statusEl.textContent = `Found ~${latestMiles} mi from Wexford; parcel size needs manual lot tier selection below.`;
+    calculateEstimate();
+  } catch (err) {
+    statusEl.textContent = "Lookup couldn't complete automatically. Choose lot size & distance manually below.";
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Look Up & Measure Lot";
+  }
+}
 
 function toggleFollowups() {
   document.getElementById("fuSnow").classList.toggle("active", document.getElementById("svcSnow").checked);
@@ -408,9 +553,18 @@ function calculateEstimate() {
   }
 
   if (document.getElementById("svcMowing").checked) {
-    const m = parseInt(document.getElementById("grassHeight").value, 10);
-    base += m;
-    parts.push(`Mowing ($${m})`);
+    const lotMap = {
+      "small": { mult: 1.0, label: "Small Lot (~0.25 ac)" },
+      "medium": { mult: 1.25, label: "Standard Lot (~0.25-0.5 ac)" },
+      "large": { mult: 1.75, label: "Large Lot (~0.5-1.0 ac)" },
+      "oneToTwoAcres": { mult: 2.4, label: "1–2 Acre Lot" },
+      "twoPlusAcres": { mult: 3.2, label: "2+ Acre Property" }
+    };
+    const lot = lotMap[document.getElementById("lotSize").value] || lotMap.medium;
+    const mBase = parseInt(document.getElementById("grassHeight").value, 10);
+    const mowTotal = Math.round(mBase * lot.mult);
+    base += mowTotal;
+    parts.push(`Mowing $${mowTotal} (${lot.label})`);
   }
 
   if (document.getElementById("svcCleanup").checked) {
@@ -441,8 +595,12 @@ function calculateEstimate() {
 
   document.getElementById("quoteRange").textContent = latestQuoteText;
   document.getElementById("quoteBreakdown").textContent = parts.length ? parts.join(" • ") : "Select a service to see a rough estimate.";
+  document.getElementById("lotSummaryLine").textContent = `Lot measurement: ${latestLotLabel}`;
   document.getElementById("hiddenRoughEstimate").value = latestQuoteText;
   document.getElementById("hiddenSelectedServices").value = latestPartsText;
+
+  const custName = document.getElementById("customerName").value.trim() || "Customer";
+  document.getElementById("hiddenSubject").value = `New Estimate (${latestQuoteText}) — ${custName}`;
 
   latestMiles = parseFloat(document.getElementById("zoneSelect").value);
   const badge = document.getElementById("radiusBadge");
@@ -459,6 +617,8 @@ function calculateEstimate() {
     document.getElementById("hiddenRadiusStatus").value = `Outside 7-Mile Radius (~${latestMiles} mi)`;
   }
 }
+
+document.getElementById("measureBtn").addEventListener("click", measureLotFromAddress);
 
 ids.forEach(id => {
   document.getElementById(id).addEventListener("input", calculateEstimate);
@@ -481,15 +641,14 @@ document.getElementById("estimateForm").addEventListener("submit", async (e) => 
 
   try {
     const formData = new FormData(form);
-    const body = new URLSearchParams(formData).toString();
-    const res = await fetch("/", {
+    const res = await fetch("https://formsubmit.co/ajax/joeyjoeslawncare@gmail.com", {
       method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body
+      headers: { "Accept": "application/json" },
+      body: formData
     });
-    if (!res.ok) throw new Error("Network error");
+    if (!res.ok) throw new Error("Submit error");
     el.style.display = "block";
-    el.innerHTML = `<strong>Request Sent to Joey Joe's Lawn Care!</strong> Thank you, ${name}. We received your rough estimate of <strong>${latestQuoteText}</strong> (${latestPartsText}) for <strong>${sDate}</strong> (${sWin}) and will reach out to <strong>${phone}</strong> shortly.`;
+    el.innerHTML = `<strong>Request Sent to Joey Joe's Lawn Care!</strong> Thank you, ${name}. Joe has been alerted with your rough quote of <strong>${latestQuoteText}</strong> (${latestPartsText}) for <strong>${sDate}</strong> (${sWin}) and will reach out to <strong>${phone}</strong> shortly.`;
   } catch (err) {
     el.style.display = "block";
     el.innerHTML = `<strong>Rough Estimate Ready (${latestQuoteText}):</strong> Tap <a href="sms:7243211833" style="color:#eab308; font-weight:bold;">Text (724) 321-1833</a> or call to lock in <strong>${sDate}</strong> (${sWin}).`;
