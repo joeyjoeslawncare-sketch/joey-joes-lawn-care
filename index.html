@@ -1,4 +1,4 @@
-
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -28,6 +28,11 @@
     .quote-box { background: #14181c; border: 2px solid #eab308; border-radius: 10px; padding: 16px; margin-bottom: 14px; }
     .quote-price { font-size: 1.7rem; font-weight: bold; color: #eab308; margin: 4px 0; }
     .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.78rem; font-weight: bold; background: #eab308; color: #111; margin-bottom: 8px; }
+    .outline-box { background: #161b22; border: 1px dashed #eab308; border-radius: 8px; padding: 12px; margin-top: 10px; }
+    .outline-wireframe { border: 2px solid #eab308; background: #101418; border-radius: 6px; padding: 10px; margin-top: 8px; }
+    .turf-bar-bg { width: 100%; height: 10px; background: #26303d; border-radius: 999px; overflow: hidden; margin-top: 6px; }
+    .turf-bar-fill { height: 100%; width: 78%; background: #eab308; transition: width 0.25s ease; }
+    .ai-box { background: #191f26; border: 1px solid #475569; border-left: 4px solid #eab308; border-radius: 10px; padding: 14px; margin-bottom: 14px; }
     .review-box { background: #191f26; border: 1px solid #eab308; border-radius: 10px; padding: 15px; margin-bottom: 14px; }
     .review-stars { color: #eab308; font-weight: bold; font-size: 0.95rem; margin-bottom: 4px; }
     .btn { background: #eab308; color: #111; border: none; border-radius: 6px; padding: 10px 14px; font-weight: bold; cursor: pointer; font-size: 0.92rem; text-decoration: none; display: inline-block; }
@@ -59,7 +64,9 @@
     <input type="hidden" id="hiddenSelectedServices" name="Selected_Services" value="None selected">
     <input type="hidden" id="hiddenRadiusStatus" name="Radius_Status" value="Pending Address Lookup">
     <input type="hidden" id="hiddenMeasuredLot" name="Measured_Lot_Size" value="Not yet measured">
+    <input type="hidden" id="hiddenOutlineSummary" name="Measuring_Outline" value="Pending parcel lookup">
     <input type="hidden" id="hiddenSelectedMower" name="Selected_Mower" value="Auto-Select Based on Lot & Access">
+    <input type="hidden" id="hiddenAiBrief" name="AI_Assessment" value="Pending property details">
     <input type="hidden" id="hiddenPhotoNames" name="Uploaded_Photos" value="None attached">
 
     <div class="container">
@@ -80,7 +87,7 @@
           <input id="addressInput" name="Property_Address" type="text" required value="" placeholder="e.g., 186 Pine Meadow Rd, Wexford, PA 15090">
           <div class="btn-row" style="margin-bottom:10px;">
             <button class="btn" id="measureBtn" type="button">Look Up &amp; Measure Lot</button>
-            <span class="small" id="lookupStatus">Enter an address and click "Look Up &amp; Measure Lot".</span>
+            <span class="small" id="lookupStatus">Background lot &amp; AI engine active — type an address or click Measure.</span>
           </div>
           <label for="zoneSelect">Distance from Wexford (Auto-Updated or Select)</label>
           <select id="zoneSelect" name="Route_Distance">
@@ -152,12 +159,18 @@
           <div class="service-box">
             <label class="service-head"><input type="checkbox" id="svcCleanup"> Spring / Fall Cleanup</label>
             <div id="fuCleanup" class="followup">
-              <label for="cleanupType">Cleanup scope</label>
-              <select id="cleanupType">
-                <option value="110">Leaf / light debris pickup ($110)</option>
-                <option value="175">Branches &amp; yard debris ($175)</option>
-                <option value="260">Full bed &amp; property reset ($260)</option>
+              <label for="cleanupSeason">Which cleanup do you need?</label>
+              <select id="cleanupSeason">
+                <option value="fall" selected>Fall Cleanup (Leaf removal &amp; end-of-season)</option>
+                <option value="spring">Spring Cleanup (Winter debris &amp; bed prep)</option>
               </select>
+              <label for="cleanupType">Yard &amp; debris level (updates price immediately)</label>
+              <select id="cleanupType">
+                <option value="110" selected>Light leaves / small yard ($110)</option>
+                <option value="175">Heavy leaves / branches &amp; standard yard ($175)</option>
+                <option value="260">Full property / heavy leaf &amp; bed reset ($260)</option>
+              </select>
+              <div class="small" id="cleanupPriceNote">Fall Cleanup base: $110 (adjusts with steep-hill mower).</div>
             </div>
           </div>
 
@@ -210,7 +223,7 @@
             </div>
           </div>
           <label for="schedNotes">Gate / Driveway / Access Notes</label>
-          <input id="schedNotes" name="Access_Notes" type="text" placeholder="e.g., Gate code, pets, driveway slope, or special instructions">
+          <input id="schedNotes" name="Access_Notes" type="text" placeholder="e.g., Gate code, pets, steep hill, or special instructions">
           <div class="btn-row">
             <button class="btn" id="bookBtn" type="submit">Proceed &amp; Alert Joe</button>
             <button class="btn secondary" id="icsBtn" type="button">Download Calendar (.ics)</button>
@@ -226,10 +239,40 @@
           <div class="small">ROUGH ESTIMATE (UPDATES LIVE)</div>
           <div class="quote-price" id="quoteRange">$0</div>
           <div class="small" id="quoteBreakdown">Select a service to see a rough estimate.</div>
+          <div class="small" id="mathBreakdown" style="margin-top:6px; color:#cbd5e1;">Math: No active services selected yet.</div>
           <div class="small" id="lotSummaryLine" style="margin-top:8px; color:#e2e8f0;">Lot measurement: Not yet run</div>
+
+          <div class="outline-box">
+            <div style="font-weight:bold; color:#eab308; font-size:0.88rem;">Advanced Measuring Outline</div>
+            <div class="small" id="outlineSpecs" style="color:#e2e8f0; margin-top:4px;">
+              Parcel: Pending lookup &bull; Est. Turf: ~12,870 sq ft (78%) &bull; Hardscape/House: ~22%
+            </div>
+            <div class="outline-wireframe">
+              <div class="small" id="outlineBounds" style="color:#eab308; font-weight:bold;">
+                Boundary Outline: Lot tier selected (updates on parcel lookup)
+              </div>
+              <div class="turf-bar-bg">
+                <div class="turf-bar-fill" id="turfBarFill"></div>
+              </div>
+              <div class="small" id="turfRatioLabel" style="margin-top:4px;">Est. Mowable Turf Ratio: 78% turf vs. 22% structure/driveway</div>
+            </div>
+          </div>
+
           <p class="small" style="margin-top:10px; margin-bottom:10px;">
             <strong>Payment &amp; Invoice Terms:</strong> Payment due upon completion via card, cash, check, or debit. Approved exception invoices require a card on file and have a <strong>3-day payment window</strong>. Questions? Call/Text <strong>(724) 321-1833</strong>.
           </p>
+        </div>
+
+        <div class="ai-box">
+          <div style="font-weight:bold; color:#eab308; font-size:0.92rem; margin-bottom:4px;">AI Job &amp; Equipment Check</div>
+          <div class="small" id="aiSummaryText" style="color:#e2e8f0; margin-bottom:10px;">
+            Enter an address, pick a service or mower, or add access notes to get an instant equipment &amp; route check.
+          </div>
+          <div class="btn-row">
+            <button class="btn secondary" id="copySmsBtn" type="button">Copy Text Summary</button>
+            <a class="btn" id="directSmsLink" href="sms:7243211833">Text Joe Now</a>
+          </div>
+          <div class="small" id="copyStatus" style="margin-top:6px;"></div>
         </div>
 
         <div class="review-box">
@@ -281,7 +324,7 @@
       "customerName", "customerPhone", "addressInput", "zoneSelect", "mowerSelect", "propertyPhoto",
       "svcSnow", "drivewaySize", "snowArea", "saltBags",
       "svcMowing", "lotSize", "grassHeight",
-      "svcCleanup", "cleanupType",
+      "svcCleanup", "cleanupSeason", "cleanupType",
       "svcShrubs", "shrubCount",
       "svcMulch", "mulchSupply", "mulchYards",
       "schedDate", "schedWindow", "schedNotes"
@@ -291,6 +334,8 @@
     let latestMiles = 2.5;
     let latestLotLabel = "Not yet measured";
     let latestMowerLabel = "Auto-Select Based on Lot & Access";
+    let latestSqFt = 0;
+    let lookupSeq = 0;
 
     function haversineMiles(lat1, lon1, lat2, lon2) {
       const toRad = d => (d * Math.PI) / 180;
@@ -334,26 +379,93 @@
       hidden.value = names.join(", ");
     }
 
-    async function measureLotFromAddress() {
+    function applyHillNoteAutoMower() {
+      const notesVal = (document.getElementById("schedNotes").value || "").toLowerCase();
+      const mowerSel = document.getElementById("mowerSelect");
+      if (/\b(hill|steep|slope)\b/.test(notesVal) && mowerSel.value === "auto") {
+        mowerSel.value = "mew";
+      }
+    }
+
+    function updateMeasuringOutline(mowerVal) {
+      const lotTierSqFtMap = {
+        "small": 9500,
+        "medium": 16500,
+        "large": 32000,
+        "oneToTwoAcres": 65000,
+        "twoPlusAcres": 100000
+      };
+      const lotTier = document.getElementById("lotSize").value;
+      const totalSqFt = latestSqFt > 0 ? latestSqFt : (lotTierSqFtMap[lotTier] || 16500);
+      const turfRatio = mowerVal === "mew" ? 0.72 : (totalSqFt >= 30000 ? 0.82 : 0.78);
+      const turfSqFt = Math.round(totalSqFt * turfRatio);
+      const hardscapeSqFt = Math.max(0, Math.round(totalSqFt - turfSqFt));
+      const sideFt = Math.round(Math.sqrt(totalSqFt));
+      const perimFt = sideFt * 4;
+      const turfPct = Math.round(turfRatio * 100);
+      const nonTurfPct = 100 - turfPct;
+
+      const sourceLabel = latestSqFt > 0 ? "Parcel Polygon" : "Lot Tier Est.";
+      document.getElementById("outlineSpecs").textContent =
+        `${sourceLabel}: ~${Math.round(totalSqFt).toLocaleString()} sq ft (${(totalSqFt / 43560).toFixed(2)} ac) • Turf: ~${turfSqFt.toLocaleString()} sq ft • Hardscape/Structure: ~${hardscapeSqFt.toLocaleString()} sq ft`;
+      document.getElementById("outlineBounds").textContent =
+        `Approx. Outline: ~${sideFt} ft x ${sideFt} ft (~${perimFt.toLocaleString()} ft perimeter)`;
+      document.getElementById("turfBarFill").style.width = `${turfPct}%`;
+      document.getElementById("turfRatioLabel").textContent =
+        `Est. Mowable Turf Ratio: ${turfPct}% turf vs. ${nonTurfPct}% structure/driveway`;
+      document.getElementById("hiddenOutlineSummary").value =
+        `${sourceLabel} ~${Math.round(totalSqFt).toLocaleString()} sq ft | Turf ~${turfSqFt.toLocaleString()} sq ft (${turfPct}%) | Perimeter ~${perimFt} ft`;
+    }
+
+    function updateAiBrief(mowerVal) {
+      const addr = document.getElementById("addressInput").value.trim();
+      const notes = document.getElementById("schedNotes").value.trim();
+      const photos = document.getElementById("hiddenPhotoNames").value;
+      const lotTier = document.getElementById("lotSize").value;
+      let rec = "";
+      if (mowerVal === "mew" || /\b(hill|steep|slope)\b/i.test(notes)) {
+        rec = "Steep hill / slope flagged — Mr. Meow (Pro HW 348 walk-behind) fits best with a +20% hillside adjustment.";
+      } else if (mowerVal === "claptrap" || /\b(gate|narrow|tight|fence)\b/i.test(notes)) {
+        rec = "Tight gate or backyard access noted — Claptrap (Pro X 434 stand-on) is ideal for narrow clearances.";
+      } else if (mowerVal === "boomer" || lotTier === "large" || lotTier === "oneToTwoAcres" || lotTier === "twoPlusAcres") {
+        rec = "Larger open property — Boomer (Pro X 660 EFI stand-on) covers ground efficiently.";
+      } else {
+        rec = "Standard residential setup — ready for rough estimate or photo review.";
+      }
+      const photoNote = photos !== "None attached" ? ` Photos attached: ${photos}.` : "";
+      const addrNote = addr ? ` Address: ${addr}.` : "";
+      const fullAi = `${rec}${addrNote}${photoNote}`;
+      document.getElementById("aiSummaryText").textContent = fullAi;
+      document.getElementById("hiddenAiBrief").value = fullAi;
+    }
+
+    async function measureLotFromAddress(autoCheckMowing = true) {
+      const seq = ++lookupSeq;
       const addrInput = document.getElementById("addressInput");
       const statusEl = document.getElementById("lookupStatus");
       const btn = document.getElementById("measureBtn");
       const queryText = addrInput.value.trim();
       if (!queryText) {
-        statusEl.textContent = "Please enter an address first.";
+        latestSqFt = 0;
+        latestLotLabel = "Not yet measured";
+        document.getElementById("hiddenMeasuredLot").value = latestLotLabel;
+        statusEl.textContent = 'Background lot & AI engine active — type an address or click Measure.';
+        calculateEstimate();
         return;
       }
       btn.disabled = true;
       btn.textContent = "Measuring...";
-      statusEl.textContent = "Looking up address and county parcel...";
+      statusEl.textContent = "Measuring parcel & turf outline in background...";
       try {
         const hasStateOrZip = /\b(pa|pennsylvania|\d{5})\b/i.test(queryText);
         const fullQuery = hasStateOrZip ? queryText : `${queryText}, Wexford, PA`;
         const geoUrl = `https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=us&q=${encodeURIComponent(fullQuery)}`;
         const geoRes = await fetch(geoUrl, { headers: { "Accept": "application/json" } });
         const geoData = await geoRes.json();
+        if (seq !== lookupSeq) return;
         if (!Array.isArray(geoData) || !geoData.length) {
           statusEl.textContent = "Address not found automatically. Select a lot tier manually below.";
+          calculateEstimate();
           return;
         }
         const lat = parseFloat(geoData[0].lat);
@@ -375,12 +487,14 @@
         const queryUrl = `${parcelBase}/${layerId}/query?f=geojson&outSR=4326&returnGeometry=true&spatialRel=esriSpatialRelIntersects&geometryType=esriGeometryPoint&geometry=${encodeURIComponent(`${lon},${lat}`)}&inSR=4326`;
         const parcelRes = await fetch(queryUrl);
         const parcelGeo = await parcelRes.json();
+        if (seq !== lookupSeq) return;
         if (parcelGeo && Array.isArray(parcelGeo.features) && parcelGeo.features.length) {
           const geom = parcelGeo.features[0].geometry;
           const rings = geom.type === "Polygon" ? geom.coordinates : (geom.type === "MultiPolygon" && geom.coordinates[0] ? geom.coordinates[0] : []);
           const sqFt = polygonAreaSqFt(rings);
           const acres = sqFt / 43560;
           if (acres > 0.01) {
+            latestSqFt = Math.round(sqFt);
             const lotSel = document.getElementById("lotSize");
             if (acres <= 0.26) {
               lotSel.value = "small";
@@ -393,22 +507,30 @@
             } else {
               lotSel.value = "twoPlusAcres";
             }
-            latestLotLabel = `${acres.toFixed(2)} acres (${Math.round(sqFt).toLocaleString()} sq ft) &bull; ~${latestMiles} mi from Wexford`;
+            if (autoCheckMowing) {
+              document.getElementById("svcMowing").checked = true;
+            }
+            latestLotLabel = `${acres.toFixed(2)} acres (${latestSqFt.toLocaleString()} sq ft) • ~${latestMiles} mi from Wexford`;
             document.getElementById("hiddenMeasuredLot").value = latestLotLabel;
-            statusEl.textContent = `Measured: ${acres.toFixed(2)} ac (${Math.round(sqFt).toLocaleString()} sq ft), ~${latestMiles} mi from Wexford.`;
+            statusEl.textContent = `Measured: ${acres.toFixed(2)} ac (${latestSqFt.toLocaleString()} sq ft), ~${latestMiles} mi from Wexford.`;
             calculateEstimate();
             return;
           }
         }
-        latestLotLabel = `Parcel outline unavailable &bull; ~${latestMiles} mi from Wexford`;
+        latestSqFt = 0;
+        latestLotLabel = `Parcel outline unavailable • ~${latestMiles} mi from Wexford`;
         document.getElementById("hiddenMeasuredLot").value = latestLotLabel;
         statusEl.textContent = `Found ~${latestMiles} mi from Wexford; parcel size needs manual lot tier selection below.`;
         calculateEstimate();
       } catch (err) {
+        if (seq !== lookupSeq) return;
         statusEl.textContent = "Lookup couldn't complete automatically. Choose lot size & distance manually below.";
+        calculateEstimate();
       } finally {
-        btn.disabled = false;
-        btn.textContent = "Look Up & Measure Lot";
+        if (seq === lookupSeq) {
+          btn.disabled = false;
+          btn.textContent = "Look Up & Measure Lot";
+        }
       }
     }
 
@@ -421,6 +543,7 @@
     }
 
     function calculateEstimate() {
+      applyHillNoteAutoMower();
       toggleFollowups();
       updatePhotoInfo();
       const mowerVal = document.getElementById("mowerSelect").value;
@@ -436,6 +559,7 @@
 
       let base = 0;
       let parts = [];
+      let mathLines = [];
 
       if (document.getElementById("svcSnow").checked) {
         const dwMap = {
@@ -448,8 +572,10 @@
         const walks = document.getElementById("snowArea").value === "walks" ? 20 : 0;
         const saltCount = parseInt(document.getElementById("saltBags").value, 10) || 0;
         const saltCost = saltCount * 20;
-        base += dw.price + walks + saltCost;
+        const snowTotal = dw.price + walks + saltCost;
+        base += snowTotal;
         parts.push(dw.label + (walks ? " + Walks/Steps ($20)" : "") + (saltCount ? ` + ${saltCount} Salt ($${saltCost})` : ""));
+        mathLines.push(`Snow: $${dw.price} + $${walks} walks + $${saltCost} salt = $${snowTotal}`);
       }
 
       if (document.getElementById("svcMowing").checked) {
@@ -465,18 +591,28 @@
         const mowTotal = Math.round(mBase * lot.mult * steepMult);
         base += mowTotal;
         parts.push(`Mowing $${mowTotal} (${lot.label}${mowerVal === "mew" ? ", Steep Hill +20%" : ""})`);
+        mathLines.push(`Mowing: $${mBase} base x ${lot.mult} lot${mowerVal === "mew" ? " x 1.2 hill" : ""} = $${mowTotal}`);
       }
 
       if (document.getElementById("svcCleanup").checked) {
-        const c = Math.round(parseInt(document.getElementById("cleanupType").value, 10) * steepMult);
+        const seasonEl = document.getElementById("cleanupSeason");
+        const seasonLabel = seasonEl && seasonEl.value === "spring" ? "Spring Cleanup" : "Fall Cleanup";
+        const rawCleanup = parseInt(document.getElementById("cleanupType").value, 10) || 110;
+        const c = Math.round(rawCleanup * steepMult);
         base += c;
-        parts.push(`Cleanup ($${c})`);
+        const noteEl = document.getElementById("cleanupPriceNote");
+        if (noteEl) {
+          noteEl.textContent = `${seasonLabel} estimate: $${c}${mowerVal === "mew" ? " (includes +20% steep-hill mower)" : ""}.`;
+        }
+        parts.push(`${seasonLabel} ($${c})`);
+        mathLines.push(`${seasonLabel}: $${rawCleanup}${mowerVal === "mew" ? " x 1.2 hill" : ""} = $${c}`);
       }
 
       if (document.getElementById("svcShrubs").checked) {
         const s = parseInt(document.getElementById("shrubCount").value, 10);
         base += s;
         parts.push(`Shrubs ($${s})`);
+        mathLines.push(`Shrubs: $${s}`);
       }
 
       if (document.getElementById("svcMulch").checked) {
@@ -486,6 +622,7 @@
         base += totalMulch;
         const who = rate === 125 ? "Joe supplies" : "Customer supplies";
         parts.push(`Mulch ${yards} yd @ $${rate}/yd (${who} = $${totalMulch})`);
+        mathLines.push(`Mulch: ${yards} yd x $${rate} (${who}) = $${totalMulch}`);
       }
 
       const low = base;
@@ -495,6 +632,9 @@
 
       document.getElementById("quoteRange").textContent = latestQuoteText;
       document.getElementById("quoteBreakdown").textContent = parts.length ? parts.join(" • ") : "Select a service to see a rough estimate.";
+      document.getElementById("mathBreakdown").textContent = mathLines.length
+        ? `Math: ${mathLines.join(" | ")} -> Range $${low} – $${high} (+15% buffer)`
+        : "Math: No active services selected yet.";
       document.getElementById("lotSummaryLine").textContent = `Lot measurement: ${latestLotLabel}`;
       document.getElementById("hiddenRoughEstimate").value = latestQuoteText;
       document.getElementById("hiddenSelectedServices").value = latestPartsText;
@@ -515,18 +655,58 @@
         badge.style.color = "#111";
         document.getElementById("hiddenRadiusStatus").value = `Outside 7-Mile Radius (~${latestMiles} mi)`;
       }
+
+      updateMeasuringOutline(mowerVal);
+      updateAiBrief(mowerVal);
+
+      const phone = document.getElementById("customerPhone").value.trim() || "";
+      const addr = document.getElementById("addressInput").value.trim() || "Wexford, PA";
+      const sDate = document.getElementById("schedDate").value || "Flexible date";
+      const sWin = document.getElementById("schedWindow").value;
+      document.getElementById("directSmsLink").href = buildSmsLink(custName, phone, addr, sDate, sWin);
+    }
+
+    function buildSmsText(name, phone, addr, sDate, sWin) {
+      const photos = document.getElementById("hiddenPhotoNames").value;
+      const outline = document.getElementById("hiddenOutlineSummary").value;
+      return `Estimate Request — ${name} (${phone}) | ${addr} | Quote: ${latestQuoteText} | ${latestPartsText} | ${outline} | When: ${sDate} (${sWin}) | Photos: ${photos}`;
     }
 
     function buildSmsLink(name, phone, addr, sDate, sWin) {
-      const photos = document.getElementById("hiddenPhotoNames").value;
-      const msg = `Estimate Request — ${name} (${phone}) | ${addr} | Quote: ${latestQuoteText} | ${latestPartsText} | When: ${sDate} (${sWin}) | Photos: ${photos}`;
-      return `sms:7243211833?body=${encodeURIComponent(msg)}`;
+      return `sms:7243211833?body=${encodeURIComponent(buildSmsText(name, phone, addr, sDate, sWin))}`;
     }
 
-    document.getElementById("measureBtn").addEventListener("click", measureLotFromAddress);
+    let addressDebounce = null;
+    document.getElementById("measureBtn").addEventListener("click", () => measureLotFromAddress(true));
+    document.getElementById("addressInput").addEventListener("input", () => {
+      latestSqFt = 0;
+      calculateEstimate();
+      clearTimeout(addressDebounce);
+      const val = document.getElementById("addressInput").value.trim();
+      if (val.length >= 6) {
+        addressDebounce = setTimeout(() => measureLotFromAddress(false), 600);
+      }
+    });
     ids.forEach(id => {
+      if (id === "addressInput") return;
       document.getElementById(id).addEventListener("input", calculateEstimate);
       document.getElementById(id).addEventListener("change", calculateEstimate);
+    });
+
+    document.getElementById("copySmsBtn").addEventListener("click", async () => {
+      const name = document.getElementById("customerName").value.trim() || "Customer";
+      const phone = document.getElementById("customerPhone").value.trim() || "";
+      const addr = document.getElementById("addressInput").value.trim() || "Wexford, PA";
+      const sDate = document.getElementById("schedDate").value || "Flexible date";
+      const sWin = document.getElementById("schedWindow").value;
+      const text = buildSmsText(name, phone, addr, sDate, sWin);
+      const status = document.getElementById("copyStatus");
+      try {
+        await navigator.clipboard.writeText(text);
+        status.textContent = "Text summary copied to clipboard.";
+      } catch (e) {
+        status.textContent = "Use 'Text Joe Now' or select the summary to copy.";
+      }
     });
 
     document.getElementById("estimateForm").addEventListener("submit", async (e) => {
