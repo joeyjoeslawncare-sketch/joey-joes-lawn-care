@@ -9,241 +9,241 @@
     :root {
       --cub-yellow: #FFC72C;
       --cub-yellow-dark: #E0AB15;
-      --cub-black: #121212;
-      --cub-charcoal: #1E1E1E;
-      --cub-gray: #2D2D2D;
-      --text-light: #F5F5F5;
-      --text-muted: #B8B8B8;
-      --danger: #FF5252;
+      --cub-black: #111111;
+      --cub-charcoal: #1C1C1C;
+      --cub-input: #2A2A2A;
+      --text-light: #FFFFFF;
+      --text-muted: #CCCCCC;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    html, body {
+      width: 100%;
       background-color: var(--cub-black);
       color: var(--text-light);
-      line-height: 1.5;
-      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.45;
     }
 
-    .container {
-      max-width: 680px;
+    body {
+      padding: 12px;
+    }
+
+    .card {
+      max-width: 720px;
       margin: 0 auto;
       background: var(--cub-charcoal);
       border: 2px solid var(--cub-yellow);
-      border-radius: 12px;
+      border-radius: 10px;
       overflow: hidden;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
     }
 
-    header {
+    .banner {
       background: var(--cub-yellow);
       color: var(--cub-black);
-      padding: 20px 24px;
+      padding: 18px 20px;
       text-align: center;
-      border-bottom: 4px solid var(--cub-black);
+      border-bottom: 3px solid var(--cub-black);
     }
 
-    header h1 {
-      font-size: 1.65rem;
+    .banner h1 {
+      font-size: 1.55rem;
       font-weight: 900;
-      letter-spacing: 0.5px;
       text-transform: uppercase;
+      letter-spacing: 0.5px;
     }
 
-    header p {
-      font-size: 0.95rem;
+    .banner p {
+      font-size: 0.9rem;
       font-weight: 700;
-      margin-top: 4px;
+      margin-top: 3px;
     }
 
     form {
-      padding: 24px;
-      display: grid;
-      gap: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
     }
 
-    .grid-2 {
+    .row {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 14px;
     }
 
-    @media (max-width: 560px) {
-      .grid-2 { grid-template-columns: 1fr; }
+    @media (max-width: 540px) {
+      .row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
     }
 
     label {
-      display: block;
-      font-size: 0.88rem;
+      font-size: 0.82rem;
       font-weight: 700;
       color: var(--cub-yellow);
-      margin-bottom: 6px;
       text-transform: uppercase;
       letter-spacing: 0.4px;
+      margin-bottom: 5px;
     }
 
     input, select, textarea {
       width: 100%;
-      padding: 12px 14px;
-      border-radius: 8px;
-      border: 1px solid #444;
-      background: var(--cub-gray);
+      padding: 11px 12px;
+      border-radius: 6px;
+      border: 1px solid #444444;
+      background: var(--cub-input);
       color: var(--text-light);
-      font-size: 1rem;
+      font-size: 0.98rem;
     }
 
     input:focus, select:focus, textarea:focus {
       outline: none;
       border-color: var(--cub-yellow);
-      box-shadow: 0 0 0 2px rgba(255, 199, 44, 0.25);
     }
 
-    .quote-box {
-      background: #161616;
+    .estimate-panel {
+      background: #141414;
       border: 1px solid var(--cub-yellow);
-      border-radius: 10px;
-      padding: 18px;
+      border-radius: 8px;
+      padding: 16px;
       margin-top: 4px;
     }
 
-    .quote-header {
+    .estimate-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 8px;
-      border-bottom: 1px solid #333;
       padding-bottom: 10px;
-      margin-bottom: 12px;
+      border-bottom: 1px solid #333333;
+      margin-bottom: 10px;
     }
 
-    .quote-title {
+    .estimate-label {
+      font-size: 0.92rem;
       font-weight: 800;
       color: var(--cub-yellow);
       text-transform: uppercase;
-      font-size: 0.95rem;
     }
 
-    .quote-price {
-      font-size: 1.55rem;
+    .estimate-amount {
+      font-size: 1.5rem;
       font-weight: 900;
       color: #FFFFFF;
     }
 
-    .quote-meta {
-      font-size: 0.88rem;
+    .estimate-details {
+      font-size: 0.86rem;
       color: var(--text-muted);
-      display: grid;
+      display: flex;
+      flex-direction: column;
       gap: 4px;
     }
 
-    .alert-flag {
-      background: rgba(255, 82, 82, 0.15);
-      border: 1px solid var(--danger);
-      color: #FF8A80;
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      display: none;
-    }
-
-    .policy-note {
-      font-size: 0.82rem;
+    .policy {
+      font-size: 0.8rem;
       color: var(--text-muted);
       background: rgba(255, 199, 44, 0.08);
       border-left: 3px solid var(--cub-yellow);
-      padding: 10px 12px;
+      padding: 9px 12px;
       border-radius: 4px;
     }
 
-    button[type="submit"] {
+    .submit-btn {
+      width: 100%;
       background: var(--cub-yellow);
       color: var(--cub-black);
       border: none;
-      padding: 15px 20px;
-      font-size: 1.05rem;
+      padding: 14px;
+      font-size: 1rem;
       font-weight: 900;
       text-transform: uppercase;
-      letter-spacing: 0.6px;
-      border-radius: 8px;
+      letter-spacing: 0.5px;
+      border-radius: 6px;
       cursor: pointer;
-      transition: background 0.15s ease;
     }
 
-    button[type="submit"]:hover {
+    .submit-btn:hover {
       background: var(--cub-yellow-dark);
     }
 
-    button[type="submit"]:disabled {
+    .submit-btn:disabled {
       opacity: 0.6;
       cursor: not-allowed;
     }
 
-    .status-msg {
-      text-align: center;
-      font-weight: 700;
-      font-size: 0.95rem;
+    .status {
       display: none;
-      padding: 12px;
-      border-radius: 8px;
+      text-align: center;
+      padding: 11px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      font-weight: 700;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
+  <div class="card">
+    <div class="banner">
       <h1>Joey Joe's Lawn Care LLC</h1>
       <p>Wexford &amp; North Hills Commercial-Grade Service • Instant Estimate</p>
-    </header>
+    </div>
 
     <form id="estimateForm" action="https://api.web3forms.com/submit" method="POST">
       <input type="hidden" name="access_key" value="0e458b0d-e463-4d04-b140-12e613e7ea4a" />
       <input type="hidden" name="subject" value="New Estimate Request — Joey Joe's Lawn Care" />
       <input type="hidden" name="from_name" value="Joey Joe's Lawn Care Estimator" />
 
-      <input type="hidden" name="Calculated_Estimate" id="hiddenEstimate" />
+      <input type="hidden" name="Ballpark_Estimate" id="hiddenEstimate" />
       <input type="hidden" name="Matched_Equipment" id="hiddenEquipment" />
-      <input type="hidden" name="Verified_Address" id="hiddenVerifiedAddress" />
-      <input type="hidden" name="Distance_From_Wexford_Mi" id="hiddenDistance" />
-      <input type="hidden" name="Travel_Surcharge" id="hiddenSurcharge" />
+      <input type="hidden" name="Service_Area_Zone" id="hiddenZone" />
       <input type="hidden" name="Profit_Check" id="hiddenProfitCheck" />
 
-      <div class="grid-2">
-        <div>
+      <div class="row">
+        <div class="field">
           <label for="name">Full Name *</label>
-          <input type="text" id="name" name="name" required placeholder="Jane Doe" />
+          <input type="text" id="name" name="name" required placeholder="Your Name" />
         </div>
-        <div>
+        <div class="field">
           <label for="phone">Phone Number *</label>
           <input type="tel" id="phone" name="phone" required placeholder="(724) 555-0199" />
         </div>
       </div>
 
-      <div class="grid-2">
-        <div>
+      <div class="row">
+        <div class="field">
           <label for="email">Email Address</label>
           <input type="email" id="email" name="email" placeholder="you@example.com" />
         </div>
-        <div>
+        <div class="field">
           <label for="address">Property Street Address *</label>
           <input type="text" id="address" name="address" required placeholder="260 Limerick Rd, Wexford, PA" />
         </div>
       </div>
 
-      <div class="grid-2">
-        <div>
+      <div class="row">
+        <div class="field">
           <label for="service">Service Needed *</label>
           <select id="service" name="service" required>
             <option value="mowing">Lawn Mowing &amp; Trimming</option>
             <option value="cleanup">Spring / Fall Yard Cleanup</option>
             <option value="mulch">Mulching &amp; Bed Edging</option>
-            <option value="snow">Snow Removal (2-Stage Blower)</option>
+            <option value="snow">Snow Removal (Paved Surfaces Only)</option>
           </select>
         </div>
-        <div>
+        <div class="field">
           <label for="lotSize">Approx. Yard / Lot Size *</label>
           <select id="lotSize" name="lotSize" required>
             <option value="0.25">Up to 1/4 Acre (~10,000 sq ft)</option>
@@ -254,8 +254,8 @@
         </div>
       </div>
 
-      <div class="grid-2">
-        <div>
+      <div class="row">
+        <div class="field">
           <label for="terrain">Yard Access &amp; Terrain *</label>
           <select id="terrain" name="terrain" required>
             <option value="open">Open Yard / Standard Access</option>
@@ -263,170 +263,82 @@
             <option value="steep">Steep Hills / Slopes</option>
           </select>
         </div>
-        <div>
-          <label for="surface">Driveway Surface (For Snow)</label>
-          <select id="surface" name="surface">
-            <option value="paved">Asphalt / Concrete (Paved)</option>
-            <option value="gravel">Gravel / Loose Stone</option>
+        <div class="field">
+          <label for="zone">Location / Distance From Wexford *</label>
+          <select id="zone" name="zone" required>
+            <option value="local" selected>Within 7 Miles of Wexford (Included)</option>
+            <option value="extended">8 to 15 Miles From Wexford (+$15)</option>
+            <option value="outer">16 to 25 Miles From Wexford (+$35)</option>
           </select>
         </div>
       </div>
 
-      <div>
+      <div class="field">
         <label for="notes">Additional Property Notes</label>
         <textarea id="notes" name="notes" rows="2" placeholder="Gate code, pets, overgrown grass, or special requests..."></textarea>
       </div>
 
-      <div id="flagBanner" class="alert-flag"></div>
-
-      <div class="quote-box">
-        <div class="quote-header">
-          <span class="quote-title">Ballpark Estimate</span>
-          <span class="quote-price" id="displayPrice">$73 – $84</span>
+      <div class="estimate-panel">
+        <div class="estimate-top">
+          <span class="estimate-label">Ballpark Estimate</span>
+          <span class="estimate-amount" id="displayPrice">$70 – $80</span>
         </div>
-        <div class="quote-meta">
-          <div id="displayTaxStatus">Tax Status: 7% PA/Allegheny sales tax included</div>
-          <div id="displayEquipment">Equipment Match: Boomer (Cub Cadet Pro X 660 EFI Stand-On)</div>
-          <div id="displayDistance">Service Zone: Wexford Local (7-mile included radius)</div>
+        <div class="estimate-details">
+          <div id="displayTax">Tax: 7% PA/Allegheny sales tax included</div>
+          <div id="displayEquipment">Equipment: Boomer (Cub Cadet Pro X 660 EFI Stand-On)</div>
+          <div id="displayZone">Travel: Within 7 Miles of Wexford ($0 travel fee)</div>
         </div>
       </div>
 
-      <div class="policy-note">
-        <strong>Payment Policy:</strong> All payment via Clover due at service completion. Approved recurring invoices require a card on file with a 3-day payment window.
+      <div class="policy">
+        <strong>Payment Policy:</strong> Clover, Cash, Check, or Debit due at service completion. Approved recurring invoices require a card on file with a 3-day payment window.
       </div>
 
       <div class="cf-turnstile" data-sitekey="YOUR_CLOUDFLARE_SITE_KEY" data-theme="dark"></div>
 
-      <button type="submit" id="submitBtn">Request Exact Confirmation</button>
-      <div id="statusMsg" class="status-msg"></div>
+      <button type="submit" class="submit-btn" id="submitBtn">Request Exact Confirmation</button>
+      <div class="status" id="statusMsg"></div>
     </form>
   </div>
 
   <script>
-    const WEXFORD_COORDS = { lat: 40.6259, lon: -80.0562 };
-    const INCLUDED_RADIUS_MILES = 7;
-    const RATE_PER_EXTRA_MILE = 2.50;
-    const MAX_BILLABLE_MILES = 25;
     const PA_TAX_RATE = 1.07;
     const GATE_DROP_COST = 40;
 
-    let currentDistanceMiles = 0;
-    let verifiedAddressLabel = "Wexford Local (Unverified)";
-
     const form = document.getElementById("estimateForm");
-    const addressInput = document.getElementById("address");
-    const serviceSelect = document.getElementById("service");
-    const lotSizeSelect = document.getElementById("lotSize");
-    const terrainSelect = document.getElementById("terrain");
-    const surfaceSelect = document.getElementById("surface");
-    const notesInput = document.getElementById("notes");
-    const flagBanner = document.getElementById("flagBanner");
+    const serviceEl = document.getElementById("service");
+    const lotSizeEl = document.getElementById("lotSize");
+    const terrainEl = document.getElementById("terrain");
+    const zoneEl = document.getElementById("zone");
+    const notesEl = document.getElementById("notes");
+
     const displayPrice = document.getElementById("displayPrice");
-    const displayTaxStatus = document.getElementById("displayTaxStatus");
+    const displayTax = document.getElementById("displayTax");
     const displayEquipment = document.getElementById("displayEquipment");
-    const displayDistance = document.getElementById("displayDistance");
+    const displayZone = document.getElementById("displayZone");
 
-    function normalizeServiceAddress(raw) {
-      const trimmed = (raw || "").trim();
-      if (!trimmed) return "";
-      const hasStateOrZip = /\b(PA|Pennsylvania)\b|\b\d{5}\b/i.test(trimmed);
-      return hasStateOrZip ? trimmed : `${trimmed}, Wexford, PA`;
-    }
-
-    function haversineMiles(lat1, lon1, lat2, lon2) {
-      const toRad = (deg) => (deg * Math.PI) / 180;
-      const R = 3958.8;
-      const dLat = toRad(lat2 - lat1);
-      const dLon = toRad(lon2 - lon1);
-      const a =
-        Math.sin(dLat / 2) ** 2 +
-        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
-      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-    }
-
-    async function lookupAddressDistance(rawAddress) {
-      const normalized = normalizeServiceAddress(rawAddress);
-      if (!normalized) return;
-
-      try {
-        const viewbox = "-80.85,41.15,-79.25,40.10";
-        const url = `https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=us&viewbox=${viewbox}&bounded=1&q=${encodeURIComponent(normalized)}`;
-        const res = await fetch(url, { headers: { "Accept": "application/json" } });
-        const data = await res.json();
-
-        if (Array.isArray(data) && data.length > 0) {
-          const hit = data[0];
-          const lat = parseFloat(hit.lat);
-          const lon = parseFloat(hit.lon);
-          const straightMiles = haversineMiles(WEXFORD_COORDS.lat, WEXFORD_COORDS.lon, lat, lon);
-          currentDistanceMiles = Number((straightMiles * 1.22).toFixed(1));
-          verifiedAddressLabel = hit.display_name;
-        } else {
-          currentDistanceMiles = 0;
-          verifiedAddressLabel = `${normalized} (Local Fallback)`;
-        }
-      } catch (err) {
-        currentDistanceMiles = 0;
-        verifiedAddressLabel = `${normalized} (Offline Fallback)`;
-      }
-
-      recalculateQuote();
-    }
-
-    function calculateTravelSurcharge(miles) {
-      if (!Number.isFinite(miles) || miles <= INCLUDED_RADIUS_MILES) {
-        return { surcharge: 0, outOfRange: false };
-      }
-      const outOfRange = miles > MAX_BILLABLE_MILES;
-      const cappedMiles = Math.min(miles, MAX_BILLABLE_MILES);
-      const extraMiles = Math.max(0, cappedMiles - INCLUDED_RADIUS_MILES);
-      return {
-        surcharge: Number((extraMiles * RATE_PER_EXTRA_MILE).toFixed(2)),
-        outOfRange
-      };
-    }
-
-    function getEquipmentMatch(service, lotSize, terrain) {
+    function getEquipment(service, lotSize, terrain) {
       if (service === "snow") {
-        return "Cub Cadet 26-Inch 2-Stage Snow Blower";
+        return "Cub Cadet 26-Inch 2-Stage Snow Blower (Paved Surfaces Only)";
       }
       if (terrain === "steep") {
-        return "Mr. Meow (Cub Cadet Pro HW 348 Walk-Behind — Steep Hill Specialist)";
+        return "Mr. Meow (Cub Cadet Pro HW 348 Walk-Behind)";
       }
       if (terrain === "gated" || lotSize <= 0.25) {
-        return "Claptrap (Cub Cadet Pro X 434 Stand-On — Tight Access)";
+        return "Claptrap (Cub Cadet Pro X 434 Stand-On)";
       }
       return "Boomer (Cub Cadet Pro X 660 EFI Stand-On)";
     }
 
-    function recalculateQuote() {
-      const service = serviceSelect.value;
-      const lotSize = parseFloat(lotSizeSelect.value);
-      const terrain = terrainSelect.value;
-      const surface = surfaceSelect.value;
-      const notesText = (notesInput.value || "").toLowerCase();
+    function updateEstimate() {
+      const service = serviceEl.value;
+      const lotSize = parseFloat(lotSizeEl.value);
+      const terrain = terrainEl.value;
+      const zone = zoneEl.value;
+      const notes = (notesEl.value || "").toLowerCase();
 
-      const equipment = getEquipmentMatch(service, lotSize, terrain);
-      const { surcharge, outOfRange } = calculateTravelSurcharge(currentDistanceMiles);
-
-      const flags = [];
-      if (service === "snow" && surface === "gravel") {
-        flags.push("NO-GO FLAG: Gravel driveways are excluded from snow blower service.");
-      }
-      if (outOfRange) {
-        flags.push(`DISTANCE FLAG: ${currentDistanceMiles} mi from Wexford exceeds standard 25-mi cap — travel surcharge capped at $${surcharge.toFixed(2)} pending manual approval.`);
-      }
-
-      if (flags.length > 0) {
-        flagBanner.style.display = "block";
-        flagBanner.textContent = flags.join(" ");
-      } else {
-        flagBanner.style.display = "none";
-        flagBanner.textContent = "";
-      }
-
-      let baseLow = 55;
-      let baseHigh = 65;
+      let baseLow = 50;
+      let baseHigh = 60;
 
       if (service === "mowing") {
         if (lotSize === 0.25) { baseLow = 50; baseHigh = 60; }
@@ -452,70 +364,59 @@
         baseHigh += 12;
       }
 
-      if (notesText.includes("overgrown") || notesText.includes("tall grass") || notesText.includes("thick")) {
+      if (notes.includes("overgrown") || notes.includes("tall grass") || notes.includes("thick")) {
         baseLow += 15;
         baseHigh += 25;
       }
-      if (notesText.includes("front only") || notesText.includes("back only") || notesText.includes("small yard")) {
-        baseLow = Math.max(55, baseLow - 8);
-        baseHigh = Math.max(65, baseHigh - 8);
+
+      let travelFee = 0;
+      let zoneLabel = "Within 7 Miles of Wexford ($0 travel fee)";
+      if (zone === "extended") {
+        travelFee = 15;
+        zoneLabel = "8 to 15 Miles From Wexford (+$15 travel fee)";
+      } else if (zone === "outer") {
+        travelFee = 35;
+        zoneLabel = "16 to 25 Miles From Wexford (+$35 travel fee)";
       }
 
-      const preTaxLow = baseLow + surcharge;
-      const preTaxHigh = baseHigh + surcharge;
+      const preTaxLow = baseLow + travelFee;
+      const preTaxHigh = baseHigh + travelFee;
 
-      const isSnowTaxExempt = service === "snow";
-      const taxMultiplier = isSnowTaxExempt ? 1 : PA_TAX_RATE;
-      const taxLabel = isSnowTaxExempt
+      const isSnow = service === "snow";
+      const taxMultiplier = isSnow ? 1 : PA_TAX_RATE;
+      const taxText = isSnow
         ? "PA sales tax exempt (snow removal)"
         : "7% PA/Allegheny sales tax included";
 
       const finalLow = Math.round(preTaxLow * taxMultiplier);
       const finalHigh = Math.round(preTaxHigh * taxMultiplier);
 
+      const equipment = getEquipment(service, lotSize, terrain);
+      const priceText = `$${finalLow} – $${finalHigh}`;
+
       const netLow = Math.round(preTaxLow - GATE_DROP_COST);
       const netHigh = Math.round(preTaxHigh - GATE_DROP_COST);
-      const profitStatus = netLow >= 15 ? "PROFITABLE" : "TIGHT MARGIN — REVIEW";
+      const marginTag = netLow >= 15 ? "PROFITABLE" : "TIGHT MARGIN";
 
-      const priceRangeText = `$${finalLow} – $${finalHigh}`;
-      const distanceText = currentDistanceMiles > 0
-        ? `~${currentDistanceMiles} mi from Wexford (Travel Fee: $${surcharge.toFixed(2)})`
-        : "Wexford Local (7-mile included radius)";
+      displayPrice.textContent = priceText;
+      displayTax.textContent = `Tax: ${taxText}`;
+      displayEquipment.textContent = `Equipment: ${equipment}`;
+      displayZone.textContent = `Travel: ${zoneLabel}`;
 
-      displayPrice.textContent = priceRangeText;
-      displayTaxStatus.textContent = `Tax Status: ${taxLabel}`;
-      displayEquipment.textContent = `Equipment Match: ${equipment}`;
-      displayDistance.textContent = `Service Zone: ${distanceText}`;
-
-      document.getElementById("hiddenEstimate").value = `${priceRangeText} (${taxLabel})`;
+      document.getElementById("hiddenEstimate").value = `${priceText} (${taxText})`;
       document.getElementById("hiddenEquipment").value = equipment;
-      document.getElementById("hiddenVerifiedAddress").value = verifiedAddressLabel;
-      document.getElementById("hiddenDistance").value = `${currentDistanceMiles} mi`;
-      document.getElementById("hiddenSurcharge").value = `$${surcharge.toFixed(2)}`;
-      document.getElementById("hiddenProfitCheck").value = `${profitStatus} | Est. Net After $40 Gate-Drop: +$${netLow} to +$${netHigh} (pre-tax)`;
+      document.getElementById("hiddenZone").value = zoneLabel;
+      document.getElementById("hiddenProfitCheck").value = `${marginTag} | Est. Net After $40 Gate-Drop: +$${netLow} to +$${netHigh} (pre-tax)`;
     }
 
-    let addressTimer = null;
-    addressInput.addEventListener("input", () => {
-      clearTimeout(addressTimer);
-      addressTimer = setTimeout(() => {
-        lookupAddressDistance(addressInput.value);
-      }, 650);
+    [serviceEl, lotSizeEl, terrainEl, zoneEl].forEach((el) => {
+      el.addEventListener("change", updateEstimate);
     });
-
-    addressInput.addEventListener("blur", () => {
-      lookupAddressDistance(addressInput.value);
-    });
-
-    [serviceSelect, lotSizeSelect, terrainSelect, surfaceSelect].forEach((el) => {
-      el.addEventListener("change", recalculateQuote);
-    });
-
-    notesInput.addEventListener("input", recalculateQuote);
+    notesEl.addEventListener("input", updateEstimate);
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
-      recalculateQuote();
+      updateEstimate();
 
       const submitBtn = document.getElementById("submitBtn");
       const statusMsg = document.getElementById("statusMsg");
@@ -523,27 +424,25 @@
       submitBtn.textContent = "Sending Request...";
 
       try {
-        const formData = new FormData(form);
-        const response = await fetch("https://api.web3forms.com/submit", {
+        const res = await fetch("https://api.web3forms.com/submit", {
           method: "POST",
-          body: formData
+          body: new FormData(form)
         });
-        const result = await response.json();
+        const data = await res.json();
 
         statusMsg.style.display = "block";
-        if (result.success) {
+        if (data.success) {
           statusMsg.style.background = "rgba(76, 175, 80, 0.2)";
           statusMsg.style.color = "#81C784";
           statusMsg.textContent = "Estimate request sent! Joe will review and confirm shortly.";
           form.reset();
-          currentDistanceMiles = 0;
-          recalculateQuote();
+          updateEstimate();
         } else {
           statusMsg.style.background = "rgba(255, 82, 82, 0.2)";
           statusMsg.style.color = "#FF8A80";
-          statusMsg.textContent = result.message || "Submission failed—please verify Turnstile and try again.";
+          statusMsg.textContent = data.message || "Submission failed—please check Turnstile and try again.";
         }
-      } catch (error) {
+      } catch (err) {
         statusMsg.style.display = "block";
         statusMsg.style.background = "rgba(255, 82, 82, 0.2)";
         statusMsg.style.color = "#FF8A80";
@@ -554,7 +453,7 @@
       }
     });
 
-    recalculateQuote();
+    updateEstimate();
   </script>
 </body>
 </html>
