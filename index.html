@@ -494,7 +494,12 @@
           <div class="field-row-2">
             <div>
               <label for="serviceType">Service Requested</label>
-              <select id="serviceType" name="service_requested">
+              <select
+                id="serviceType"
+                name="service_requested"
+                onchange="window.joeyHandleServiceChange && window.joeyHandleServiceChange()"
+                oninput="window.joeyHandleServiceChange && window.joeyHandleServiceChange()"
+              >
                 <option value="Lawn Mowing, Edging & Blowing" selected>Lawn Mowing, Edging &amp; Blowing (Taxable — 7% PA/Allegheny)</option>
                 <option value="Fall / Spring Cleanup">Fall / Spring Cleanup (Taxable — 7% PA/Allegheny)</option>
                 <option value="Shrub & Hedge Trimming">Shrub &amp; Hedge Trimming (Taxable — 7% PA/Allegheny)</option>
@@ -504,7 +509,11 @@
             </div>
             <div>
               <label for="serviceFrequency" id="frequencyLabel">Schedule / Cut Frequency</label>
-              <select id="serviceFrequency" name="schedule_or_load_size">
+              <select
+                id="serviceFrequency"
+                name="schedule_or_load_size"
+                onchange="window.joeyRecalc && window.joeyRecalc()"
+              >
                 <option value="Weekly Service (Best Rate — ~10% Off)" selected>Weekly Service (Best Rate — ~10% Off)</option>
                 <option value="Bi-Weekly Service (Every 2 Weeks)">Bi-Weekly Service (Every 2 Weeks)</option>
                 <option value="One-Time / Overgrown Cut">One-Time / Overgrown Cut</option>
@@ -514,7 +523,7 @@
 
           <div id="haulingAddonBox" class="hauling-addon-box">
             <label class="check-label" for="dumpFeeCheck">
-              <input type="checkbox" id="dumpFeeCheck" name="dump_fee_applies" value="Yes (+$35 disposal allowance)" />
+              <input type="checkbox" id="dumpFeeCheck" name="dump_fee_applies" value="Yes (+$35 disposal allowance)" onchange="window.joeyRecalc && window.joeyRecalc()" />
               <span>Heavy Debris / Transfer Station Dump Fee Applies (+$35 disposal allowance — Non-Taxable)</span>
             </label>
             <div style="font-size: 0.82rem; color: var(--muted); margin-top: 4px; padding-left: 27px;">
@@ -524,7 +533,7 @@
 
           <div class="field">
             <label for="lotConditions">Lot Access, Driveway Surface &amp; Hazards</label>
-            <select id="lotConditions" name="mowing_lot_conditions">
+            <select id="lotConditions" name="mowing_lot_conditions" onchange="window.joeyRecalc && window.joeyRecalc()">
               <option value="Open Yard / Paved Driveway / Standard Access" selected>Open Yard / Paved Driveway / Standard Access</option>
               <option value="Fenced Yard / Narrow Gate">Fenced Yard / Narrow Gate</option>
               <option value="Pets in Yard / Keep Gate Closed">Pets in Yard / Keep Gate Closed</option>
@@ -726,17 +735,20 @@
       let liveSource = "Estimated default";
       let lastServiceCategory = "";
 
-      function getServiceCategory(svcValue) {
-        const svc = (svcValue || "").toLowerCase();
-        if (svc.includes("snow")) return "snow";
-        if (svc.includes("cleanup")) return "cleanup";
-        if (svc.includes("shrub")) return "shrub";
-        if (svc.includes("haul") || svc.includes("brush") || svc.includes("debris")) return "hauling";
+      function getServiceCategory() {
+        const idx = serviceSelect.selectedIndex;
+        const val = (serviceSelect.value || "").toLowerCase();
+        const txt = (serviceSelect.options[idx] ? serviceSelect.options[idx].text : "").toLowerCase();
+        const combined = val + " " + txt;
+        if (combined.includes("snow")) return "snow";
+        if (combined.includes("cleanup")) return "cleanup";
+        if (combined.includes("shrub")) return "shrub";
+        if (combined.includes("haul") || combined.includes("brush") || combined.includes("debris")) return "hauling";
         return "mowing";
       }
 
       function syncFrequencyOptionsForService(forceReset) {
-        const category = getServiceCategory(serviceSelect.value);
+        const category = getServiceCategory();
 
         haulingAddonBox.style.display = category === "hauling" ? "block" : "none";
         if (category !== "hauling") {
@@ -934,7 +946,7 @@
       }
 
       function updateLotAndEstimate(forceDropdownSync) {
-        const category = getServiceCategory(serviceSelect.value);
+        const category = getServiceCategory();
         syncFrequencyOptionsForService(Boolean(forceDropdownSync));
 
         const service = serviceSelect.value;
@@ -1034,6 +1046,14 @@
           : `$${finalLow} – $${finalHigh} (${freqTag}${isTaxable ? ", incl. 7% PA/Allegheny tax" : " — non-taxable"})`;
       }
 
+      window.joeyHandleServiceChange = function () {
+        updateLotAndEstimate(true);
+      };
+
+      window.joeyRecalc = function () {
+        updateLotAndEstimate(false);
+      };
+
       photoInput.addEventListener("change", function () {
         const files = Array.from(photoInput.files || []);
         photoList.innerHTML = "";
@@ -1058,21 +1078,6 @@
         liveSqFt = null;
         liveMiles = null;
         liveSource = "Estimated default";
-        updateLotAndEstimate(false);
-      });
-      serviceSelect.addEventListener("change", function () {
-        updateLotAndEstimate(true);
-      });
-      serviceSelect.addEventListener("input", function () {
-        updateLotAndEstimate(true);
-      });
-      frequencySelect.addEventListener("change", function () {
-        updateLotAndEstimate(false);
-      });
-      dumpFeeCheck.addEventListener("change", function () {
-        updateLotAndEstimate(false);
-      });
-      conditionsSelect.addEventListener("change", function () {
         updateLotAndEstimate(false);
       });
       notesInput.addEventListener("input", function () {
@@ -1158,6 +1163,7 @@
 
       window.addEventListener("DOMContentLoaded", bootSync);
       window.addEventListener("pageshow", bootSync);
+      setTimeout(bootSync, 120);
       bootSync();
     })();
   </script>
