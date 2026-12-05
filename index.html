@@ -240,7 +240,7 @@
 
     .address-actions {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr 1fr 1fr;
       gap: 8px;
       align-items: stretch;
     }
@@ -253,7 +253,7 @@
       background: #0d0d0d;
       border: 1.5px solid var(--cub-gold);
       border-radius: 6px;
-      padding: 6px 12px;
+      padding: 6px 10px;
       min-height: 44px;
       text-decoration: none;
       white-space: nowrap;
@@ -269,7 +269,7 @@
     }
 
     .inline-est-val {
-      font-size: 1rem;
+      font-size: 0.96rem;
       font-weight: 800;
       color: var(--cub-gold);
       line-height: 1.2;
@@ -352,14 +352,23 @@
       border-left: 6px solid var(--cub-gold);
       border-radius: 6px;
       padding: 14px 16px;
-      margin-bottom: 14px;
     }
 
     .ballpark-price {
-      font-size: 1.7rem;
+      font-size: 1.75rem;
       font-weight: 800;
       color: var(--cub-gold);
-      margin: 2px 0;
+      margin: 4px 0;
+    }
+
+    .clean-lot-line {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 6px;
+      background: #141414;
+      border: 1px solid var(--line);
+      font-size: 0.88rem;
+      color: var(--ink);
     }
 
     .notes-impact-pill {
@@ -371,47 +380,6 @@
       border: 1px solid #755908;
       font-size: 0.82rem;
       color: #fde68a;
-    }
-
-    .metric-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin: 12px 0;
-    }
-
-    .metric {
-      background: #141414;
-      border: 1px solid var(--line);
-      border-left: 3px solid var(--cub-gold);
-      border-radius: 6px;
-      padding: 10px;
-      min-width: 0;
-    }
-
-    .metric-label {
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      color: var(--muted);
-      font-weight: 700;
-    }
-
-    .metric-val {
-      font-size: 0.96rem;
-      font-weight: 800;
-      color: var(--ink);
-      margin-top: 2px;
-      word-break: break-word;
-    }
-
-    .auto-mower-box {
-      background: var(--cub-gold-soft);
-      border: 1px solid #6b5208;
-      border-left: 4px solid var(--cub-gold);
-      border-radius: 6px;
-      padding: 12px;
-      margin-top: 12px;
-      font-size: 0.9rem;
     }
 
     .radius-warn-box {
@@ -440,13 +408,17 @@
       font-weight: 700;
     }
 
-    .map-preview-box {
+    .map-drawer-panel {
+      display: none;
       background: #141414;
-      border: 1px solid var(--line);
-      border-left: 4px solid var(--cub-gold);
-      border-radius: 6px;
-      padding: 10px;
-      margin-top: 12px;
+      border: 1.5px solid var(--cub-gold);
+      border-radius: 8px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+
+    .map-drawer-panel.is-open {
+      display: block;
     }
 
     .map-preview-head {
@@ -465,9 +437,16 @@
       text-decoration: none;
     }
 
+    .map-search-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
     .draw-toolbar {
-      display: flex;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 6px;
       margin-bottom: 8px;
     }
@@ -481,7 +460,7 @@
 
     .yard-canvas-map {
       width: 100%;
-      height: 235px;
+      height: 250px;
       border: 1px solid #444440;
       border-radius: 5px;
       background: #0d0d0d;
@@ -584,6 +563,14 @@
         gap: 10px;
       }
 
+      .address-actions {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .address-actions .inline-est-badge {
+        grid-column: 1 / -1;
+      }
+
       .row-inline {
         flex-direction: column;
         align-items: stretch;
@@ -591,11 +578,6 @@
 
       .row-inline .btn {
         width: 100%;
-      }
-
-      .metric-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 8px;
       }
     }
   </style>
@@ -620,7 +602,7 @@
       <div class="mobile-sticky-sub" id="mobileStickyService">Ballpark Estimate</div>
       <div class="mobile-sticky-price" id="mobileStickyPrice">$64 – $86</div>
     </div>
-    <a class="btn btn-gold" href="#estimateCardSection" style="padding: 8px 12px; min-height: 38px; font-size: 0.85rem;">View Lot &amp; Map ↓</a>
+    <a class="btn btn-gold" href="#estimateCardSection" style="padding: 8px 12px; min-height: 38px; font-size: 0.85rem;">View Ballpark ↓</a>
   </div>
 
   <main class="container">
@@ -638,9 +620,9 @@
         <input type="hidden" id="uploaded_photos_summary" name="uploaded_photos" value="None selected on form" />
 
         <section class="card">
-          <h2>1. Property Address &amp; Yard / Driveway / Slope Photos</h2>
+          <h2>1. Property Address &amp; Yard Photos</h2>
           <p class="hint">
-            Enter your address and add photos so Joe can review your lot, slopes, gates, shrub rows, hauling loads, and driveway accurately.
+            Enter your address for a quick lot estimate—or tap Outline Yard on Map to trace your yard—and add photos if helpful.
           </p>
 
           <div class="field-row-2">
@@ -676,6 +658,7 @@
               />
               <div class="address-actions">
                 <button type="button" id="measureBtn" class="btn btn-black">Measure Lot</button>
+                <button type="button" id="openOutlineDrawerBtn" class="btn btn-gold">Outline Yard on Map</button>
                 <a href="#estimateCardSection" class="inline-est-badge" title="Live ballpark estimate">
                   <span class="inline-est-label">Ballpark Est.</span>
                   <span class="inline-est-val" id="inlineAddressEst">$64 – $86</span>
@@ -683,17 +666,49 @@
               </div>
             </div>
             <div id="lookupStatus" class="hint" style="margin-top: 6px; margin-bottom: 0;">
-              Enter an address and tap Measure Lot for live Allegheny County parcel, map pin &amp; Wexford radius check.
+              Enter an address and tap Measure Lot or Outline Yard on Map to auto-fill your yard size.
+            </div>
+
+            <div id="yardOutlineDrawer" class="map-drawer-panel" aria-label="Yard outline map tool">
+              <div class="map-preview-head">
+                <strong style="color: var(--cub-gold);" id="mapTitleLabel">Outline Your Yard on Map</strong>
+                <div style="display: flex; gap: 8px; align-items: center;">
+                  <a id="openMapLink" href="https://maps.google.com/?q=40.6317,-80.0562" target="_blank" rel="noopener">Open Map ↗</a>
+                  <button type="button" id="closeOutlineDrawerBtn" class="btn btn-outline btn-sm" style="min-height: 28px; padding: 4px 8px;">Hide ✕</button>
+                </div>
+              </div>
+
+              <div class="map-search-row">
+                <input
+                  id="mapAddressInput"
+                  type="text"
+                  placeholder="Enter property street address, city & ZIP..."
+                />
+                <button type="button" id="mapGoBtn" class="btn btn-black btn-sm">Find Address</button>
+              </div>
+
+              <div class="draw-toolbar">
+                <button type="button" id="applyOutlineBtn" class="btn btn-gold btn-sm" disabled>Use Outlined Area</button>
+                <button type="button" id="undoPointBtn" class="btn btn-outline btn-sm" disabled>Undo Point</button>
+                <button type="button" id="clearOutlineBtn" class="btn btn-outline btn-sm">Clear Outline</button>
+                <button type="button" id="toggleDrawModeBtn" class="btn btn-black btn-sm">Drawing: ON</button>
+              </div>
+
+              <div id="drawStatusText" class="draw-status">
+                Tap corners around your yard on the map (3+ points), then tap "Use Outlined Area".
+              </div>
+
+              <div id="yardMapCanvas" class="yard-canvas-map"></div>
             </div>
           </div>
 
           <div class="field">
-            <label for="photoFiles">Upload Yard, Shrub Row, Hauling Load, Driveway or Slope Photos</label>
+            <label for="photoFiles">Upload Yard, Shrub, Hauling or Driveway Photos (Optional)</label>
             <input id="photoFiles" type="file" accept="image/*" multiple />
             <div class="photo-box">
               <div>
-                <strong>Need to send larger or camera-roll photos fast?</strong>
-                <a href="sms:+17243211833">Text photos straight to Joe at (724) 321-1833</a>.
+                <strong>Prefer texting photos?</strong>
+                <a href="sms:+17243211833">Text Joe straight at (724) 321-1833</a>.
               </div>
               <ul id="photoList" class="photo-list">
                 <li>No photos selected yet.</li>
@@ -703,9 +718,9 @@
         </section>
 
         <section class="card">
-          <h2>2. Service, Schedule / Load Size &amp; Lot Conditions</h2>
+          <h2>2. Service, Schedule &amp; Yard Details</h2>
           <p class="hint">
-            Equipment selection is handled automatically from your lot check, notes, and service choice—just choose your service and lot details below.
+            Pick what you need and add any quick yard notes—your ballpark estimate updates right away.
           </p>
 
           <div class="repeat-banner">
@@ -745,7 +760,7 @@
           <div id="shrubGroupBox" class="sub-panel-box">
             <div class="field-row-2" style="margin-bottom: 6px;">
               <div>
-                <label for="shrubGroupSize">Shrub / Hedge Grouping (Multiple Bushes)</label>
+                <label for="shrubGroupSize">Shrub / Hedge Grouping</label>
                 <select id="shrubGroupSize" name="shrub_group_size" onchange="window.joeyRecalc && window.joeyRecalc()">
                   <option value="Small Grouping (3–5 Shrubs)">Small Grouping (3–5 Shrubs)</option>
                   <option value="Standard Foundation Row (6–10 Shrubs)" selected>Standard Foundation Row (6–10 Shrubs)</option>
@@ -754,16 +769,13 @@
                 </select>
               </div>
               <div>
-                <label for="shrubHeightType">Shrub / Hedge Height &amp; Access</label>
+                <label for="shrubHeightType">Shrub / Hedge Height</label>
                 <select id="shrubHeightType" name="shrub_height_access" onchange="window.joeyRecalc && window.joeyRecalc()">
                   <option value="Standard Height (Under 6 ft — Ground Reach)" selected>Standard Height (Under 6 ft — Ground Reach)</option>
                   <option value="Tall Hedges (6–8 ft — Ladder / Reach)">Tall Hedges (6–8 ft — Ladder / Reach)</option>
                   <option value="Overgrown / Heavy Cutback + Haul-Away">Overgrown / Heavy Cutback + Haul-Away</option>
                 </select>
               </div>
-            </div>
-            <div style="font-size: 0.82rem; color: var(--muted);">
-              Includes shaping, cleanup of clippings around beds/walkways, and multi-bush row pricing.
             </div>
           </div>
 
@@ -794,7 +806,7 @@
               </div>
             </div>
             <div id="snowSqFtHelper" style="font-size: 0.82rem; color: var(--muted);">
-              Paved or concrete driveways only—adjust the square footage above to update your ballpark snow estimate.
+              Paved or concrete driveways only—no gravel driveways.
             </div>
           </div>
 
@@ -803,13 +815,10 @@
               <input type="checkbox" id="dumpFeeCheck" name="dump_fee_applies" value="Yes (+$35 disposal allowance)" onchange="window.joeyRecalc && window.joeyRecalc()" />
               <span>Heavy Debris / Transfer Station Dump Fee Applies (+$35 disposal allowance — Non-Taxable)</span>
             </label>
-            <div style="font-size: 0.82rem; color: var(--muted); margin-top: 4px; padding-left: 30px;">
-              7x14 trailer hauling (brush, branches, yard debris, cleanouts). Check this if transfer station fees apply.
-            </div>
           </div>
 
           <div class="field">
-            <label for="lotConditions">Lot Access, Driveway Surface &amp; Hazards</label>
+            <label for="lotConditions">Yard Access &amp; Surface</label>
             <select id="lotConditions" name="mowing_lot_conditions" onchange="window.joeyRecalc && window.joeyRecalc()">
               <option value="Open Yard / Paved Driveway / Standard Access" selected>Open Yard / Paved Driveway / Standard Access</option>
               <option value="Fenced Yard / Narrow Gate">Fenced Yard / Narrow Gate</option>
@@ -822,13 +831,13 @@
           </div>
 
           <div class="field">
-            <label for="customerNotes">Notes (Adjusts Estimate: Hills/Slopes, Overgrown/Tall Grass, Shrubs, Hauling, Gates/Pets or Gravel)</label>
+            <label for="customerNotes">Notes (Optional)</label>
             <textarea
               id="customerNotes"
               name="notes"
               oninput="window.joeyRecalc && window.joeyRecalc()"
               onchange="window.joeyRecalc && window.joeyRecalc()"
-              placeholder="e.g., Steep backyard hill, tall/overgrown grass, 12 shrubs, extra brush load, narrow gate/dog, or gravel driveway..."
+              placeholder="Anything helpful for Joe—like hills, tall grass, gates/pets, shrubs, or extra brush..."
             ></textarea>
           </div>
 
@@ -845,9 +854,9 @@
 
     <div class="col-stack">
       <section class="card" id="estimateCardSection">
-        <h2>Ballpark AI Lot Check &amp; Equipment Match</h2>
+        <h2>Your Ballpark Estimate</h2>
         <p class="hint">
-          Rough starting estimate only—updates automatically from your lot check, custom yard outline, and notes. Final pricing &amp; tax are confirmed on your Clover Go receipt.
+          Rough starting range only—final price &amp; tax are confirmed on your Clover Go receipt.
         </p>
 
         <div class="summary-banner">
@@ -859,6 +868,10 @@
           <div id="notesImpactBanner" class="notes-impact-pill"></div>
         </div>
 
+        <div id="cleanLotSummary" class="clean-lot-line">
+          <strong>Lot Check:</strong> 0.38 ac (16,553 sq ft) • Within ~7-mile Wexford zone
+        </div>
+
         <div id="gravelFlagBox" class="gravel-flag">
           NO-GO FLAG: Gravel driveways are excluded from residential snow removal.
         </div>
@@ -867,51 +880,8 @@
           TRAVEL CHECK: Address is beyond the 7-mile Wexford core zone (+$15 travel allowance included).
         </div>
 
-        <div class="metric-grid">
-          <div class="metric">
-            <div class="metric-label" id="metric1Label">Yard / Parcel Area</div>
-            <div id="metricParcel" class="metric-val">0.38 ac (16,553 sq ft)</div>
-          </div>
-          <div class="metric">
-            <div class="metric-label" id="metric2Label">Turf vs. Hardscape</div>
-            <div id="metricTurf" class="metric-val">78% Turf / 22% Other</div>
-          </div>
-          <div class="metric">
-            <div class="metric-label" id="metric3Label">Approx. Perimeter</div>
-            <div id="metricPerimeter" class="metric-val">~512 ft outline</div>
-          </div>
-          <div class="metric">
-            <div class="metric-label">Wexford Radius Check</div>
-            <div id="metricRadius" class="metric-val">Within ~7-mile zone</div>
-          </div>
-        </div>
-
-        <div class="auto-mower-box">
-          <div><strong>AI Auto-Equipment Match (Behind the Scenes):</strong></div>
-          <div id="autoMowerText" style="margin-top: 4px;">
-            <strong>Boomer (Cub Cadet Pro X 660 EFI)</strong> — matched for open residential acreage.
-          </div>
-        </div>
-
-        <div class="map-preview-box">
-          <div class="map-preview-head">
-            <strong style="color: var(--cub-gold);" id="mapTitleLabel">Outline Your Yard on Map — Wexford, PA Zone</strong>
-            <a id="openMapLink" href="https://maps.google.com/?q=40.6317,-80.0562" target="_blank" rel="noopener">Open Full Map ↗</a>
-          </div>
-          <div class="draw-toolbar">
-            <button type="button" id="startDrawBtn" class="btn btn-gold btn-sm">Outline Yard on Map</button>
-            <button type="button" id="applyOutlineBtn" class="btn btn-black btn-sm" disabled>Use Outlined Area</button>
-            <button type="button" id="undoPointBtn" class="btn btn-outline btn-sm" disabled>Undo Point</button>
-            <button type="button" id="clearOutlineBtn" class="btn btn-outline btn-sm">Clear Outline</button>
-          </div>
-          <div id="drawStatusText" class="draw-status">
-            Click "Outline Yard on Map", then click around your lawn/yard corners on the map (3+ points) to measure your custom yard area.
-          </div>
-          <div id="yardMapCanvas" class="yard-canvas-map" aria-label="Interactive map to outline yard"></div>
-        </div>
-
         <div class="terms-note">
-          <strong>Payment &amp; Terms:</strong> Payment due upon completion via Clover Go, cash, check, or debit. Approved exception invoices require a card on file with a 3-day payment window. One-time / overgrown mows carry a $150.00 minimum. Gravel driveways excluded from snow removal.
+          <strong>Payment &amp; Terms:</strong> Due upon completion via Clover Go, cash, check, or debit. Approved exception invoices require a card on file with a 3-day payment window. One-time / overgrown mows carry a $150.00 minimum. Gravel driveways excluded from snow removal.
         </div>
       </section>
 
@@ -981,6 +951,13 @@
 
       const addressInput = document.getElementById("propertyAddress");
       const measureBtn = document.getElementById("measureBtn");
+      const openOutlineDrawerBtn = document.getElementById("openOutlineDrawerBtn");
+      const closeOutlineDrawerBtn = document.getElementById("closeOutlineDrawerBtn");
+      const yardOutlineDrawer = document.getElementById("yardOutlineDrawer");
+      const mapAddressInput = document.getElementById("mapAddressInput");
+      const mapGoBtn = document.getElementById("mapGoBtn");
+      const toggleDrawModeBtn = document.getElementById("toggleDrawModeBtn");
+
       const inlineAddressEst = document.getElementById("inlineAddressEst");
       const lookupStatus = document.getElementById("lookupStatus");
       const serviceSelect = document.getElementById("serviceType");
@@ -1016,18 +993,10 @@
       const ballparkRangeEl = document.getElementById("ballparkRange");
       const ballparkMathEl = document.getElementById("ballparkMath");
       const notesImpactBanner = document.getElementById("notesImpactBanner");
-      const metric1Label = document.getElementById("metric1Label");
-      const metric2Label = document.getElementById("metric2Label");
-      const metric3Label = document.getElementById("metric3Label");
-      const metricParcelEl = document.getElementById("metricParcel");
-      const metricTurfEl = document.getElementById("metricTurf");
-      const metricPerimeterEl = document.getElementById("metricPerimeter");
-      const metricRadiusEl = document.getElementById("metricRadius");
-      const autoMowerTextEl = document.getElementById("autoMowerText");
+      const cleanLotSummaryEl = document.getElementById("cleanLotSummary");
 
       const mapTitleLabel = document.getElementById("mapTitleLabel");
       const openMapLink = document.getElementById("openMapLink");
-      const startDrawBtn = document.getElementById("startDrawBtn");
       const applyOutlineBtn = document.getElementById("applyOutlineBtn");
       const undoPointBtn = document.getElementById("undoPointBtn");
       const clearOutlineBtn = document.getElementById("clearOutlineBtn");
@@ -1053,16 +1022,22 @@
       let lastServiceCategory = "";
 
       let leafletMap = null;
-      let drawModeActive = false;
+      let drawModeActive = true;
       let outlineLatLngs = [];
       let outlinePolygonLayer = null;
       let outlineMarkersGroup = null;
+
+      function setDrawMode(isOn) {
+        drawModeActive = Boolean(isOn);
+        toggleDrawModeBtn.textContent = drawModeActive ? "Drawing: ON" : "Drawing: PAUSED";
+        toggleDrawModeBtn.className = drawModeActive ? "btn btn-gold btn-sm" : "btn btn-black btn-sm";
+      }
 
       function initYardMap() {
         if (leafletMap || typeof L === "undefined") return;
         leafletMap = L.map("yardMapCanvas", {
           center: [WEXFORD_LAT, WEXFORD_LON],
-          zoom: 15
+          zoom: 16
         });
 
         const satelliteLayer = L.tileLayer(
@@ -1156,23 +1131,60 @@
         if (outlineLatLngs.length < 3) {
           drawStatusText.textContent =
             outlineLatLngs.length === 0
-              ? 'Click around your yard corners on the satellite map (at least 3 points).'
+              ? 'Tap corners around your yard on the map (3+ points).'
               : `${outlineLatLngs.length} point(s) placed—add at least ${3 - outlineLatLngs.length} more to close your yard shape.`;
           return;
         }
 
         const stats = computeLatLngPolygonSqFtAndPerimeter(outlineLatLngs);
         const ac = (stats.sqFt / 43560).toFixed(2);
-        drawStatusText.textContent = `Outlined shape: ${stats.sqFt.toLocaleString()} sq ft (${ac} ac, ~${stats.perimeterFt.toLocaleString()} ft perimeter). Tap "Use Outlined Area" to apply.`;
+        drawStatusText.textContent = `Outlined shape: ${stats.sqFt.toLocaleString()} sq ft (${ac} ac). Tap "Use Outlined Area" to apply.`;
       }
 
-      startDrawBtn.addEventListener("click", function () {
+      openOutlineDrawerBtn.addEventListener("click", async function () {
+        const isAlreadyOpen = yardOutlineDrawer.classList.contains("is-open");
+        yardOutlineDrawer.classList.add("is-open");
         initYardMap();
-        drawModeActive = true;
-        startDrawBtn.textContent = "Drawing Active (Tap Map)";
-        startDrawBtn.className = "btn btn-gold btn-sm";
-        drawStatusText.textContent = "Tap corners around your yard/turf area on the satellite map, then click Use Outlined Area.";
-        if (leafletMap) leafletMap.invalidateSize();
+        setDrawMode(true);
+        if (leafletMap) {
+          setTimeout(() => leafletMap.invalidateSize(), 60);
+        }
+
+        const mainAddr = addressInput.value.trim();
+        if (mainAddr && (!mapAddressInput.value.trim() || !isAlreadyOpen)) {
+          mapAddressInput.value = mainAddr;
+          await runLiveParcelLookup(mainAddr);
+        } else if (!mainAddr) {
+          mapAddressInput.focus();
+        }
+      });
+
+      closeOutlineDrawerBtn.addEventListener("click", function () {
+        yardOutlineDrawer.classList.remove("is-open");
+      });
+
+      toggleDrawModeBtn.addEventListener("click", function () {
+        setDrawMode(!drawModeActive);
+      });
+
+      mapGoBtn.addEventListener("click", async function () {
+        const mapAddr = mapAddressInput.value.trim();
+        if (!mapAddr) {
+          mapAddressInput.focus();
+          return;
+        }
+        addressInput.value = mapAddr;
+        await runLiveParcelLookup(mapAddr);
+      });
+
+      mapAddressInput.addEventListener("keydown", async function (e) {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          const mapAddr = mapAddressInput.value.trim();
+          if (!mapAddr) return;
+          addressInput.value = mapAddr;
+          await runLiveParcelLookup(mapAddr);
+        }
       });
 
       undoPointBtn.addEventListener("click", function () {
@@ -1186,14 +1198,18 @@
         const stats = computeLatLngPolygonSqFtAndPerimeter(outlineLatLngs);
         if (stats.sqFt < 50) return;
 
+        const mapAddr = mapAddressInput.value.trim();
+        if (mapAddr) {
+          addressInput.value = mapAddr;
+        }
+
         customOutlineSqFt = stats.sqFt;
         customOutlinePerimeterFt = stats.perimeterFt;
         customOutlinePointsCount = outlineLatLngs.length;
         liveSource = `Custom Yard Outline (${customOutlinePointsCount} map points)`;
-        drawModeActive = false;
-        startDrawBtn.textContent = "Outline Yard on Map";
-        lookupStatus.textContent = `Using custom yard outline: ${(customOutlineSqFt / 43560).toFixed(2)} ac (${customOutlineSqFt.toLocaleString()} sq ft, ~${customOutlinePerimeterFt.toLocaleString()} ft outline).`;
-        drawStatusText.textContent = `Applied custom yard outline (${customOutlineSqFt.toLocaleString()} sq ft) to your estimate & summary.`;
+        setDrawMode(false);
+        lookupStatus.textContent = `Auto-filled from yard outline: ${(customOutlineSqFt / 43560).toFixed(2)} ac (${customOutlineSqFt.toLocaleString()} sq ft).`;
+        drawStatusText.textContent = `Applied custom yard outline (${customOutlineSqFt.toLocaleString()} sq ft).`;
         updateLotAndEstimate(false);
       });
 
@@ -1202,8 +1218,7 @@
         customOutlineSqFt = null;
         customOutlinePerimeterFt = null;
         customOutlinePointsCount = 0;
-        drawModeActive = false;
-        startDrawBtn.textContent = "Outline Yard on Map";
+        setDrawMode(true);
         if (outlineMarkersGroup) outlineMarkersGroup.clearLayers();
         if (leafletMap && outlinePolygonLayer) {
           leafletMap.removeLayer(outlinePolygonLayer);
@@ -1212,7 +1227,7 @@
         undoPointBtn.disabled = true;
         applyOutlineBtn.disabled = true;
         liveSource = liveSqFt ? "Allegheny County GIS Parcel" : "Estimated default";
-        drawStatusText.textContent = 'Outline cleared. Click "Outline Yard on Map" anytime to draw a new shape.';
+        drawStatusText.textContent = "Outline cleared. Tap corners on the map to draw a new shape.";
         updateLotAndEstimate(false);
       });
 
@@ -1286,13 +1301,13 @@
       };
 
       function updateMapPreview(lat, lon, labelText, zoomLevel) {
-        const z = zoomLevel || 18;
-        mapTitleLabel.textContent = `Outline Your Yard on Map — ${labelText}`;
+        const z = zoomLevel || 19;
+        mapTitleLabel.textContent = `Outline Yard — ${labelText}`;
         openMapLink.href = `https://maps.google.com/?q=${lat.toFixed(6)},${lon.toFixed(6)}`;
         initYardMap();
         if (leafletMap) {
           leafletMap.setView([lat, lon], z);
-          leafletMap.invalidateSize();
+          setTimeout(() => leafletMap.invalidateSize(), 60);
         }
       }
 
@@ -1325,15 +1340,19 @@
         return (Math.abs(areaSqMeters) / 2) * 10.7639104;
       }
 
-      async function runLiveParcelLookup() {
-        const rawAddr = addressInput.value.trim();
+      async function runLiveParcelLookup(overrideAddr) {
+        const rawAddr = (typeof overrideAddr === "string" ? overrideAddr : addressInput.value).trim();
         if (!rawAddr) {
           addressInput.focus();
           return;
         }
+        addressInput.value = rawAddr;
+        mapAddressInput.value = rawAddr;
+
         measureBtn.disabled = true;
+        mapGoBtn.disabled = true;
         measureBtn.textContent = "Measuring...";
-        lookupStatus.textContent = "Checking Allegheny County parcel boundaries, map pin & Wexford distance...";
+        lookupStatus.textContent = "Checking lot & Wexford distance...";
 
         try {
           const hasStateOrZip = /\b(pa|pennsylvania|\d{5})\b/i.test(rawAddr);
@@ -1343,7 +1362,7 @@
           const geoData = await geoRes.json();
 
           if (!Array.isArray(geoData) || !geoData.length) {
-            lookupStatus.textContent = "Address not matched automatically—using standard lot baseline.";
+            lookupStatus.textContent = "Using standard lot baseline—you can also outline your yard on the map.";
             updateLotAndEstimate(false);
             return;
           }
@@ -1351,7 +1370,7 @@
           const lat = parseFloat(geoData[0].lat);
           const lon = parseFloat(geoData[0].lon);
           liveMiles = +haversineMiles(WEXFORD_LAT, WEXFORD_LON, lat, lon).toFixed(1);
-          updateMapPreview(lat, lon, rawAddr, 18);
+          updateMapPreview(lat, lon, rawAddr, 19);
 
           const parcelBase = "https://gisdata.alleghenycounty.us/arcgis/rest/services/OPENDATA/Parcels/MapServer";
           const layerMetaRes = await fetch(`${parcelBase}?f=json`);
@@ -1376,7 +1395,7 @@
                 liveSource = "Allegheny County GIS Parcel";
                 lookupStatus.textContent = `Measured: ${(sqFt / 43560).toFixed(2)} ac (${sqFt.toLocaleString()} sq ft) • ~${liveMiles} mi from Wexford.`;
               } else {
-                lookupStatus.textContent = `Parcel ${(sqFt / 43560).toFixed(2)} ac (${sqFt.toLocaleString()} sq ft) • Custom outline active (${customOutlineSqFt.toLocaleString()} sq ft) • ~${liveMiles} mi.`;
+                lookupStatus.textContent = `Custom yard outline active: ${(customOutlineSqFt / 43560).toFixed(2)} ac (${customOutlineSqFt.toLocaleString()} sq ft).`;
               }
               updateLotAndEstimate(false);
               return;
@@ -1385,15 +1404,16 @@
 
           liveSqFt = null;
           if (!customOutlineSqFt) {
-            liveSource = "Distance matched (outside Allegheny GIS polygon)";
+            liveSource = "Distance matched";
           }
-          lookupStatus.textContent = `Location found (~${liveMiles} mi from Wexford); map zoomed to property so you can outline your yard.`;
+          lookupStatus.textContent = `Location found (~${liveMiles} mi from Wexford). Tap Outline Yard on Map to trace your yard.`;
           updateLotAndEstimate(false);
         } catch (err) {
-          lookupStatus.textContent = "Live parcel lookup unavailable right now—you can still outline your yard directly on the map.";
+          lookupStatus.textContent = "Using standard baseline—you can tap Outline Yard on Map anytime.";
           updateLotAndEstimate(false);
         } finally {
           measureBtn.disabled = false;
+          mapGoBtn.disabled = false;
           measureBtn.textContent = "Measure Lot";
         }
       }
@@ -1414,7 +1434,7 @@
 
         if (hasHill) {
           notesPriceAdjust += 14;
-          notesFlags.push("Hill/Slope (+$14 • Mr. Meow)");
+          notesFlags.push("Hill/Slope (+$14)");
         }
         if (hasOvergrown) {
           notesPriceAdjust += 28;
@@ -1422,7 +1442,7 @@
         }
         if (hasObstacles) {
           notesPriceAdjust += 6;
-          notesFlags.push("Gates/Obstacles (+$6 • Claptrap)");
+          notesFlags.push("Gates/Obstacles (+$6)");
         }
         if (hasExtraLoad && (category === "hauling" || category === "cleanup")) {
           notesPriceAdjust += 25;
@@ -1438,49 +1458,42 @@
           equip = {
             name: "NO-GO FLAG — Gravel Driveway Excluded",
             reason: "26\" two-stage Cub Cadet snow blower cannot service gravel driveways",
-            surcharge: 0,
             blocked: true
           };
         } else if (category === "snow") {
           equip = {
             name: "26\" Two-Stage Cub Cadet Snow Blower",
             reason: "matched for paved / concrete residential driveway snow clearing",
-            surcharge: 0,
             blocked: false
           };
         } else if (category === "hauling") {
           equip = {
             name: "2026 Toyota Tundra SR + 7x14 Trailer",
             reason: "matched for light hauling, brush & yard debris transport",
-            surcharge: 0,
             blocked: false
           };
         } else if (category === "shrub") {
           equip = {
             name: "Commercial Hedge Trimmers + 2026 Toyota Tundra SR",
             reason: "matched for multi-shrub row shaping & bed cleanup",
-            surcharge: 0,
             blocked: false
           };
         } else if (hasHill) {
           equip = {
             name: "Mr. Meow (Cub Cadet Pro HW 348 Walk-Behind)",
             reason: "flagged for steep hill / slope stability & backup control",
-            surcharge: 0,
             blocked: false
           };
         } else if (hasObstacles) {
           equip = {
             name: "Claptrap (Cub Cadet Pro X 434 Stand-On)",
             reason: "matched for tight gates, fences, or yard obstacles",
-            surcharge: 0,
             blocked: false
           };
         } else {
           equip = {
             name: "Boomer (Cub Cadet Pro X 660 EFI Stand-On)",
             reason: "matched for residential turf & mowing efficiency",
-            surcharge: 0,
             blocked: false
           };
         }
@@ -1511,8 +1524,6 @@
 
         const sqFt = customOutlineSqFt || liveSqFt || 16553;
         const acres = +(sqFt / 43560).toFixed(2);
-        const turfPct = customOutlineSqFt ? 92 : sqFt >= 30000 ? 82 : 78;
-        const otherPct = 100 - turfPct;
         const sideFt = Math.round(Math.sqrt(sqFt));
         const perimeterFt = customOutlinePerimeterFt || sideFt * 4;
         const distMiles = liveMiles !== null ? liveMiles : 4.2;
@@ -1522,8 +1533,8 @@
 
         const outsideCoreZone = distMiles > 7;
         const radiusLabel = outsideCoreZone
-          ? `~${distMiles} mi (Outside 7-mi zone — travel check)`
-          : `~${distMiles} mi (Within 7-mi Wexford zone)`;
+          ? `~${distMiles} mi (Outside 7-mi zone)`
+          : `~${distMiles} mi (Within ~7-mile Wexford zone)`;
 
         const { equip, notesPriceAdjust, notesFlags } = analyzeNotesAndConditions(category, cond, notes);
 
@@ -1535,7 +1546,7 @@
 
         if (notesFlags.length > 0 && !equip.blocked) {
           notesImpactBanner.style.display = "block";
-          notesImpactBanner.textContent = `Notes applied: ${notesFlags.join(" • ")}`;
+          notesImpactBanner.textContent = `Adjustments noted: ${notesFlags.join(" • ")}`;
         } else {
           notesImpactBanner.style.display = "none";
           notesImpactBanner.textContent = "";
@@ -1613,31 +1624,15 @@
         const finalHigh = isTaxable ? Math.round(preTaxHigh * 1.07) : preTaxHigh;
 
         if (isSnow) {
-          metric1Label.textContent = "Driveway Area";
-          metric2Label.textContent = "Approx. Car Width";
-          metric3Label.textContent = "Surface Rule";
-          metricParcelEl.textContent = `${driveSqFt.toLocaleString()} sq ft`;
-          metricTurfEl.textContent = `~${approxCarBays}-Car Paved/Concrete`;
-          metricPerimeterEl.textContent = "No Gravel Allowed";
+          cleanLotSummaryEl.innerHTML = `<strong>Lot Check:</strong> ${driveSqFt.toLocaleString()} sq ft (~${approxCarBays}-car paved/concrete) • ${radiusLabel}`;
           snowSqFtHelper.textContent = `Calculated for ${driveSqFt.toLocaleString()} sq ft (~${approxCarBays}-car paved/concrete driveway).`;
         } else if (isShrub) {
-          metric1Label.textContent = "Shrub Group";
-          metric2Label.textContent = "Height / Access";
-          metric3Label.textContent = customOutlineSqFt ? "Outlined Yard" : "Parcel Baseline";
-          metricParcelEl.textContent = shrubGroupSize.value.split("(")[0].trim();
-          metricTurfEl.textContent = shrubHeightType.value.split("(")[0].trim();
-          metricPerimeterEl.textContent = `${acres} ac (${sqFt.toLocaleString()} sq ft)`;
+          cleanLotSummaryEl.innerHTML = `<strong>Lot Check:</strong> ${shrubGroupSize.value} • ${acres} ac (${sqFt.toLocaleString()} sq ft) • ${radiusLabel}`;
+        } else if (customOutlineSqFt) {
+          cleanLotSummaryEl.innerHTML = `<strong>Outlined Yard:</strong> ${acres} ac (${sqFt.toLocaleString()} sq ft) • ${radiusLabel}`;
         } else {
-          metric1Label.textContent = customOutlineSqFt ? "Outlined Yard Area" : "Parcel Size";
-          metric2Label.textContent = customOutlineSqFt ? "Measurement Type" : "Turf vs. Hardscape";
-          metric3Label.textContent = "Approx. Perimeter";
-          metricParcelEl.textContent = `${acres} ac (${sqFt.toLocaleString()} sq ft)`;
-          metricTurfEl.textContent = customOutlineSqFt
-            ? `Custom Outline (${customOutlinePointsCount} pts)`
-            : `${turfPct}% Turf / ${otherPct}% Other`;
-          metricPerimeterEl.textContent = `~${perimeterFt.toLocaleString()} ft outline`;
+          cleanLotSummaryEl.innerHTML = `<strong>Lot Check:</strong> ${acres} ac (${sqFt.toLocaleString()} sq ft) • ${radiusLabel}`;
         }
-        metricRadiusEl.textContent = radiusLabel;
 
         const notesSuffix = notesFlags.length > 0 ? ` • Notes: ${notesFlags.join(", ")}` : "";
 
@@ -1652,11 +1647,9 @@
           mobileStickyPrice.textContent = priceStr;
           inlineAddressEst.textContent = priceStr;
           ballparkMathEl.textContent = isTaxable
-            ? `${freqTag}${notesSuffix} • Est. incl. 7% PA/Allegheny tax (confirmed on Clover Go) • ${radiusLabel}.`
-            : `${freqTag}${notesSuffix} • Non-taxable service • ${radiusLabel}.`;
+            ? `${freqTag}${notesSuffix} • Est. incl. 7% PA/Allegheny tax.`
+            : `${freqTag}${notesSuffix} • Non-taxable service.`;
         }
-
-        autoMowerTextEl.innerHTML = `<strong>${equip.name}</strong> — ${equip.reason}.`;
 
         emailSubjectField.value = equip.blocked
           ? `No-Go Gravel Snow Inquiry — ${custName}`
@@ -1700,7 +1693,7 @@
           `Service: ${serviceSelect.value} — ${frequencySelect.value}`,
           `Ballpark: ${ballparkSummaryField.value}`,
           `Lot/Outline: ${aiLotSummaryField.value}`,
-          `Equipment: ${aiMowerMatchField.value}`,
+          `Equipment Match: ${aiMowerMatchField.value}`,
           `Notes: ${cNotes}`
         ].join("\n");
 
@@ -1733,7 +1726,14 @@
         photosSummaryField.value = files.map((f) => f.name).join(", ");
       });
 
-      measureBtn.addEventListener("click", runLiveParcelLookup);
+      measureBtn.addEventListener("click", function () {
+        runLiveParcelLookup();
+      });
+
+      addressInput.addEventListener("input", function () {
+        mapAddressInput.value = addressInput.value;
+      });
+
       addressInput.addEventListener("change", function () {
         liveSqFt = null;
         liveMiles = null;
@@ -1742,6 +1742,7 @@
         }
         updateLotAndEstimate(false);
       });
+
       notesInput.addEventListener("input", function () {
         updateLotAndEstimate(false);
       });
@@ -1819,7 +1820,6 @@
       });
 
       function bootSync() {
-        initYardMap();
         updateLotAndEstimate(true);
       }
 
