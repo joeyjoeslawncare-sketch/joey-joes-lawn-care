@@ -218,7 +218,6 @@
       resize: vertical;
     }
 
-    /* Address input + Measure Lot + Live Estimate Pill beside address */
     .address-row {
       display: grid;
       grid-template-columns: 1fr auto auto;
@@ -480,7 +479,6 @@
       color: #fca5a5;
     }
 
-    /* FULL MOBILE PHONE LAYOUT */
     @media (max-width: 820px) {
       header {
         padding: 14px 12px;
@@ -585,7 +583,6 @@
     </div>
   </header>
 
-  <!-- MOBILE LIVE ESTIMATE BAR (VISIBLE ON PHONES) -->
   <div class="mobile-sticky-bar">
     <div>
       <div class="mobile-sticky-sub" id="mobileStickyService">Ballpark Estimate</div>
@@ -595,7 +592,6 @@
   </div>
 
   <main class="container">
-    <!-- LEFT COLUMN: ADDRESS, PHOTOS, LOT CONDITIONS & NOTES -->
     <div class="col-stack">
       <form id="estimateForm" action="https://api.web3forms.com/submit" method="POST">
         <input type="hidden" name="access_key" value="0e458b0d-e463-4d04-b140-12e613e7ea4a" />
@@ -603,7 +599,6 @@
         <input type="hidden" name="from_name" value="Joey Joe's Lawn Care Website" />
         <input type="checkbox" name="botcheck" style="display:none;" />
 
-        <!-- Hidden AI & Ballpark Summary Fields Sent to Email -->
         <input type="hidden" id="ai_lot_summary" name="ai_lot_measurement" value="" />
         <input type="hidden" id="ai_mower_match" name="ai_auto_mower_match" value="" />
         <input type="hidden" id="ballpark_estimate_summary" name="ballpark_estimate" value="" />
@@ -706,7 +701,6 @@
             </div>
           </div>
 
-          <!-- MULTI-SHRUB & HEDGE GROUP / ROW SELECTOR -->
           <div id="shrubGroupBox" class="sub-panel-box">
             <div class="field-row-2" style="margin-bottom: 6px;">
               <div>
@@ -732,7 +726,6 @@
             </div>
           </div>
 
-          <!-- RESIDENTIAL SNOW REMOVAL DRIVEWAY SQ FT COUNTER -->
           <div id="snowSqFtBox" class="sub-panel-box">
             <div class="field-row-2" style="margin-bottom: 6px;">
               <div>
@@ -764,10 +757,239 @@
             </div>
           </div>
 
-          <!-- LIGHT HAULING 7x14 TRAILER DISPOSAL ALLOWANCE -->
           <div id="haulingAddonBox" class="sub-panel-box">
             <label class="check-label" for="dumpFeeCheck">
               <input type="checkbox" id="dumpFeeCheck" name="dump_fee_applies" value="Yes (+$35 disposal allowance)" onchange="window.joeyRecalc && window.joeyRecalc()" />
               <span>Heavy Debris / Transfer Station Dump Fee Applies (+$35 disposal allowance — Non-Taxable)</span>
             </label>
-            <div style="font-
+            <div style="font-size: 0.82rem; color: var(--muted); margin-top: 4px; padding-left: 30px;">
+              7x14 trailer hauling (brush, branches, yard debris, cleanouts). Check this if transfer station fees apply.
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="lotConditions">Lot Access, Driveway Surface &amp; Hazards</label>
+            <select id="lotConditions" name="mowing_lot_conditions" onchange="window.joeyRecalc && window.joeyRecalc()">
+              <option value="Open Yard / Paved Driveway / Standard Access" selected>Open Yard / Paved Driveway / Standard Access</option>
+              <option value="Fenced Yard / Narrow Gate">Fenced Yard / Narrow Gate</option>
+              <option value="Pets in Yard / Keep Gate Closed">Pets in Yard / Keep Gate Closed</option>
+              <option value="Trampoline, Swing Set or Yard Obstacles">Trampoline, Swing Set or Yard Obstacles</option>
+              <option value="Steep Hill / Sloped Yard">Steep Hill / Sloped Yard</option>
+              <option value="Gravel Driveway (No-Go for Snow Removal)">Gravel Driveway (No-Go for Snow Removal)</option>
+              <option value="Multiple Hazards (Details in Notes)">Multiple Hazards (Details in Notes)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="customerNotes">Notes (Shrub Count, Hauling Items, Gate Codes, Hills, Gravel Driveways or Pets)</label>
+            <textarea
+              id="customerNotes"
+              name="notes"
+              placeholder="Share shrub count/types, what needs hauled, driveway details, gate codes, yard layout, pets, or anything else Joe should see..."
+            ></textarea>
+          </div>
+
+          <div class="turnstile-wrap">
+            <div
+              class="cf-turnstile"
+              data-sitekey="YOUR_CLOUDFLARE_TURNSTILE_SITE_KEY"
+              data-theme="dark"
+            ></div>
+          </div>
+
+          <div class="row-inline">
+            <button type="submit" id="submitBtn" class="btn btn-gold">Send Request to Joe</button>
+            <a class="btn btn-outline" href="sms:+17243211833">Text Joe Directly</a>
+            <button type="button" id="copySummaryBtn" class="btn btn-black">Copy Summary for Text / Clover</button>
+          </div>
+
+          <div id="formStatus" class="status-msg" role="status"></div>
+        </section>
+      </form>
+    </div>
+
+    <div class="col-stack">
+      <section class="card" id="estimateCardSection">
+        <h2>Ballpark AI Lot Check &amp; Equipment Match</h2>
+        <p class="hint">
+          Rough starting estimate only—final pricing and applicable PA/Allegheny sales tax are confirmed on your Clover Go receipt after reviewing your lot and photos.
+        </p>
+
+        <div class="summary-banner">
+          <div><strong id="activeServiceBadge">Lawn Mowing, Edging &amp; Blowing</strong></div>
+          <div id="ballparkRange" class="ballpark-price">$64 – $86</div>
+          <div id="ballparkMath" style="font-size: 0.85rem; color: #dcdcdc;">
+            Weekly Repeat Route (~10% savings) • Est. incl. 7% PA/Allegheny tax.
+          </div>
+        </div>
+
+        <div id="gravelFlagBox" class="gravel-flag">
+          NO-GO FLAG: Gravel driveways are excluded from residential snow removal.
+        </div>
+
+        <div id="radiusWarnBox" class="radius-warn-box">
+          TRAVEL CHECK: Address is beyond the 7-mile Wexford core zone (+$15 travel allowance included).
+        </div>
+
+        <div class="metric-grid">
+          <div class="metric">
+            <div class="metric-label" id="metric1Label">Parcel Size</div>
+            <div id="metricParcel" class="metric-val">0.38 ac (16,553 sq ft)</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label" id="metric2Label">Turf vs. Hardscape</div>
+            <div id="metricTurf" class="metric-val">78% Turf / 22% Other</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label" id="metric3Label">Approx. Perimeter</div>
+            <div id="metricPerimeter" class="metric-val">~512 ft outline</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Wexford Radius Check</div>
+            <div id="metricRadius" class="metric-val">Within ~7-mile zone</div>
+          </div>
+        </div>
+
+        <div class="auto-mower-box">
+          <div><strong>AI Auto-Equipment Match (Behind the Scenes):</strong></div>
+          <div id="autoMowerText" style="margin-top: 4px;">
+            <strong>Boomer (Cub Cadet Pro X 660 EFI)</strong> — matched for open residential acreage.
+          </div>
+        </div>
+
+        <div class="map-preview-box">
+          <div class="map-preview-head">
+            <strong style="color: var(--cub-gold);" id="mapTitleLabel">Property Map Preview — Wexford, PA Zone</strong>
+            <a id="openMapLink" href="https://maps.google.com/?q=40.6317,-80.0562" target="_blank" rel="noopener">Open Full Map ↗</a>
+          </div>
+          <iframe
+            id="propertyMapFrame"
+            class="map-frame"
+            title="Property location preview map"
+            loading="lazy"
+            src="https://maps.google.com/maps?q=40.6317,-80.0562&z=14&output=embed"
+          ></iframe>
+        </div>
+
+        <div class="terms-note">
+          <strong>Payment &amp; Terms:</strong> Payment due upon completion via Clover Go, cash, check, or debit. Approved exception invoices require a card on file with a 3-day payment window. One-time / overgrown mows carry a $150.00 minimum. Gravel driveways excluded from snow removal.
+        </div>
+      </section>
+
+      <section class="card" id="reviewSection">
+        <h2>★ Leave a Review for Joey Joe's Lawn Care</h2>
+        <p class="hint">
+          Happy with your lawn cut, cleanup, hauling, or snow clearing? Drop a quick review for Joe below.
+        </p>
+
+        <form id="reviewForm" action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="0e458b0d-e463-4d04-b140-12e613e7ea4a" />
+          <input type="hidden" name="from_name" value="Joey Joe's Lawn Care Reviews" />
+          <input type="hidden" id="reviewSubjectField" name="subject" value="New Customer Review — Joey Joe's Lawn Care" />
+
+          <div class="field-row-2">
+            <div>
+              <label for="reviewerName">Your Name *</label>
+              <input id="reviewerName" name="reviewer_name" type="text" required placeholder="e.g., Jordan K." />
+            </div>
+            <div>
+              <label for="reviewRating">Rating *</label>
+              <select id="reviewRating" name="rating">
+                <option value="★★★★★ (5/5 — Excellent)" selected>★★★★★ (5/5 — Excellent)</option>
+                <option value="★★★★☆ (4/5 — Great)">★★★★☆ (4/5 — Great)</option>
+                <option value="★★★☆☆ (3/5 — Good)">★★★☆☆ (3/5 — Good)</option>
+                <option value="★★☆☆☆ (2/5 — Fair)">★★☆☆☆ (2/5 — Fair)</option>
+                <option value="★☆☆☆☆ (1/5 — Needs Attention)">★☆☆☆☆ (1/5 — Needs Attention)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="reviewComment">Your Review *</label>
+            <textarea
+              id="reviewComment"
+              name="review_text"
+              required
+              style="min-height: 76px;"
+              placeholder="Tell neighbors in Wexford & surrounding areas how Joe did..."
+            ></textarea>
+          </div>
+
+          <div class="row-inline">
+            <button type="submit" id="reviewSubmitBtn" class="btn btn-gold">Submit Review</button>
+            <a
+              class="btn btn-outline"
+              href="https://www.google.com/search?q=Joey+Joe%27s+Lawn+Care+Wexford+PA+reviews"
+              target="_blank"
+              rel="noopener"
+            >Review on Google ↗</a>
+          </div>
+
+          <div id="reviewStatus" class="status-msg" role="status"></div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const WEXFORD_LAT = 40.6317;
+      const WEXFORD_LON = -80.0562;
+
+      const addressInput = document.getElementById("propertyAddress");
+      const measureBtn = document.getElementById("measureBtn");
+      const inlineAddressEst = document.getElementById("inlineAddressEst");
+      const lookupStatus = document.getElementById("lookupStatus");
+      const serviceSelect = document.getElementById("serviceType");
+      const frequencyLabel = document.getElementById("frequencyLabel");
+      const frequencySelect = document.getElementById("serviceFrequency");
+
+      const shrubGroupBox = document.getElementById("shrubGroupBox");
+      const shrubGroupSize = document.getElementById("shrubGroupSize");
+      const shrubHeightType = document.getElementById("shrubHeightType");
+
+      const snowSqFtBox = document.getElementById("snowSqFtBox");
+      const drivewayPreset = document.getElementById("drivewayPreset");
+      const drivewaySqFtInput = document.getElementById("drivewaySqFtInput");
+      const snowSqFtHelper = document.getElementById("snowSqFtHelper");
+
+      const haulingAddonBox = document.getElementById("haulingAddonBox");
+      const dumpFeeCheck = document.getElementById("dumpFeeCheck");
+
+      const conditionsSelect = document.getElementById("lotConditions");
+      const notesInput = document.getElementById("customerNotes");
+      const photoInput = document.getElementById("photoFiles");
+      const photoList = document.getElementById("photoList");
+      const form = document.getElementById("estimateForm");
+      const submitBtn = document.getElementById("submitBtn");
+      const copySummaryBtn = document.getElementById("copySummaryBtn");
+      const formStatus = document.getElementById("formStatus");
+      const gravelFlagBox = document.getElementById("gravelFlagBox");
+      const radiusWarnBox = document.getElementById("radiusWarnBox");
+
+      const mobileStickyService = document.getElementById("mobileStickyService");
+      const mobileStickyPrice = document.getElementById("mobileStickyPrice");
+      const activeServiceBadge = document.getElementById("activeServiceBadge");
+      const ballparkRangeEl = document.getElementById("ballparkRange");
+      const ballparkMathEl = document.getElementById("ballparkMath");
+      const metric1Label = document.getElementById("metric1Label");
+      const metric2Label = document.getElementById("metric2Label");
+      const metric3Label = document.getElementById("metric3Label");
+      const metricParcelEl = document.getElementById("metricParcel");
+      const metricTurfEl = document.getElementById("metricTurf");
+      const metricPerimeterEl = document.getElementById("metricPerimeter");
+      const metricRadiusEl = document.getElementById("metricRadius");
+      const autoMowerTextEl = document.getElementById("autoMowerText");
+
+      const mapTitleLabel = document.getElementById("mapTitleLabel");
+      const openMapLink = document.getElementById("openMapLink");
+      const propertyMapFrame = document.getElementById("propertyMapFrame");
+
+      const emailSubjectField = document.getElementById("emailSubject");
+      const aiLotSummaryField = document.getElementById("ai_lot_summary");
+      const aiMowerMatchField = document.getElementById("ai_mower_match");
+      const ballparkSummaryField = document.getElementById("ballpark_estimate_summary");
+      const photosSummaryField = document.getElementById("uploaded_photos_summary");
+
+      const reviewForm = document.getElementById("reviewForm");
+      const reviewSubmitBtn = document.get
