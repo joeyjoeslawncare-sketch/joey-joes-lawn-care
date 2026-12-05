@@ -427,7 +427,6 @@
         <input type="hidden" name="from_name" value="Joey Joe's Lawn Care Website" />
         <input type="hidden" id="fullNameField" name="name" value="" />
         <input type="hidden" id="fullAddressField" name="address" value="" />
-        <input type="checkbox" name="botcheck" style="display:none;" />
 
         <!-- Behind-the-Scenes Lot, Weather & Equipment Summary Sent to Joe's Email Only -->
         <input type="hidden" id="ai_lot_summary" name="ai_lot_measurement" value="" />
@@ -500,11 +499,11 @@
           </div>
 
           <div class="field">
-            <label for="photoFiles">Upload Yard, Driveway or Slope Photos (Optional — No Double-Charge)</label>
+            <label for="photoFiles">Select Yard, Driveway or Slope Photos to Note (Optional — Text Photos to Joe)</label>
             <input id="photoFiles" type="file" accept="image/*" multiple />
             <div class="photo-box">
               <div>
-                <strong>Need to send larger or camera-roll photos fast?</strong>
+                <strong>Send your yard or slope photos directly:</strong>
                 <a href="sms:+17243211833">Text photos straight to Joe at (724) 321-1833</a>.
               </div>
               <ul id="photoList" class="photo-list">
@@ -623,6 +622,8 @@
       const firstNameInput = document.getElementById("firstName");
       const lastNameInput = document.getElementById("lastName");
       const fullNameField = document.getElementById("fullNameField");
+      const emailInput = document.getElementById("customerEmail");
+      const phoneInput = document.getElementById("customerPhone");
 
       const streetInput = document.getElementById("streetAddress");
       const cityInput = document.getElementById("cityField");
@@ -1010,7 +1011,7 @@
         files.forEach((f) => {
           const li = document.createElement("li");
           const kb = Math.max(1, Math.round(f.size / 1024));
-          li.textContent = `${f.name} (${kb} KB) — attached for Joe (no duplicate fee)`;
+          li.textContent = `${f.name} (${kb} KB) — text photo to (724) 321-1833 (no duplicate fee)`;
           photoList.appendChild(li);
         });
         photosSummaryField.value = files.map((f) => f.name).join(", ");
@@ -1055,21 +1056,49 @@
         formStatus.className = "status-msg status-ok";
         formStatus.textContent = "Sending your estimate & lot details to Joe...";
 
+        const payload = {
+          access_key: "0e458b0d-e463-4d04-b140-12e613e7ea4a",
+          subject: emailSubjectField.value,
+          from_name: "Joey Joe's Lawn Care Website",
+          name: fullNameField.value,
+          first_name: firstNameInput.value.trim(),
+          last_name: lastNameInput.value.trim(),
+          email: emailInput.value.trim(),
+          phone: phoneInput.value.trim(),
+          address: fullAddressField.value,
+          street_address: streetInput.value.trim(),
+          city: cityInput.value.trim(),
+          state: stateInput.value.trim(),
+          zip: zipInput.value.trim(),
+          service_requested: serviceSelect.value,
+          mowing_lot_conditions: conditionsSelect.value,
+          notes: notesInput.value.trim() || "None",
+          ballpark_estimate: ballparkSummaryField.value,
+          ai_lot_measurement: aiLotSummaryField.value,
+          internal_equipment_assignment: aiMowerMatchField.value,
+          property_date_weather: aiWeatherBriefField.value,
+          uploaded_photos: photosSummaryField.value
+        };
+
         try {
-          const formData = new FormData(form);
-          const resp = await fetch(form.action, {
+          const resp = await fetch("https://api.web3forms.com/submit", {
             method: "POST",
-            body: formData
+            headers: {
+              "Content-Type": "application/json",
+              Accept: "application/json"
+            },
+            body: JSON.stringify(payload)
           });
           const data = await resp.json();
           if (data.success) {
             formStatus.className = "status-msg status-ok";
             formStatus.textContent =
-              "Sent to Joey Joe's Lawn Care! For large photo batches, you can also text photos straight to (724) 321-1833.";
+              "Sent to Joey Joe's Lawn Care! You can also text your yard/slope photos straight to (724) 321-1833.";
           } else {
             formStatus.className = "status-msg status-err";
             formStatus.textContent =
-              data.message || "Could not send automatically—text Joe at (724) 321-1833 with your address and photos.";
+              (data.message || "Email service returned an error") +
+              " — please check your Web3Forms activation email or text Joe at (724) 321-1833.";
           }
         } catch (err) {
           formStatus.className = "status-msg status-err";
