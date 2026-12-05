@@ -37,10 +37,12 @@
     .review-box { background: #191f26; border: 1px solid #eab308; border-radius: 10px; padding: 15px; margin-bottom: 14px; }
     .review-stars { color: #eab308; font-weight: bold; font-size: 0.95rem; margin-bottom: 4px; }
     .btn { background: #eab308; color: #111; border: none; border-radius: 6px; padding: 10px 14px; font-weight: bold; cursor: pointer; font-size: 0.92rem; text-decoration: none; display: inline-block; }
+    .btn:disabled { opacity: 0.65; cursor: not-allowed; }
     .btn.secondary { background: #334155; color: #f8fafc; }
     .btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .small { font-size: 0.82rem; color: #94a3b8; }
     .notice { background: #161b22; border-left: 3px solid #eab308; padding: 10px 12px; border-radius: 6px; font-size: 0.84rem; color: #e2e8f0; margin-top: 10px; }
+    .notice.error { border-left-color: #ef4444; background: #241618; }
     .review-highlights { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
     @media (max-width: 650px) { .review-highlights { grid-template-columns: 1fr; } }
     .quote-card { background: #161a1e; border: 1px solid #334155; border-radius: 8px; padding: 12px; }
@@ -58,11 +60,10 @@
     </div>
   </div>
 
-  <form id="estimateForm" action="https://formsubmit.co/joeyjoeslawncare@gmail.com" method="POST">
+  <form id="estimateForm" action="https://formsubmit.co/ajax/joeyjoeslawncare@gmail.com" method="POST">
     <input type="hidden" name="_subject" id="hiddenSubject" value="New Estimate Request — Joey Joe's Lawn Care">
     <input type="hidden" name="_template" value="table">
     <input type="hidden" name="_captcha" value="false">
-    <input type="hidden" name="_next" value="https://joeyjoeslawncare-sketch.github.io/joey-joes-lawn-care/?sent=1">
     <input type="hidden" id="hiddenRoughEstimate" name="Rough_Estimate_Quoted" value="$0">
     <input type="hidden" id="hiddenSelectedServices" name="Selected_Services" value="None selected">
     <input type="hidden" id="hiddenRadiusStatus" name="Radius_Status" value="Pending Address Lookup">
@@ -100,7 +101,7 @@
             <option value="9.5">7 to 12 miles out — Cranberry / Butler corridor (~9.5 mi — Edge Check)</option>
           </select>
           <label for="propertyPhoto">Upload Yard / Driveway / Slope Photos (Optional)</label>
-          <input id="propertyPhoto" type="file" accept="image/*" multiple>
+          <input id="propertyPhoto" name="Property_Photos" type="file" accept="image/*" multiple>
           <div class="small" id="photoStatus" style="margin-top:-8px; margin-bottom:10px;">No photos selected yet.</div>
         </div>
 
@@ -327,6 +328,7 @@
   </div>
 
   <script>
+    const FORM_ENDPOINT = "https://formsubmit.co/ajax/joeyjoeslawncare@gmail.com";
     const WEXFORD_LAT = 40.6317;
     const WEXFORD_LON = -80.0562;
     const TURNSTILE_ENABLED = false; // Set to true once you replace YOUR_TURNSTILE_SITE_KEY
@@ -721,7 +723,8 @@
       }
     });
 
-    document.getElementById("estimateForm").addEventListener("submit", (e) => {
+    document.getElementById("estimateForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
       calculateEstimate();
       const form = e.target;
       const name = document.getElementById("customerName").value.trim() || "Customer";
@@ -732,63 +735,8 @@
       const smsText = buildSmsText(name, phone, addr, sDate, sWin);
       const el = document.getElementById("schedConfirm");
       const btn = document.getElementById("bookBtn");
+      const originalBtnText = "Proceed & Alert Joe";
 
-      if (TURNSTILE_ENABLED) {
-        const tokenField = form.querySelector('[name="cf-turnstile-response"]');
-        if (!tokenField || !tokenField.value) {
-          e.preventDefault();
-          el.style.display = "block";
-          el.innerHTML = `<strong>Spam Check Required:</strong> Please complete the Cloudflare Turnstile check before submitting.`;
-          return;
-        }
-      }
+      el.classList.remove("error");
 
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(smsText).catch(() => {});
-      }
-
-      btn.textContent = "Sending Request to Joe...";
-    });
-
-    document.getElementById("icsBtn").addEventListener("click", () => {
-      const rawDate = (document.getElementById("schedDate").value || "2026-12-05").replace(/-/g, "");
-      const name = document.getElementById("customerName").value.trim() || "Customer";
-      const addr = document.getElementById("addressInput").value.trim() || "Wexford, PA";
-      const win = document.getElementById("schedWindow").value;
-      const notes = document.getElementById("schedNotes").value.trim() || "";
-      const ics = [
-        "BEGIN:VCALENDAR",
-        "VERSION:2.0",
-        "PRODID:-//Joey Joes Lawn Care//Schedule//EN",
-        "BEGIN:VEVENT",
-        `DTSTART:${rawDate}T080000`,
-        `DTEND:${rawDate}T093000`,
-        `SUMMARY:Joey Joe's Lawn Care - ${name}`,
-        `LOCATION:${addr}`,
-        `DESCRIPTION:Phone: (724) 321-1833 | Window: ${win} | Estimate: ${latestQuoteText} | Services: ${latestPartsText} | Notes: ${notes}`,
-        "END:VEVENT",
-        "END:VCALENDAR"
-      ].join("\r\n");
-      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `joey-joes-${rawDate}.ics`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      document.getElementById("schedConfirm").style.display = "block";
-      document.getElementById("schedConfirm").innerHTML = `<strong>Calendar Event Downloaded:</strong> <code>joey-joes-${rawDate}.ics</code> ready to open in Google Calendar.`;
-    });
-
-    if (new URLSearchParams(window.location.search).get("sent") === "1") {
-      const confirmBox = document.getElementById("schedConfirm");
-      confirmBox.style.display = "block";
-      confirmBox.innerHTML = `<strong>Request Sent to Joey Joe's Lawn Care!</strong> Thank you—your estimate request has been submitted to <code>joeyjoeslawncare@gmail.com</code>. Need immediate help? <a href="sms:+17243211833" style="color:#eab308; font-weight:bold;">Text (724) 321-1833</a>.`;
-    }
-
-    calculateEstimate();
-  </script>
-</body>
-</html>
+      if (TURNSTILE_ENABLED)
