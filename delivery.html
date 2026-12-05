@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Joey Joe's Lawn Care — Truck &amp; 7x14 Trailer Hauls</title>
+  <script
+    src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+    async
+    defer
+  ></script>
+  <style>
+    :root {
+      --bg: #111111;
+      --card: #1a1a1a;
+      --ink: #e8e8e3;
+      --muted: #a6a69e;
+      --line: #333330;
+      --cub-gold: #f7b500;
+      --cub-gold-dark: #d99e00;
+      --cub-gold-soft: #26200d;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    header {
+      background: #0a0a0a;
+      color: var(--ink);
+      border-bottom: 5px solid var(--cub-gold);
+      padding: 14px 16px;
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--cub-gold);
+    }
+
+    .brand-sub {
+      margin: 3px 0 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      min-height: 42px;
+    }
+
+    .btn-gold {
+      background: var(--cub-gold);
+      color: #111111;
+    }
+
+    .btn-gold:hover {
+      background: var(--cub-gold-dark);
+    }
+
+    .btn-black {
+      background: #262626;
+      color: var(--cub-gold);
+      border: 1.5px solid var(--cub-gold);
+    }
+
+    .btn-black:hover {
+      background: #333333;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--cub-gold);
+      border: 1.5px solid var(--cub-gold);
+    }
+
+    .btn-outline:hover {
+      background: var(--cub-gold-soft);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .page-shell {
+      max-width: 960px;
+      margin: 18px auto 36px;
+      padding: 0 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-top: 5px solid var(--cub-gold);
+      border-radius: 8px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .card h2 {
+      margin: 0 0 4px;
+      font-size: 1.18rem;
+      color: var(--cub-gold);
+    }
+
+    .hint {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 0.87rem;
+    }
+
+    .repeat-banner {
+      background: var(--cub-gold-soft);
+      border: 1px solid #7d600a;
+      border-left: 5px solid var(--cub-gold);
+      border-radius: 6px;
+      padding: 11px 13px;
+      margin-bottom: 14px;
+      font-size: 0.87rem;
+      color: var(--ink);
+    }
+
+    .repeat-banner strong {
+      color: var(--cub-gold);
+    }
+
+    .field {
+      margin-bottom: 13px;
+    }
+
+    .field-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 13px;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 5px;
+      color: var(--ink);
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="email"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #444440;
+      border-radius: 6px;
+      font-size: 16px;
+      font-family: inherit;
+      background: #121212;
+      color: var(--ink);
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--cub-gold);
+      box-shadow: 0 0 0 2px rgba(247, 181, 0, 0.25);
+    }
+
+    textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    .inline-live-readout-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 14px 0;
+    }
+
+    .inline-readout-box {
+      background: #0d0d0d;
+      border: 1.5px solid #3a3a35;
+      border-left: 5px solid var(--cub-gold);
+      border-radius: 6px;
+      padding: 12px 14px;
+    }
+
+    .inline-readout-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--cub-gold);
+      margin-bottom: 4px;
+    }
+
+    .inline-readout-value {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .inline-readout-value.is-gold {
+      color: var(--cub-gold);
+    }
+
+    .inline-readout-sub {
+      font-size: 0.81rem;
+      color: var(--muted);
+    }
+
+    .row-inline {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .turnstile-wrap {
+      margin: 12px 0;
+    }
+
+    .status-msg {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      display: none;
+    }
+
+    .status-ok {
+      display: block;
+      background: #111111;
+      border: 1px solid var(--cub-gold);
+      border-left: 5px solid var(--cub-gold);
+      color: var(--ink);
+    }
+
+    .status-err {
+      display: block;
+      background: #2b1212;
+      border: 1px solid #ef4444;
+      color: #fca5a5;
+    }
+
+    .footer-terms-box {
+      background: #151515;
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--cub-gold);
+      border-radius: 8px;
+      padding: 12px 15px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .footer-terms-box strong {
+      color: var(--cub-gold);
+    }
+
+    @media (max-width: 760px) {
+      .field-row-2,
+      .inline-live-readout-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .row-inline {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .row-inline .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div>
+        <h1 class="brand-title">JOEY JOE'S LAWN CARE</h1>
+        <p class="brand-sub">Downtime Truck-Bed Runs &amp; 7x14 Trailer Hauls • Wexford, PA</p>
+      </div>
+      <div class="header-actions">
+        <a class="btn btn-outline" href="index.html">← Lawn &amp; Snow Estimates</a>
+        <a class="btn btn-gold" href="sms:+17243211833">Text Joe</a>
+        <a class="btn btn-black" href="tel:+17243211833">Call (724) 321-1833</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="card">
+      <h2>Book a Truck-Bed Run or 7x14 Trailer Haul</h2>
+      <p class="hint">
+        Pick what you're getting from the dropdown, enter pickup and drop-off locations, and provide your email to receive an automatic booking receipt.
+      </p>
+
+      <div class="repeat-banner">
+        <strong>How It Works (Solo Operator):</strong> Available during open route windows &amp; downtime. Ground, driveway, garage, or curb access only—customer assists with heavy/bulky items over ~75 lbs. Payment due at completion via Clover Go, cash, check, or debit.
+      </div>
+
+      <form id="deliveryForm" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="0e458b0d-e463-4d04-b140-12e613e7ea4a" />
+        <input type="hidden" name="subject" id="deliveryEmailSubject" value="New Truck / Trailer Haul Booking — Joey Joe's Lawn Care" />
+        <input type="hidden" name="from_name" value="Joey Joe's Lawn Care Booking Receipt" />
+        <input type="hidden" name="replyto" id="deliveryReplyTo" value="" />
+        <input type="hidden" id="deliveryAutoEstimateField" name="delivery_auto_estimate" value="" />
+        <input type="hidden" id="deliveryReceiptTextField" name="booking_receipt_summary" value="" />
+        <input type="checkbox" name="botcheck" style="display:none;" />
+
+        <div class="field-row-2">
+          <div>
+            <label for="delCustomerName">Your Name *</label>
+            <input id="delCustomerName" name="customer_name" type="text" required placeholder="e.g., Sam Rivera" />
+          </div>
+          <div>
+            <label for="delCustomerEmail">Your Email (Required for Booking Receipt) *</label>
+            <input id="delCustomerEmail" name="email" type="email" required placeholder="e.g., sam@example.com" />
+          </div>
+        </div>
+
+        <div class="field-row-2">
+          <div>
+            <label for="delCustomerPhone">Best Phone (Call or Text) *</label>
+            <input id="delCustomerPhone" name="phone" type="tel" required placeholder="e.g., (724) 555-0199" />
+          </div>
+          <div>
+            <label for="delWhatGetting">What Are You Getting? (Select Option) *</label>
+            <select id="delWhatGetting" name="what_are_you_getting">
+              <option value="Truck-Bed Quick-Run (Store Pickup / TV / Dresser / Grill — $65 Base + $2.50/mi past 5 mi)" selected>
+                Truck-Bed Quick-Run — Store Pickup / TV / Dresser / Grill ($65 Base)
+              </option>
+              <option value="7x14 Trailer Haul (Brush / Yard Debris / Bulky Furniture — $110 Base + $3.00/mi past 5 mi)">
+                7x14 Trailer Haul — Brush / Yard Debris / Bulky Furniture ($110 Base)
+              </option>
+              <option value="7x14 Trailer + Dump / Transfer Station Drop (+$40 Disposal Allowance)">
+                7x14 Trailer + Dump / Transfer Station Drop (+$40 Disposal)
+              </option>
+              <option value="Multi-Stop / Appliance or Lumber Run (Downtime Block — $95 Base + $3.00/mi past 5 mi)">
+                Multi-Stop / Appliance or Lumber Run ($95 Base)
+              </option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-row-2">
+          <div>
+            <label for="delPickupAddr">Pickup Location (Store / Seller / Yard) *</label>
+            <input id="delPickupAddr" name="pickup_location" type="text" required placeholder="e.g., 105 Brandt Dr, Wexford, PA" />
+          </div>
+          <div>
+            <label for="delDropoffAddr">Drop-Off Location *</label>
+            <input id="delDropoffAddr" name="dropoff_location" type="text" required placeholder="e.g., 186 Pine Meadow Rd, Wexford, PA" />
+          </div>
+        </div>
+
+        <div class="row-inline" style="margin-bottom: 13px;">
+          <button type="button" id="calcRouteMilesBtn" class="btn btn-black">Auto-Calculate Driving Miles (Free)</button>
+          <span id="routeCalcStatus" class="hint" style="margin: 0;">Enter pickup &amp; drop-off addresses above, then tap to measure route miles automatically.</span>
+        </div>
+
+        <div class="field-row-2">
+          <div>
+            <label for="delPreferredTime">Preferred Date &amp; Time *</label>
+            <input id="delPreferredTime" name="preferred_time" type="text" required placeholder="e.g., Today afternoon or Tomorrow morning" />
+          </div>
+          <div>
+            <label for="delTotalMiles">Total Trip Miles (First 5 Mi Covered in Base)</label>
+            <input id="delTotalMiles" name="total_miles" type="number" min="1" max="300" step="1" value="5" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="delItemNotes">Item / Load Details (Ground/Garage/Curb Access Only)</label>
+          <textarea id="delItemNotes" name="item_details" placeholder="e.g., 65-inch TV in box, dresser, patio furniture, or yard brush..."></textarea>
+        </div>
+
+        <div class="inline-live-readout-grid">
+          <div class="inline-readout-box">
+            <div class="inline-readout-label">Mileage &amp; Tier Breakdown</div>
+            <div id="delMilesMain" class="inline-readout-value">5 base mi • 0 extra mi</div>
+            <div id="delMilesSub" class="inline-readout-sub">5 total miles • $65 base covers first 5 mi</div>
+          </div>
+
+          <div class="inline-readout-box">
+            <div class="inline-readout-label">Estimated Haul Total</div>
+            <div id="delAutoEstimateMain" class="inline-readout-value is-gold">$65</div>
+            <div id="delAutoEstimateSub" class="inline-readout-sub">Email receipt sent upon booking • Pay at completion.</div>
+          </div>
+        </div>
+
+        <div class="turnstile-wrap">
+          <div class="cf-turnstile" data-sitekey="0x4AAAAAACHpP_J4h9S1w-1g" data-theme="dark"></div>
+        </div>
+
+        <div class="row-inline">
+          <button type="submit" id="deliverySubmitBtn" class="btn btn-gold">Book Haul &amp; Send Email Receipt</button>
+          <a class="btn btn-outline" href="sms:+17243211833">Text Joe About Haul</a>
+          <button type="button" id="copyDeliveryBtn" class="btn btn-outline">Copy Booking Receipt</button>
+        </div>
+
+        <div id="deliveryStatus" class="status-msg" role="status"></div>
+      </form>
+    </section>
+
+    <footer class="footer-terms-box">
+      <strong>Payment &amp; Haul Terms:</strong> Payment due upon completion via Clover Go, cash, check, or debit. Approved exception invoices require a card on file with a 3-day payment window. Solo operator—ground, curb, driveway, or garage access only.
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const HAUL_INCLUDED_MILES = 5;
+
+      const delCustomerName = document.getElementById("delCustomerName");
+      const delCustomerEmail = document.getElementById("delCustomerEmail");
+      const delCustomerPhone = document.getElementById("delCustomerPhone");
+      const delWhatGetting = document.getElementById("delWhatGetting");
+      const delPickupAddr = document.getElementById("delPickupAddr");
+      const delDropoffAddr = document.getElementById("delDropoffAddr");
+      const delPreferredTime = document.getElementById("delPreferredTime");
+      const delTotalMiles = document.getElementById("delTotalMiles");
+      const delItemNotes = document.getElementById("delItemNotes");
+
+      const calcRouteMilesBtn = document.getElementById("calcRouteMilesBtn");
+      const routeCalcStatus = document.getElementById("routeCalcStatus");
+
+      const delMilesMain = document.getElementById("delMilesMain");
+      const delMilesSub = document.getElementById("delMilesSub");
+      const delAutoEstimateMain = document.getElementById("delAutoEstimateMain");
+      const delAutoEstimateSub = document.getElementById("delAutoEstimateSub");
+
+      const deliveryAutoEstimateField = document.getElementById("deliveryAutoEstimateField");
+      const deliveryReceiptTextField = document.getElementById("deliveryReceiptTextField");
+      const deliveryReplyTo = document.getElementById("deliveryReplyTo");
+      const deliveryEmailSubject = document.getElementById("deliveryEmailSubject");
+
+      const deliveryForm = document.getElementById("deliveryForm");
+      const deliverySubmitBtn = document.getElementById("deliverySubmitBtn");
+      const copyDeliveryBtn = document.getElementById("copyDeliveryBtn");
+      const deliveryStatus = document.getElementById("deliveryStatus");
+
+      function getTierPricingConfig(selectedValue) {
+        if (selectedValue.indexOf("7x14 Trailer + Dump") === 0) {
+          return { shortName: "7x14 Trailer + Dump Drop", baseFee: 110, perMileAfter: 3.0, dumpAddon: 40 };
+        }
+        if (selectedValue.indexOf("7x14 Trailer Haul") === 0) {
+          return { shortName: "7x14 Trailer Haul", baseFee: 110, perMileAfter: 3.0, dumpAddon: 0 };
+        }
+        if (selectedValue.indexOf("Multi-Stop") === 0) {
+          return { shortName: "Multi-Stop / Appliance or Lumber Run", baseFee: 95, perMileAfter: 3.0, dumpAddon: 0 };
+        }
+        return { shortName: "Truck-Bed Quick-Run", baseFee: 65, perMileAfter: 2.5, dumpAddon: 0 };
+      }
+
+      function buildBookingReceiptText() {
+        const totalMi = Math.max(1, parseInt(delTotalMiles.value, 10) || 5);
+        const tierCfg = getTierPricingConfig(delWhatGetting.value);
+        const coveredMi = Math.min(totalMi, HAUL_INCLUDED_MILES);
+        const billableMi = Math.max(0, totalMi - HAUL_INCLUDED_MILES);
+        const mileageCost = Math.round(billableMi * tierCfg.perMileAfter);
+        const notesText = (delItemNotes.value || "").toLowerCase();
+        const extraHaulAdjust = /\b(extra|two\s+loads|heavy|junk|dump|debris)\b/.test(notesText) ? 35 : 0;
+        const autoTotal = tierCfg.baseFee + tierCfg.dumpAddon + mileageCost + extraHaulAdjust;
+
+        const custName = (delCustomerName.value || "").trim() || "Customer";
+        const custEmail = (delCustomerEmail.value || "").trim() || "Not provided";
+        const custPhone = (delCustomerPhone.value || "").trim() || "Not provided";
+        const pickupStr = (delPickupAddr.value || "").trim() || "TBD";
+        const dropoffStr = (delDropoffAddr.value || "").trim() || "TBD";
+        const timeStr = (delPreferredTime.value || "").trim() || "Flexible";
+        const itemStr = (delItemNotes.value || "").trim() || "Standard items";
+
+        return [
+          "JOEY JOE'S LAWN CARE — BOOKING RECEIPT SUMMARY",
+          "Customer: " + custName + " (" + custPhone + " | " + custEmail + ")",
+          "What You Are Getting: " + delWhatGetting.value,
+          "Pickup: " + pickupStr,
+          "Drop-Off: " + dropoffStr,
+          "Preferred Time: " + timeStr,
+          "Items / Notes: " + itemStr,
+          "Estimated Total: $" + autoTotal.toLocaleString() +
+            " ($" + tierCfg.baseFee + " base covers first " + coveredMi + " mi" +
+            (tierCfg.dumpAddon > 0 ? " + $" + tierCfg.dumpAddon + " dump fee" : "") +
+            " + " + billableMi + " mi @ $" + tierCfg.perMileAfter.toFixed(2) + "/mi = $" + mileageCost +
+            (extraHaulAdjust > 0 ? " + $" + extraHaulAdjust + " heavy/extra haul note" : "") + ")",
+          "Payment & Solo Terms: Due at completion via Clover Go, cash, check, or debit. Solo operator; ground/curb/garage access only."
+        ].join("\n");
+      }
+
+      function recalc() {
+        const totalMi = Math.max(1, parseInt(delTotalMiles.value, 10) || 5);
+        const tierCfg = getTierPricingConfig(delWhatGetting.value);
+        const coveredMi = Math.min(totalMi, HAUL_INCLUDED_MILES);
+        const billableMi = Math.max(0, totalMi - HAUL_INCLUDED_MILES);
+        const mileageCost = Math.round(billableMi * tierCfg.perMileAfter);
+        const notesText = (delItemNotes.value || "").toLowerCase();
+        const extraHaulAdjust = /\b(extra|two\s+loads|heavy|junk|dump|debris)\b/.test(notesText) ? 35 : 0;
+        const autoTotal = tierCfg.baseFee + tierCfg.dumpAddon + mileageCost + extraHaulAdjust;
+
+        const custStr = (delCustomerName.value || "").trim() || "Customer";
+        const emailStr = (delCustomerEmail.value || "").trim();
+
+        deliveryReplyTo.value = emailStr;
+        delMilesMain.textContent = `${coveredMi} base mi • ${billableMi} @ $${tierCfg.perMileAfter.toFixed(2).replace(/\.00$/, "")}`;
+        delMilesSub.textContent =
+          `${totalMi} total mi • $${tierCfg.baseFee} base covers first ${coveredMi} mi` +
+          (tierCfg.dumpAddon > 0 ? ` + $${tierCfg.dumpAddon} dump` : "") +
+          ` + $${mileageCost} mileage`;
+
+        delAutoEstimateMain.textContent = `$${autoTotal.toLocaleString()}`;
+        delAutoEstimateSub.textContent =
+          `Option: ${tierCfg.shortName}` +
+          (extraHaulAdjust > 0 ? " • Includes +$35 heavy/extra load allowance" : "") +
+          (emailStr ? ` • Receipt sent to ${emailStr}` : " • Enter email for booking receipt");
+
+        deliveryAutoEstimateField.value =
+          `$${autoTotal.toLocaleString()} (${tierCfg.shortName} | ${totalMi} total mi)`;
+        deliveryReceiptTextField.value = buildBookingReceiptText();
+        deliveryEmailSubject.value = `Booking Receipt & Haul Request ($${autoTotal.toLocaleString()}) — ${custStr}`;
+      }
+
+      async function geocodeFree(addressQuery) {
+        const res = await fetch(
+          "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=" +
+            encodeURIComponent(addressQuery),
+          { headers: { Accept: "application/json" } }
+        );
+        const data = await res.json();
+        if (Array.isArray(data) && data.length > 0) {
+          return { lat: parseFloat(data[0].lat), lon: parseFloat(data[0].lon) };
+        }
+        return null;
+      }
+
+      calcRouteMilesBtn.addEventListener("click", async function () {
+        const pAddr = (delPickupAddr.value || "").trim();
+        const dAddr = (delDropoffAddr.value || "").trim();
+        if (!pAddr || !dAddr) {
+          routeCalcStatus.textContent = "Please enter both Pickup and Drop-Off addresses first.";
+          return;
+        }
+
+        calcRouteMilesBtn.disabled = true;
+        routeCalcStatus.textContent = "Calculating driving distance between pickup & drop-off...";
+
+        try {
+          const [pCoords, dCoords] = await Promise.all([geocodeFree(pAddr), geocodeFree(dAddr)]);
+          if (pCoords && dCoords) {
+            const osrmUrl =
+              `https://router.project-osrm.org/route/v1/driving/` +
+              `${pCoords.lon},${pCoords.lat};${dCoords.lon},${dCoords.lat}?overview=false`;
+            const routeRes = await fetch(osrmUrl);
+            const routeData = await routeRes.json();
+            if (routeData && routeData.routes && routeData.routes[0]) {
+              const meters = routeData.routes[0].distance;
+              const miles = Math.max(1, Math.ceil(meters / 1609.344));
+              delTotalMiles.value = String(miles);
+              routeCalcStatus.textContent = `Route measured: ~${miles} driving miles between pickup & drop-off.`;
+              recalc();
+              calcRouteMilesBtn.disabled = false;
+              return;
+            }
+          }
+          routeCalcStatus.textContent = "Could not auto-match one address—enter total miles manually below.";
+        } catch (err) {
+          routeCalcStatus.textContent = "Could not reach free route service—enter total miles manually below.";
+        }
+        calcRouteMilesBtn.disabled = false;
+      });
+
+      [
+        delCustomerName,
+        delCustomerEmail,
+        delCustomerPhone,
+        delWhatGetting,
+        delPickupAddr,
+        delDropoffAddr,
+        delPreferredTime,
+        delTotalMiles,
+        delItemNotes
+      ].forEach(function (el) {
+        el.addEventListener("input", recalc);
+        el.addEventListener("change", recalc);
+      });
+
+      copyDeliveryBtn.addEventListener("click", function () {
+        const text = buildBookingReceiptText();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            deliveryStatus.className = "status-msg status-ok";
+            deliveryStatus.textContent = "Booking receipt copied to clipboard.";
+          });
+        }
+      });
+
+      deliveryForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        recalc();
+        const custEmail = (delCustomerEmail.value || "").trim();
+        const receiptText = buildBookingReceiptText();
+
+        deliverySubmitBtn.disabled = true;
+        deliverySubmitBtn.textContent = "Booking & Sending Receipt...";
+
+        const formData = new FormData(deliveryForm);
+        fetch(deliveryForm.action, {
+          method: "POST",
+          body: formData,
+          headers: { Accept: "application/json" }
+        })
+          .then(function (r) {
+            return r.json();
+          })
+          .then(function (data) {
+            deliverySubmitBtn.disabled = false;
+            deliverySubmitBtn.textContent = "Book Haul & Send Email Receipt";
+            if (data && data.success) {
+              deliveryStatus.className = "status-msg status-ok";
+              deliveryStatus.innerHTML =
+                `<strong>Haul Booked &amp; Receipt Sent to ${custEmail}!</strong><br>` +
+                `<pre style="white-space:pre-wrap;margin:8px 0 0;font-size:0.8rem;color:var(--muted);">${receiptText}</pre>`;
+              deliveryForm.reset();
+              recalc();
+            } else {
+              deliveryStatus.className = "status-msg status-err";
+              deliveryStatus.textContent =
+                (data && data.message) ||
+                "Could not send booking—please call or text Joe at (724) 321-1833.";
+            }
+          })
+          .catch(function () {
+            deliverySubmitBtn.disabled = false;
+            deliverySubmitBtn.textContent = "Book Haul & Send Email Receipt";
+            deliveryStatus.className = "status-msg status-err";
+            deliveryStatus.textContent =
+              "Network issue sending booking—please call or text Joe directly at (724) 321-1833.";
+          });
+      });
+
+      recalc();
+    })();
+  </script>
+</body>
+</html>
