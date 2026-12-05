@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Joey Joe's Lawn Care — Estimate, Lot Check &amp; Photos</title>
+  <title>Joey Joe's Lawn Care — Estimate, Lot Check, Map &amp; Reviews</title>
   <style>
     :root {
       --bg: #111111;
@@ -21,6 +21,10 @@
 
     * {
       box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
@@ -60,6 +64,25 @@
       margin: 4px 0 0;
       font-size: 0.92rem;
       color: #dcdcdc;
+    }
+
+    .live-strip {
+      margin-top: 8px;
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      background: #161614;
+      border: 1px solid #35352f;
+      border-left: 4px solid var(--cub-gold);
+      border-radius: 6px;
+      padding: 6px 11px;
+      font-size: 0.84rem;
+      color: #f4f4f2;
+    }
+
+    .live-strip strong {
+      color: var(--cub-gold);
     }
 
     .header-actions {
@@ -153,6 +176,28 @@
 
     .field {
       margin-bottom: 14px;
+      position: relative;
+    }
+
+    .field-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .field-row-addr {
+      display: grid;
+      grid-template-columns: 1.4fr 0.7fr 0.55fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 650px) {
+      .field-row-2,
+      .field-row-addr {
+        grid-template-columns: 1fr;
+      }
     }
 
     label {
@@ -166,7 +211,6 @@
     input[type="text"],
     input[type="tel"],
     input[type="email"],
-    input[type="file"],
     select,
     textarea {
       width: 100%;
@@ -203,6 +247,67 @@
       flex: 1 1 240px;
     }
 
+    .hauling-addon-box {
+      display: none;
+      background: #141414;
+      border: 1px solid #3c3c34;
+      border-left: 4px solid var(--cub-gold);
+      border-radius: 6px;
+      padding: 11px 12px;
+      margin-bottom: 14px;
+    }
+
+    .check-label {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #f4f4f2;
+    }
+
+    .check-label input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--cub-gold);
+      cursor: pointer;
+    }
+
+    .autocomplete-menu {
+      display: none;
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 100%;
+      z-index: 30;
+      background: #141414;
+      border: 1.5px solid var(--cub-gold);
+      border-radius: 6px;
+      margin-top: 4px;
+      max-height: 220px;
+      overflow-y: auto;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.65);
+    }
+
+    .autocomplete-item {
+      padding: 9px 12px;
+      font-size: 0.88rem;
+      color: #f4f4f2;
+      cursor: pointer;
+      border-bottom: 1px solid #282825;
+    }
+
+    .autocomplete-item:last-child {
+      border-bottom: none;
+    }
+
+    .autocomplete-item:hover {
+      background: var(--cub-gold-soft);
+      color: var(--cub-gold);
+    }
+
     .photo-box {
       background: var(--accent-bg);
       border: 1.5px dashed var(--cub-gold);
@@ -214,13 +319,6 @@
     .photo-box a {
       color: var(--cub-gold);
       font-weight: 700;
-    }
-
-    .photo-list {
-      margin: 8px 0 0;
-      padding-left: 18px;
-      font-size: 0.88rem;
-      color: var(--ink);
     }
 
     .summary-banner {
@@ -269,14 +367,48 @@
       margin-top: 2px;
     }
 
-    .auto-mower-box {
-      background: var(--cub-gold-soft);
-      border: 1px solid #6b5208;
+    .map-preview-box {
+      background: #141414;
+      border: 1px solid var(--line);
       border-left: 4px solid var(--cub-gold);
       border-radius: 6px;
-      padding: 12px;
+      padding: 10px;
       margin-top: 12px;
-      font-size: 0.92rem;
+    }
+
+    .map-preview-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.86rem;
+    }
+
+    .map-preview-head a {
+      color: var(--cub-gold);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .map-frame {
+      width: 100%;
+      height: 195px;
+      border: 1px solid #333330;
+      border-radius: 5px;
+      display: block;
+      background: #0d0d0d;
+    }
+
+    .weather-card-box {
+      background: #141414;
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--cub-gold);
+      border-radius: 6px;
+      padding: 11px 12px;
+      margin-top: 12px;
+      font-size: 0.88rem;
+      color: #e6e6e1;
     }
 
     .gravel-flag {
@@ -322,6 +454,28 @@
       border: 1px solid #ef4444;
       color: #fca5a5;
     }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #111111;
+      }
+      .header-actions,
+      .btn,
+      .autocomplete-menu,
+      #reviewSection {
+        display: none !important;
+      }
+      .card,
+      .summary-banner,
+      .metric,
+      .weather-card-box,
+      .map-preview-box {
+        background: #ffffff !important;
+        color: #111111 !important;
+        border-color: #999999 !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -330,96 +484,142 @@
       <div>
         <h1 class="brand-title">JOEY JOE'S LAWN CARE</h1>
         <p class="brand-sub">Wexford &amp; Surrounding Areas • Solo Operator • Ballpark Lot &amp; Photo Estimates</p>
+        <div class="live-strip" aria-live="polite">
+          <span><strong id="liveDateText">Loading date...</strong></span>
+          <span>•</span>
+          <span id="liveWeatherHeader">Checking Wexford weather...</span>
+        </div>
       </div>
       <div class="header-actions">
         <a class="btn btn-gold" href="sms:+17243211833">Text Joe: (724) 321-1833</a>
         <a class="btn btn-outline" href="tel:+17243211833">Call (724) 321-1833</a>
+        <a class="btn btn-black" href="#reviewSection">★ Leave a Review</a>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <!-- LEFT COLUMN: ADDRESS, PHOTOS, LOT CONDITIONS & NOTES -->
+    <!-- LEFT COLUMN: REQUIRED CUSTOMER DETAILS, ADDRESS & SERVICE -->
     <div>
       <form id="estimateForm" action="https://api.web3forms.com/submit" method="POST">
         <input type="hidden" name="access_key" value="0e458b0d-e463-4d04-b140-12e613e7ea4a" />
         <input type="hidden" name="subject" id="emailSubject" value="New Estimate Request — Joey Joe's Lawn Care" />
         <input type="hidden" name="from_name" value="Joey Joe's Lawn Care Website" />
-        <input type="checkbox" name="botcheck" style="display:none;" />
+        <input type="hidden" id="fullNameField" name="name" value="" />
+        <input type="hidden" id="fullAddressField" name="address" value="" />
 
-        <!-- Hidden AI & Ballpark Summary Fields Sent to Email -->
+        <!-- Behind-the-Scenes Lot, Weather & Equipment Summary Sent to Joe's Email Only -->
         <input type="hidden" id="ai_lot_summary" name="ai_lot_measurement" value="" />
-        <input type="hidden" id="ai_mower_match" name="ai_auto_mower_match" value="" />
+        <input type="hidden" id="ai_mower_match" name="internal_equipment_assignment" value="" />
+        <input type="hidden" id="ai_weather_brief" name="property_date_weather" value="" />
         <input type="hidden" id="ballpark_estimate_summary" name="ballpark_estimate" value="" />
-        <input type="hidden" id="uploaded_photos_summary" name="uploaded_photos" value="None selected on form" />
 
         <section class="card">
-          <h2>1. Property Address &amp; Yard / Driveway / Slope Photos</h2>
+          <h2>1. Customer Information, Address &amp; Yard / Driveway / Slope Photos</h2>
           <p class="hint">
-            Enter your address and add photos so Joe can review your lot, slopes, gates, and driveway accurately.
+            First name, last name, email, phone, and property address are required so Joe can verify your property and send your estimate.
           </p>
 
-          <div class="field">
-            <label for="customerName">Your Name *</label>
-            <input id="customerName" name="name" type="text" required placeholder="e.g., Alex Morgan" />
+          <div class="field-row-2">
+            <div>
+              <label for="firstName">First Name *</label>
+              <input id="firstName" name="first_name" type="text" required placeholder="e.g., Alex" />
+            </div>
+            <div>
+              <label for="lastName">Last Name *</label>
+              <input id="lastName" name="last_name" type="text" required placeholder="e.g., Morgan" />
+            </div>
+          </div>
+
+          <div class="field-row-2">
+            <div>
+              <label for="customerEmail">Email Address *</label>
+              <input id="customerEmail" name="email" type="email" required placeholder="e.g., you@example.com" />
+            </div>
+            <div>
+              <label for="customerPhone">Phone Number *</label>
+              <input id="customerPhone" name="phone" type="tel" required placeholder="e.g., (724) 555-0148" />
+            </div>
           </div>
 
           <div class="field">
-            <label for="customerPhone">Best Phone Number (Call or Text) *</label>
-            <input id="customerPhone" name="phone" type="tel" required placeholder="e.g., (724) 555-0148" />
-          </div>
-
-          <div class="field">
-            <label for="customerEmail">Email Address (Optional)</label>
-            <input id="customerEmail" name="email" type="email" placeholder="e.g., you@example.com" />
-          </div>
-
-          <div class="field">
-            <label for="propertyAddress">Property Street Address, City &amp; ZIP *</label>
+            <label for="streetAddress">Street Address *</label>
             <div class="row-inline">
               <input
-                id="propertyAddress"
-                name="address"
+                id="streetAddress"
+                name="street_address"
                 type="text"
                 required
-                placeholder="e.g., 186 Pine Meadow Rd, Wexford, PA 15090"
+                autocomplete="off"
+                placeholder="Start typing street address (e.g., 186 Pine Meadow Rd)..."
               />
               <button type="button" id="measureBtn" class="btn btn-black">Measure Lot</button>
             </div>
-            <div id="lookupStatus" class="hint" style="margin-top: 6px; margin-bottom: 0;">
-              Enter an address and click Measure Lot for live Allegheny County parcel &amp; Wexford radius check.
+            <div id="addressSuggestions" class="autocomplete-menu" role="listbox"></div>
+          </div>
+
+          <div class="field-row-addr">
+            <div>
+              <label for="cityField">City *</label>
+              <input id="cityField" name="city" type="text" required placeholder="e.g., Wexford" />
+            </div>
+            <div>
+              <label for="stateField">State *</label>
+              <input id="stateField" name="state" type="text" required value="PA" placeholder="PA" />
+            </div>
+            <div>
+              <label for="zipField">ZIP Code *</label>
+              <input id="zipField" name="zip" type="text" required placeholder="15090" />
             </div>
           </div>
 
-          <div class="field">
-            <label for="photoFiles">Upload Yard, Driveway or Slope Photos</label>
-            <input id="photoFiles" type="file" accept="image/*" multiple />
-            <div class="photo-box">
-              <div>
-                <strong>Need to send larger or camera-roll photos fast?</strong>
-                <a href="sms:+17243211833">Text photos straight to Joe at (724) 321-1833</a>.
-              </div>
-              <ul id="photoList" class="photo-list">
-                <li>No photos selected yet.</li>
-              </ul>
+          <div id="lookupStatus" class="hint" style="margin-top: -6px; margin-bottom: 14px;">
+            Pick an address suggestion to auto-fill and measure your lot, or click Measure Lot for Allegheny County parcel &amp; Wexford radius check.
+          </div>
+
+          <div class="photo-box">
+            <strong>Have yard, hauling load, driveway, or steep-slope photos?</strong>
+            <div style="margin-top: 4px;">
+              <a href="sms:+17243211833">Text photos straight to Joe at (724) 321-1833</a> — sending photos never adds a duplicate charge on top of your selected lot conditions.
             </div>
           </div>
         </section>
 
         <section class="card">
-          <h2>2. Service &amp; Lot Conditions</h2>
+          <h2>2. Service, Frequency / Load Size &amp; Lot Conditions</h2>
           <p class="hint">
-            Mower selection is handled automatically from your lot check and photos—just let Joe know about your service needs or lot hazards below.
+            Single-pass ballpark pricing updates live on the right from your service, load/schedule choice, lot conditions, and parcel check.
           </p>
 
-          <div class="field">
-            <label for="serviceType">Service Requested</label>
-            <select id="serviceType" name="service_requested">
-              <option value="Lawn Mowing, Edging & Blowing" selected>Lawn Mowing, Edging &amp; Blowing (Taxable — 7% PA/Allegheny)</option>
-              <option value="Fall / Spring Cleanup">Fall / Spring Cleanup (Taxable — 7% PA/Allegheny)</option>
-              <option value="Shrub & Hedge Trimming">Shrub &amp; Hedge Trimming (Taxable — 7% PA/Allegheny)</option>
-              <option value="Two-Stage Snow Removal (Paved/Concrete Only)">Two-Stage Snow Removal — Paved/Concrete Driveway Only (No Gravel)</option>
-            </select>
+          <div class="field-row-2">
+            <div>
+              <label for="serviceType">Service Requested</label>
+              <select id="serviceType" name="service_requested">
+                <option value="Lawn Mowing, Edging & Blowing" selected>Lawn Mowing, Edging &amp; Blowing (Taxable — 7% PA/Allegheny)</option>
+                <option value="Fall / Spring Cleanup">Fall / Spring Cleanup (Taxable — 7% PA/Allegheny)</option>
+                <option value="Shrub & Hedge Trimming">Shrub &amp; Hedge Trimming (Taxable — 7% PA/Allegheny)</option>
+                <option value="Light Hauling & Brush / Debris Removal">Light Hauling &amp; Brush / Debris Removal (Non-Taxable)</option>
+                <option value="Two-Stage Snow Removal (Paved/Concrete Only)">Two-Stage Snow Removal — Paved/Concrete Driveway Only (No Gravel)</option>
+              </select>
+            </div>
+            <div>
+              <label for="serviceFrequency" id="frequencyLabel">Schedule / Cut Frequency</label>
+              <select id="serviceFrequency" name="schedule_or_load_size">
+                <option value="Weekly Service (Best Rate — ~10% Off)" selected>Weekly Service (Best Rate — ~10% Off)</option>
+                <option value="Bi-Weekly Service (Every 2 Weeks)">Bi-Weekly Service (Every 2 Weeks)</option>
+                <option value="One-Time / Overgrown Cut">One-Time / Overgrown Cut</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="haulingAddonBox" class="hauling-addon-box">
+            <label class="check-label" for="dumpFeeCheck">
+              <input type="checkbox" id="dumpFeeCheck" name="dump_fee_applies" value="Yes (+$35 disposal allowance)" />
+              <span>Heavy Debris / Transfer Station Dump Fee Applies (+$35 disposal allowance — Non-Taxable)</span>
+            </label>
+            <div style="font-size: 0.82rem; color: var(--muted); margin-top: 4px; padding-left: 27px;">
+              2026 Toyota Tundra SR bed hauling (no trailer). Check this if disposal fees apply.
+            </div>
           </div>
 
           <div class="field">
@@ -436,17 +636,18 @@
           </div>
 
           <div class="field">
-            <label for="customerNotes">Notes (Gate Codes, Hills, Gravel Driveways, Pets or Requests)</label>
+            <label for="customerNotes">Notes (Hauling Items, Gate Codes, Hills, Gravel Driveways, Pets or Requests)</label>
             <textarea
               id="customerNotes"
               name="notes"
-              placeholder="Share gate codes, yard layout details, pets, gravel driveway notes, or anything else Joe should see..."
+              placeholder="Share what needs hauled, gate codes, yard layout details, pets, gravel driveway notes, or anything else Joe should see..."
             ></textarea>
           </div>
 
           <div class="row-inline">
             <button type="submit" id="submitBtn" class="btn btn-gold">Send Request to Joe</button>
             <a class="btn btn-outline" href="sms:+17243211833">Text Joe Directly</a>
+            <button type="button" id="printReceiptBtn" class="btn btn-outline">Print / Save Estimate</button>
           </div>
 
           <div id="formStatus" class="status-msg" role="status"></div>
@@ -454,24 +655,24 @@
       </form>
     </div>
 
-    <!-- RIGHT COLUMN: HIGH-DEPTH BALLPARK AI LOT CHECK & AUTO-MOWER MATCH -->
+    <!-- RIGHT COLUMN: LIVE BALLPARK ESTIMATE, GOOGLE MAP, WEATHER & REVIEW -->
     <div>
       <section class="card">
-        <h2>Ballpark AI Lot Check &amp; Equipment Match</h2>
+        <h2>Ballpark Lot Check &amp; Estimate</h2>
         <p class="hint">
-          Rough starting estimate only—final pricing is confirmed after reviewing your address, lot details, and photos.
+          Rough starting estimate only—updates live from your selections and parcel check; final pricing is confirmed by Joe after review.
         </p>
 
         <div class="summary-banner">
-          <div><strong>Ballpark Starting Range</strong></div>
-          <div id="ballparkRange" class="ballpark-price">$70 – $91</div>
+          <div><strong id="activeServiceBadge">Lawn Mowing, Edging &amp; Blowing</strong></div>
+          <div id="ballparkRange" class="ballpark-price">$68 – $90</div>
           <div id="ballparkMath" style="font-size: 0.85rem; color: #dcdcdc;">
             Includes 7% PA/Allegheny tax on taxable lawn/cleanup/shrub services.
           </div>
         </div>
 
         <div id="gravelFlagBox" class="gravel-flag">
-          NO-GO FLAG: Gravel driveways are excluded from 26" two-stage snow removal.
+          NO-GO FLAG: Gravel driveways are excluded from two-stage snow removal.
         </div>
 
         <div class="metric-grid">
@@ -485,7 +686,7 @@
           </div>
           <div class="metric">
             <div class="metric-label">Approx. Perimeter</div>
-            <div id="metricPerimeter" class="metric-val">~512 ft outline</div>
+            <div id="metricPerimeter" class="metric-val">~516 ft outline</div>
           </div>
           <div class="metric">
             <div class="metric-label">Wexford Radius Check</div>
@@ -493,16 +694,79 @@
           </div>
         </div>
 
-        <div class="auto-mower-box">
-          <div><strong>AI Auto-Equipment Match (Behind the Scenes):</strong></div>
-          <div id="autoMowerText" style="margin-top: 4px;">
-            <strong>Boomer (Cub Cadet Pro X 660 EFI)</strong> — matched for open residential acreage.
+        <div class="map-preview-box">
+          <div class="map-preview-head">
+            <strong style="color: var(--cub-gold);" id="mapTitleLabel">Property Map Preview — Wexford, PA Zone</strong>
+            <a id="openMapLink" href="https://maps.google.com/?q=40.6317,-80.0562" target="_blank" rel="noopener">Open Full Map ↗</a>
+          </div>
+          <iframe
+            id="propertyMapFrame"
+            class="map-frame"
+            title="Property location preview map"
+            loading="lazy"
+            src="https://maps.google.com/maps?q=40.6317,-80.0562&z=14&output=embed"
+          ></iframe>
+        </div>
+
+        <div class="weather-card-box">
+          <div><strong style="color: var(--cub-gold);">Property Weather &amp; Ground Outlook</strong></div>
+          <div id="weatherDetailText" style="margin-top: 4px;">
+            Checking live Wexford / Allegheny County forecast...
           </div>
         </div>
 
         <div class="terms-note">
           <strong>Payment &amp; Terms:</strong> Payment due upon completion via Clover Go, cash, check, or debit. Approved exception invoices require a card on file with a 3-day payment window. Gravel driveways excluded from snow removal.
         </div>
+      </section>
+
+      <!-- LEAVE A REVIEW SECTION -->
+      <section class="card" id="reviewSection">
+        <h2>★ Leave a Review for Joey Joe's Lawn Care</h2>
+        <p class="hint">
+          Happy with your lawn cut, cleanup, hauling, or snow clearing? Drop a quick review for Joe below.
+        </p>
+
+        <form id="reviewForm" action="https://api.web3forms.com/submit" method="POST">
+          <div class="field-row-2">
+            <div>
+              <label for="reviewerName">Your Name *</label>
+              <input id="reviewerName" type="text" required placeholder="e.g., Jordan K." />
+            </div>
+            <div>
+              <label for="reviewRating">Rating *</label>
+              <select id="reviewRating">
+                <option value="★★★★★ (5/5 — Excellent)" selected>★★★★★ (5/5 — Excellent)</option>
+                <option value="★★★★☆ (4/5 — Great)">★★★★☆ (4/5 — Great)</option>
+                <option value="★★★☆☆ (3/5 — Good)">★★★☆☆ (3/5 — Good)</option>
+                <option value="★★☆☆☆ (2/5 — Fair)">★★☆☆☆ (2/5 — Fair)</option>
+                <option value="★☆☆☆☆ (1/5 — Needs Attention)">★☆☆☆☆ (1/5 — Needs Attention)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="reviewComment">Your Review *</label>
+            <textarea
+              id="reviewComment"
+              required
+              style="min-height: 76px;"
+              placeholder="Tell neighbors in Wexford & surrounding areas how Joe did..."
+            ></textarea>
+          </div>
+
+          <div class="row-inline">
+            <button type="submit" id="reviewSubmitBtn" class="btn btn-gold">Submit Review</button>
+            <a
+              class="btn btn-outline"
+              href="https://www.google.com/search?q=Joey+Joe%27s+Lawn+Care+Wexford+PA+reviews"
+              target="_blank"
+              rel="noopener"
+            >Review on Google ↗</a>
+          </div>
+
+          <div id="reviewStatus" class="status-msg" role="status"></div>
+        </form>
       </section>
     </div>
   </main>
@@ -512,331 +776,51 @@
       const WEXFORD_LAT = 40.6317;
       const WEXFORD_LON = -80.0562;
 
-      const addressInput = document.getElementById("propertyAddress");
+      const firstNameInput = document.getElementById("firstName");
+      const lastNameInput = document.getElementById("lastName");
+      const fullNameField = document.getElementById("fullNameField");
+      const emailInput = document.getElementById("customerEmail");
+      const phoneInput = document.getElementById("customerPhone");
+
+      const streetInput = document.getElementById("streetAddress");
+      const cityInput = document.getElementById("cityField");
+      const stateInput = document.getElementById("stateField");
+      const zipInput = document.getElementById("zipField");
+      const fullAddressField = document.getElementById("fullAddressField");
+      const suggestionsBox = document.getElementById("addressSuggestions");
+
       const measureBtn = document.getElementById("measureBtn");
       const lookupStatus = document.getElementById("lookupStatus");
       const serviceSelect = document.getElementById("serviceType");
+      const frequencyLabel = document.getElementById("frequencyLabel");
+      const frequencySelect = document.getElementById("serviceFrequency");
+      const haulingAddonBox = document.getElementById("haulingAddonBox");
+      const dumpFeeCheck = document.getElementById("dumpFeeCheck");
       const conditionsSelect = document.getElementById("lotConditions");
       const notesInput = document.getElementById("customerNotes");
-      const photoInput = document.getElementById("photoFiles");
-      const photoList = document.getElementById("photoList");
       const form = document.getElementById("estimateForm");
       const submitBtn = document.getElementById("submitBtn");
       const formStatus = document.getElementById("formStatus");
       const gravelFlagBox = document.getElementById("gravelFlagBox");
+      const printReceiptBtn = document.getElementById("printReceiptBtn");
 
+      const mapTitleLabel = document.getElementById("mapTitleLabel");
+      const openMapLink = document.getElementById("openMapLink");
+      const propertyMapFrame = document.getElementById("propertyMapFrame");
+
+      const liveDateText = document.getElementById("liveDateText");
+      const liveWeatherHeader = document.getElementById("liveWeatherHeader");
+      const weatherDetailText = document.getElementById("weatherDetailText");
+
+      const activeServiceBadge = document.getElementById("activeServiceBadge");
       const ballparkRangeEl = document.getElementById("ballparkRange");
       const ballparkMathEl = document.getElementById("ballparkMath");
       const metricParcelEl = document.getElementById("metricParcel");
       const metricTurfEl = document.getElementById("metricTurf");
       const metricPerimeterEl = document.getElementById("metricPerimeter");
       const metricRadiusEl = document.getElementById("metricRadius");
-      const autoMowerTextEl = document.getElementById("autoMowerText");
 
       const emailSubjectField = document.getElementById("emailSubject");
       const aiLotSummaryField = document.getElementById("ai_lot_summary");
       const aiMowerMatchField = document.getElementById("ai_mower_match");
-      const ballparkSummaryField = document.getElementById("ballpark_estimate_summary");
-      const photosSummaryField = document.getElementById("uploaded_photos_summary");
-
-      let liveSqFt = null;
-      let liveMiles = null;
-      let liveSource = "Estimated default";
-
-      function haversineMiles(lat1, lon1, lat2, lon2) {
-        const toRad = (d) => (d * Math.PI) / 180;
-        const R = 3958.8;
-        const dLat = toRad(lat2 - lat1);
-        const dLon = toRad(lon2 - lon1);
-        const a =
-          Math.sin(dLat / 2) ** 2 +
-          Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
-        return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-      }
-
-      function polygonAreaSqFt(rings) {
-        if (!Array.isArray(rings) || !rings.length) return 0;
-        const ring = rings[0];
-        if (!Array.isArray(ring) || ring.length < 3) return 0;
-        const avgLatRad = (ring.reduce((sum, pt) => sum + pt[1], 0) / ring.length) * (Math.PI / 180);
-        const metersPerDegLat = 111132.954 - 559.822 * Math.cos(2 * avgLatRad);
-        const metersPerDegLon = 111319.491 * Math.cos(avgLatRad);
-        let areaSqMeters = 0;
-        for (let i = 0; i < ring.length - 1; i++) {
-          const x1 = ring[i][0] * metersPerDegLon;
-          const y1 = ring[i][1] * metersPerDegLat;
-          const x2 = ring[i + 1][0] * metersPerDegLon;
-          const y2 = ring[i + 1][1] * metersPerDegLat;
-          areaSqMeters += x1 * y2 - x2 * y1;
-        }
-        return (Math.abs(areaSqMeters) / 2) * 10.7639104;
-      }
-
-      async function runLiveParcelLookup() {
-        const rawAddr = addressInput.value.trim();
-        if (!rawAddr) {
-          addressInput.focus();
-          return;
-        }
-        measureBtn.disabled = true;
-        measureBtn.textContent = "Measuring...";
-        lookupStatus.textContent = "Checking Allegheny County parcel boundaries & Wexford distance...";
-
-        try {
-          const hasStateOrZip = /\b(pa|pennsylvania|\d{5})\b/i.test(rawAddr);
-          const fullQuery = hasStateOrZip ? rawAddr : `${rawAddr}, Wexford, PA`;
-          const geoUrl = `https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=us&q=${encodeURIComponent(fullQuery)}`;
-          const geoRes = await fetch(geoUrl, { headers: { Accept: "application/json" } });
-          const geoData = await geoRes.json();
-
-          if (!Array.isArray(geoData) || !geoData.length) {
-            lookupStatus.textContent = "Address not matched automatically—using standard lot baseline.";
-            updateLotAndEstimate();
-            return;
-          }
-
-          const lat = parseFloat(geoData[0].lat);
-          const lon = parseFloat(geoData[0].lon);
-          liveMiles = +haversineMiles(WEXFORD_LAT, WEXFORD_LON, lat, lon).toFixed(1);
-
-          const parcelBase = "https://gisdata.alleghenycounty.us/arcgis/rest/services/OPENDATA/Parcels/MapServer";
-          const layerMetaRes = await fetch(`${parcelBase}?f=json`);
-          const layerMeta = await layerMetaRes.json();
-          const layerId = layerMeta.layers && layerMeta.layers.length ? layerMeta.layers[0].id : 0;
-          const queryUrl = `${parcelBase}/${layerId}/query?f=geojson&outSR=4326&returnGeometry=true&spatialRel=esriSpatialRelIntersects&geometryType=esriGeometryPoint&geometry=${encodeURIComponent(`${lon},${lat}`)}&inSR=4326`;
-          const parcelRes = await fetch(queryUrl);
-          const parcelGeo = await parcelRes.json();
-
-          if (parcelGeo && Array.isArray(parcelGeo.features) && parcelGeo.features.length) {
-            const geom = parcelGeo.features[0].geometry;
-            const rings =
-              geom.type === "Polygon"
-                ? geom.coordinates
-                : geom.type === "MultiPolygon" && geom.coordinates[0]
-                ? geom.coordinates[0]
-                : [];
-            const sqFt = Math.round(polygonAreaSqFt(rings));
-            if (sqFt > 500) {
-              liveSqFt = sqFt;
-              liveSource = "Allegheny County GIS Parcel";
-              lookupStatus.textContent = `Measured: ${(sqFt / 43560).toFixed(2)} ac (${sqFt.toLocaleString()} sq ft) • ~${liveMiles} mi from Wexford.`;
-              updateLotAndEstimate();
-              return;
-            }
-          }
-
-          liveSqFt = null;
-          liveSource = "Distance matched (outside Allegheny GIS polygon)";
-          lookupStatus.textContent = `Location found (~${liveMiles} mi from Wexford); using standard parcel baseline.`;
-          updateLotAndEstimate();
-        } catch (err) {
-          lookupStatus.textContent = "Live parcel lookup unavailable right now—using standard lot baseline.";
-          updateLotAndEstimate();
-        } finally {
-          measureBtn.disabled = false;
-          measureBtn.textContent = "Measure Lot";
-        }
-      }
-
-      function determineEquipmentMatch(service, cond, notes, acres) {
-        const text = (cond + " " + notes).toLowerCase();
-        const isSnow = service.toLowerCase().includes("snow");
-        const hasGravel = text.includes("gravel");
-
-        if (isSnow && hasGravel) {
-          return {
-            name: "NO-GO FLAG — Gravel Driveway Excluded",
-            reason: "26\" two-stage Cub Cadet snow blower cannot service gravel driveways",
-            surcharge: 0,
-            blocked: true
-          };
-        }
-        if (isSnow) {
-          return {
-            name: "26\" Two-Stage Cub Cadet Snow Blower",
-            reason: "matched for paved / concrete residential driveway snow clearing",
-            surcharge: 0,
-            blocked: false
-          };
-        }
-        if (text.includes("steep") || text.includes("hill") || text.includes("slope")) {
-          return {
-            name: "Mr. Meow (Cub Cadet Pro HW 348 Walk-Behind)",
-            reason: "flagged for steep hill / slope stability & backup control",
-            surcharge: 14,
-            blocked: false
-          };
-        }
-        if (text.includes("gate") || text.includes("fence") || text.includes("pet") || text.includes("trampoline") || text.includes("obstacle")) {
-          return {
-            name: "Claptrap (Cub Cadet Pro X 434 Stand-On)",
-            reason: "matched for tight gates, fences, or yard obstacles",
-            surcharge: 6,
-            blocked: false
-          };
-        }
-        return {
-          name: "Boomer (Cub Cadet Pro X 660 EFI Stand-On)",
-          reason: acres >= 0.45 ? "matched for open residential acreage & efficiency" : "matched for standard open residential turf",
-          surcharge: acres >= 0.45 ? 8 : 0,
-          blocked: false
-        };
-      }
-
-      function updateLotAndEstimate() {
-        const service = serviceSelect.value;
-        const cond = conditionsSelect.value;
-        const notes = notesInput.value.trim();
-
-        const sqFt = liveSqFt || 16553;
-        const acres = +(sqFt / 43560).toFixed(2);
-        const turfPct = sqFt >= 30000 ? 82 : 78;
-        const otherPct = 100 - turfPct;
-        const sideFt = Math.round(Math.sqrt(sqFt));
-        const perimeterFt = sideFt * 4;
-        const distMiles = liveMiles !== null ? liveMiles : 4.2;
-
-        const radiusLabel =
-          distMiles <= 7
-            ? `~${distMiles} mi (Within 7-mi Wexford zone)`
-            : `~${distMiles} mi (Outside 7-mi zone — travel check)`;
-
-        const equip = determineEquipmentMatch(service, cond, notes, acres);
-        const isSnow = service.toLowerCase().includes("snow");
-
-        gravelFlagBox.style.display = equip.blocked ? "block" : "none";
-        submitBtn.disabled = equip.blocked;
-
-        let serviceBase = 52;
-        if (service.includes("Cleanup")) serviceBase = 115;
-        else if (service.includes("Shrub")) serviceBase = 80;
-        else if (isSnow) serviceBase = 80;
-
-        const travelAdd = distMiles > 7 ? 15 : 0;
-        const lotAdd = isSnow ? 0 : (sqFt / 1000) * 1.15;
-        const preTaxLow = Math.round(serviceBase + lotAdd + equip.surcharge + travelAdd);
-        const preTaxHigh = preTaxLow + 20;
-
-        const finalLow = isSnow ? preTaxLow : Math.round(preTaxLow * 1.07);
-        const finalHigh = isSnow ? preTaxHigh : Math.round(preTaxHigh * 1.07);
-
-        metricParcelEl.textContent = `${acres} ac (${sqFt.toLocaleString()} sq ft)`;
-        metricTurfEl.textContent = `${turfPct}% Turf / ${otherPct}% Other`;
-        metricPerimeterEl.textContent = `~${perimeterFt.toLocaleString()} ft outline`;
-        metricRadiusEl.textContent = radiusLabel;
-
-        if (equip.blocked) {
-          ballparkRangeEl.textContent = "No-Go (Gravel)";
-          ballparkMathEl.textContent = "Gravel driveways are excluded from two-stage snow removal.";
-        } else {
-          ballparkRangeEl.textContent = `$${finalLow} – $${finalHigh}`;
-          ballparkMathEl.textContent = isSnow
-            ? `Ballpark snow range for paved/concrete driveway (${radiusLabel}).`
-            : `Includes 7% PA/Allegheny tax • ${acres} ac (~${turfPct}% turf), ${radiusLabel}.`;
-        }
-
-        autoMowerTextEl.innerHTML = `<strong>${equip.name}</strong> — ${equip.reason}.`;
-
-        const custName = document.getElementById("customerName").value.trim() || "Customer";
-        emailSubjectField.value = equip.blocked
-          ? `No-Go Gravel Snow Inquiry — ${custName}`
-          : `New Estimate ($${finalLow} – $${finalHigh}) — ${custName}`;
-
-        aiLotSummaryField.value = `${acres} ac (${sqFt} sq ft, ${liveSource}) | ${turfPct}% turf / ${otherPct}% hardscape | ~${perimeterFt} ft perimeter | ${radiusLabel}`;
-        aiMowerMatchField.value = `${equip.name} (${equip.reason})`;
-        ballparkSummaryField.value = equip.blocked
-          ? "NO-GO FLAG: Gravel driveway excluded from snow removal"
-          : `$${finalLow} – $${finalHigh}${isSnow ? " (Snow — paved/concrete)" : " (incl. 7% PA/Allegheny tax)"}`;
-      }
-
-      photoInput.addEventListener("change", function () {
-        const files = Array.from(photoInput.files || []);
-        photoList.innerHTML = "";
-        if (!files.length) {
-          const li = document.createElement("li");
-          li.textContent = "No photos selected yet.";
-          photoList.appendChild(li);
-          photosSummaryField.value = "None selected on form";
-          return;
-        }
-        files.forEach((f) => {
-          const li = document.createElement("li");
-          const kb = Math.max(1, Math.round(f.size / 1024));
-          li.textContent = `${f.name} (${kb} KB)`;
-          photoList.appendChild(li);
-        });
-        photosSummaryField.value = files.map((f) => f.name).join(", ");
-      });
-
-      measureBtn.addEventListener("click", runLiveParcelLookup);
-      addressInput.addEventListener("change", function () {
-        liveSqFt = null;
-        liveMiles = null;
-        liveSource = "Estimated default";
-        updateLotAndEstimate();
-      });
-      serviceSelect.addEventListener("change", updateLotAndEstimate);
-      conditionsSelect.addEventListener("change", updateLotAndEstimate);
-      notesInput.addEventListener("input", updateLotAndEstimate);
-
-      form.addEventListener("submit", async function (e) {
-        e.preventDefault();
-        updateLotAndEstimate();
-        if (submitBtn.disabled) return;
-
-        submitBtn.disabled = true;
-        submitBtn.textContent = "Sending...";
-        formStatus.className = "status-msg status-ok";
-        formStatus.textContent = "Sending your estimate & lot details to Joe...";
-
-        const payload = {
-          access_key: "0e458b0d-e463-4d04-b140-12e613e7ea4a",
-          subject: emailSubjectField.value,
-          from_name: "Joey Joe's Lawn Care Website",
-          name: document.getElementById("customerName").value.trim(),
-          phone: document.getElementById("customerPhone").value.trim(),
-          email: document.getElementById("customerEmail").value.trim() || "Not provided",
-          address: addressInput.value.trim(),
-          service_requested: serviceSelect.value,
-          mowing_lot_conditions: conditionsSelect.value,
-          notes: notesInput.value.trim() || "None",
-          ballpark_estimate: ballparkSummaryField.value,
-          ai_lot_measurement: aiLotSummaryField.value,
-          ai_auto_mower_match: aiMowerMatchField.value,
-          uploaded_photos: photosSummaryField.value
-        };
-
-        try {
-          const resp = await fetch("https://api.web3forms.com/submit", {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              Accept: "application/json"
-            },
-            body: JSON.stringify(payload)
-          });
-          const data = await resp.json();
-          if (data.success) {
-            formStatus.className = "status-msg status-ok";
-            formStatus.textContent =
-              "Sent to Joey Joe's Lawn Care! For large photo batches, you can also text photos straight to (724) 321-1833.";
-          } else {
-            formStatus.className = "status-msg status-err";
-            formStatus.textContent =
-              data.message || "Could not send automatically—text Joe at (724) 321-1833 with your address and photos.";
-          }
-        } catch (err) {
-          formStatus.className = "status-msg status-err";
-          formStatus.textContent =
-            "Network issue submitting form—text or call Joe directly at (724) 321-1833.";
-        } finally {
-          submitBtn.disabled = false;
-          submitBtn.textContent = "Send Request to Joe";
-        }
-      });
-
-      updateLotAndEstimate();
-    })();
-  </script>
-</body>
-</html>
+      const aiWeatherBriefField
