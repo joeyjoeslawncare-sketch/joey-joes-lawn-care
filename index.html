@@ -15,7 +15,6 @@
       --text-light: #F5F5F5;
       --text-muted: #B8B8B8;
       --danger: #FF5252;
-      --success: #4CAF50;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -201,12 +200,10 @@
     </header>
 
     <form id="estimateForm" action="https://api.web3forms.com/submit" method="POST">
-      <!-- Replace with your Web3Forms Access Key -->
-      <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY" />
+      <input type="hidden" name="access_key" value="0e458b0d-e463-4d04-b140-12e613e7ea4a" />
       <input type="hidden" name="subject" value="New Estimate Request — Joey Joe's Lawn Care" />
       <input type="hidden" name="from_name" value="Joey Joe's Lawn Care Estimator" />
 
-      <!-- Hidden calculated breakdown fields sent in email -->
       <input type="hidden" name="Calculated_Estimate" id="hiddenEstimate" />
       <input type="hidden" name="Matched_Equipment" id="hiddenEquipment" />
       <input type="hidden" name="Verified_Address" id="hiddenVerifiedAddress" />
@@ -284,20 +281,20 @@
 
       <div class="quote-box">
         <div class="quote-header">
-          <span class="quote-title">Ballpark Estimate (7% PA Tax Included)</span>
+          <span class="quote-title">Ballpark Estimate</span>
           <span class="quote-price" id="displayPrice">$73 – $84</span>
         </div>
         <div class="quote-meta">
+          <div id="displayTaxStatus">Tax Status: 7% PA/Allegheny sales tax included</div>
           <div id="displayEquipment">Equipment Match: Boomer (Cub Cadet Pro X 660 EFI Stand-On)</div>
           <div id="displayDistance">Service Zone: Wexford Local (7-mile included radius)</div>
         </div>
       </div>
 
       <div class="policy-note">
-        <strong>Payment Policy:</strong> Clover, Cash, Check, or Debit due at service completion. Approved recurring invoices require a card on file with a 3-day payment window.
+        <strong>Payment Policy:</strong> All payment via Clover due at service completion. Approved recurring invoices require a card on file with a 3-day payment window.
       </div>
 
-      <!-- Cloudflare Turnstile Spam Protection -->
       <div class="cf-turnstile" data-sitekey="YOUR_CLOUDFLARE_SITE_KEY" data-theme="dark"></div>
 
       <button type="submit" id="submitBtn">Request Exact Confirmation</button>
@@ -306,7 +303,6 @@
   </div>
 
   <script>
-    // Wexford, PA center coordinates
     const WEXFORD_COORDS = { lat: 40.6259, lon: -80.0562 };
     const INCLUDED_RADIUS_MILES = 7;
     const RATE_PER_EXTRA_MILE = 2.50;
@@ -316,7 +312,6 @@
 
     let currentDistanceMiles = 0;
     let verifiedAddressLabel = "Wexford Local (Unverified)";
-    let isOutOfRange = false;
 
     const form = document.getElementById("estimateForm");
     const addressInput = document.getElementById("address");
@@ -324,12 +319,13 @@
     const lotSizeSelect = document.getElementById("lotSize");
     const terrainSelect = document.getElementById("terrain");
     const surfaceSelect = document.getElementById("surface");
+    const notesInput = document.getElementById("notes");
     const flagBanner = document.getElementById("flagBanner");
     const displayPrice = document.getElementById("displayPrice");
+    const displayTaxStatus = document.getElementById("displayTaxStatus");
     const displayEquipment = document.getElementById("displayEquipment");
     const displayDistance = document.getElementById("displayDistance");
 
-    // 1. Normalize address so missing city/state/ZIP defaults to Wexford, PA
     function normalizeServiceAddress(raw) {
       const trimmed = (raw || "").trim();
       if (!trimmed) return "";
@@ -337,7 +333,6 @@
       return hasStateOrZip ? trimmed : `${trimmed}, Wexford, PA`;
     }
 
-    // 2. Haversine formula in miles
     function haversineMiles(lat1, lon1, lat2, lon2) {
       const toRad = (deg) => (deg * Math.PI) / 180;
       const R = 3958.8;
@@ -349,13 +344,11 @@
       return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
     }
 
-    // 3. Geocode bounded near Western PA so out-of-state street matches cannot happen
     async function lookupAddressDistance(rawAddress) {
       const normalized = normalizeServiceAddress(rawAddress);
       if (!normalized) return;
 
       try {
-        // Viewbox restricts matches to Western PA region (approx 60-mile box around Wexford)
         const viewbox = "-80.85,41.15,-79.25,40.10";
         const url = `https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=us&viewbox=${viewbox}&bounded=1&q=${encodeURIComponent(normalized)}`;
         const res = await fetch(url, { headers: { "Accept": "application/json" } });
@@ -366,11 +359,9 @@
           const lat = parseFloat(hit.lat);
           const lon = parseFloat(hit.lon);
           const straightMiles = haversineMiles(WEXFORD_COORDS.lat, WEXFORD_COORDS.lon, lat, lon);
-          // Apply 1.22 road-winding factor for realistic driving distance
           currentDistanceMiles = Number((straightMiles * 1.22).toFixed(1));
           verifiedAddressLabel = hit.display_name;
         } else {
-          // Fallback if street isn't mapped yet: assume local Wexford radius instead of 190+ mi error
           currentDistanceMiles = 0;
           verifiedAddressLabel = `${normalized} (Local Fallback)`;
         }
@@ -382,7 +373,6 @@
       recalculateQuote();
     }
 
-    // 4. Calculate travel surcharge with strict 25-mile cap
     function calculateTravelSurcharge(miles) {
       if (!Number.isFinite(miles) || miles <= INCLUDED_RADIUS_MILES) {
         return { surcharge: 0, outOfRange: false };
@@ -396,7 +386,6 @@
       };
     }
 
-    // 5. Select exact Cub Cadet equipment
     function getEquipmentMatch(service, lotSize, terrain) {
       if (service === "snow") {
         return "Cub Cadet 26-Inch 2-Stage Snow Blower";
@@ -410,18 +399,16 @@
       return "Boomer (Cub Cadet Pro X 660 EFI Stand-On)";
     }
 
-    // 6. Main pricing calculation
     function recalculateQuote() {
       const service = serviceSelect.value;
       const lotSize = parseFloat(lotSizeSelect.value);
       const terrain = terrainSelect.value;
       const surface = surfaceSelect.value;
+      const notesText = (notesInput.value || "").toLowerCase();
 
       const equipment = getEquipmentMatch(service, lotSize, terrain);
       const { surcharge, outOfRange } = calculateTravelSurcharge(currentDistanceMiles);
-      isOutOfRange = outOfRange;
 
-      // Check flags (Gravel snow exclusion or out-of-range distance)
       const flags = [];
       if (service === "snow" && surface === "gravel") {
         flags.push("NO-GO FLAG: Gravel driveways are excluded from snow blower service.");
@@ -438,7 +425,6 @@
         flagBanner.textContent = "";
       }
 
-      // Base pre-tax rate ranges by service & lot size
       let baseLow = 55;
       let baseHigh = 65;
 
@@ -458,7 +444,6 @@
         baseHigh = 85 + (lotSize * 60);
       }
 
-      // Terrain adjustment
       if (terrain === "steep") {
         baseLow += 15;
         baseHigh += 25;
@@ -467,11 +452,26 @@
         baseHigh += 12;
       }
 
+      if (notesText.includes("overgrown") || notesText.includes("tall grass") || notesText.includes("thick")) {
+        baseLow += 15;
+        baseHigh += 25;
+      }
+      if (notesText.includes("front only") || notesText.includes("back only") || notesText.includes("small yard")) {
+        baseLow = Math.max(55, baseLow - 8);
+        baseHigh = Math.max(65, baseHigh - 8);
+      }
+
       const preTaxLow = baseLow + surcharge;
       const preTaxHigh = baseHigh + surcharge;
 
-      const finalLow = Math.round(preTaxLow * PA_TAX_RATE);
-      const finalHigh = Math.round(preTaxHigh * PA_TAX_RATE);
+      const isSnowTaxExempt = service === "snow";
+      const taxMultiplier = isSnowTaxExempt ? 1 : PA_TAX_RATE;
+      const taxLabel = isSnowTaxExempt
+        ? "PA sales tax exempt (snow removal)"
+        : "7% PA/Allegheny sales tax included";
+
+      const finalLow = Math.round(preTaxLow * taxMultiplier);
+      const finalHigh = Math.round(preTaxHigh * taxMultiplier);
 
       const netLow = Math.round(preTaxLow - GATE_DROP_COST);
       const netHigh = Math.round(preTaxHigh - GATE_DROP_COST);
@@ -483,11 +483,11 @@
         : "Wexford Local (7-mile included radius)";
 
       displayPrice.textContent = priceRangeText;
+      displayTaxStatus.textContent = `Tax Status: ${taxLabel}`;
       displayEquipment.textContent = `Equipment Match: ${equipment}`;
       displayDistance.textContent = `Service Zone: ${distanceText}`;
 
-      // Sync hidden fields for Web3Forms email
-      document.getElementById("hiddenEstimate").value = `${priceRangeText} (7% PA tax included)`;
+      document.getElementById("hiddenEstimate").value = `${priceRangeText} (${taxLabel})`;
       document.getElementById("hiddenEquipment").value = equipment;
       document.getElementById("hiddenVerifiedAddress").value = verifiedAddressLabel;
       document.getElementById("hiddenDistance").value = `${currentDistanceMiles} mi`;
@@ -510,6 +510,8 @@
     [serviceSelect, lotSizeSelect, terrainSelect, surfaceSelect].forEach((el) => {
       el.addEventListener("change", recalculateQuote);
     });
+
+    notesInput.addEventListener("input", recalculateQuote);
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -552,7 +554,6 @@
       }
     });
 
-    // Initialize default quote on load
     recalculateQuote();
   </script>
 </body>
