@@ -221,6 +221,18 @@
       color: var(--ink);
     }
 
+    .flag-box {
+      background: #fff3cd;
+      border: 1px solid #e0a800;
+      border-left: 4px solid #c9302c;
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      color: #4a1c00;
+      margin-top: 8px;
+      display: none;
+    }
+
     .summary-banner {
       background: var(--cub-black);
       color: #ffffff;
@@ -276,6 +288,64 @@
       font-size: 0.92rem;
     }
 
+    .mower-showcase {
+      background: var(--cub-black);
+      color: #ffffff;
+      border: 2px solid var(--cub-gold);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-top: 14px;
+    }
+
+    .mower-showcase img {
+      width: 100%;
+      max-height: 210px;
+      object-fit: cover;
+      display: block;
+      background: #222222;
+    }
+
+    .mower-fallback {
+      padding: 18px 16px;
+      background: linear-gradient(135deg, #141414 0%, #262626 100%);
+      border-bottom: 3px solid var(--cub-gold);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .mower-badge {
+      background: var(--cub-gold);
+      color: var(--cub-black);
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 5px 9px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .fleet-list {
+      list-style: none;
+      margin: 0;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+    }
+
+    .fleet-list li {
+      padding: 6px 0;
+      border-bottom: 1px solid #2e2e2e;
+    }
+
+    .fleet-list li:last-child {
+      border-bottom: none;
+    }
+
+    .fleet-list strong {
+      color: var(--cub-gold);
+    }
+
     .terms-note {
       font-size: 0.84rem;
       color: var(--muted);
@@ -312,7 +382,7 @@
     <div class="header-inner">
       <div>
         <h1 class="brand-title">JOEY JOE'S LAWN CARE</h1>
-        <p class="brand-sub">Wexford &amp; Surrounding Areas • Solo Operator • Ballpark Lot &amp; Photo Estimates</p>
+        <p class="brand-sub">Wexford &amp; Surrounding Areas • Lawn Mowing, Cleanups, Mulching &amp; Snow Removal</p>
       </div>
       <div class="header-actions">
         <a class="btn btn-gold" href="sms:+17243211833">Text Joe: (724) 321-1833</a>
@@ -322,7 +392,7 @@
   </header>
 
   <main class="container">
-    <!-- LEFT COLUMN: ADDRESS, PHOTOS, SINGLE MOWING LOT DROP-DOWN & NOTES -->
+    <!-- LEFT COLUMN: ADDRESS, PHOTOS, SERVICE SELECTOR & NOTES -->
     <div>
       <form id="estimateForm" action="https://api.web3forms.com/submit" method="POST">
         <input type="hidden" name="access_key" value="0e458b0d-e463-4d04-b140-12e613e7ea4a" />
@@ -331,14 +401,14 @@
 
         <!-- Hidden Lot & Estimate Summary Fields Sent to Email -->
         <input type="hidden" id="lot_summary_field" name="lot_measurement" value="" />
-        <input type="hidden" id="mower_match_field" name="auto_mower_match" value="" />
+        <input type="hidden" id="equipment_match_field" name="auto_equipment_match" value="" />
         <input type="hidden" id="ballpark_estimate_summary" name="ballpark_estimate" value="" />
         <input type="hidden" id="uploaded_photos_summary" name="uploaded_photos" value="None selected on form" />
 
         <section class="card">
           <h2>1. Property Address &amp; Yard / Driveway / Slope Photos</h2>
           <p class="hint">
-            Enter your address and add photos so Joe can review your lot, slopes, gates, and driveway accurately.
+            Enter your address and add photos so Joe can review your yard, slopes, beds, or driveway accurately.
           </p>
 
           <div class="field">
@@ -381,12 +451,24 @@
         </section>
 
         <section class="card">
-          <h2>2. Mowing Lot Conditions &amp; Notes</h2>
+          <h2>2. Service Needed &amp; Property Details</h2>
           <p class="hint">
-            Mower selection is matched automatically from your lot check and photos—just let Joe know about lot access or hazards below.
+            Pick the service you need—equipment selection is matched automatically behind the scenes.
           </p>
 
           <div class="field">
+            <label for="serviceType">Service Needed *</label>
+            <select id="serviceType" name="service_needed">
+              <option value="Lawn Mowing & Trimming" selected>Lawn Mowing &amp; Trimming</option>
+              <option value="Spring / Fall Yard Cleanup">Spring / Fall Yard Cleanup</option>
+              <option value="Mulching & Bed Maintenance">Mulching &amp; Bed Maintenance</option>
+              <option value="Snow Removal (Paved Driveways & Walks)">Snow Removal (Paved Driveways &amp; Walks)</option>
+              <option value="Multiple Services (Details in Notes)">Multiple Services (Details in Notes)</option>
+            </select>
+          </div>
+
+          <!-- Shown only when Lawn Mowing or Multiple Services is selected -->
+          <div class="field" id="mowingHazardsWrap">
             <label for="lotConditions">Mowing Lot Access &amp; Hazards</label>
             <select id="lotConditions" name="mowing_lot_conditions">
               <option value="Open Yard / Standard Access" selected>Open Yard / Standard Access</option>
@@ -398,12 +480,26 @@
             </select>
           </div>
 
+          <!-- Shown only when Snow Removal is selected -->
+          <div class="field" id="snowSurfaceWrap" style="display: none;">
+            <label for="drivewaySurface">Driveway Surface Type</label>
+            <select id="drivewaySurface" name="driveway_surface">
+              <option value="Asphalt / Blacktop" selected>Asphalt / Blacktop</option>
+              <option value="Concrete">Concrete</option>
+              <option value="Pavers / Brick">Pavers / Brick</option>
+              <option value="Gravel Driveway (Not Serviced)">Gravel Driveway</option>
+            </select>
+            <div id="gravelFlag" class="flag-box">
+              <strong>Heads up:</strong> Gravel driveways are excluded from snow blower service to prevent stone damage.
+            </div>
+          </div>
+
           <div class="field">
-            <label for="customerNotes">Notes (Gate Codes, Hills, Gravel Driveways, Pets or Requests)</label>
+            <label for="customerNotes">Notes (Gate Codes, Hills, Yard Details, Pets or Requests)</label>
             <textarea
               id="customerNotes"
               name="notes"
-              placeholder="Share gate codes, yard layout details, pets, gravel driveway notes, or anything else Joe should see..."
+              placeholder="Share gate codes, yard layout details, pets, mulch/cleanup scope, or anything else Joe should see..."
             ></textarea>
           </div>
 
@@ -417,16 +513,16 @@
       </form>
     </div>
 
-    <!-- RIGHT COLUMN: BALLPARK LOT CHECK & AUTO-MOWER MATCH -->
+    <!-- RIGHT COLUMN: BALLPARK LOT CHECK, EQUIPMENT MATCH & CUB CADET MOWER SHOWCASE -->
     <div>
       <section class="card card-gold-top">
-        <h2>Ballpark Lot Check &amp; Mower Match</h2>
+        <h2>Ballpark Lot Check &amp; Equipment Match</h2>
         <p class="hint">
-          Rough starting estimate only—final pricing is confirmed after reviewing your address, lot details, and photos.
+          Rough starting estimate only—final pricing is confirmed after reviewing your address, service scope, and photos.
         </p>
 
         <div class="summary-banner">
-          <div><strong>Ballpark Starting Range</strong></div>
+          <div><strong id="bannerTitle">Ballpark Starting Range (Mowing)</strong></div>
           <div id="ballparkRange" class="ballpark-price">$65 – $85</div>
           <div id="ballparkMath" style="font-size: 0.85rem; color: #dcdcdc;">
             Enter an address or click Measure Lot to update parcel &amp; distance estimates.
@@ -453,10 +549,33 @@
         </div>
 
         <div class="auto-mower-box">
-          <div><strong>Auto-Mower Match (Behind the Scenes):</strong></div>
+          <div><strong>Auto-Equipment Match (Behind the Scenes):</strong></div>
           <div id="autoMowerText" style="margin-top: 4px;">
             <strong>Boomer (Cub Cadet Pro X 660 EFI)</strong> — matched for open residential acreage.
           </div>
+        </div>
+
+        <!-- CUB CADET COMMERCIAL MOWER SHOWCASE -->
+        <div class="mower-showcase">
+          <img
+            id="cubMowerImg"
+            src="cub-cadet-mower.jpg"
+            alt="Cub Cadet Commercial Mower — Joey Joe's Lawn Care"
+            onerror="this.style.display='none';"
+          />
+          <div class="mower-fallback">
+            <div>
+              <div style="font-weight: 800; color: #f7b500; font-size: 1rem;">Commercial Cub Cadet Fleet</div>
+              <div style="font-size: 0.82rem; color: #dcdcdc;">Matched to your yard size, gates &amp; terrain</div>
+            </div>
+            <span class="mower-badge">Cub Cadet Pro</span>
+          </div>
+          <ul class="fleet-list">
+            <li><strong>Boomer — Pro X 660 EFI Stand-On:</strong> Wide commercial cut for open yards &amp; larger lots.</li>
+            <li><strong>Claptrap — Pro X 434 Stand-On:</strong> Compact deck built for fenced yards, gates &amp; tight obstacles.</li>
+            <li><strong>Mr. Meow — Pro HW 348 Walk-Behind:</strong> Low-center-of-gravity stability for steep hills &amp; slopes.</li>
+            <li><strong>Cub Cadet 26" Two-Stage Snow Blower:</strong> Paved driveways &amp; sidewalks.</li>
+          </ul>
         </div>
 
         <div class="terms-note">
@@ -470,13 +589,19 @@
     (function () {
       const addressInput = document.getElementById("propertyAddress");
       const measureBtn = document.getElementById("measureBtn");
+      const serviceSelect = document.getElementById("serviceType");
+      const mowingHazardsWrap = document.getElementById("mowingHazardsWrap");
       const conditionsSelect = document.getElementById("lotConditions");
+      const snowSurfaceWrap = document.getElementById("snowSurfaceWrap");
+      const drivewaySelect = document.getElementById("drivewaySurface");
+      const gravelFlag = document.getElementById("gravelFlag");
       const notesInput = document.getElementById("customerNotes");
       const photoInput = document.getElementById("photoFiles");
       const photoList = document.getElementById("photoList");
       const form = document.getElementById("estimateForm");
       const formStatus = document.getElementById("formStatus");
 
+      const bannerTitleEl = document.getElementById("bannerTitle");
       const ballparkRangeEl = document.getElementById("ballparkRange");
       const ballparkMathEl = document.getElementById("ballparkMath");
       const metricParcelEl = document.getElementById("metricParcel");
@@ -486,7 +611,7 @@
       const autoMowerTextEl = document.getElementById("autoMowerText");
 
       const lotSummaryField = document.getElementById("lot_summary_field");
-      const mowerMatchField = document.getElementById("mower_match_field");
+      const equipmentMatchField = document.getElementById("equipment_match_field");
       const ballparkSummaryField = document.getElementById("ballpark_estimate_summary");
       const photosSummaryField = document.getElementById("uploaded_photos_summary");
 
@@ -499,39 +624,91 @@
         return Math.abs(h >>> 0);
       }
 
-      function determineMowerMatch(cond, notes, acres) {
+      function toggleServiceFields() {
+        const svc = serviceSelect.value;
+        const isSnow = svc.includes("Snow");
+        const isMowing = svc.includes("Mowing") || svc.includes("Multiple");
+
+        mowingHazardsWrap.style.display = isMowing ? "block" : "none";
+        snowSurfaceWrap.style.display = isSnow ? "block" : "none";
+        gravelFlag.style.display =
+          isSnow && drivewaySelect.value.includes("Gravel") ? "block" : "none";
+      }
+
+      function determineEquipmentAndPrice(svc, cond, surface, notes, acres, sqFt) {
         const text = (cond + " " + notes).toLowerCase();
+
+        if (svc.includes("Snow")) {
+          if (surface.includes("Gravel")) {
+            return {
+              title: "Snow Removal Eligibility",
+              range: "No-Go (Gravel)",
+              equipName: "26\" Two-Stage Cub Cadet Snow Blower (Excluded — Gravel Surface)",
+              reason: "gravel driveways are flagged as no-go for snow removal",
+              detail: "Gravel driveways are excluded; send photos if you have paved walkways only."
+            };
+          }
+          const snowLow = Math.round(55 + (sqFt / 1000) * 0.9);
+          return {
+            title: "Ballpark Starting Range (Snow)",
+            range: `$${snowLow} – $${snowLow + 25}`,
+            equipName: "26\" Two-Stage Cub Cadet Snow Blower",
+            reason: `matched for ${surface.toLowerCase()} driveway clearing`,
+            detail: `Ballpark per-push range for ${surface} based on ${acres} ac lot profile.`
+          };
+        }
+
+        if (svc.includes("Cleanup") || svc.includes("Mulching")) {
+          const cleanLow = Math.round(135 + (sqFt / 1000) * 3.2);
+          return {
+            title: `Ballpark Starting Range (${svc.split(" ")[0]})`,
+            range: `$${cleanLow} – $${cleanLow + 65}`,
+            equipName: "Cleanup / Bed Maintenance Setup",
+            reason: "custom quote confirmed from yard/bed photos",
+            detail: `Rough starting range for ${acres} ac parcel — final quote set after photo review.`
+          };
+        }
+
+        let equipName = "Boomer (Cub Cadet Pro X 660 EFI Stand-On)";
+        let reason = "matched for standard open residential turf";
+        let surcharge = 0;
+
         if (text.includes("steep") || text.includes("hill") || text.includes("slope")) {
-          return {
-            name: "Mr. Meow (Cub Cadet Pro HW 348 Walk-Behind)",
-            reason: "flagged for steep hill / slope stability & backup control",
-            surcharge: 12
-          };
+          equipName = "Mr. Meow (Cub Cadet Pro HW 348 Walk-Behind)";
+          reason = "flagged for steep hill / slope stability & backup control";
+          surcharge = 12;
+        } else if (
+          text.includes("gate") ||
+          text.includes("fence") ||
+          text.includes("pet") ||
+          text.includes("trampoline") ||
+          text.includes("obstacle")
+        ) {
+          equipName = "Claptrap (Cub Cadet Pro X 434 Stand-On)";
+          reason = "matched for tight gates, fences, or yard obstacles";
+          surcharge = 6;
+        } else if (acres >= 0.45) {
+          reason = "matched for open residential acreage & efficiency";
+          surcharge = 8;
         }
-        if (text.includes("gate") || text.includes("fence") || text.includes("pet") || text.includes("trampoline") || text.includes("obstacle")) {
-          return {
-            name: "Claptrap (Cub Cadet Pro X 434 Stand-On)",
-            reason: "matched for tight gates, fences, or yard obstacles",
-            surcharge: 6
-          };
-        }
-        if (acres >= 0.45) {
-          return {
-            name: "Boomer (Cub Cadet Pro X 660 EFI Stand-On)",
-            reason: "matched for open residential acreage & efficiency",
-            surcharge: 8
-          };
-        }
+
+        const baseLow = Math.round(52 + (sqFt / 1000) * 1.15 + surcharge);
         return {
-          name: "Boomer (Cub Cadet Pro X 660 EFI Stand-On)",
-          reason: "matched for standard open residential turf",
-          surcharge: 0
+          title: `Ballpark Starting Range (${svc.includes("Multiple") ? "Mowing + Extra" : "Mowing"})`,
+          range: `$${baseLow} – $${baseLow + 20}`,
+          equipName,
+          reason,
+          detail: `Ballpark range based on ${acres} ac and "${cond}".`
         };
       }
 
       function updateLotAndEstimate() {
+        toggleServiceFields();
+
         const rawAddr = addressInput.value.trim();
+        const svc = serviceSelect.value;
         const cond = conditionsSelect.value;
+        const surface = drivewaySelect.value;
         const notes = notesInput.value.trim();
 
         const seed = rawAddr ? hashString(rawAddr.toLowerCase()) : 421907;
@@ -548,24 +725,22 @@
             ? `~${distMiles} mi (Within 7-mi Wexford zone)`
             : `~${distMiles} mi (Outside 7-mi zone — check needed)`;
 
-        const mower = determineMowerMatch(cond, notes, acres);
-
-        const baseLow = Math.round(52 + (sqFt / 1000) * 1.15 + mower.surcharge);
-        const baseHigh = baseLow + 20;
+        const calc = determineEquipmentAndPrice(svc, cond, surface, notes, acres, sqFt);
 
         metricParcelEl.textContent = `${acres} ac (${sqFt.toLocaleString()} sq ft)`;
         metricTurfEl.textContent = `${turfPct}% Turf / ${otherPct}% Other`;
         metricPerimeterEl.textContent = `~${perimeterFt.toLocaleString()} ft outline`;
         metricRadiusEl.textContent = radiusLabel;
 
-        ballparkRangeEl.textContent = `$${baseLow} – $${baseHigh}`;
-        ballparkMathEl.textContent = `Ballpark starting range based on ${acres} ac (~${turfPct}% est. turf), ${radiusLabel}, and "${cond}".`;
+        bannerTitleEl.textContent = calc.title;
+        ballparkRangeEl.textContent = calc.range;
+        ballparkMathEl.textContent = calc.detail;
 
-        autoMowerTextEl.innerHTML = `<strong>${mower.name}</strong> — ${mower.reason}.`;
+        autoMowerTextEl.innerHTML = `<strong>${calc.equipName}</strong> — ${calc.reason}.`;
 
         lotSummaryField.value = `${acres} ac (${sqFt} sq ft) | ${turfPct}% turf / ${otherPct}% hardscape/other | ~${perimeterFt} ft perimeter | ${radiusLabel}`;
-        mowerMatchField.value = `${mower.name} (${mower.reason})`;
-        ballparkSummaryField.value = `$${baseLow} – $${baseHigh} (Ballpark starting estimate; confirm via photos/address)`;
+        equipmentMatchField.value = `${calc.equipName} (${calc.reason})`;
+        ballparkSummaryField.value = `${calc.range} [${svc}] (Ballpark starting estimate; confirm via photos/address)`;
       }
 
       photoInput.addEventListener("change", function () {
@@ -595,7 +770,9 @@
       });
 
       addressInput.addEventListener("change", updateLotAndEstimate);
+      serviceSelect.addEventListener("change", updateLotAndEstimate);
       conditionsSelect.addEventListener("change", updateLotAndEstimate);
+      drivewaySelect.addEventListener("change", updateLotAndEstimate);
       notesInput.addEventListener("input", updateLotAndEstimate);
 
       form.addEventListener("submit", async function (e) {
