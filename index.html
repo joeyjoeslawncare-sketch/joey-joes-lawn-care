@@ -132,6 +132,64 @@
       cursor: not-allowed;
     }
 
+    /* Hidden Joe Field Quote Mode Bar (?joe=1) */
+    .joe-field-bar {
+      display: none;
+      max-width: 1120px;
+      margin: 18px auto 0;
+      padding: 0 16px;
+    }
+
+    .joe-field-inner {
+      background: #1f1a0a;
+      border: 2px solid var(--cub-gold);
+      border-radius: 8px;
+      padding: 16px 18px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+    }
+
+    .joe-field-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .joe-badge {
+      background: var(--cub-gold);
+      color: #111111;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 3px 8px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .joe-field-grid {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 12px;
+      align-items: end;
+    }
+
+    @media (max-width: 720px) {
+      .joe-field-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .joe-link-output {
+      margin-top: 12px;
+      display: none;
+      background: #111111;
+      border: 1px solid #444438;
+      border-radius: 6px;
+      padding: 10px;
+    }
+
     .container {
       max-width: 1120px;
       margin: 22px auto 44px;
@@ -207,6 +265,7 @@
     input[type="tel"],
     input[type="email"],
     input[type="url"],
+    input[type="number"],
     select,
     textarea {
       width: 100%;
@@ -241,6 +300,34 @@
 
     .row-inline input {
       flex: 1 1 240px;
+    }
+
+    .hauling-addon-box {
+      display: none;
+      background: #141414;
+      border: 1px solid #3c3c34;
+      border-left: 4px solid var(--cub-gold);
+      border-radius: 6px;
+      padding: 11px 12px;
+      margin-bottom: 14px;
+    }
+
+    .check-label {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #f4f4f2;
+    }
+
+    .check-label input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--cub-gold);
+      cursor: pointer;
     }
 
     .autocomplete-menu {
@@ -386,6 +473,21 @@
       color: #e6e6e1;
     }
 
+    .review-box {
+      background: #141414;
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--cub-gold);
+      border-radius: 6px;
+      padding: 12px;
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+    }
+
     .gravel-flag {
       display: none;
       background: #2b1212;
@@ -414,7 +516,9 @@
       }
       .header-actions,
       .btn,
-      .autocomplete-menu {
+      .autocomplete-menu,
+      .review-box,
+      .joe-field-bar {
         display: none !important;
       }
       .card,
@@ -444,9 +548,41 @@
       <div class="header-actions">
         <a class="btn btn-gold" href="sms:+17243211833">Text Joe: (724) 321-1833</a>
         <a class="btn btn-outline" href="tel:+17243211833">Call (724) 321-1833</a>
+        <a class="btn btn-black" id="headerReviewBtn" href="#reviewSection">★ Leave a Review</a>
       </div>
     </div>
   </header>
+
+  <!-- HIDDEN SOLO-OPERATOR FIELD QUOTE MODE (?joe=1) -->
+  <section id="joeFieldBar" class="joe-field-bar" aria-label="Joe's Field Quote Mode">
+    <div class="joe-field-inner">
+      <div class="joe-field-head">
+        <div>
+          <span class="joe-badge">Joe's Field Quote Mode</span>
+          <strong style="color: var(--cub-gold); margin-left: 8px; font-size: 1.02rem;">On-Site Driveway Quote Link Generator</strong>
+        </div>
+        <span style="font-size: 0.82rem; color: var(--muted);">Hidden from regular visitors unless ?joe=1 is in URL</span>
+      </div>
+      <p class="hint" style="margin-bottom: 10px;">
+        Fill out the customer's info, address, and service below, enter your exact confirmed price, and generate a custom link to text them with their Approved Rate locked in.
+      </p>
+      <div class="joe-field-grid">
+        <div>
+          <label for="joeConfirmedPriceInput">Confirmed Final Price ($)</label>
+          <input id="joeConfirmedPriceInput" type="number" step="0.01" min="1" placeholder="e.g., 65.00" />
+        </div>
+        <div class="row-inline">
+          <button type="button" id="generateFieldLinkBtn" class="btn btn-gold">Generate Customer Quote Link</button>
+          <button type="button" id="copyFieldLinkBtn" class="btn btn-black">Copy Link</button>
+          <a id="smsFieldLinkBtn" class="btn btn-outline" href="sms:+17243211833">Text Link to Customer</a>
+        </div>
+      </div>
+      <div id="joeLinkOutput" class="joe-link-output">
+        <label for="generatedQuoteUrl" style="font-size: 0.8rem; color: var(--cub-gold);">Shareable Approved Quote Link:</label>
+        <input id="generatedQuoteUrl" type="text" readonly />
+      </div>
+    </div>
+  </section>
 
   <main class="container">
     <!-- LEFT COLUMN: CUSTOMER INFORMATION, ADDRESS & SERVICE -->
@@ -458,14 +594,15 @@
         <input type="hidden" id="fullNameField" name="Customer Full Name" value="" />
         <input type="hidden" id="fullAddressField" name="Full Property Address" value="" />
 
-        <!-- Behind-the-Scenes Lot, Weather & Equipment Summary Sent to Joe's Email Only -->
+        <!-- Behind-the-Scenes Lot, Weather, Equipment & One-Tap Google Calendar Link Sent to Joe's Email -->
         <input type="hidden" id="ai_lot_summary" name="Lot Measurement & Radius" value="" />
         <input type="hidden" id="ai_mower_match" name="Internal Equipment Match" value="" />
         <input type="hidden" id="ai_weather_brief" name="Property Date & Weather" value="" />
         <input type="hidden" id="ballpark_estimate_summary" name="Ballpark Estimate" value="" />
+        <input type="hidden" id="google_calendar_link" name="One-Tap Google Calendar Link" value="" />
 
         <section class="card">
-          <h2>1. Customer Information, Address &amp; Yard / Driveway / Slope Photos</h2>
+          <h2>1. Customer Information, Address &amp; Yard / Load / Slope Photos</h2>
           <p class="hint">
             First name, last name, email, phone, and property address are required so Joe can verify your property, county tax rate, and estimate.
           </p>
@@ -524,11 +661,11 @@
           </div>
 
           <div id="lookupStatus" class="hint" style="margin-top: -6px; margin-bottom: 14px;">
-            Pick an address suggestion to auto-fill and measure your lot, or click Measure Lot for parcel &amp; Wexford radius check.
+            Pick an address suggestion to auto-fill and measure your lot, or click Measure Lot for parcel, county &amp; Wexford radius check.
           </div>
 
           <div class="photo-box">
-            <strong>Send Yard, Driveway, Mulch Bed or Steep-Slope Photos (Text or Dropbox)</strong>
+            <strong>Send Yard, Brush Pile, Hauling Load or Driveway Photos (Text or Dropbox)</strong>
             <p class="hint" style="margin: 4px 0 8px;">
               Text photos directly to Joe or upload/drop a Dropbox link—sending photos never adds a duplicate charge on top of your selected lot conditions.
             </p>
@@ -556,7 +693,7 @@
         <section class="card">
           <h2>2. Service, Frequency &amp; Lot Conditions</h2>
           <p class="hint">
-            Routine lawn mowing is taxable in PA (7% Allegheny County / 6% Butler County &amp; Cranberry Twp); seasonal cleanup, mulch/bed work, standalone shrub trimming, and snow removal are non-taxable.
+            Routine lawn mowing is taxable in PA (7% Allegheny County / 6% Butler County &amp; Cranberry Twp); seasonal cleanup, mulch, shrub trim, light hauling, and snow removal are non-taxable.
           </p>
 
           <div class="field-row-2">
@@ -566,6 +703,7 @@
                 <option value="Lawn Mowing, Edging & Blowing" selected>Lawn Mowing, Edging &amp; Blowing (Taxable: 7% Allegheny / 6% Butler)</option>
                 <option value="Fall / Spring Cleanup">Fall / Spring Cleanup (Non-Taxable — Seasonal Cleanup)</option>
                 <option value="Shrub & Hedge Trimming">Shrub &amp; Hedge Trimming (Non-Taxable — Standalone/Bed Trim)</option>
+                <option value="Light Hauling & Brush / Debris Removal">Light Hauling &amp; Brush / Debris Removal (Non-Taxable)</option>
                 <option value="Snow Removal (Paved/Concrete Only)">Snow Removal — Paved/Concrete Driveway Only (No Gravel)</option>
               </select>
             </div>
@@ -579,6 +717,16 @@
             </div>
           </div>
 
+          <div id="haulingAddonBox" class="hauling-addon-box">
+            <label class="check-label" for="dumpFeeCheck">
+              <input type="checkbox" id="dumpFeeCheck" name="Transfer Station / Dump Fee Applies" value="Yes (+$35 disposal allowance)" />
+              <span>Heavy Debris / Transfer Station Dump Fee Applies (+$35 disposal allowance — Non-Taxable)</span>
+            </label>
+            <div style="font-size: 0.82rem; color: var(--muted); margin-top: 4px; padding-left: 27px;">
+              Tundra bed hauling (no trailer). Check this if load requires municipal/landfill disposal fees.
+            </div>
+          </div>
+
           <div class="field">
             <label for="lotConditions">Lot Access, Driveway Surface &amp; Hazards</label>
             <select id="lotConditions" name="Lot Conditions & Hazards">
@@ -588,16 +736,17 @@
               <option value="Trampoline, Swing Set or Yard Obstacles">Trampoline, Swing Set or Yard Obstacles</option>
               <option value="Steep Hill / Sloped Yard">Steep Hill / Sloped Yard</option>
               <option value="Gravel Driveway (No-Go for Snow Removal)">Gravel Driveway (No-Go for Snow Removal)</option>
+              <option value="Curbside / Easy Truck Bed Loading">Curbside / Easy Truck Bed Loading</option>
               <option value="Multiple Hazards (Details in Notes)">Multiple Hazards (Details in Notes)</option>
             </select>
           </div>
 
           <div class="field">
-            <label for="customerNotes">Notes (Mulch Requests, Gate Codes, Hills, Gravel Driveways, Pets)</label>
+            <label for="customerNotes">Notes (Hauling Items, Mulch Requests, Gate Codes, Hills, Gravel Driveways)</label>
             <textarea
               id="customerNotes"
               name="Customer Notes"
-              placeholder="Share mulch/bed cleanup details, gate codes, yard layout, pets, gravel driveway notes, or anything else Joe should see..."
+              placeholder="List what needs hauled (brush, branches, yard bags, bulky items), mulch/bed details, gate codes, or anything else Joe should see..."
             ></textarea>
           </div>
 
@@ -622,7 +771,7 @@
           <div id="priceBannerLabel"><strong>Ballpark Starting Range</strong></div>
           <div id="ballparkRange" class="ballpark-price">$68 – $90</div>
           <div id="ballparkMath" style="font-size: 0.85rem; color: #dcdcdc;">
-            Routine mowing includes 7% Allegheny or 6% Butler/Cranberry tax; cleanup, mulch &amp; snow are non-taxable.
+            Routine mowing includes 7% Allegheny or 6% Butler/Cranberry tax; cleanup, mulch, hauling &amp; snow are non-taxable.
           </div>
         </div>
 
@@ -645,7 +794,7 @@
           </div>
           <div class="metric">
             <div class="metric-label">Wexford Radius Check</div>
-            <div id="metricRadius" class="metric-val">Within ~7-mile zone</div>
+            <div id="metricRadius" class="metric-val">Within ~7-mi zone</div>
           </div>
         </div>
 
@@ -670,6 +819,17 @@
           </div>
         </div>
 
+        <div id="reviewSection" class="review-box">
+          <div>
+            <strong style="color: var(--cub-gold);">Happy with Joe's Work?</strong>
+            <div style="color: var(--muted); font-size: 0.83rem;">Leave a quick review or send feedback to help local neighbors find Joey Joe's Lawn Care.</div>
+          </div>
+          <a
+            class="btn btn-gold"
+            href="mailto:joeyjoeslawncare@gmail.com?subject=Customer%20Review%20%E2%80%94%20Joey%20Joe%27s%20Lawn%20Care&body=Rating%20(1-5%20Stars)%3A%205%0A%0AMy%20Review%3A%20"
+          >★ Leave a Review</a>
+        </div>
+
         <div class="terms-note">
           <strong>Payment &amp; Terms:</strong> Payment due upon completion via Clover Go, cash, check, or debit. Approved exception invoices require a card on file with a 3-day payment window. Gravel driveways excluded from snow removal.
         </div>
@@ -681,6 +841,14 @@
     (function () {
       const WEXFORD_LAT = 40.6317;
       const WEXFORD_LON = -80.0562;
+
+      const joeFieldBar = document.getElementById("joeFieldBar");
+      const joeConfirmedPriceInput = document.getElementById("joeConfirmedPriceInput");
+      const generateFieldLinkBtn = document.getElementById("generateFieldLinkBtn");
+      const copyFieldLinkBtn = document.getElementById("copyFieldLinkBtn");
+      const smsFieldLinkBtn = document.getElementById("smsFieldLinkBtn");
+      const joeLinkOutput = document.getElementById("joeLinkOutput");
+      const generatedQuoteUrl = document.getElementById("generatedQuoteUrl");
 
       const firstNameInput = document.getElementById("firstName");
       const lastNameInput = document.getElementById("lastName");
@@ -700,6 +868,8 @@
       const serviceSelect = document.getElementById("serviceType");
       const frequencyLabel = document.getElementById("frequencyLabel");
       const frequencySelect = document.getElementById("serviceFrequency");
+      const haulingAddonBox = document.getElementById("haulingAddonBox");
+      const dumpFeeCheck = document.getElementById("dumpFeeCheck");
       const conditionsSelect = document.getElementById("lotConditions");
       const notesInput = document.getElementById("customerNotes");
       const form = document.getElementById("estimateForm");
@@ -731,9 +901,11 @@
       const aiMowerMatchField = document.getElementById("ai_mower_match");
       const aiWeatherBriefField = document.getElementById("ai_weather_brief");
       const ballparkSummaryField = document.getElementById("ballpark_estimate_summary");
+      const googleCalendarLinkField = document.getElementById("google_calendar_link");
 
       let liveSqFt = null;
       let liveMiles = null;
+      let detectedCounty = "";
       let liveSource = "Estimated default";
       let autocompleteTimer = null;
       let weatherSummaryStr = "Weather pending";
@@ -743,9 +915,15 @@
       function getCountyTaxInfo() {
         const city = cityInput.value.trim().toLowerCase();
         const zip = zipInput.value.trim().slice(0, 5);
+        const countyLower = detectedCounty.toLowerCase();
+
         const butlerZips = ["16066", "16046", "16063", "16033", "16037", "16059", "16053", "16023", "16001", "16002"];
         const butlerTowns = ["cranberry", "mars", "seven fields", "zelienople", "evans city", "harmony", "valencia", "callery", "renfrew", "butler", "adams"];
-        const isButler = butlerZips.includes(zip) || butlerTowns.some((t) => city.includes(t));
+
+        const isButler =
+          countyLower.includes("butler") ||
+          butlerZips.includes(zip) ||
+          butlerTowns.some((t) => city.includes(t));
 
         if (isButler) {
           return { rate: 0.06, label: "6% PA/Butler tax" };
@@ -759,6 +937,12 @@
         if (service.includes("snow")) category = "snow";
         else if (service.includes("cleanup")) category = "cleanup";
         else if (service.includes("shrub")) category = "shrub";
+        else if (service.includes("hauling")) category = "hauling";
+
+        haulingAddonBox.style.display = category === "hauling" ? "block" : "none";
+        if (category !== "hauling") {
+          dumpFeeCheck.checked = false;
+        }
 
         if (category === lastServiceCategory) return;
         lastServiceCategory = category;
@@ -780,6 +964,12 @@
           frequencySelect.innerHTML =
             '<option value="One-Time Shrub & Hedge Trim" selected>One-Time Shrub &amp; Hedge Trim</option>' +
             '<option value="Twice-a-Year Trim (Spring & Fall)">Twice-a-Year Trim (Spring &amp; Fall)</option>';
+        } else if (category === "hauling") {
+          frequencyLabel.textContent = "2026 Toyota Tundra Bed Load Size";
+          frequencySelect.innerHTML =
+            '<option value="Small Pickup Load (1/3 Tundra Bed — ~$75-$105)" selected>Small Pickup Load (1/3 Tundra Bed)</option>' +
+            '<option value="Medium Brush / Yard Debris Load (2/3 Bed — ~$115-$145)">Medium Brush / Yard Debris Load (2/3 Bed)</option>' +
+            '<option value="Full Tundra Bed Load (~$160-$190)">Full Tundra Bed Load (Level Bed)</option>';
         } else {
           frequencyLabel.textContent = "Schedule / Cut Frequency";
           frequencySelect.innerHTML =
@@ -787,6 +977,71 @@
             '<option value="Bi-Weekly Service (Every 2 Weeks)">Bi-Weekly Service (Every 2 Weeks)</option>' +
             '<option value="One-Time / Overgrown Cut">One-Time / Overgrown Cut</option>';
         }
+      }
+
+      function buildGoogleCalendarUrl(title, locationStr, detailsText) {
+        const start = new Date();
+        start.setDate(start.getDate() + 1);
+        start.setHours(9, 0, 0, 0);
+        const end = new Date(start.getTime() + 60 * 60 * 1000);
+
+        const fmt = (d) =>
+          d.getFullYear().toString() +
+          String(d.getMonth() + 1).padStart(2, "0") +
+          String(d.getDate()).padStart(2, "0") +
+          "T" +
+          String(d.getHours()).padStart(2, "0") +
+          String(d.getMinutes()).padStart(2, "0") +
+          "00";
+
+        const base = "https://calendar.google.com/calendar/render?action=TEMPLATE";
+        return (
+          base +
+          `&text=${encodeURIComponent(title)}` +
+          `&dates=${fmt(start)}/${fmt(end)}` +
+          `&location=${encodeURIComponent(locationStr)}` +
+          `&details=${encodeURIComponent(detailsText)}`
+        );
+      }
+
+      function buildFieldQuoteShareUrl() {
+        const baseUrl = window.location.origin + window.location.pathname;
+        const q = new URLSearchParams();
+        if (firstNameInput.value.trim()) q.set("first", firstNameInput.value.trim());
+        if (lastNameInput.value.trim()) q.set("last", lastNameInput.value.trim());
+        if (customerEmailInput.value.trim()) q.set("email", customerEmailInput.value.trim());
+        if (customerPhoneInput.value.trim()) q.set("phone", customerPhoneInput.value.trim());
+        if (streetInput.value.trim()) q.set("street", streetInput.value.trim());
+        if (cityInput.value.trim()) q.set("city", cityInput.value.trim());
+        if (zipInput.value.trim()) q.set("zip", zipInput.value.trim());
+        if (notesInput.value.trim()) q.set("notes", notesInput.value.trim());
+
+        const svcLower = serviceSelect.value.toLowerCase();
+        if (svcLower.includes("snow")) q.set("service", "snow");
+        else if (svcLower.includes("haul")) q.set("service", "hauling");
+        else if (svcLower.includes("clean")) q.set("service", "cleanup");
+        else if (svcLower.includes("shrub")) q.set("service", "shrub");
+        else q.set("service", "mowing");
+
+        const priceVal = parseFloat(joeConfirmedPriceInput.value);
+        if (!isNaN(priceVal) && priceVal > 0) {
+          q.set("rate", priceVal.toFixed(2));
+          urlConfirmedRate = priceVal;
+        }
+
+        const finalUrl = `${baseUrl}?${q.toString()}`;
+        generatedQuoteUrl.value = finalUrl;
+        joeLinkOutput.style.display = "block";
+
+        const custPhoneDigits = customerPhoneInput.value.replace(/\D/g, "");
+        const smsTarget = custPhoneDigits.length >= 10 ? `+1${custPhoneDigits.slice(-10)}` : "+17243211833";
+        const custFirst = firstNameInput.value.trim() || "there";
+        const rateLabel = !isNaN(priceVal) && priceVal > 0 ? `$${priceVal.toFixed(2)}` : ballparkRangeEl.textContent;
+        const smsBody = `Hi ${custFirst}, here is your confirmed estimate (${rateLabel}) from Joey Joe's Lawn Care: ${finalUrl}`;
+        smsFieldLinkBtn.href = `sms:${smsTarget}?&body=${encodeURIComponent(smsBody)}`;
+
+        updateLotAndEstimate();
+        return finalUrl;
       }
 
       function formatLiveDate() {
@@ -923,6 +1178,7 @@
             const builtCity = addr.city || addr.town || addr.village || addr.municipality || "Wexford";
             const builtState = "PA";
             const builtZip = addr.postcode || "";
+            const itemCounty = addr.county || "";
 
             const row = document.createElement("div");
             row.className = "autocomplete-item";
@@ -932,6 +1188,7 @@
               cityInput.value = builtCity;
               stateInput.value = builtState;
               if (builtZip) zipInput.value = builtZip;
+              detectedCounty = itemCounty;
               suggestionsBox.style.display = "none";
               syncCombinedAddress();
               runLiveParcelLookup(parseFloat(item.lat), parseFloat(item.lon));
@@ -954,14 +1211,14 @@
 
         measureBtn.disabled = true;
         measureBtn.textContent = "Measuring...";
-        lookupStatus.textContent = "Checking parcel boundaries, map preview & Wexford distance...";
+        lookupStatus.textContent = "Checking parcel boundaries, county tax zone & Wexford distance...";
 
         try {
           let lat = knownLat;
           let lon = knownLon;
 
           if (typeof lat !== "number" || isNaN(lat) || typeof lon !== "number" || isNaN(lon)) {
-            const geoUrl = `https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=us&q=${encodeURIComponent(combinedAddr)}`;
+            const geoUrl = `https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&limit=1&countrycodes=us&q=${encodeURIComponent(combinedAddr)}`;
             const geoRes = await fetch(geoUrl, { headers: { Accept: "application/json" } });
             const geoData = await geoRes.json();
 
@@ -972,6 +1229,9 @@
             }
             lat = parseFloat(geoData[0].lat);
             lon = parseFloat(geoData[0].lon);
+            if (geoData[0].address && geoData[0].address.county) {
+              detectedCounty = geoData[0].address.county;
+            }
           }
 
           liveMiles = +haversineMiles(WEXFORD_LAT, WEXFORD_LON, lat, lon).toFixed(1);
@@ -997,6 +1257,7 @@
             const sqFt = Math.round(polygonAreaSqFt(rings));
             if (sqFt > 500) {
               liveSqFt = sqFt;
+              if (!detectedCounty) detectedCounty = "Allegheny County";
               liveSource = "Allegheny County GIS Parcel";
               lookupStatus.textContent = `Measured: ${(sqFt / 43560).toFixed(2)} ac (${sqFt.toLocaleString()} sq ft) • ~${liveMiles} mi from Wexford.`;
               updateLotAndEstimate();
@@ -1005,8 +1266,8 @@
           }
 
           liveSqFt = null;
-          liveSource = "Distance matched (Butler / outer parcel baseline)";
-          lookupStatus.textContent = `Location found (~${liveMiles} mi from Wexford); using standard parcel baseline.`;
+          liveSource = detectedCounty ? `${detectedCounty} parcel baseline` : "Distance matched (outer parcel baseline)";
+          lookupStatus.textContent = `Location found (~${liveMiles} mi from Wexford${detectedCounty ? ` • ${detectedCounty}` : ""}); using standard parcel baseline.`;
           updateLotAndEstimate();
         } catch (err) {
           lookupStatus.textContent = "Live parcel lookup unavailable right now—using standard lot baseline.";
@@ -1017,10 +1278,12 @@
         }
       }
 
-      // Single-pass equipment & hazard resolver (sent to Joe's email only; hidden from customer UI)
+      // Single-pass equipment & hazard resolver (sent to Joe's email & Calendar link only; hidden from customer UI)
       function determineEquipmentMatch(service, cond, notes, acres) {
         const text = (cond + " " + notes).toLowerCase();
-        const isSnow = service.toLowerCase().includes("snow");
+        const serviceLower = service.toLowerCase();
+        const isSnow = serviceLower.includes("snow");
+        const isHauling = serviceLower.includes("hauling");
         const hasGravel = text.includes("gravel");
 
         if (isSnow && hasGravel) {
@@ -1035,6 +1298,14 @@
           return {
             name: "26\" Cub Cadet Snow Blower",
             reason: "matched for paved / concrete residential driveway snow clearing",
+            surcharge: 0,
+            blocked: false
+          };
+        }
+        if (isHauling) {
+          return {
+            name: "2026 Toyota Tundra SR (4WD Truck Bed)",
+            reason: "matched for light hauling, brush & yard debris transport (no trailer)",
             surcharge: 0,
             blocked: false
           };
@@ -1065,8 +1336,10 @@
 
       function updateLotAndEstimate() {
         syncFrequencyOptionsForService();
-        syncCombinedAddress();
+        const combinedAddr = syncCombinedAddress();
         const custName = syncFullCustomerName();
+        const custPhone = customerPhoneInput.value.trim() || "No phone";
+        const custEmail = customerEmailInput.value.trim() || "No email";
 
         const service = serviceSelect.value;
         const cleanServiceName = service.includes("Snow") ? "Snow Removal (Paved/Concrete Only)" : service;
@@ -1074,8 +1347,10 @@
         const cond = conditionsSelect.value;
         const notes = notesInput.value.trim();
 
-        const isSnow = service.toLowerCase().includes("snow");
-        const isMowing = service.toLowerCase().includes("mowing");
+        const serviceLower = service.toLowerCase();
+        const isSnow = serviceLower.includes("snow");
+        const isHauling = serviceLower.includes("hauling");
+        const isMowing = serviceLower.includes("mowing");
         const isTaxable = isMowing;
         const taxInfo = getCountyTaxInfo();
 
@@ -1101,6 +1376,13 @@
         if (service.includes("Cleanup")) serviceBase = 115;
         else if (service.includes("Shrub")) serviceBase = 80;
         else if (isSnow) serviceBase = 80;
+        else if (isHauling) {
+          if (freq.startsWith("Small")) serviceBase = 75;
+          else if (freq.startsWith("Medium")) serviceBase = 115;
+          else serviceBase = 160;
+        }
+
+        const dumpAddon = isHauling && dumpFeeCheck.checked ? 35 : 0;
 
         let freqMultiplier = 1;
         let freqTag = freq;
@@ -1117,14 +1399,16 @@
           }
         } else if (isSnow) {
           freqTag = freq.includes("Priority") ? "Priority Storm Watch" : "Per-Snowfall Event";
+        } else if (isHauling) {
+          freqTag = dumpFeeCheck.checked ? `${freq} + Dump Fee Allowance` : freq;
         } else {
           freqTag = freq;
         }
 
         const travelAdd = distMiles > 7 ? 15 : 0;
-        const lotAdd = isSnow ? 0 : (sqFt / 1000) * 1.15;
-        const preTaxLow = Math.round((serviceBase + lotAdd) * freqMultiplier + equip.surcharge + travelAdd);
-        const preTaxHigh = preTaxLow + 20;
+        const lotAdd = isSnow || isHauling ? 0 : (sqFt / 1000) * 1.15;
+        const preTaxLow = Math.round((serviceBase + lotAdd) * freqMultiplier + equip.surcharge + travelAdd + dumpAddon);
+        const preTaxHigh = preTaxLow + (isHauling ? 30 : 20);
 
         const finalLow = isTaxable ? Math.round(preTaxLow * (1 + taxInfo.rate)) : preTaxLow;
         const finalHigh = isTaxable ? Math.round(preTaxHigh * (1 + taxInfo.rate)) : preTaxHigh;
@@ -1134,14 +1418,17 @@
         metricPerimeterEl.textContent = `~${perimeterFt.toLocaleString()} ft outline`;
         metricRadiusEl.textContent = radiusLabel;
 
+        let priceDisplayStr = `$${finalLow} – $${finalHigh}`;
+
         if (urlConfirmedRate !== null && !equip.blocked) {
+          priceDisplayStr = `$${urlConfirmedRate.toFixed(2)}`;
           rightCardHeading.textContent = "Approved Customer Estimate";
           rightCardSub.textContent = "Confirmed rate agreed with customer — ready for dispatch.";
           priceBannerLabel.innerHTML = "<strong>APPROVED &amp; CONFIRMED RATE</strong>";
-          ballparkRangeEl.textContent = `$${urlConfirmedRate.toFixed(2)}`;
+          ballparkRangeEl.textContent = priceDisplayStr;
           ballparkMathEl.textContent = `${cleanServiceName} • ${freqTag} • ${isTaxable ? `Includes ${taxInfo.label}` : "Non-taxable service"}`;
-          emailSubjectField.value = `APPROVED ESTIMATE ($${urlConfirmedRate.toFixed(2)}) — ${cleanServiceName} | ${custName}`;
-          ballparkSummaryField.value = `APPROVED: $${urlConfirmedRate.toFixed(2)} — ${cleanServiceName} (${freqTag})`;
+          emailSubjectField.value = `APPROVED ESTIMATE (${priceDisplayStr}) — ${cleanServiceName} | ${custName}`;
+          ballparkSummaryField.value = `APPROVED: ${priceDisplayStr} — ${cleanServiceName} (${freqTag})`;
           submitBtn.textContent = "Send Approved Estimate";
         } else {
           rightCardHeading.textContent = "Ballpark Lot Check & Estimate";
@@ -1150,26 +1437,41 @@
           submitBtn.textContent = "Send Request to Joe";
 
           if (equip.blocked) {
-            ballparkRangeEl.textContent = "No-Go (Gravel)";
+            priceDisplayStr = "No-Go (Gravel)";
+            ballparkRangeEl.textContent = priceDisplayStr;
             ballparkMathEl.textContent = "Gravel driveways are excluded from snow removal.";
           } else {
-            ballparkRangeEl.textContent = `$${finalLow} – $${finalHigh}`;
+            ballparkRangeEl.textContent = priceDisplayStr;
             ballparkMathEl.textContent = isTaxable
               ? `${freqTag} • Incl. ${taxInfo.label} • ${acres} ac (~${turfPct}% turf), ${radiusLabel}.`
-              : `${freqTag} • Non-taxable service • ${acres} ac (${radiusLabel}).`;
+              : `${freqTag} • Non-taxable service • ${radiusLabel}.`;
           }
 
           emailSubjectField.value = equip.blocked
             ? `No-Go Gravel Snow Inquiry — ${custName}`
-            : `New Estimate ($${finalLow} – $${finalHigh}) — ${custName}`;
+            : `New Estimate (${priceDisplayStr}) — ${custName}`;
 
           ballparkSummaryField.value = equip.blocked
             ? "NO-GO FLAG: Gravel driveway excluded from snow removal"
-            : `$${finalLow} – $${finalHigh} (${freqTag}${isTaxable ? `, incl. ${taxInfo.label}` : " — non-taxable"})`;
+            : `${priceDisplayStr} (${freqTag}${isTaxable ? `, incl. ${taxInfo.label}` : " — non-taxable"})`;
         }
 
         aiLotSummaryField.value = `${acres} ac (${sqFt} sq ft, ${liveSource}) | ${turfPct}% turf / ${otherPct}% hardscape | ~${perimeterFt} ft perimeter | ${radiusLabel}`;
         aiMowerMatchField.value = `${equip.name} (${equip.reason})`;
+
+        // Build One-Tap Google Calendar Scheduling URL for Joe's email
+        const calTitle = `${cleanServiceName} — ${custName} (${priceDisplayStr})`;
+        const calDetails =
+          `Customer: ${custName}\n` +
+          `Phone: ${custPhone}\n` +
+          `Email: ${custEmail}\n` +
+          `Service: ${cleanServiceName} (${freqTag})\n` +
+          `Estimate: ${priceDisplayStr}\n` +
+          `Equipment: ${equip.name}\n` +
+          `Lot: ${acres} ac (${sqFt.toLocaleString()} sq ft) • ${radiusLabel}\n` +
+          `Conditions: ${cond}\n` +
+          `Notes: ${notes || "None"}`;
+        googleCalendarLinkField.value = buildGoogleCalendarUrl(calTitle, combinedAddr || "Wexford, PA", calDetails);
       }
 
       firstNameInput.addEventListener("input", updateLotAndEstimate);
@@ -1179,6 +1481,7 @@
       streetInput.addEventListener("input", function () {
         liveSqFt = null;
         liveMiles = null;
+        detectedCounty = "";
         liveSource = "Estimated default";
         updateLotAndEstimate();
         clearTimeout(autocompleteTimer);
@@ -1186,9 +1489,15 @@
           fetchAddressSuggestions(streetInput.value);
         }, 280);
       });
-      cityInput.addEventListener("input", updateLotAndEstimate);
+      cityInput.addEventListener("input", function () {
+        detectedCounty = "";
+        updateLotAndEstimate();
+      });
       stateInput.addEventListener("input", updateLotAndEstimate);
-      zipInput.addEventListener("input", updateLotAndEstimate);
+      zipInput.addEventListener("input", function () {
+        detectedCounty = "";
+        updateLotAndEstimate();
+      });
 
       document.addEventListener("click", function (e) {
         if (!suggestionsBox.contains(e.target) && e.target !== streetInput) {
@@ -1201,11 +1510,30 @@
       });
       serviceSelect.addEventListener("change", updateLotAndEstimate);
       frequencySelect.addEventListener("change", updateLotAndEstimate);
+      dumpFeeCheck.addEventListener("change", updateLotAndEstimate);
       conditionsSelect.addEventListener("change", updateLotAndEstimate);
       notesInput.addEventListener("input", updateLotAndEstimate);
 
       printReceiptBtn.addEventListener("click", function () {
         window.print();
+      });
+
+      generateFieldLinkBtn.addEventListener("click", function () {
+        buildFieldQuoteShareUrl();
+      });
+
+      copyFieldLinkBtn.addEventListener("click", function () {
+        const urlStr = buildFieldQuoteShareUrl();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(urlStr);
+          copyFieldLinkBtn.textContent = "Copied!";
+          setTimeout(function () {
+            copyFieldLinkBtn.textContent = "Copy Link";
+          }, 1800);
+        } else {
+          generatedQuoteUrl.select();
+          document.execCommand("copy");
+        }
       });
 
       form.addEventListener("submit", function (e) {
@@ -1218,6 +1546,9 @@
       });
 
       const params = new URLSearchParams(window.location.search);
+      if (params.get("joe") === "1") {
+        joeFieldBar.style.display = "block";
+      }
       if (params.get("first")) firstNameInput.value = params.get("first");
       if (params.get("last")) lastNameInput.value = params.get("last");
       if (params.get("email")) customerEmailInput.value = params.get("email");
@@ -1226,13 +1557,18 @@
       if (params.get("city")) cityInput.value = params.get("city");
       if (params.get("zip")) zipInput.value = params.get("zip");
       if (params.get("notes")) notesInput.value = params.get("notes");
-      if (params.get("service") && params.get("service").toLowerCase().includes("snow")) {
-        serviceSelect.value = "Snow Removal (Paved/Concrete Only)";
+      if (params.get("service")) {
+        const svc = params.get("service").toLowerCase();
+        if (svc.includes("snow")) serviceSelect.value = "Snow Removal (Paved/Concrete Only)";
+        else if (svc.includes("haul")) serviceSelect.value = "Light Hauling & Brush / Debris Removal";
+        else if (svc.includes("clean")) serviceSelect.value = "Fall / Spring Cleanup";
+        else if (svc.includes("shrub")) serviceSelect.value = "Shrub & Hedge Trimming";
       }
       if (params.get("rate")) {
         const r = parseFloat(params.get("rate"));
         if (!isNaN(r) && r > 0) {
           urlConfirmedRate = r;
+          joeConfirmedPriceInput.value = r.toFixed(2);
         }
       }
 
