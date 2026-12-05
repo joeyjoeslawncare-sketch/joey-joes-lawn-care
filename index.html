@@ -1,24 +1,164 @@
-const JOEY_JOE_CRM_URL = "PASTE_YOUR_APPS_SCRIPT_EXEC_URL_HERE";
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Joey Joe's Lawn Care — Estimate Builder</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #141414;
+      color: #f4f4f4;
+      margin: 0;
+      padding: 20px;
+    }
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      background: #1f1f1f;
+      border: 2px solid #e5a910;
+      border-radius: 10px;
+      padding: 24px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      color: #f5b81c;
+    }
+    .sub {
+      color: #cccccc;
+      margin-bottom: 20px;
+      font-size: 0.95rem;
+    }
+    label {
+      display: block;
+      margin-top: 14px;
+      font-weight: bold;
+      color: #f5b81c;
+    }
+    input, select, textarea {
+      width: 100%;
+      margin-top: 6px;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #444;
+      background: #2b2b2b;
+      color: #fff;
+      font-size: 0.95rem;
+    }
+    .checks label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: normal;
+      color: #f4f4f4;
+      margin-top: 8px;
+    }
+    .checks input {
+      width: auto;
+      margin: 0;
+    }
+    button {
+      margin-top: 20px;
+      background: #e5a910;
+      color: #141414;
+      font-weight: bold;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    .box {
+      margin-top: 20px;
+      padding: 16px;
+      background: #161616;
+      border-left: 4px solid #e5a910;
+      border-radius: 6px;
+      line-height: 1.5;
+    }
+    .terms {
+      margin-top: 16px;
+      font-size: 0.88rem;
+      color: #bbbbbb;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Joey Joe's Lawn Care</h1>
+    <div class="sub">Wexford, Gibsonia, Allison Park, Cranberry Twp, Evans City &amp; Butler</div>
 
-async function sendToJoeyJoeCRM(data) {
-  if (!JOEY_JOE_CRM_URL || JOEY_JOE_CRM_URL.includes("PASTE_YOUR")) return;
+    <label for="name">Customer Name</label>
+    <input id="name" type="text" placeholder="Customer name" />
 
-  const params = new URLSearchParams({
-    Timestamp: new Date().toLocaleString(),
-    Customer_Name: data.name || "",
-    Customer_Phone: data.phone || "",
-    Property_Address: data.address || "",
-    Rough_Estimate_Quoted: data.estimate || "",
-    Selected_Services: data.services || "",
-    Measured_Lot_Size: data.lotSize || "",
-    Access_Notes: data.accessNotes || "",
-    AI_Assessment: data.assessment || ""
-  });
+    <label for="phone">Phone Number</label>
+    <input id="phone" type="tel" placeholder="(724) 555-0199" />
 
-  await fetch(JOEY_JOE_CRM_URL, {
-    method: "POST",
-    mode: "no-cors",
-    headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
-    body: params.toString()
-  });
-}
+    <label for="address">Property Address</label>
+    <input id="address" type="text" placeholder="Street address, city, ZIP" />
+
+    <label for="terrain">Property / Yard Terrain</label>
+    <select id="terrain">
+      <option value="Boomer (Pro X 660 EFI — Open Yard)">Open residential / commercial yard (Boomer)</option>
+      <option value="Claptrap (Pro X 434 — Gated / Standard Gate)">Gated yard / standard back gate (Claptrap)</option>
+      <option value="Mr. Meow (Pro HW 348 — Steep Hills)">Steep hills or slopes (Mr. Meow)</option>
+      <option value="26&quot; Two-Stage Snow Blower — Paved / Concrete Only">Snow — paved/concrete driveway (No gravel)</option>
+    </select>
+
+    <label>Services Requested</label>
+    <div class="checks">
+      <label><input type="checkbox" class="svc" data-price="65" value="Lawn Mowing & Edging" /> Lawn Mowing, Edging &amp; Blowing ($65 base)</label>
+      <label><input type="checkbox" class="svc" data-price="120" value="Fall / Seasonal Cleanup" /> Fall / Seasonal Cleanup ($120 base)</label>
+      <label><input type="checkbox" class="svc" data-price="85" value="Shrub Trimming" /> Shrub &amp; Hedge Trimming ($85 base)</label>
+      <label><input type="checkbox" class="svc" data-price="80" value="Two-Stage Snow Removal" /> Two-Stage Snow Removal — Paved/Concrete Only ($80 base)</label>
+    </div>
+
+    <label for="notes">Gate / Slope / Driveway Notes</label>
+    <textarea id="notes" rows="3" placeholder="Gate width, steep slope, walkways/steps, or gravel flag..."></textarea>
+
+    <button type="button" onclick="buildEstimate()">Calculate Rough Estimate</button>
+
+    <div id="result" class="box">
+      <strong>Rough Estimate:</strong> Select services and click Calculate Rough Estimate.
+    </div>
+
+    <div class="terms">
+      <strong>Payment Terms:</strong> Due upon completion via Clover Go, cash, check, or debit. Exception invoices require a card on file and are due within 3 days. Gravel driveways are excluded from snow removal.
+    </div>
+  </div>
+
+  <script>
+    function buildEstimate() {
+      const name = document.getElementById("name").value.trim() || "Customer";
+      const phone = document.getElementById("phone").value.trim();
+      const address = document.getElementById("address").value.trim();
+      const terrain = document.getElementById("terrain").value;
+      const notes = document.getElementById("notes").value.trim();
+      const checked = Array.from(document.querySelectorAll(".svc:checked"));
+
+      if (checked.length === 0) {
+        document.getElementById("result").innerHTML = "<strong>Please select at least one service.</strong>";
+        return;
+      }
+
+      let low = 0;
+      const names = checked.map((el) => {
+        low += Number(el.dataset.price || 0);
+        return el.value;
+      });
+      const high = Math.round(low * 1.2);
+      const lowTax = Math.round(low * 1.07);
+      const highTax = Math.round(high * 1.07);
+
+      document.getElementById("result").innerHTML =
+        `<strong>Estimate for ${name}:</strong> $${lowTax} – $${highTax} (incl. 7% PA/Allegheny tax)<br>` +
+        `<strong>Services:</strong> ${names.join(", ")}<br>` +
+        `<strong>Equipment Match:</strong> ${terrain}` +
+        (phone ? `<br><strong>Phone:</strong> ${phone}` : "") +
+        (address ? `<br><strong>Address:</strong> ${address}` : "") +
+        (notes ? `<br><strong>Notes:</strong> ${notes}` : "");
+    }
+  </script>
+</body>
+</html>
