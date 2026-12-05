@@ -1475,3 +1475,81 @@
 
         submitBtn.disabled = true;
         submitBtn.textContent = "Sending...";
+        formStatus.className = "status-msg status-ok";
+        formStatus.textContent = "Sending your estimate & lot details to Joe...";
+
+        try {
+          const formData = new FormData(form);
+          const resp = await fetch(form.action, {
+            method: "POST",
+            body: formData
+          });
+          const data = await resp.json();
+          if (data.success) {
+            formStatus.className = "status-msg status-ok";
+            formStatus.textContent =
+              "Sent to Joey Joe's Lawn Care! For large photo batches, you can also text photos straight to (724) 321-1833.";
+          } else {
+            formStatus.className = "status-msg status-err";
+            formStatus.textContent =
+              data.message || "Could not send automatically—text Joe at (724) 321-1833 with your address and photos.";
+          }
+        } catch (err) {
+          formStatus.className = "status-msg status-err";
+          formStatus.textContent =
+            "Network issue submitting form—text or call Joe directly at (724) 321-1833.";
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Send Request to Joe";
+        }
+      });
+
+      reviewForm.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const rName = document.getElementById("reviewerName").value.trim();
+        const rRating = document.getElementById("reviewRating").value;
+        if (!rName) return;
+
+        reviewSubjectField.value = `New Customer Review (${rRating.split(" ")[0]}) — ${rName}`;
+        reviewSubmitBtn.disabled = true;
+        reviewSubmitBtn.textContent = "Sending Review...";
+        reviewStatus.className = "status-msg status-ok";
+        reviewStatus.textContent = "Sending your review to Joe...";
+
+        try {
+          const rFormData = new FormData(reviewForm);
+          const resp = await fetch(reviewForm.action, {
+            method: "POST",
+            body: rFormData
+          });
+          const data = await resp.json();
+          if (data.success) {
+            reviewStatus.className = "status-msg status-ok";
+            reviewStatus.textContent = "Thank you! Your review was sent directly to Joe.";
+            reviewForm.reset();
+          } else {
+            reviewStatus.className = "status-msg status-err";
+            reviewStatus.textContent = "Could not send review right now—feel free to text Joe at (724) 321-1833.";
+          }
+        } catch (err) {
+          reviewStatus.className = "status-msg status-err";
+          reviewStatus.textContent = "Network error sending review—please try again in a moment.";
+        } finally {
+          reviewSubmitBtn.disabled = false;
+          reviewSubmitBtn.textContent = "Submit Review";
+        }
+      });
+
+      function bootSync() {
+        updateMapPreview(WEXFORD_LAT, WEXFORD_LON, "Wexford, PA Zone", 14);
+        updateLotAndEstimate(true);
+      }
+
+      window.addEventListener("DOMContentLoaded", bootSync);
+      window.addEventListener("pageshow", bootSync);
+      setTimeout(bootSync, 120);
+      bootSync();
+    })();
+  </script>
+</body>
+</html>
