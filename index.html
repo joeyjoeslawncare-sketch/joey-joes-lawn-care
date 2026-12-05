@@ -329,9 +329,9 @@
         <input type="hidden" name="subject" value="New Estimate Request — Joey Joe's Lawn Care" />
         <input type="hidden" name="from_name" value="Joey Joe's Lawn Care Website" />
 
-        <!-- Hidden AI & Ballpark Summary Fields Sent to Email -->
-        <input type="hidden" id="ai_lot_summary" name="ai_lot_measurement" value="" />
-        <input type="hidden" id="ai_mower_match" name="ai_auto_mower_match" value="" />
+        <!-- Hidden Lot & Estimate Summary Fields Sent to Email -->
+        <input type="hidden" id="lot_summary_field" name="lot_measurement" value="" />
+        <input type="hidden" id="mower_match_field" name="auto_mower_match" value="" />
         <input type="hidden" id="ballpark_estimate_summary" name="ballpark_estimate" value="" />
         <input type="hidden" id="uploaded_photos_summary" name="uploaded_photos" value="None selected on form" />
 
@@ -383,7 +383,7 @@
         <section class="card">
           <h2>2. Mowing Lot Conditions &amp; Notes</h2>
           <p class="hint">
-            Mower selection is handled automatically from your lot check and photos—just let Joe know about lot access or hazards below.
+            Mower selection is matched automatically from your lot check and photos—just let Joe know about lot access or hazards below.
           </p>
 
           <div class="field">
@@ -417,10 +417,10 @@
       </form>
     </div>
 
-    <!-- RIGHT COLUMN: HIGH-DEPTH BALLPARK AI LOT CHECK & AUTO-MOWER MATCH -->
+    <!-- RIGHT COLUMN: BALLPARK LOT CHECK & AUTO-MOWER MATCH -->
     <div>
       <section class="card card-gold-top">
-        <h2>Ballpark AI Lot Check &amp; Mower Match</h2>
+        <h2>Ballpark Lot Check &amp; Mower Match</h2>
         <p class="hint">
           Rough starting estimate only—final pricing is confirmed after reviewing your address, lot details, and photos.
         </p>
@@ -453,7 +453,7 @@
         </div>
 
         <div class="auto-mower-box">
-          <div><strong>AI Auto-Mower Match (Behind the Scenes):</strong></div>
+          <div><strong>Auto-Mower Match (Behind the Scenes):</strong></div>
           <div id="autoMowerText" style="margin-top: 4px;">
             <strong>Boomer (Cub Cadet Pro X 660 EFI)</strong> — matched for open residential acreage.
           </div>
@@ -485,8 +485,8 @@
       const metricRadiusEl = document.getElementById("metricRadius");
       const autoMowerTextEl = document.getElementById("autoMowerText");
 
-      const aiLotSummaryField = document.getElementById("ai_lot_summary");
-      const aiMowerMatchField = document.getElementById("ai_mower_match");
+      const lotSummaryField = document.getElementById("lot_summary_field");
+      const mowerMatchField = document.getElementById("mower_match_field");
       const ballparkSummaryField = document.getElementById("ballpark_estimate_summary");
       const photosSummaryField = document.getElementById("uploaded_photos_summary");
 
@@ -563,8 +563,8 @@
 
         autoMowerTextEl.innerHTML = `<strong>${mower.name}</strong> — ${mower.reason}.`;
 
-        aiLotSummaryField.value = `${acres} ac (${sqFt} sq ft) | ${turfPct}% turf / ${otherPct}% hardscape/other | ~${perimeterFt} ft perimeter | ${radiusLabel}`;
-        aiMowerMatchField.value = `${mower.name} (${mower.reason})`;
+        lotSummaryField.value = `${acres} ac (${sqFt} sq ft) | ${turfPct}% turf / ${otherPct}% hardscape/other | ~${perimeterFt} ft perimeter | ${radiusLabel}`;
+        mowerMatchField.value = `${mower.name} (${mower.reason})`;
         ballparkSummaryField.value = `$${baseLow} – $${baseHigh} (Ballpark starting estimate; confirm via photos/address)`;
       }
 
