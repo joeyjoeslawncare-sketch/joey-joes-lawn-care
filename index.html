@@ -275,39 +275,9 @@
 
     .address-actions {
       display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-columns: 1fr 1fr;
       gap: 8px;
       align-items: stretch;
-    }
-
-    .inline-est-badge {
-      display: inline-flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      background: #0d0d0d;
-      border: 1.5px solid var(--cub-gold);
-      border-radius: 6px;
-      padding: 6px 10px;
-      min-height: 42px;
-      text-decoration: none;
-      white-space: nowrap;
-    }
-
-    .inline-est-label {
-      font-size: 0.66rem;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      color: var(--muted);
-      font-weight: 700;
-      line-height: 1.1;
-    }
-
-    .inline-est-val {
-      font-size: 0.96rem;
-      font-weight: 800;
-      color: var(--cub-gold);
-      line-height: 1.2;
     }
 
     .row-inline {
@@ -401,11 +371,11 @@
     }
 
     .ballpark-price {
-      font-size: 1.95rem;
+      font-size: 1.65rem;
       font-weight: 800;
       color: var(--cub-gold);
       margin: 4px 0 6px;
-      line-height: 1.15;
+      line-height: 1.2;
     }
 
     .ballpark-subline {
@@ -710,7 +680,7 @@
       }
 
       .mobile-sticky-price {
-        font-size: 1.15rem;
+        font-size: 1.05rem;
         font-weight: 800;
         color: var(--cub-gold);
       }
@@ -735,11 +705,7 @@
       }
 
       .address-actions {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .address-actions .inline-est-badge {
-        grid-column: 1 / -1;
+        grid-template-columns: 1fr;
       }
 
       .row-inline {
@@ -771,9 +737,9 @@
   <div class="mobile-sticky-bar">
     <div>
       <div class="mobile-sticky-sub" id="mobileStickyService">Ballpark Estimate</div>
-      <div class="mobile-sticky-price" id="mobileStickyPrice">$68 – $90</div>
+      <div class="mobile-sticky-price" id="mobileStickyPrice">Ready When You Are</div>
     </div>
-    <a class="btn btn-gold" href="#estimateCardSection" style="padding: 8px 12px; min-height: 38px; font-size: 0.85rem;">View Ballpark ↓</a>
+    <a class="btn btn-gold" href="#estimateCardSection" style="padding: 8px 12px; min-height: 38px; font-size: 0.85rem;">Estimate ↓</a>
   </div>
 
   <main class="page-shell">
@@ -830,9 +796,9 @@
       <input type="hidden" id="uploaded_photos_summary" name="uploaded_photos" value="None selected on form" />
 
       <section class="card unified-form-card">
-        <h2>Request a Fast Estimate — Property, Service &amp; Yard Details</h2>
+        <h2>Request an Estimate — Property, Service &amp; Yard Details</h2>
         <p class="hint">
-          Fill out your contact info, property address, and service details below—your ballpark estimate updates automatically as you go.
+          Fill out your details and service options below first—then calculate or review your ballpark estimate right underneath.
         </p>
 
         <div class="field-row-2">
@@ -868,21 +834,17 @@
               placeholder="e.g., 186 Pine Meadow Rd, Wexford, PA 15090"
             />
             <div class="address-actions">
-              <button type="button" id="measureBtn" class="btn btn-black">Measure Lot</button>
-              <button type="button" id="openOutlineDrawerBtn" class="btn btn-gold">Outline Yard on Map</button>
-              <a href="#estimateCardSection" class="inline-est-badge" title="Live ballpark estimate">
-                <span class="inline-est-label">Ballpark Est.</span>
-                <span class="inline-est-val" id="inlineAddressEst">$68 – $90</span>
-              </a>
+              <button type="button" id="measureBtn" class="btn btn-black">Check Lot Size &amp; Distance</button>
+              <button type="button" id="openOutlineDrawerBtn" class="btn btn-gold">Lot Check &amp; Yard Outline Map</button>
             </div>
           </div>
           <div id="lookupStatus" class="hint" style="margin-top: 6px; margin-bottom: 0;">
-            Enter an address and tap Measure Lot or Outline Yard on Map to auto-fill your yard size.
+            Enter your address to check lot size &amp; distance—or open the map tool to trace your yard shape.
           </div>
 
-          <div id="yardOutlineDrawer" class="map-drawer-panel" aria-label="Yard outline map tool">
+          <div id="yardOutlineDrawer" class="map-drawer-panel" aria-label="All-in-one lot check and yard outline map">
             <div class="map-preview-head">
-              <strong style="color: var(--cub-gold);" id="mapTitleLabel">Outline Your Yard on Map</strong>
+              <strong style="color: var(--cub-gold);" id="mapTitleLabel">All-in-One Lot Check &amp; Yard Outline</strong>
               <div style="display: flex; gap: 8px; align-items: center;">
                 <a id="openMapLink" href="https://maps.google.com/?q=40.631700,-80.056200" target="_blank" rel="noopener">Open Map ↗</a>
                 <button type="button" id="closeOutlineDrawerBtn" class="btn btn-outline btn-sm" style="min-height: 28px; padding: 4px 8px;">Hide ✕</button>
@@ -895,7 +857,7 @@
                 type="text"
                 placeholder="Enter property street address, city & ZIP..."
               />
-              <button type="button" id="mapGoBtn" class="btn btn-black btn-sm">Find Address</button>
+              <button type="button" id="mapGoBtn" class="btn btn-black btn-sm">Find &amp; Measure</button>
             </div>
 
             <div class="draw-toolbar">
@@ -1096,9 +1058,10 @@
         </div>
 
         <div class="row-inline">
-          <button type="submit" id="submitBtn" class="btn btn-gold">Send Request to Joe</button>
+          <button type="button" id="calculateEstimateBtn" class="btn btn-gold">See Ballpark Estimate ↓</button>
+          <button type="submit" id="submitBtn" class="btn btn-black">Send Request to Joe</button>
           <a class="btn btn-outline" href="sms:+17243211833">Text Joe Directly</a>
-          <button type="button" id="copySummaryBtn" class="btn btn-black">Copy Summary for Text / Clover</button>
+          <button type="button" id="copySummaryBtn" class="btn btn-outline">Copy Summary</button>
         </div>
 
         <div id="formStatus" class="status-msg" role="status"></div>
@@ -1111,19 +1074,19 @@
           <div>
             <h2>Your Ballpark Estimate</h2>
             <p class="hint">
-              Rough starting range only—final price &amp; tax are confirmed on your Clover Go receipt.
+              Calculated once you enter your property address &amp; service details—final price &amp; tax are confirmed on your Clover Go receipt.
             </p>
 
             <div class="summary-banner">
               <div class="est-service-title" id="activeServiceBadge">Lawn Mowing, Edging &amp; Blowing</div>
-              <div id="ballparkRange" class="ballpark-price">$68 – $90</div>
+              <div id="ballparkRange" class="ballpark-price">Enter Address to Estimate</div>
               <div id="ballparkMath" class="ballpark-subline">
-                Weekly Repeat Route (~10% savings) • Est. incl. 7% PA/Allegheny tax.
+                Fill out your address &amp; service options above, then tap "See Ballpark Estimate".
               </div>
 
               <div id="cleanLotSummary" class="combined-lot-divider">
                 <span class="combined-lot-tag">Lot Check:</span>
-                <span>0.38 ac (16,553 sq ft) • ~4.2 mi (Within ~7-mile Wexford zone)</span>
+                <span>Pending address or yard outline</span>
               </div>
 
               <div id="notesImpactBanner" class="notes-impact-pill"></div>
@@ -1249,7 +1212,7 @@
       const mapGoBtn = document.getElementById("mapGoBtn");
       const toggleDrawModeBtn = document.getElementById("toggleDrawModeBtn");
 
-      const inlineAddressEst = document.getElementById("inlineAddressEst");
+      const calculateEstimateBtn = document.getElementById("calculateEstimateBtn");
       const lookupStatus = document.getElementById("lookupStatus");
       const serviceSelect = document.getElementById("serviceType");
       const frequencyLabel = document.getElementById("frequencyLabel");
@@ -1330,12 +1293,17 @@
       let liveMiles = null;
       let liveSource = "Estimated default";
       let lastServiceCategory = "";
+      let estimateUnlocked = false;
 
       let leafletMap = null;
       let drawModeActive = true;
       let outlineLatLngs = [];
       let outlinePolygonLayer = null;
       let outlineMarkersGroup = null;
+
+      function hasAddressOrLotReady() {
+        return Boolean((addressInput.value || "").trim()) || Boolean(customOutlineSqFt) || Boolean(liveSqFt);
+      }
 
       function syncGoogleMapLocation(queryText) {
         const cleanQuery = (queryText || "").trim() || "Wexford, PA";
@@ -1718,7 +1686,7 @@
 
       function updateMapPreview(lat, lon, labelText, zoomLevel) {
         const z = zoomLevel || 19;
-        mapTitleLabel.textContent = `Outline Yard — ${labelText}`;
+        mapTitleLabel.textContent = `Lot Check & Outline — ${labelText}`;
         openMapLink.href = `https://maps.google.com/?q=${lat.toFixed(6)},${lon.toFixed(6)}`;
         syncGoogleMapLocation(labelText);
         initYardMap();
@@ -1769,7 +1737,7 @@
 
         measureBtn.disabled = true;
         mapGoBtn.disabled = true;
-        measureBtn.textContent = "Measuring...";
+        measureBtn.textContent = "Checking...";
         lookupStatus.textContent = "Checking lot & Wexford distance...";
 
         try {
@@ -1780,7 +1748,7 @@
           const geoData = await geoRes.json();
 
           if (!Array.isArray(geoData) || !geoData.length) {
-            lookupStatus.textContent = "Using standard lot baseline—you can also outline your yard on the map.";
+            lookupStatus.textContent = "Using standard lot baseline—you can also open the map tool to outline your yard.";
             updateLotAndEstimate(false);
             return;
           }
@@ -1825,15 +1793,15 @@
           if (!customOutlineSqFt) {
             liveSource = "Distance matched";
           }
-          lookupStatus.textContent = `Location found (~${liveMiles} mi from Wexford). Tap Outline Yard on Map to trace your yard.`;
+          lookupStatus.textContent = `Location found (~${liveMiles} mi from Wexford). Tap Lot Check & Yard Outline Map to trace your yard.`;
           updateLotAndEstimate(false);
         } catch (err) {
-          lookupStatus.textContent = "Using standard baseline—you can tap Outline Yard on Map anytime.";
+          lookupStatus.textContent = "Using standard baseline—you can open the map tool anytime.";
           updateLotAndEstimate(false);
         } finally {
           measureBtn.disabled = false;
           mapGoBtn.disabled = false;
-          measureBtn.textContent = "Measure Lot";
+          measureBtn.textContent = "Check Lot Size & Distance";
         }
       }
 
@@ -1957,6 +1925,7 @@
         // PA tax: mowing & shrub trimming are taxable; cleanups are taxable ONLY when mulching leaves up
         const isTaxable = isMowing || isShrub || isCleanupMulchUp;
 
+        const hasLotData = hasAddressOrLotReady();
         const sqFt = customOutlineSqFt || liveSqFt || 16553;
         const acres = +(sqFt / 43560).toFixed(2);
         const sideFt = Math.round(Math.sqrt(sqFt));
@@ -1979,10 +1948,12 @@
           }
         }
 
-        const outsideCoreZone = distMiles > 7;
-        const radiusLabel = outsideCoreZone
-          ? `~${distMiles} mi (Outside 7-mi zone)`
-          : `~${distMiles} mi (Within ~7-mile Wexford zone)`;
+        const outsideCoreZone = hasLotData && distMiles > 7;
+        const radiusLabel = hasLotData
+          ? outsideCoreZone
+            ? `~${distMiles} mi (Outside 7-mi zone)`
+            : `~${distMiles} mi (Within ~7-mile Wexford zone)`
+          : "Distance checked with address";
 
         const { equip, notesPriceAdjust, notesFlags } = analyzeNotesAndConditions(category, cond, notes);
 
@@ -1992,7 +1963,7 @@
         activeServiceBadge.textContent = service;
         mobileStickyService.textContent = service;
 
-        if (notesFlags.length > 0 && !equip.blocked) {
+        if (notesFlags.length > 0 && !equip.blocked && estimateUnlocked && hasLotData) {
           notesImpactBanner.style.display = "block";
           notesImpactBanner.textContent = `Factored in: ${notesFlags.join(" • ")}`;
         } else {
@@ -2018,13 +1989,10 @@
           const sqFtOver10k = Math.max(0, (sqFt - 10000) / 1000);
 
           if (isCleanupLoaderHaul) {
-            // Loader + 7x14 trailer haul-away scales directly with lot size:
-            // ~$100 loader allowance on small lots up to $300-$500+ loader/trailer coverage on larger lots ($700-$1,200+)
             serviceBase = 240;
             cleanupLotScale = sqFtOver10k * 16.5;
             cleanupModeShort = "Heavy Leaves & Brush — Loader & Trailer Haul-Away (No Tax)";
           } else if (isCleanupBagHaul) {
-            // Solo bagging & haul-away: higher than blow/mulch, separate from heavy loader jobs
             serviceBase = 195;
             cleanupLotScale = sqFtOver10k * 10.5;
             silentUpchargeMultiplier *= 1.15;
@@ -2035,7 +2003,6 @@
             silentUpchargeMultiplier *= 1.15;
             cleanupModeShort = "Mulch Leaves Up (PA Tax Applies)";
           } else {
-            // Blow to curb / woodline: $150 min on small lots, scales competitively with acreage
             serviceBase = 150;
             cleanupLotScale = sqFtOver10k * 7.5;
             cleanupModeShort = "Blow to Curb / Woodline ($150 Min. • No Tax)";
@@ -2144,14 +2111,12 @@
         const finalLow = isTaxable ? Math.round(preTaxLow * 1.07) : preTaxLow;
         const finalHigh = isTaxable ? Math.round(preTaxHigh * 1.07) : preTaxHigh;
 
-        if (isCleanup) {
+        if (!hasLotData) {
+          cleanLotSummaryEl.innerHTML = `<span class="combined-lot-tag">Lot Check:</span> <span>Enter an address or outline your yard above</span>`;
+        } else if (isCleanup) {
           cleanLotSummaryEl.innerHTML = `<span class="combined-lot-tag">Lot Check:</span> <span>${acres} ac (${sqFt.toLocaleString()} sq ft) • ${cleanupModeShort} • ${radiusLabel}</span>`;
-          cleanupPricingHelper.textContent = isCleanupMulchUp
-            ? `Scaled for ${acres} ac (${sqFt.toLocaleString()} sq ft) • Mulching leaves up (7% PA/Allegheny tax applies).`
-            : `Scaled for ${acres} ac (${sqFt.toLocaleString()} sq ft) • ${cleanupDisposalMode.value} • ${cleanupLeafCover.value}.`;
         } else if (isSnow) {
           cleanLotSummaryEl.innerHTML = `<span class="combined-lot-tag">Lot Check:</span> <span>${driveSqFt.toLocaleString()} sq ft (~${approxCarBays}-car paved/concrete) • ${saltLabel} • ${radiusLabel}</span>`;
-          snowSqFtHelper.textContent = `Calculated for ${driveSqFt.toLocaleString()} sq ft (~${approxCarBays}-car paved/concrete driveway) • ${saltLabel}.`;
         } else if (isShrub) {
           cleanLotSummaryEl.innerHTML = `<span class="combined-lot-tag">Lot Check:</span> <span>${shrubGroupSize.value} • ${acres} ac (${sqFt.toLocaleString()} sq ft) • ${radiusLabel}</span>`;
         } else if (customOutlineSqFt) {
@@ -2160,18 +2125,30 @@
           cleanLotSummaryEl.innerHTML = `<span class="combined-lot-tag">Lot Check:</span> <span>${acres} ac (${sqFt.toLocaleString()} sq ft) • ${radiusLabel}</span>`;
         }
 
+        if (isCleanup) {
+          cleanupPricingHelper.textContent = isCleanupMulchUp
+            ? `Scaled for ${acres} ac (${sqFt.toLocaleString()} sq ft) • Mulching leaves up (7% PA/Allegheny tax applies).`
+            : `Scaled for ${acres} ac (${sqFt.toLocaleString()} sq ft) • ${cleanupDisposalMode.value} • ${cleanupLeafCover.value}.`;
+        } else if (isSnow) {
+          snowSqFtHelper.textContent = `Calculated for ${driveSqFt.toLocaleString()} sq ft (~${approxCarBays}-car paved/concrete driveway) • ${saltLabel}.`;
+        }
+
         const notesSuffix = notesFlags.length > 0 ? ` • Notes: ${notesFlags.join(", ")}` : "";
 
         if (equip.blocked) {
           ballparkRangeEl.textContent = "No-Go (Gravel)";
           mobileStickyPrice.textContent = "No-Go (Gravel)";
-          inlineAddressEst.textContent = "No-Go";
           ballparkMathEl.textContent = "Gravel driveways are excluded from residential snow removal.";
+        } else if (!estimateUnlocked || !hasLotData) {
+          ballparkRangeEl.textContent = "Complete Form to Calculate";
+          mobileStickyPrice.textContent = "See Estimate";
+          ballparkMathEl.textContent = hasLotData
+            ? `Address & service ready—tap "See Ballpark Estimate" above to view your range.`
+            : `Enter your property address & service options above, then tap "See Ballpark Estimate".`;
         } else {
           const priceStr = `$${finalLow.toLocaleString()} – $${finalHigh.toLocaleString()}`;
           ballparkRangeEl.textContent = priceStr;
           mobileStickyPrice.textContent = priceStr;
-          inlineAddressEst.textContent = priceStr;
           ballparkMathEl.textContent = isTaxable
             ? `${freqTag}${notesSuffix} • Est. incl. 7% PA/Allegheny tax.`
             : `${freqTag}${notesSuffix} • Non-taxable in PA.`;
@@ -2194,6 +2171,25 @@
           : `$${finalLow.toLocaleString()} – $${finalHigh.toLocaleString()} (${freqTag}${notesSuffix}${isTaxable ? ", est. incl. 7% PA/Allegheny tax" : " — non-taxable in PA"})`;
       }
 
+      calculateEstimateBtn.addEventListener("click", function () {
+        if (!hasAddressOrLotReady()) {
+          addressInput.focus();
+          estimateUnlocked = true;
+          updateLotAndEstimate(false);
+          formStatus.className = "status-msg status-err";
+          formStatus.textContent = "Enter your property address (or outline your yard on the map) first so your estimate is based on your lot.";
+          return;
+        }
+        estimateUnlocked = true;
+        formStatus.className = "status-msg";
+        formStatus.textContent = "";
+        updateLotAndEstimate(false);
+        const estSection = document.getElementById("estimateCardSection");
+        if (estSection) {
+          estSection.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      });
+
       window.joeyHandleServiceChange = function () {
         updateLotAndEstimate(true);
       };
@@ -2209,6 +2205,7 @@
       });
 
       copySummaryBtn.addEventListener("click", async function () {
+        estimateUnlocked = true;
         updateLotAndEstimate(false);
         const cName = getCustomerFullName();
         const cPhone = document.getElementById("customerPhone").value.trim() || "N/A";
@@ -2278,6 +2275,7 @@
 
       form.addEventListener("submit", async function (e) {
         e.preventDefault();
+        estimateUnlocked = true;
         updateLotAndEstimate(false);
         if (submitBtn.disabled) return;
 
