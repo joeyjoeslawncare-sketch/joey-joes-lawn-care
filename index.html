@@ -17,13 +17,13 @@
       max-width: 720px;
       margin: 0 auto;
       background: #1f1f1f;
-      border: 2px solid #2f80ed;
+      border: 2px solid #e5a910;
       border-radius: 10px;
       padding: 24px;
     }
     h1 {
       margin: 0 0 6px;
-      color: #58a6ff;
+      color: #f5b81c;
     }
     .sub {
       color: #cccccc;
@@ -34,7 +34,7 @@
       display: block;
       margin-top: 14px;
       font-weight: bold;
-      color: #58a6ff;
+      color: #f5b81c;
     }
     input, select, textarea {
       width: 100%;
@@ -45,10 +45,6 @@
       background: #2b2b2b;
       color: #fff;
       font-size: 0.95rem;
-    }
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: #58a6ff;
     }
     .checks label {
       display: flex;
@@ -61,17 +57,11 @@
     .checks input {
       width: auto;
       margin: 0;
-      accent-color: #2f80ed;
-    }
-    .btn-row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 20px;
     }
     button {
-      background: #2f80ed;
-      color: #ffffff;
+      margin-top: 20px;
+      background: #e5a910;
+      color: #141414;
       font-weight: bold;
       border: none;
       padding: 12px 18px;
@@ -79,22 +69,11 @@
       cursor: pointer;
       font-size: 1rem;
     }
-    button:hover {
-      background: #1c6dd0;
-    }
-    button.secondary {
-      background: #2b2b2b;
-      color: #58a6ff;
-      border: 1px solid #2f80ed;
-    }
-    button.secondary:hover {
-      background: #343a46;
-    }
     .box {
       margin-top: 20px;
       padding: 16px;
       background: #161616;
-      border-left: 4px solid #2f80ed;
+      border-left: 4px solid #e5a910;
       border-radius: 6px;
       line-height: 1.5;
     }
@@ -103,11 +82,6 @@
       font-size: 0.88rem;
       color: #bbbbbb;
     }
-    #status {
-      margin-top: 12px;
-      font-weight: bold;
-      color: #58a6ff;
-    }
   </style>
 </head>
 <body>
@@ -115,53 +89,39 @@
     <h1>Joey Joe's Lawn Care</h1>
     <div class="sub">Wexford, Gibsonia, Allison Park, Cranberry Twp, Evans City &amp; Butler</div>
 
-    <form id="estimateForm" action="https://api.web3forms.com/submit" method="POST">
-      <input type="hidden" name="access_key" value="0e458b0d-e463-4d04-b140-12e613e7ea4a" />
-      <input type="hidden" name="subject" id="emailSubject" value="New Estimate Request — Joey Joe's Lawn Care" />
-      <input type="hidden" name="Rough_Estimate" id="hiddenEstimate" value="" />
-      <input type="hidden" name="Selected_Services" id="hiddenServices" value="" />
+    <label for="name">Customer Name</label>
+    <input id="name" type="text" placeholder="Customer name" />
 
-      <label for="name">Customer Name *</label>
-      <input id="name" name="Customer_Name" type="text" placeholder="Customer name" required />
+    <label for="phone">Phone Number</label>
+    <input id="phone" type="tel" placeholder="(724) 555-0199" />
 
-      <label for="phone">Phone Number *</label>
-      <input id="phone" name="Phone_Number" type="tel" placeholder="(724) 555-0199" required />
+    <label for="address">Property Address</label>
+    <input id="address" type="text" placeholder="Street address, city, ZIP" />
 
-      <label for="email">Email Address</label>
-      <input id="email" name="Email" type="email" placeholder="you@example.com" />
+    <label for="terrain">Property / Yard Terrain</label>
+    <select id="terrain">
+      <option value="Boomer (Pro X 660 EFI — Open Yard)">Open residential / commercial yard (Boomer)</option>
+      <option value="Claptrap (Pro X 434 — Gated / Standard Gate)">Gated yard / standard back gate (Claptrap)</option>
+      <option value="Mr. Meow (Pro HW 348 — Steep Hills)">Steep hills or slopes (Mr. Meow)</option>
+      <option value="26&quot; Two-Stage Snow Blower — Paved / Concrete Only">Snow — paved/concrete driveway (No gravel)</option>
+    </select>
 
-      <label for="address">Property Address *</label>
-      <input id="address" name="Property_Address" type="text" placeholder="Street address, city, ZIP" required />
+    <label>Services Requested</label>
+    <div class="checks">
+      <label><input type="checkbox" class="svc" data-price="65" value="Lawn Mowing & Edging" /> Lawn Mowing, Edging &amp; Blowing ($65 base)</label>
+      <label><input type="checkbox" class="svc" data-price="120" value="Fall / Seasonal Cleanup" /> Fall / Seasonal Cleanup ($120 base)</label>
+      <label><input type="checkbox" class="svc" data-price="85" value="Shrub Trimming" /> Shrub &amp; Hedge Trimming ($85 base)</label>
+      <label><input type="checkbox" class="svc" data-price="80" value="Two-Stage Snow Removal" /> Two-Stage Snow Removal — Paved/Concrete Only ($80 base)</label>
+    </div>
 
-      <label for="terrain">Property / Yard Terrain</label>
-      <select id="terrain" name="Equipment_Match" onchange="buildEstimate()">
-        <option value="Boomer (Pro X 660 EFI — Open Yard)">Open residential / commercial yard (Boomer)</option>
-        <option value="Claptrap (Pro X 434 — Gated / Standard Gate)">Gated yard / standard back gate (Claptrap)</option>
-        <option value="Mr. Meow (Pro HW 348 — Steep Hills)">Steep hills or slopes (Mr. Meow)</option>
-        <option value="26&quot; Two-Stage Snow Blower — Paved / Concrete Only">Snow — paved/concrete driveway (No gravel)</option>
-      </select>
+    <label for="notes">Gate / Slope / Driveway Notes</label>
+    <textarea id="notes" rows="3" placeholder="Gate width, steep slope, walkways/steps, or gravel flag..."></textarea>
 
-      <label>Services Requested</label>
-      <div class="checks">
-        <label><input type="checkbox" class="svc" data-price="65" value="Lawn Mowing & Edging" onchange="buildEstimate()" /> Lawn Mowing, Edging &amp; Blowing ($65 base)</label>
-        <label><input type="checkbox" class="svc" data-price="120" value="Fall / Seasonal Cleanup" onchange="buildEstimate()" /> Fall / Seasonal Cleanup ($120 base)</label>
-        <label><input type="checkbox" class="svc" data-price="85" value="Shrub Trimming" onchange="buildEstimate()" /> Shrub &amp; Hedge Trimming ($85 base)</label>
-        <label><input type="checkbox" class="svc" data-price="80" value="Two-Stage Snow Removal" onchange="buildEstimate()" /> Two-Stage Snow Removal — Paved/Concrete Only ($80 base)</label>
-      </div>
+    <button type="button" onclick="buildEstimate()">Calculate Rough Estimate</button>
 
-      <label for="notes">Gate / Slope / Driveway Notes</label>
-      <textarea id="notes" name="Notes" rows="3" placeholder="Gate width, steep slope, walkways/steps, or gravel flag..."></textarea>
-
-      <div id="result" class="box">
-        <strong>Rough Estimate:</strong> Select at least one service above to see your ballpark price.
-      </div>
-
-      <div class="btn-row">
-        <button type="button" class="secondary" onclick="buildEstimate()">Calculate Rough Estimate</button>
-        <button type="submit">Send Estimate Request to Joe</button>
-      </div>
-      <div id="status"></div>
-    </form>
+    <div id="result" class="box">
+      <strong>Rough Estimate:</strong> Select services and click Calculate Rough Estimate.
+    </div>
 
     <div class="terms">
       <strong>Payment Terms:</strong> Due upon completion via Clover Go, cash, check, or debit. Exception invoices require a card on file and are due within 3 days. Gravel driveways are excluded from snow removal.
@@ -171,14 +131,14 @@
   <script>
     function buildEstimate() {
       const name = document.getElementById("name").value.trim() || "Customer";
+      const phone = document.getElementById("phone").value.trim();
+      const address = document.getElementById("address").value.trim();
       const terrain = document.getElementById("terrain").value;
       const notes = document.getElementById("notes").value.trim();
       const checked = Array.from(document.querySelectorAll(".svc:checked"));
 
       if (checked.length === 0) {
-        document.getElementById("result").innerHTML = "<strong>Rough Estimate:</strong> Select at least one service above to see your ballpark price.";
-        document.getElementById("hiddenEstimate").value = "";
-        document.getElementById("hiddenServices").value = "";
+        document.getElementById("result").innerHTML = "<strong>Please select at least one service.</strong>";
         return;
       }
 
@@ -190,41 +150,15 @@
       const high = Math.round(low * 1.2);
       const lowTax = Math.round(low * 1.07);
       const highTax = Math.round(high * 1.07);
-      const estRange = `$${lowTax} – $${highTax} (incl. 7% tax)`;
-
-      document.getElementById("hiddenEstimate").value = estRange;
-      document.getElementById("hiddenServices").value = names.join(", ");
-      document.getElementById("emailSubject").value = `New Estimate (${estRange}) — ${name}`;
 
       document.getElementById("result").innerHTML =
-        `<strong>Estimate for ${name}:</strong> ${estRange}<br>` +
+        `<strong>Estimate for ${name}:</strong> $${lowTax} – $${highTax} (incl. 7% PA/Allegheny tax)<br>` +
         `<strong>Services:</strong> ${names.join(", ")}<br>` +
         `<strong>Equipment Match:</strong> ${terrain}` +
+        (phone ? `<br><strong>Phone:</strong> ${phone}` : "") +
+        (address ? `<br><strong>Address:</strong> ${address}` : "") +
         (notes ? `<br><strong>Notes:</strong> ${notes}` : "");
     }
-
-    document.getElementById("estimateForm").addEventListener("submit", async function (e) {
-      e.preventDefault();
-      buildEstimate();
-      const status = document.getElementById("status");
-      status.textContent = "Sending your estimate request...";
-
-      try {
-        const res = await fetch(e.target.action, {
-          method: "POST",
-          body: new FormData(e.target)
-        });
-        if (res.ok) {
-          status.textContent = "Request sent! Joe will review and confirm shortly.";
-          e.target.reset();
-          buildEstimate();
-        } else {
-          status.textContent = "Could not send right now — please call or text Joe directly.";
-        }
-      } catch (err) {
-        status.textContent = "Network error — please try again.";
-      }
-    });
   </script>
 </body>
 </html>
