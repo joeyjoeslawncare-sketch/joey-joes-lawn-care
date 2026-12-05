@@ -60,10 +60,10 @@
     </div>
   </div>
 
-  <form id="estimateForm" action="https://formsubmit.co/ajax/joeyjoeslawncare@gmail.com" method="POST">
-    <input type="hidden" name="_subject" id="hiddenSubject" value="New Estimate Request — Joey Joe's Lawn Care">
-    <input type="hidden" name="_template" value="table">
-    <input type="hidden" name="_captcha" value="false">
+  <form id="estimateForm" action="https://api.web3forms.com/submit" method="POST">
+    <input type="hidden" name="access_key" value="0e458b0d-e463-4d04-b140-12e613e7ea4a">
+    <input type="hidden" name="subject" id="hiddenSubject" value="New Estimate Request — Joey Joe's Lawn Care">
+    <input type="hidden" name="from_name" value="Joey Joe's Lawn Care Website">
     <input type="hidden" id="hiddenRoughEstimate" name="Rough_Estimate_Quoted" value="$0">
     <input type="hidden" id="hiddenSelectedServices" name="Selected_Services" value="None selected">
     <input type="hidden" id="hiddenRadiusStatus" name="Radius_Status" value="Pending Address Lookup">
@@ -101,7 +101,7 @@
             <option value="9.5">7 to 12 miles out — Cranberry / Butler corridor (~9.5 mi — Edge Check)</option>
           </select>
           <label for="propertyPhoto">Upload Yard / Driveway / Slope Photos (Optional)</label>
-          <input id="propertyPhoto" name="Property_Photos" type="file" accept="image/*" multiple>
+          <input id="propertyPhoto" type="file" accept="image/*" multiple>
           <div class="small" id="photoStatus" style="margin-top:-8px; margin-bottom:10px;">No photos selected yet.</div>
         </div>
 
@@ -328,7 +328,7 @@
   </div>
 
   <script>
-    const FORM_ENDPOINT = "https://formsubmit.co/ajax/joeyjoeslawncare@gmail.com";
+    const FORM_ENDPOINT = "https://api.web3forms.com/submit";
     const WEXFORD_LAT = 40.6317;
     const WEXFORD_LON = -80.0562;
     const TURNSTILE_ENABLED = false; // Set to true once you replace YOUR_TURNSTILE_SITE_KEY
@@ -421,7 +421,7 @@
       document.getElementById("outlineSpecs").textContent =
         `${sourceLabel}: ~${Math.round(totalSqFt).toLocaleString()} sq ft (${(totalSqFt / 43560).toFixed(2)} ac) • Turf: ~${turfSqFt.toLocaleString()} sq ft • Hardscape/Structure: ~${hardscapeSqFt.toLocaleString()} sq ft`;
       document.getElementById("outlineBounds").textContent =
-        `Approx. Outline: ~${sideFt} ft x ${sideFt} ft (~${perimFt.toLocaleString()} ft perimeter)`;
+        `Approx. Outline: ~${sideFt} ft x ~${sideFt} ft (~${perimFt.toLocaleString()} ft perimeter)`;
       document.getElementById("turfBarFill").style.width = `${turfPct}%`;
       document.getElementById("turfRatioLabel").textContent =
         `Est. Mowable Turf Ratio: ${turfPct}% turf vs. ${nonTurfPct}% structure/driveway`;
@@ -739,4 +739,92 @@
 
       el.classList.remove("error");
 
-      if (TURNSTILE_ENABLED)
+      if (TURNSTILE_ENABLED) {
+        const tokenField = form.querySelector('[name="cf-turnstile-response"]');
+        if (!tokenField || !tokenField.value) {
+          el.classList.add("error");
+          el.style.display = "block";
+          el.innerHTML = `<strong>Spam Check Required:</strong> Please complete the Cloudflare Turnstile check before submitting.`;
+          return;
+        }
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(smsText).catch(() => {});
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Sending Request to Joe...";
+
+      try {
+        const payload = {};
+        new FormData(form).forEach((value, key) => {
+          payload[key] = value;
+        });
+        const res = await fetch(FORM_ENDPOINT, {
+          method: "POST",
+          body: JSON.stringify(payload),
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          }
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.success === "false" || data.success === false) {
+          throw new Error(data.message || `Submission failed (status ${res.status}).`);
+        }
+
+        el.style.display = "block";
+        el.innerHTML = `<strong>Request Sent to Joey Joe's Lawn Care!</strong> Your estimate request (${latestQuoteText}) was submitted and your text summary was copied. Need immediate help? <a href="sms:+17243211833?body=${encodeURIComponent(smsText)}" style="color:#eab308; font-weight:bold;">Text (724) 321-1833</a>.`;
+        form.reset();
+        latestSqFt = 0;
+        latestLotLabel = "Not yet measured";
+        document.getElementById("hiddenMeasuredLot").value = latestLotLabel;
+        calculateEstimate();
+      } catch (err) {
+        el.classList.add("error");
+        el.style.display = "block";
+        el.innerHTML = `<strong>Couldn't Send Automatically:</strong> ${err.message || "Form service did not respond."} Your summary is copied—tap <a href="sms:+17243211833?body=${encodeURIComponent(smsText)}" style="color:#eab308; font-weight:bold;">Text Joe Now (724) 321-1833</a> or call directly.`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = originalBtnText;
+      }
+    });
+
+    document.getElementById("icsBtn").addEventListener("click", () => {
+      const rawDate = (document.getElementById("schedDate").value || "2026-12-05").replace(/-/g, "");
+      const name = document.getElementById("customerName").value.trim() || "Customer";
+      const addr = document.getElementById("addressInput").value.trim() || "Wexford, PA";
+      const win = document.getElementById("schedWindow").value;
+      const notes = document.getElementById("schedNotes").value.trim() || "";
+      const ics = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Joey Joes Lawn Care//Schedule//EN",
+        "BEGIN:VEVENT",
+        `DTSTART:${rawDate}T080000`,
+        `DTEND:${rawDate}T093000`,
+        `SUMMARY:Joey Joe's Lawn Care - ${name}`,
+        `LOCATION:${addr}`,
+        `DESCRIPTION:Phone: (724) 321-1833 | Window: ${win} | Estimate: ${latestQuoteText} | Services: ${latestPartsText} | Notes: ${notes}`,
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
+      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `joey-joes-${rawDate}.ics`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      document.getElementById("schedConfirm").classList.remove("error");
+      document.getElementById("schedConfirm").style.display = "block";
+      document.getElementById("schedConfirm").innerHTML = `<strong>Calendar Event Downloaded:</strong> <code>joey-joes-${rawDate}.ics</code> ready to open in Google Calendar.`;
+    });
+
+    calculateEstimate();
+  </script>
+</body>
+</html>
