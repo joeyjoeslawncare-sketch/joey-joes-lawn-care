@@ -6,16 +6,17 @@
   <title>Joey Joe's Lawn Care — Estimate, Lot Check & Photos</title>
   <style>
     :root {
-      --bg: #f4f5f2;
+      --bg: #f3f3f1;
       --card: #ffffff;
-      --ink: #161815;
-      --muted: #52584e;
-      --line: #d6dbd1;
-      --cadet-green: #1f4d2b;
-      --cadet-green-dark: #15361e;
-      --cadet-yellow: #f2b705;
-      --cadet-yellow-soft: #fff8db;
-      --accent-bg: #eef4ef;
+      --ink: #141414;
+      --muted: #555555;
+      --line: #d6d6d2;
+      --cub-black: #141414;
+      --cub-black-soft: #222222;
+      --cub-gold: #f7b500;
+      --cub-gold-dark: #d99e00;
+      --cub-gold-soft: #fff8df;
+      --accent-bg: #f7f6f2;
     }
 
     * {
@@ -31,9 +32,9 @@
     }
 
     header {
-      background: var(--cadet-green);
+      background: var(--cub-black);
       color: #ffffff;
-      border-bottom: 4px solid var(--cadet-yellow);
+      border-bottom: 5px solid var(--cub-gold);
       padding: 18px 20px;
     }
 
@@ -52,12 +53,13 @@
       font-size: 1.55rem;
       letter-spacing: 0.4px;
       font-weight: 800;
+      color: var(--cub-gold);
     }
 
     .brand-sub {
       margin: 4px 0 0;
       font-size: 0.92rem;
-      color: #e6efe8;
+      color: #e6e6e6;
     }
 
     .header-actions {
@@ -78,28 +80,33 @@
       cursor: pointer;
     }
 
-    .btn-yellow {
-      background: var(--cadet-yellow);
-      color: #141612;
+    .btn-gold {
+      background: var(--cub-gold);
+      color: var(--cub-black);
     }
 
-    .btn-yellow:hover {
-      filter: brightness(0.96);
+    .btn-gold:hover {
+      background: var(--cub-gold-dark);
     }
 
-    .btn-green {
-      background: var(--cadet-green);
-      color: #ffffff;
+    .btn-black {
+      background: var(--cub-black);
+      color: var(--cub-gold);
+      border: 1.5px solid var(--cub-black);
     }
 
-    .btn-green:hover {
-      background: var(--cadet-green-dark);
+    .btn-black:hover {
+      background: var(--cub-black-soft);
     }
 
     .btn-outline {
       background: #ffffff;
-      color: var(--cadet-green);
-      border: 1.5px solid var(--cadet-green);
+      color: var(--cub-black);
+      border: 1.5px solid var(--cub-black);
+    }
+
+    .btn-outline:hover {
+      background: var(--cub-gold-soft);
     }
 
     .container {
@@ -121,16 +128,20 @@
     .card {
       background: var(--card);
       border: 1px solid var(--line);
-      border-top: 4px solid var(--cadet-green);
+      border-top: 5px solid var(--cub-black);
       border-radius: 8px;
       padding: 20px;
       margin-bottom: 18px;
     }
 
+    .card-gold-top {
+      border-top: 5px solid var(--cub-gold);
+    }
+
     .card h2 {
       margin: 0 0 6px;
       font-size: 1.2rem;
-      color: var(--cadet-green);
+      color: var(--cub-black);
     }
 
     .hint {
@@ -148,6 +159,7 @@
       font-weight: 700;
       font-size: 0.9rem;
       margin-bottom: 5px;
+      color: var(--cub-black);
     }
 
     input[type="text"],
@@ -156,12 +168,21 @@
     textarea {
       width: 100%;
       padding: 10px 12px;
-      border: 1.5px solid #b8bfb3;
+      border: 1.5px solid #b5b5b0;
       border-radius: 6px;
       font-size: 0.96rem;
       font-family: inherit;
       background: #ffffff;
       color: var(--ink);
+    }
+
+    input[type="text"]:focus,
+    input[type="tel"]:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--cub-black);
+      box-shadow: 0 0 0 2px rgba(247, 181, 0, 0.35);
     }
 
     textarea {
@@ -182,10 +203,15 @@
 
     .photo-box {
       background: var(--accent-bg);
-      border: 1px dashed var(--cadet-green);
+      border: 1.5px dashed var(--cub-black);
       border-radius: 6px;
       padding: 12px;
       margin-top: 8px;
+    }
+
+    .photo-box a {
+      color: var(--cub-black);
+      font-weight: 700;
     }
 
     .photo-list {
@@ -196,18 +222,18 @@
     }
 
     .summary-banner {
-      background: var(--cadet-yellow-soft);
-      border: 1px solid #e6c245;
-      border-left: 5px solid var(--cadet-yellow);
+      background: var(--cub-black);
+      color: #ffffff;
+      border-left: 6px solid var(--cub-gold);
       border-radius: 6px;
-      padding: 12px 14px;
+      padding: 14px 16px;
       margin-bottom: 14px;
     }
 
     .ballpark-price {
-      font-size: 1.65rem;
+      font-size: 1.7rem;
       font-weight: 800;
-      color: var(--cadet-green);
+      color: var(--cub-gold);
       margin: 2px 0;
     }
 
@@ -219,8 +245,9 @@
     }
 
     .metric {
-      background: #f8faf7;
+      background: #f8f8f6;
       border: 1px solid var(--line);
+      border-left: 3px solid var(--cub-gold);
       border-radius: 6px;
       padding: 10px;
     }
@@ -240,8 +267,9 @@
     }
 
     .auto-mower-box {
-      background: var(--accent-bg);
-      border: 1px solid #c2d4c6;
+      background: var(--cub-gold-soft);
+      border: 1px solid #e6be4a;
+      border-left: 4px solid var(--cub-black);
       border-radius: 6px;
       padding: 12px;
       margin-top: 12px;
@@ -266,9 +294,9 @@
 
     .status-ok {
       display: block;
-      background: #e6f4ea;
-      border: 1px solid #81c995;
-      color: #134e24;
+      background: #141414;
+      border-left: 5px solid var(--cub-gold);
+      color: #ffffff;
     }
 
     .status-err {
@@ -287,7 +315,7 @@
         <p class="brand-sub">Wexford &amp; Surrounding Areas • Solo Operator • Ballpark Lot &amp; Photo Estimates</p>
       </div>
       <div class="header-actions">
-        <a class="btn btn-yellow" href="sms:+17243211833">Text Joe: (724) 321-1833</a>
+        <a class="btn btn-gold" href="sms:+17243211833">Text Joe: (724) 321-1833</a>
         <a class="btn btn-outline" href="tel:+17243211833">Call (724) 321-1833</a>
       </div>
     </div>
@@ -333,7 +361,7 @@
                 required
                 placeholder="e.g., 186 Pine Meadow Rd, Wexford, PA 15090"
               />
-              <button type="button" id="measureBtn" class="btn btn-green">Measure Lot</button>
+              <button type="button" id="measureBtn" class="btn btn-black">Measure Lot</button>
             </div>
           </div>
 
@@ -380,7 +408,7 @@
           </div>
 
           <div class="row-inline">
-            <button type="submit" class="btn btn-yellow">Send Request to Joe</button>
+            <button type="submit" class="btn btn-gold">Send Request to Joe</button>
             <a class="btn btn-outline" href="sms:+17243211833">Text Joe Directly</a>
           </div>
 
@@ -391,7 +419,7 @@
 
     <!-- RIGHT COLUMN: HIGH-DEPTH BALLPARK AI LOT CHECK & AUTO-MOWER MATCH -->
     <div>
-      <section class="card">
+      <section class="card card-gold-top">
         <h2>Ballpark AI Lot Check &amp; Mower Match</h2>
         <p class="hint">
           Rough starting estimate only—final pricing is confirmed after reviewing your address, lot details, and photos.
@@ -400,7 +428,7 @@
         <div class="summary-banner">
           <div><strong>Ballpark Starting Range</strong></div>
           <div id="ballparkRange" class="ballpark-price">$65 – $85</div>
-          <div id="ballparkMath" style="font-size: 0.85rem; color: var(--muted);">
+          <div id="ballparkMath" style="font-size: 0.85rem; color: #dcdcdc;">
             Enter an address or click Measure Lot to update parcel &amp; distance estimates.
           </div>
         </div>
@@ -507,9 +535,9 @@
         const notes = notesInput.value.trim();
 
         const seed = rawAddr ? hashString(rawAddr.toLowerCase()) : 421907;
-        const sqFt = 9500 + (seed % 23000); // ~9,500 to 32,500 sq ft
+        const sqFt = 9500 + (seed % 23000);
         const acres = +(sqFt / 43560).toFixed(2);
-        const turfPct = 70 + (seed % 15); // 70% to 84% turf
+        const turfPct = 70 + (seed % 15);
         const otherPct = 100 - turfPct;
         const sideFt = Math.round(Math.sqrt(sqFt));
         const perimeterFt = sideFt * 4;
