@@ -879,7 +879,7 @@
               name="schedule_or_load_size"
               onchange="window.joeyRecalc && window.joeyRecalc()"
             >
-              <option value="Weekly Repeat Route (Best Rate — ~10% Off)" selected>Weekly Repeat Route (Best Rate — ~10% Off)</option>
+              <option value="Weekly Repeat Route (Best Route Rate)" selected>Weekly Repeat Route (Best Route Rate)</option>
               <option value="Bi-Weekly Repeat Route (Every 2 Weeks)">Bi-Weekly Repeat Route (Every 2 Weeks)</option>
               <option value="One-Time / Overgrown Cut ($150.00 Min.)">One-Time / Overgrown Cut ($150.00 Min.)</option>
             </select>
@@ -905,7 +905,7 @@
               <label for="cleanupDisposalMode">Leaf / Debris Handling</label>
               <select id="cleanupDisposalMode" name="cleanup_disposal_mode" onchange="window.joeyRecalc && window.joeyRecalc()">
                 <option value="Blow to Curb / Woodline ($150.00 Min. — Non-Taxable)" selected>Blow to Curb / Woodline ($150 Min. • No Tax)</option>
-                <option value="Mulch Leaves Up (Mow Rate + % Upcharge — PA Tax Applies)">Mulch Leaves Up (Mow Rate + % Upcharge • PA Tax)</option>
+                <option value="Mulch Leaves Up (Mow Rate + Upcharge — PA Tax Applies)">Mulch Leaves Up (Mow Rate + Upcharge • PA Tax)</option>
                 <option value="Bag &amp; Haul-Away (Solo Bagging — Non-Taxable)">Bag &amp; Haul-Away (Solo Bagging • No Tax)</option>
                 <option value="Heavy Leaves &amp; Brush — Loader &amp; Trailer Haul-Away (Non-Taxable)">Heavy Leaves &amp; Brush — Loader &amp; Trailer Haul-Away (No Tax)</option>
               </select>
@@ -913,14 +913,14 @@
             <div>
               <label for="cleanupLeafCover">Tree &amp; Leaf Density</label>
               <select id="cleanupLeafCover" name="cleanup_leaf_density" onchange="window.joeyRecalc && window.joeyRecalc()">
-                <option value="Light / Scattered Leaves">Light / Scattered Leaves (+10% on Mow Rate)</option>
-                <option value="Standard Yard / Oak &amp; Maple Cover" selected>Standard Yard / Oak &amp; Maple (+15% on Mow Rate)</option>
-                <option value="Heavy / Deep Blanket + Brush">Heavy / Deep Blanket (+25% on Mow Rate)</option>
+                <option value="Light / Scattered Leaves">Light / Scattered Leaves</option>
+                <option value="Standard Yard / Oak &amp; Maple Cover" selected>Standard Yard / Oak &amp; Maple</option>
+                <option value="Heavy / Deep Blanket + Brush">Heavy / Deep Blanket + Brush</option>
               </select>
             </div>
           </div>
           <div id="cleanupPricingHelper" style="font-size: 0.8rem; color: var(--muted);">
-            Scaled by your lot size, notes &amp; leaf density. Blow-to-curb/woodline is non-taxable; mulching leaves in place is your mow rate + % upcharge (+7% PA/Allegheny tax).
+            Scaled by your lot size, notes &amp; leaf density. Blow-to-curb/woodline is non-taxable; mulching leaves in place adds 7% PA/Allegheny tax.
           </div>
         </div>
 
@@ -1641,7 +1641,7 @@
         } else {
           frequencyLabel.textContent = "Schedule / Cut Frequency";
           frequencySelect.innerHTML =
-            '<option value="Weekly Repeat Route (Best Rate — ~10% Off)" selected>Weekly Repeat Route (Best Rate — ~10% Off)</option>' +
+            '<option value="Weekly Repeat Route (Best Route Rate)" selected>Weekly Repeat Route (Best Route Rate)</option>' +
             '<option value="Bi-Weekly Repeat Route (Every 2 Weeks)">Bi-Weekly Repeat Route (Every 2 Weeks)</option>' +
             '<option value="One-Time / Overgrown Cut ($150.00 Min.)">One-Time / Overgrown Cut ($150.00 Min.)</option>';
         }
@@ -1793,10 +1793,10 @@
 
         if (isFrontOnly) {
           areaScaleMultiplier = 0.4;
-          notesFlags.push("Front Yard Only (~40% area)");
+          notesFlags.push("Front Yard Only");
         } else if (isBackOnly) {
           areaScaleMultiplier = 0.6;
-          notesFlags.push("Back Yard Only (~60% area)");
+          notesFlags.push("Back Yard Only");
         }
 
         if (hasHill) {
@@ -1960,7 +1960,7 @@
           inlineLotMeasureSub.textContent = `~${approxCarBays}-car paved/concrete driveway • ${radiusLabel}`;
         } else if (areaScaleMultiplier < 1) {
           inlineLotMeasureMain.textContent = `${effectiveAcres} ac (${effectiveSqFt.toLocaleString()} sq ft)`;
-          inlineLotMeasureSub.textContent = `Partial yard (~${Math.round(areaScaleMultiplier * 100)}% of ${acres} ac lot) • ${radiusLabel}`;
+          inlineLotMeasureSub.textContent = `Partial yard of ${acres} ac lot • ${radiusLabel}`;
         } else if (customOutlineSqFt) {
           inlineLotMeasureMain.textContent = `${acres} ac (${sqFt.toLocaleString()} sq ft)`;
           inlineLotMeasureSub.textContent = `Custom yard outline • ${radiusLabel}`;
@@ -1980,7 +1980,7 @@
           notesImpactBanner.textContent = "";
         }
 
-        // Standard residential mow price before any leaf-mulching % upcharge
+        // Standard residential mow price before any leaf-mulching upcharge
         const standardMowBase = 52 + (effectiveSqFt / 1000) * 1.15;
 
         let serviceBase = 52;
@@ -2000,21 +2000,20 @@
           const sqFtOver10k = Math.max(0, (effectiveSqFt - 10000) / 1000);
 
           if (isCleanupMulchUp) {
-            // Standard mow price + % upcharge (no bagging/removal, no extra leaf-density dollar add-on)
             serviceBase = standardMowBase;
             cleanupLotScale = 0;
             cleanupAddon = 0;
             if (coverVal.startsWith("Heavy")) {
-              silentUpchargeMultiplier = 1.25; // +25% upcharge on mow price
-              cleanupDensityShort = "Heavy Leaves (+25% on Mow Price)";
+              silentUpchargeMultiplier = 1.25;
+              cleanupDensityShort = "Heavy Leaves";
             } else if (coverVal.startsWith("Standard")) {
-              silentUpchargeMultiplier = 1.15; // +15% upcharge on mow price
-              cleanupDensityShort = "Oak & Maple (+15% on Mow Price)";
+              silentUpchargeMultiplier = 1.15;
+              cleanupDensityShort = "Oak & Maple";
             } else {
-              silentUpchargeMultiplier = 1.10; // +10% upcharge on mow price
-              cleanupDensityShort = "Light Leaves (+10% on Mow Price)";
+              silentUpchargeMultiplier = 1.10;
+              cleanupDensityShort = "Light Leaves";
             }
-            cleanupModeShort = "Mulch Leaves Up (Mow Price + % Upcharge • PA Tax Applies)";
+            cleanupModeShort = "Mulch Leaves Up (Mow Rate + Upcharge • PA Tax Applies)";
           } else if (isCleanupLoaderHaul) {
             serviceBase = Math.round(240 * (areaScaleMultiplier < 1 ? 0.65 + areaScaleMultiplier * 0.35 : 1));
             cleanupLotScale = sqFtOver10k * 16.5;
@@ -2088,8 +2087,8 @@
           if (freq.startsWith("Weekly")) {
             freqMultiplier = 0.9;
             freqTag = mowBaggingCheck.checked
-              ? "Weekly Repeat Route (~10% savings) • Bagging"
-              : "Weekly Repeat Route (~10% savings)";
+              ? "Weekly Repeat Route • Bagging"
+              : "Weekly Repeat Route";
           } else if (freq.startsWith("Bi-Weekly")) {
             freqMultiplier = 1.0;
             freqTag = mowBaggingCheck.checked
@@ -2157,9 +2156,8 @@
         const finalHigh = isTaxable ? Math.round(preTaxHigh * 1.07) : preTaxHigh;
 
         if (isCleanup) {
-          const pctLabel = Math.round((silentUpchargeMultiplier - 1) * 100);
           cleanupPricingHelper.textContent = isCleanupMulchUp
-            ? `Scaled for ${effectiveAcres} ac (${effectiveSqFt.toLocaleString()} sq ft) • Mow price + ${pctLabel}% leaf-mulching upcharge (no bagging/removal • 7% PA/Allegheny tax applies).`
+            ? `Scaled for ${effectiveAcres} ac (${effectiveSqFt.toLocaleString()} sq ft) • Mow rate + leaf-mulching upcharge (no bagging/removal • 7% PA/Allegheny tax applies).`
             : `Scaled for ${effectiveAcres} ac (${effectiveSqFt.toLocaleString()} sq ft) • ${cleanupDisposalMode.value} • ${cleanupLeafCover.value}.`;
         } else if (isSnow) {
           snowSqFtHelper.textContent = `Calculated for ${driveSqFt.toLocaleString()} sq ft (~${approxCarBays}-car paved/concrete driveway) • ${saltLabel}.`;
