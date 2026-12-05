@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Joey Joe's Lawn Care — Estimate, Schedule &amp; Reviews</title>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #14171a; color: #f4f5f7; line-height: 1.45; }
@@ -43,6 +44,7 @@
     .review-highlights { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
     @media (max-width: 650px) { .review-highlights { grid-template-columns: 1fr; } }
     .quote-card { background: #161a1e; border: 1px solid #334155; border-radius: 8px; padding: 12px; }
+    .turnstile-wrap { margin: 10px 0 12px; min-height: 65px; }
   </style>
 </head>
 <body>
@@ -52,14 +54,15 @@
       <div class="subbrand">260 Limerick Rd, Wexford, PA 15090 &bull; 7-Mile Radius &bull; Estimates &amp; Scheduling</div>
     </div>
     <div class="btn-row">
-      <a class="phone-pill" href="tel:7243211833">Call / Text: (724) 321-1833</a>
+      <a class="phone-pill" href="tel:+17243211833">Call / Text: (724) 321-1833</a>
     </div>
   </div>
 
-  <form id="estimateForm">
+  <form id="estimateForm" action="https://formsubmit.co/joeyjoeslawncare@gmail.com" method="POST">
     <input type="hidden" name="_subject" id="hiddenSubject" value="New Estimate Request — Joey Joe's Lawn Care">
     <input type="hidden" name="_template" value="table">
     <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_next" value="https://joeyjoeslawncare-sketch.github.io/joey-joes-lawn-care/?sent=1">
     <input type="hidden" id="hiddenRoughEstimate" name="Rough_Estimate_Quoted" value="$0">
     <input type="hidden" id="hiddenSelectedServices" name="Selected_Services" value="None selected">
     <input type="hidden" id="hiddenRadiusStatus" name="Radius_Status" value="Pending Address Lookup">
@@ -68,6 +71,7 @@
     <input type="hidden" id="hiddenSelectedMower" name="Selected_Mower" value="Auto-Select Based on Lot & Access">
     <input type="hidden" id="hiddenAiBrief" name="AI_Assessment" value="Pending property details">
     <input type="hidden" id="hiddenPhotoNames" name="Uploaded_Photos" value="None attached">
+    <input type="hidden" id="hiddenSmsSummary" name="SMS_Summary_Text" value="">
 
     <div class="container">
       <div>
@@ -96,7 +100,7 @@
             <option value="9.5">7 to 12 miles out — Cranberry / Butler corridor (~9.5 mi — Edge Check)</option>
           </select>
           <label for="propertyPhoto">Upload Yard / Driveway / Slope Photos (Optional)</label>
-          <input id="propertyPhoto" name="Property_Photos" type="file" accept="image/*" multiple>
+          <input id="propertyPhoto" type="file" accept="image/*" multiple>
           <div class="small" id="photoStatus" style="margin-top:-8px; margin-bottom:10px;">No photos selected yet.</div>
         </div>
 
@@ -224,10 +228,15 @@
           </div>
           <label for="schedNotes">Gate / Driveway / Access Notes</label>
           <input id="schedNotes" name="Access_Notes" type="text" placeholder="e.g., Gate code, pets, steep hill, or special instructions">
+
+          <div class="turnstile-wrap">
+            <div class="cf-turnstile" data-sitekey="YOUR_TURNSTILE_SITE_KEY" data-theme="dark"></div>
+          </div>
+
           <div class="btn-row">
             <button class="btn" id="bookBtn" type="submit">Proceed &amp; Alert Joe</button>
             <button class="btn secondary" id="icsBtn" type="button">Download Calendar (.ics)</button>
-            <a class="btn secondary" href="tel:7243211833">Call / Text (724) 321-1833</a>
+            <a class="btn secondary" href="tel:+17243211833">Call / Text (724) 321-1833</a>
           </div>
           <div id="schedConfirm" class="notice" style="display:none;"></div>
         </div>
@@ -270,7 +279,7 @@
           </div>
           <div class="btn-row">
             <button class="btn secondary" id="copySmsBtn" type="button">Copy Text Summary</button>
-            <a class="btn" id="directSmsLink" href="sms:7243211833">Text Joe Now</a>
+            <a class="btn" id="directSmsLink" href="sms:+17243211833">Text Joe Now</a>
           </div>
           <div class="small" id="copyStatus" style="margin-top:6px;"></div>
         </div>
@@ -294,7 +303,7 @@
     <div class="card gold-accent">
       <h2>Customer Reviews on Google — &#9733;&#9733;&#9733;&#9733;&#9733; 5.0 (14 Reviews)</h2>
       <p class="small" style="margin-top:0;">
-        See what Wexford neighbors say about JoeyJoe's Lawn Care, or click below to share your own feedback and photos on Google. Need quick service? Call or text <strong><a href="tel:7243211833" style="color:#eab308; text-decoration:none;">(724) 321-1833</a></strong>.
+        See what Wexford neighbors say about JoeyJoe's Lawn Care, or click below to share your own feedback and photos on Google. Need quick service? Call or text <strong><a href="tel:+17243211833" style="color:#eab308; text-decoration:none;">(724) 321-1833</a></strong>.
       </p>
       <div class="review-highlights">
         <div class="quote-card">
@@ -310,7 +319,7 @@
         <a class="btn" href="https://g.page/r/CW72X0k0a7s9EBM/review" target="_blank" rel="noopener noreferrer">
           Write a Review on Google
         </a>
-        <a class="btn secondary" href="tel:7243211833">
+        <a class="btn secondary" href="tel:+17243211833">
           Call / Text (724) 321-1833
         </a>
       </div>
@@ -320,6 +329,7 @@
   <script>
     const WEXFORD_LAT = 40.6317;
     const WEXFORD_LON = -80.0562;
+    const TURNSTILE_ENABLED = false; // Set to true once you replace YOUR_TURNSTILE_SITE_KEY
     const ids = [
       "customerName", "customerPhone", "addressInput", "zoneSelect", "mowerSelect", "propertyPhoto",
       "svcSnow", "drivewaySize", "snowArea", "saltBags",
@@ -663,17 +673,19 @@
       const addr = document.getElementById("addressInput").value.trim() || "Wexford, PA";
       const sDate = document.getElementById("schedDate").value || "Flexible date";
       const sWin = document.getElementById("schedWindow").value;
+      document.getElementById("hiddenSmsSummary").value = buildSmsText(custName, phone, addr, sDate, sWin);
       document.getElementById("directSmsLink").href = buildSmsLink(custName, phone, addr, sDate, sWin);
     }
 
     function buildSmsText(name, phone, addr, sDate, sWin) {
       const photos = document.getElementById("hiddenPhotoNames").value;
       const outline = document.getElementById("hiddenOutlineSummary").value;
-      return `Estimate Request — ${name} (${phone}) | ${addr} | Quote: ${latestQuoteText} | ${latestPartsText} | ${outline} | When: ${sDate} (${sWin}) | Photos: ${photos}`;
+      const notes = document.getElementById("schedNotes").value.trim() || "None";
+      return `Estimate Request — ${name} (${phone}) | ${addr} | Quote: ${latestQuoteText} | ${latestPartsText} | ${outline} | When: ${sDate} (${sWin}) | Notes: ${notes} | Photos: ${photos}`;
     }
 
     function buildSmsLink(name, phone, addr, sDate, sWin) {
-      return `sms:7243211833?body=${encodeURIComponent(buildSmsText(name, phone, addr, sDate, sWin))}`;
+      return `sms:+17243211833?body=${encodeURIComponent(buildSmsText(name, phone, addr, sDate, sWin))}`;
     }
 
     let addressDebounce = null;
@@ -709,8 +721,7 @@
       }
     });
 
-    document.getElementById("estimateForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
+    document.getElementById("estimateForm").addEventListener("submit", (e) => {
       calculateEstimate();
       const form = e.target;
       const name = document.getElementById("customerName").value.trim() || "Customer";
@@ -718,28 +729,25 @@
       const addr = document.getElementById("addressInput").value.trim() || "Wexford, PA";
       const sDate = document.getElementById("schedDate").value || "Flexible date";
       const sWin = document.getElementById("schedWindow").value;
-      const smsHref = buildSmsLink(name, phone, addr, sDate, sWin);
+      const smsText = buildSmsText(name, phone, addr, sDate, sWin);
       const el = document.getElementById("schedConfirm");
       const btn = document.getElementById("bookBtn");
-      btn.disabled = true;
-      btn.textContent = "Sending Request to Joe...";
-      try {
-        const formData = new FormData(form);
-        const res = await fetch("https://formsubmit.co/ajax/joeyjoeslawncare@gmail.com", {
-          method: "POST",
-          headers: { "Accept": "application/json" },
-          body: formData
-        });
-        if (!res.ok) throw new Error("Submit error");
-        el.style.display = "block";
-        el.innerHTML = `<strong>Request Sent to Joey Joe's Lawn Care!</strong> Thank you, ${name}. Joe has been alerted with your rough quote of <strong>${latestQuoteText}</strong> (${latestPartsText}) for <strong>${sDate}</strong> (${sWin}) and will reach out to <strong>${phone}</strong> shortly. <a href="${smsHref}" style="color:#eab308; font-weight:bold;">Send Text to (724) 321-1833</a>`;
-      } catch (err) {
-        el.style.display = "block";
-        el.innerHTML = `<strong>Rough Estimate Ready (${latestQuoteText}):</strong> Tap <a href="${smsHref}" style="color:#eab308; font-weight:bold;">Text (724) 321-1833</a> or call to lock in <strong>${sDate}</strong> (${sWin}).`;
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Proceed & Alert Joe";
+
+      if (TURNSTILE_ENABLED) {
+        const tokenField = form.querySelector('[name="cf-turnstile-response"]');
+        if (!tokenField || !tokenField.value) {
+          e.preventDefault();
+          el.style.display = "block";
+          el.innerHTML = `<strong>Spam Check Required:</strong> Please complete the Cloudflare Turnstile check before submitting.`;
+          return;
+        }
       }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(smsText).catch(() => {});
+      }
+
+      btn.textContent = "Sending Request to Joe...";
     });
 
     document.getElementById("icsBtn").addEventListener("click", () => {
@@ -773,6 +781,12 @@
       document.getElementById("schedConfirm").style.display = "block";
       document.getElementById("schedConfirm").innerHTML = `<strong>Calendar Event Downloaded:</strong> <code>joey-joes-${rawDate}.ics</code> ready to open in Google Calendar.`;
     });
+
+    if (new URLSearchParams(window.location.search).get("sent") === "1") {
+      const confirmBox = document.getElementById("schedConfirm");
+      confirmBox.style.display = "block";
+      confirmBox.innerHTML = `<strong>Request Sent to Joey Joe's Lawn Care!</strong> Thank you—your estimate request has been submitted to <code>joeyjoeslawncare@gmail.com</code>. Need immediate help? <a href="sms:+17243211833" style="color:#eab308; font-weight:bold;">Text (724) 321-1833</a>.`;
+    }
 
     calculateEstimate();
   </script>
