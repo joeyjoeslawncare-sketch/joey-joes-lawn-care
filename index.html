@@ -693,7 +693,7 @@
         <section class="card">
           <h2>2. Service, Frequency &amp; Lot Conditions</h2>
           <p class="hint">
-            Routine lawn mowing is taxable in PA (7% Allegheny County / 6% Butler County &amp; Cranberry Twp); seasonal cleanup, mulch, shrub trim, light hauling, and snow removal are non-taxable.
+            Routine lawn mowing is taxable in PA (7% Allegheny County / 6% Butler County &amp; Cranberry Twp); seasonal cleanup, mulch, shrub trim, hauling, and snow removal are non-taxable.
           </p>
 
           <div class="field-row-2">
@@ -703,7 +703,7 @@
                 <option value="Lawn Mowing, Edging & Blowing" selected>Lawn Mowing, Edging &amp; Blowing (Taxable: 7% Allegheny / 6% Butler)</option>
                 <option value="Fall / Spring Cleanup">Fall / Spring Cleanup (Non-Taxable — Seasonal Cleanup)</option>
                 <option value="Shrub & Hedge Trimming">Shrub &amp; Hedge Trimming (Non-Taxable — Standalone/Bed Trim)</option>
-                <option value="Light Hauling & Brush / Debris Removal">Light Hauling &amp; Brush / Debris Removal (Non-Taxable)</option>
+                <option value="Hauling & Brush / Debris Removal">Hauling &amp; Brush / Debris Removal (Non-Taxable)</option>
                 <option value="Snow Removal (Paved/Concrete Only)">Snow Removal — Paved/Concrete Driveway Only (No Gravel)</option>
               </select>
             </div>
@@ -723,7 +723,7 @@
               <span>Heavy Debris / Transfer Station Dump Fee Applies (+$35 disposal allowance — Non-Taxable)</span>
             </label>
             <div style="font-size: 0.82rem; color: var(--muted); margin-top: 4px; padding-left: 27px;">
-              Tundra bed hauling (no trailer). Check this if load requires municipal/landfill disposal fees.
+              Choose Tundra Bed or 7x14 Trailer load size above. Check this if load requires municipal/landfill disposal fees.
             </div>
           </div>
 
@@ -736,7 +736,8 @@
               <option value="Trampoline, Swing Set or Yard Obstacles">Trampoline, Swing Set or Yard Obstacles</option>
               <option value="Steep Hill / Sloped Yard">Steep Hill / Sloped Yard</option>
               <option value="Gravel Driveway (No-Go for Snow Removal)">Gravel Driveway (No-Go for Snow Removal)</option>
-              <option value="Curbside / Easy Truck Bed Loading">Curbside / Easy Truck Bed Loading</option>
+              <option value="Curbside / Easy Truck or 7x14 Trailer Loading">Curbside / Easy Truck or 7x14 Trailer Loading</option>
+              <option value="Tight Driveway (Check 7x14 Trailer Turnaround)">Tight Driveway (Check 7x14 Trailer Turnaround)</option>
               <option value="Multiple Hazards (Details in Notes)">Multiple Hazards (Details in Notes)</option>
             </select>
           </div>
@@ -872,6 +873,7 @@
       const dumpFeeCheck = document.getElementById("dumpFeeCheck");
       const conditionsSelect = document.getElementById("lotConditions");
       const notesInput = document.getElementById("customerNotes");
+      const dropboxPhotoInput = document.getElementById("dropboxPhotoLink");
       const form = document.getElementById("estimateForm");
       const submitBtn = document.getElementById("submitBtn");
       const gravelFlagBox = document.getElementById("gravelFlagBox");
@@ -965,11 +967,13 @@
             '<option value="One-Time Shrub & Hedge Trim" selected>One-Time Shrub &amp; Hedge Trim</option>' +
             '<option value="Twice-a-Year Trim (Spring & Fall)">Twice-a-Year Trim (Spring &amp; Fall)</option>';
         } else if (category === "hauling") {
-          frequencyLabel.textContent = "2026 Toyota Tundra Bed Load Size";
+          frequencyLabel.textContent = "Tundra Bed or 7x14 Trailer Load Size";
           frequencySelect.innerHTML =
-            '<option value="Small Pickup Load (1/3 Tundra Bed — ~$75-$105)" selected>Small Pickup Load (1/3 Tundra Bed)</option>' +
-            '<option value="Medium Brush / Yard Debris Load (2/3 Bed — ~$115-$145)">Medium Brush / Yard Debris Load (2/3 Bed)</option>' +
-            '<option value="Full Tundra Bed Load (~$160-$190)">Full Tundra Bed Load (Level Bed)</option>';
+            '<option value="Small Pickup Load (1/3 Tundra Bed)" selected>Small Pickup Load (1/3 Tundra Bed)</option>' +
+            '<option value="Medium Brush / Debris Load (2/3 Tundra Bed)">Medium Brush / Debris Load (2/3 Tundra Bed)</option>' +
+            '<option value="Full Tundra Bed Load (Level Bed)">Full Tundra Bed Load (Level Bed)</option>' +
+            '<option value="Half 7x14 Trailer Load (Bulk Brush / Debris)">Half 7x14 Trailer Load (Bulk Brush / Debris)</option>' +
+            '<option value="Full 7x14 Trailer Load (Max Capacity Haul)">Full 7x14 Trailer Load (Max Capacity Haul)</option>';
         } else {
           frequencyLabel.textContent = "Schedule / Cut Frequency";
           frequencySelect.innerHTML =
@@ -1279,9 +1283,10 @@
       }
 
       // Single-pass equipment & hazard resolver (sent to Joe's email & Calendar link only; hidden from customer UI)
-      function determineEquipmentMatch(service, cond, notes, acres) {
+      function determineEquipmentMatch(service, freq, cond, notes, acres) {
         const text = (cond + " " + notes).toLowerCase();
         const serviceLower = service.toLowerCase();
+        const freqLower = freq.toLowerCase();
         const isSnow = serviceLower.includes("snow");
         const isHauling = serviceLower.includes("hauling");
         const hasGravel = text.includes("gravel");
@@ -1302,10 +1307,18 @@
             blocked: false
           };
         }
+        if (isHauling && freqLower.includes("7x14")) {
+          return {
+            name: "2026 Toyota Tundra SR + 7x14 Trailer",
+            reason: "matched for bulk brush, debris & multi-yard 7x14 trailer hauling (verify driveway turnaround)",
+            surcharge: 0,
+            blocked: false
+          };
+        }
         if (isHauling) {
           return {
             name: "2026 Toyota Tundra SR (4WD Truck Bed)",
-            reason: "matched for light hauling, brush & yard debris transport (no trailer)",
+            reason: "matched for light hauling, brush & yard debris transport (Tundra bed only)",
             surcharge: 0,
             blocked: false
           };
@@ -1318,264 +1331,4 @@
             blocked: false
           };
         }
-        if (text.includes("gate") || text.includes("fence") || text.includes("pet") || text.includes("trampoline") || text.includes("obstacle")) {
-          return {
-            name: "Claptrap (Cub Cadet Pro X 434 Stand-On)",
-            reason: "matched once for tight gates, fences, or yard obstacles",
-            surcharge: 6,
-            blocked: false
-          };
-        }
-        return {
-          name: "Boomer (Cub Cadet Pro X 660 EFI Stand-On)",
-          reason: acres >= 0.45 ? "matched once for open residential acreage & efficiency" : "matched once for standard open residential turf",
-          surcharge: acres >= 0.45 ? 8 : 0,
-          blocked: false
-        };
-      }
-
-      function updateLotAndEstimate() {
-        syncFrequencyOptionsForService();
-        const combinedAddr = syncCombinedAddress();
-        const custName = syncFullCustomerName();
-        const custPhone = customerPhoneInput.value.trim() || "No phone";
-        const custEmail = customerEmailInput.value.trim() || "No email";
-
-        const service = serviceSelect.value;
-        const cleanServiceName = service.includes("Snow") ? "Snow Removal (Paved/Concrete Only)" : service;
-        const freq = frequencySelect.value;
-        const cond = conditionsSelect.value;
-        const notes = notesInput.value.trim();
-
-        const serviceLower = service.toLowerCase();
-        const isSnow = serviceLower.includes("snow");
-        const isHauling = serviceLower.includes("hauling");
-        const isMowing = serviceLower.includes("mowing");
-        const isTaxable = isMowing;
-        const taxInfo = getCountyTaxInfo();
-
-        const sqFt = liveSqFt || 16553;
-        const acres = +(sqFt / 43560).toFixed(2);
-        const turfPct = sqFt >= 30000 ? 82 : 78;
-        const otherPct = 100 - turfPct;
-        const sideFt = Math.round(Math.sqrt(sqFt));
-        const perimeterFt = sideFt * 4;
-        const distMiles = liveMiles !== null ? liveMiles : 4.2;
-
-        const radiusLabel =
-          distMiles <= 7
-            ? `~${distMiles} mi (Within 7-mi Wexford zone)`
-            : `~${distMiles} mi (Outside 7-mi zone — travel check)`;
-
-        const equip = determineEquipmentMatch(service, cond, notes, acres);
-
-        gravelFlagBox.style.display = equip.blocked ? "block" : "none";
-        submitBtn.disabled = equip.blocked;
-
-        let serviceBase = 52;
-        if (service.includes("Cleanup")) serviceBase = 115;
-        else if (service.includes("Shrub")) serviceBase = 80;
-        else if (isSnow) serviceBase = 80;
-        else if (isHauling) {
-          if (freq.startsWith("Small")) serviceBase = 75;
-          else if (freq.startsWith("Medium")) serviceBase = 115;
-          else serviceBase = 160;
-        }
-
-        const dumpAddon = isHauling && dumpFeeCheck.checked ? 35 : 0;
-
-        let freqMultiplier = 1;
-        let freqTag = freq;
-        if (isMowing) {
-          if (freq.startsWith("Weekly")) {
-            freqMultiplier = 0.9;
-            freqTag = "Weekly (~10% savings)";
-          } else if (freq.startsWith("Bi-Weekly")) {
-            freqMultiplier = 1.0;
-            freqTag = "Bi-Weekly";
-          } else {
-            freqMultiplier = 1.22;
-            freqTag = "One-Time / Overgrown";
-          }
-        } else if (isSnow) {
-          freqTag = freq.includes("Priority") ? "Priority Storm Watch" : "Per-Snowfall Event";
-        } else if (isHauling) {
-          freqTag = dumpFeeCheck.checked ? `${freq} + Dump Fee Allowance` : freq;
-        } else {
-          freqTag = freq;
-        }
-
-        const travelAdd = distMiles > 7 ? 15 : 0;
-        const lotAdd = isSnow || isHauling ? 0 : (sqFt / 1000) * 1.15;
-        const preTaxLow = Math.round((serviceBase + lotAdd) * freqMultiplier + equip.surcharge + travelAdd + dumpAddon);
-        const preTaxHigh = preTaxLow + (isHauling ? 30 : 20);
-
-        const finalLow = isTaxable ? Math.round(preTaxLow * (1 + taxInfo.rate)) : preTaxLow;
-        const finalHigh = isTaxable ? Math.round(preTaxHigh * (1 + taxInfo.rate)) : preTaxHigh;
-
-        metricParcelEl.textContent = `${acres} ac (${sqFt.toLocaleString()} sq ft)`;
-        metricTurfEl.textContent = `${turfPct}% Turf / ${otherPct}% Other`;
-        metricPerimeterEl.textContent = `~${perimeterFt.toLocaleString()} ft outline`;
-        metricRadiusEl.textContent = radiusLabel;
-
-        let priceDisplayStr = `$${finalLow} – $${finalHigh}`;
-
-        if (urlConfirmedRate !== null && !equip.blocked) {
-          priceDisplayStr = `$${urlConfirmedRate.toFixed(2)}`;
-          rightCardHeading.textContent = "Approved Customer Estimate";
-          rightCardSub.textContent = "Confirmed rate agreed with customer — ready for dispatch.";
-          priceBannerLabel.innerHTML = "<strong>APPROVED &amp; CONFIRMED RATE</strong>";
-          ballparkRangeEl.textContent = priceDisplayStr;
-          ballparkMathEl.textContent = `${cleanServiceName} • ${freqTag} • ${isTaxable ? `Includes ${taxInfo.label}` : "Non-taxable service"}`;
-          emailSubjectField.value = `APPROVED ESTIMATE (${priceDisplayStr}) — ${cleanServiceName} | ${custName}`;
-          ballparkSummaryField.value = `APPROVED: ${priceDisplayStr} — ${cleanServiceName} (${freqTag})`;
-          submitBtn.textContent = "Send Approved Estimate";
-        } else {
-          rightCardHeading.textContent = "Ballpark Lot Check & Estimate";
-          rightCardSub.textContent = "Rough starting estimate only—calculated in one pass from your selections and parcel check; final pricing is confirmed by Joe after review.";
-          priceBannerLabel.innerHTML = "<strong>Ballpark Starting Range</strong>";
-          submitBtn.textContent = "Send Request to Joe";
-
-          if (equip.blocked) {
-            priceDisplayStr = "No-Go (Gravel)";
-            ballparkRangeEl.textContent = priceDisplayStr;
-            ballparkMathEl.textContent = "Gravel driveways are excluded from snow removal.";
-          } else {
-            ballparkRangeEl.textContent = priceDisplayStr;
-            ballparkMathEl.textContent = isTaxable
-              ? `${freqTag} • Incl. ${taxInfo.label} • ${acres} ac (~${turfPct}% turf), ${radiusLabel}.`
-              : `${freqTag} • Non-taxable service • ${radiusLabel}.`;
-          }
-
-          emailSubjectField.value = equip.blocked
-            ? `No-Go Gravel Snow Inquiry — ${custName}`
-            : `New Estimate (${priceDisplayStr}) — ${custName}`;
-
-          ballparkSummaryField.value = equip.blocked
-            ? "NO-GO FLAG: Gravel driveway excluded from snow removal"
-            : `${priceDisplayStr} (${freqTag}${isTaxable ? `, incl. ${taxInfo.label}` : " — non-taxable"})`;
-        }
-
-        aiLotSummaryField.value = `${acres} ac (${sqFt} sq ft, ${liveSource}) | ${turfPct}% turf / ${otherPct}% hardscape | ~${perimeterFt} ft perimeter | ${radiusLabel}`;
-        aiMowerMatchField.value = `${equip.name} (${equip.reason})`;
-
-        // Build One-Tap Google Calendar Scheduling URL for Joe's email
-        const calTitle = `${cleanServiceName} — ${custName} (${priceDisplayStr})`;
-        const calDetails =
-          `Customer: ${custName}\n` +
-          `Phone: ${custPhone}\n` +
-          `Email: ${custEmail}\n` +
-          `Service: ${cleanServiceName} (${freqTag})\n` +
-          `Estimate: ${priceDisplayStr}\n` +
-          `Equipment: ${equip.name}\n` +
-          `Lot: ${acres} ac (${sqFt.toLocaleString()} sq ft) • ${radiusLabel}\n` +
-          `Conditions: ${cond}\n` +
-          `Notes: ${notes || "None"}`;
-        googleCalendarLinkField.value = buildGoogleCalendarUrl(calTitle, combinedAddr || "Wexford, PA", calDetails);
-      }
-
-      firstNameInput.addEventListener("input", updateLotAndEstimate);
-      lastNameInput.addEventListener("input", updateLotAndEstimate);
-      customerEmailInput.addEventListener("input", updateLotAndEstimate);
-      customerPhoneInput.addEventListener("input", updateLotAndEstimate);
-      streetInput.addEventListener("input", function () {
-        liveSqFt = null;
-        liveMiles = null;
-        detectedCounty = "";
-        liveSource = "Estimated default";
-        updateLotAndEstimate();
-        clearTimeout(autocompleteTimer);
-        autocompleteTimer = setTimeout(function () {
-          fetchAddressSuggestions(streetInput.value);
-        }, 280);
-      });
-      cityInput.addEventListener("input", function () {
-        detectedCounty = "";
-        updateLotAndEstimate();
-      });
-      stateInput.addEventListener("input", updateLotAndEstimate);
-      zipInput.addEventListener("input", function () {
-        detectedCounty = "";
-        updateLotAndEstimate();
-      });
-
-      document.addEventListener("click", function (e) {
-        if (!suggestionsBox.contains(e.target) && e.target !== streetInput) {
-          suggestionsBox.style.display = "none";
-        }
-      });
-
-      measureBtn.addEventListener("click", function () {
-        runLiveParcelLookup();
-      });
-      serviceSelect.addEventListener("change", updateLotAndEstimate);
-      frequencySelect.addEventListener("change", updateLotAndEstimate);
-      dumpFeeCheck.addEventListener("change", updateLotAndEstimate);
-      conditionsSelect.addEventListener("change", updateLotAndEstimate);
-      notesInput.addEventListener("input", updateLotAndEstimate);
-
-      printReceiptBtn.addEventListener("click", function () {
-        window.print();
-      });
-
-      generateFieldLinkBtn.addEventListener("click", function () {
-        buildFieldQuoteShareUrl();
-      });
-
-      copyFieldLinkBtn.addEventListener("click", function () {
-        const urlStr = buildFieldQuoteShareUrl();
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(urlStr);
-          copyFieldLinkBtn.textContent = "Copied!";
-          setTimeout(function () {
-            copyFieldLinkBtn.textContent = "Copy Link";
-          }, 1800);
-        } else {
-          generatedQuoteUrl.select();
-          document.execCommand("copy");
-        }
-      });
-
-      form.addEventListener("submit", function (e) {
-        updateLotAndEstimate();
-        if (submitBtn.disabled) {
-          e.preventDefault();
-          return;
-        }
-        submitBtn.textContent = "Sending...";
-      });
-
-      const params = new URLSearchParams(window.location.search);
-      if (params.get("joe") === "1") {
-        joeFieldBar.style.display = "block";
-      }
-      if (params.get("first")) firstNameInput.value = params.get("first");
-      if (params.get("last")) lastNameInput.value = params.get("last");
-      if (params.get("email")) customerEmailInput.value = params.get("email");
-      if (params.get("phone")) customerPhoneInput.value = params.get("phone");
-      if (params.get("street")) streetInput.value = params.get("street");
-      if (params.get("city")) cityInput.value = params.get("city");
-      if (params.get("zip")) zipInput.value = params.get("zip");
-      if (params.get("notes")) notesInput.value = params.get("notes");
-      if (params.get("service")) {
-        const svc = params.get("service").toLowerCase();
-        if (svc.includes("snow")) serviceSelect.value = "Snow Removal (Paved/Concrete Only)";
-        else if (svc.includes("haul")) serviceSelect.value = "Light Hauling & Brush / Debris Removal";
-        else if (svc.includes("clean")) serviceSelect.value = "Fall / Spring Cleanup";
-        else if (svc.includes("shrub")) serviceSelect.value = "Shrub & Hedge Trimming";
-      }
-      if (params.get("rate")) {
-        const r = parseFloat(params.get("rate"));
-        if (!isNaN(r) && r > 0) {
-          urlConfirmedRate = r;
-          joeConfirmedPriceInput.value = r.toFixed(2);
-        }
-      }
-
-      updateMapPreview(WEXFORD_LAT, WEXFORD_LON, "Wexford, PA Zone", 14);
-      loadPropertyWeather(WEXFORD_LAT, WEXFORD_LON, "Wexford, PA");
-      updateLotAndEstimate();
-    })();
-  </script>
-</body>
-</html>
+        if (text.includes("gate") || text.includes("fence") || text.includes("pet") || text.includes("trampoline") || text.includes("
