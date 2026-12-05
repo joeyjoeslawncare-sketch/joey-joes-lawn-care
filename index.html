@@ -150,15 +150,11 @@
       padding: 0 14px;
     }
 
-    .top-strip-grid {
-      display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
-      gap: 14px;
-      align-items: stretch;
+    .top-weather-full {
       margin-bottom: 14px;
     }
 
-    .form-two-col {
+    .two-col-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 14px;
@@ -183,8 +179,7 @@
       max-width: 100%;
     }
 
-    .top-strip-grid .card,
-    .form-two-col .card {
+    .two-col-row .card {
       flex: 1;
       display: flex;
       flex-direction: column;
@@ -463,33 +458,37 @@
       border: 1px solid #333330;
       border-left: 5px solid var(--cub-gold);
       border-radius: 6px;
-      padding: 11px 13px;
+      padding: 12px 14px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 14px;
+      align-items: center;
     }
 
     .weather-top-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
     .weather-temp-main {
-      font-size: 1.48rem;
+      font-size: 1.65rem;
       font-weight: 800;
       color: var(--cub-gold);
       line-height: 1.1;
     }
 
     .weather-cond-label {
-      font-size: 0.84rem;
+      font-size: 0.88rem;
       color: var(--ink);
       font-weight: 700;
       margin-top: 2px;
     }
 
     .weather-meta-line {
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       color: var(--muted);
       margin-top: 2px;
     }
@@ -499,44 +498,41 @@
       background: var(--cub-gold-soft);
       border: 1px solid #6b5208;
       color: var(--cub-gold);
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       font-weight: 700;
-      padding: 4px 8px;
+      padding: 5px 9px;
       border-radius: 5px;
     }
 
     .forecast-strip {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin-top: 9px;
-      padding-top: 9px;
-      border-top: 1px solid #2b2b27;
+      gap: 8px;
     }
 
     .forecast-day {
       background: #141414;
       border: 1px solid #2b2b27;
       border-radius: 5px;
-      padding: 6px 6px;
+      padding: 7px 8px;
       text-align: center;
     }
 
     .forecast-day-name {
-      font-size: 0.73rem;
+      font-size: 0.75rem;
       font-weight: 700;
       color: var(--cub-gold);
     }
 
     .forecast-day-temp {
-      font-size: 0.82rem;
+      font-size: 0.85rem;
       font-weight: 700;
       color: var(--ink);
       margin: 2px 0;
     }
 
     .forecast-day-sub {
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       color: var(--muted);
     }
 
@@ -592,11 +588,27 @@
 
     .yard-canvas-map {
       width: 100%;
-      height: 230px;
+      height: 220px;
       border: 1px solid #444440;
       border-radius: 5px;
       background: #0d0d0d;
       z-index: 1;
+    }
+
+    .google-map-embed-wrap {
+      width: 100%;
+      height: 245px;
+      border: 1px solid #444440;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #0d0d0d;
+    }
+
+    .google-map-embed-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
     }
 
     .status-msg {
@@ -639,8 +651,8 @@
     }
 
     @media (max-width: 860px) {
-      .top-strip-grid,
-      .form-two-col {
+      .weather-hero-box,
+      .two-col-row {
         grid-template-columns: 1fr;
         gap: 12px;
       }
@@ -751,81 +763,45 @@
   </div>
 
   <main class="page-shell">
-    <div class="top-strip-grid">
-      <section class="card" id="estimateCardSection">
+    <section class="card top-weather-full" id="localWeatherCard">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
         <div>
-          <h2>Your Ballpark Estimate</h2>
-          <p class="hint">
-            Rough starting range only—final price &amp; tax are confirmed on your Clover Go receipt.
-          </p>
-
-          <div class="summary-banner">
-            <div class="est-service-title" id="activeServiceBadge">Lawn Mowing, Edging &amp; Blowing</div>
-            <div id="ballparkRange" class="ballpark-price">$68 – $90</div>
-            <div id="ballparkMath" class="ballpark-subline">
-              Weekly Repeat Route (~10% savings) • Est. incl. 7% PA/Allegheny tax.
-            </div>
-
-            <div id="cleanLotSummary" class="combined-lot-divider">
-              <span class="combined-lot-tag">Lot Check:</span>
-              <span>0.38 ac (16,553 sq ft) • ~4.2 mi (Within ~7-mile Wexford zone)</span>
-            </div>
-
-            <div id="notesImpactBanner" class="notes-impact-pill"></div>
-          </div>
-        </div>
-
-        <div>
-          <div id="gravelFlagBox" class="gravel-flag">
-            NO-GO FLAG: Gravel driveways are excluded from residential snow removal.
-          </div>
-
-          <div id="radiusWarnBox" class="radius-warn-box">
-            TRAVEL CHECK: Address is beyond the 7-mile Wexford core zone (+$15 travel allowance included).
-          </div>
-        </div>
-      </section>
-
-      <section class="card" id="localWeatherCard">
-        <div>
-          <h2 id="weatherCardTitle">Wexford &amp; Area Weather</h2>
-          <p class="hint">
+          <h2 id="weatherCardTitle" style="margin: 0;">Wexford &amp; Area Weather</h2>
+          <p class="hint" style="margin: 2px 0 0;">
             Live local forecast for mowing, cleanups &amp; paved driveway snow clearing.
           </p>
+        </div>
+        <span class="crew-status-pill" id="crewWeatherBadge">Live Forecast</span>
+      </div>
 
-          <div class="weather-hero-box">
-            <div class="weather-top-row">
-              <div>
-                <div class="weather-temp-main" id="weatherTempMain">--°F</div>
-                <div class="weather-cond-label" id="weatherCondLabel">Checking Wexford, PA forecast...</div>
-                <div class="weather-meta-line" id="weatherMetaLine">Wind &amp; precipitation loading...</div>
-              </div>
-              <div>
-                <span class="crew-status-pill" id="crewWeatherBadge">Live Forecast</span>
-              </div>
-            </div>
-
-            <div class="forecast-strip" id="forecastStrip">
-              <div class="forecast-day">
-                <div class="forecast-day-name">Today</div>
-                <div class="forecast-day-temp">--° / --°</div>
-                <div class="forecast-day-sub">--</div>
-              </div>
-              <div class="forecast-day">
-                <div class="forecast-day-name">Tomorrow</div>
-                <div class="forecast-day-temp">--° / --°</div>
-                <div class="forecast-day-sub">--</div>
-              </div>
-              <div class="forecast-day">
-                <div class="forecast-day-name">Day 3</div>
-                <div class="forecast-day-temp">--° / --°</div>
-                <div class="forecast-day-sub">--</div>
-              </div>
-            </div>
+      <div class="weather-hero-box">
+        <div class="weather-top-row">
+          <div>
+            <div class="weather-temp-main" id="weatherTempMain">--°F</div>
+            <div class="weather-cond-label" id="weatherCondLabel">Checking Wexford, PA forecast...</div>
+            <div class="weather-meta-line" id="weatherMetaLine">Wind &amp; precipitation loading...</div>
           </div>
         </div>
-      </section>
-    </div>
+
+        <div class="forecast-strip" id="forecastStrip">
+          <div class="forecast-day">
+            <div class="forecast-day-name">Today</div>
+            <div class="forecast-day-temp">--° / --°</div>
+            <div class="forecast-day-sub">--</div>
+          </div>
+          <div class="forecast-day">
+            <div class="forecast-day-name">Tomorrow</div>
+            <div class="forecast-day-temp">--° / --°</div>
+            <div class="forecast-day-sub">--</div>
+          </div>
+          <div class="forecast-day">
+            <div class="forecast-day-name">Day 3</div>
+            <div class="forecast-day-temp">--° / --°</div>
+            <div class="forecast-day-sub">--</div>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <form id="estimateForm" action="https://api.web3forms.com/submit" method="POST">
       <input type="hidden" name="access_key" value="0e458b0d-e463-4d04-b140-12e613e7ea4a" />
@@ -839,7 +815,7 @@
       <input type="hidden" id="ballpark_estimate_summary" name="ballpark_estimate" value="" />
       <input type="hidden" id="uploaded_photos_summary" name="uploaded_photos" value="None selected on form" />
 
-      <div class="form-two-col">
+      <div class="two-col-row">
         <div class="col-stack">
           <section class="card">
             <div>
@@ -1092,6 +1068,74 @@
       </div>
     </form>
 
+    <div class="two-col-row">
+      <div class="col-stack">
+        <section class="card" id="estimateCardSection">
+          <div>
+            <h2>Your Ballpark Estimate</h2>
+            <p class="hint">
+              Rough starting range only—final price &amp; tax are confirmed on your Clover Go receipt.
+            </p>
+
+            <div class="summary-banner">
+              <div class="est-service-title" id="activeServiceBadge">Lawn Mowing, Edging &amp; Blowing</div>
+              <div id="ballparkRange" class="ballpark-price">$68 – $90</div>
+              <div id="ballparkMath" class="ballpark-subline">
+                Weekly Repeat Route (~10% savings) • Est. incl. 7% PA/Allegheny tax.
+              </div>
+
+              <div id="cleanLotSummary" class="combined-lot-divider">
+                <span class="combined-lot-tag">Lot Check:</span>
+                <span>0.38 ac (16,553 sq ft) • ~4.2 mi (Within ~7-mile Wexford zone)</span>
+              </div>
+
+              <div id="notesImpactBanner" class="notes-impact-pill"></div>
+            </div>
+          </div>
+
+          <div>
+            <div id="gravelFlagBox" class="gravel-flag">
+              NO-GO FLAG: Gravel driveways are excluded from residential snow removal.
+            </div>
+
+            <div id="radiusWarnBox" class="radius-warn-box">
+              TRAVEL CHECK: Address is beyond the 7-mile Wexford core zone (+$15 travel allowance included).
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="col-stack">
+        <section class="card" id="googleMapCard">
+          <div>
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px;">
+              <h2 style="margin: 0;">Google Maps — Wexford Service Area</h2>
+              <a
+                id="googleMapsDirectLink"
+                href="https://www.google.com/maps/search/?api=1&query=Wexford,+PA"
+                target="_blank"
+                rel="noopener"
+                style="color: var(--cub-gold); font-size: 0.84rem; font-weight: 700; text-decoration: none;"
+              >Open in Google Maps ↗</a>
+            </div>
+            <p class="hint">
+              Updates automatically as you enter an address above.
+            </p>
+
+            <div class="google-map-embed-wrap">
+              <iframe
+                id="googleMapIframe"
+                title="Google Maps Wexford PA"
+                src="https://maps.google.com/maps?q=Wexford,PA&t=&z=13&ie=UTF8&iwloc=&output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
     <section class="card" id="reviewSection">
       <h2>★ Leave a Review for Joey Joe's Lawn Care</h2>
       <p class="hint">
@@ -1213,6 +1257,9 @@
       const crewWeatherBadge = document.getElementById("crewWeatherBadge");
       const forecastStrip = document.getElementById("forecastStrip");
 
+      const googleMapIframe = document.getElementById("googleMapIframe");
+      const googleMapsDirectLink = document.getElementById("googleMapsDirectLink");
+
       const mapTitleLabel = document.getElementById("mapTitleLabel");
       const openMapLink = document.getElementById("openMapLink");
       const applyOutlineBtn = document.getElementById("applyOutlineBtn");
@@ -1244,6 +1291,16 @@
       let outlineLatLngs = [];
       let outlinePolygonLayer = null;
       let outlineMarkersGroup = null;
+
+      function syncGoogleMapLocation(queryText) {
+        const cleanQuery = (queryText || "").trim() || "Wexford, PA";
+        if (googleMapIframe) {
+          googleMapIframe.src = `https://maps.google.com/maps?q=${encodeURIComponent(cleanQuery)}&t=&z=14&ie=UTF8&iwloc=&output=embed`;
+        }
+        if (googleMapsDirectLink) {
+          googleMapsDirectLink.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(cleanQuery)}`;
+        }
+      }
 
       function decodeWeatherCode(code) {
         if (code === 0) return { label: "Clear Sky", icon: "☀️", mode: "dry" };
@@ -1613,6 +1670,7 @@
         const z = zoomLevel || 19;
         mapTitleLabel.textContent = `Outline Yard — ${labelText}`;
         openMapLink.href = `https://maps.google.com/?q=${lat.toFixed(6)},${lon.toFixed(6)}`;
+        syncGoogleMapLocation(labelText);
         initYardMap();
         if (leafletMap) {
           leafletMap.setView([lat, lon], z);
@@ -1657,6 +1715,7 @@
         }
         addressInput.value = rawAddr;
         mapAddressInput.value = rawAddr;
+        syncGoogleMapLocation(rawAddr);
 
         measureBtn.disabled = true;
         mapGoBtn.disabled = true;
@@ -2059,6 +2118,7 @@
         if (!customOutlineSqFt) {
           liveSource = "Estimated default";
         }
+        syncGoogleMapLocation(addressInput.value);
         updateLotAndEstimate(false);
       });
 
