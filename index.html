@@ -183,6 +183,7 @@
     input[type="text"],
     input[type="tel"],
     input[type="email"],
+    input[type="number"],
     input[type="file"],
     select,
     textarea {
@@ -220,13 +221,13 @@
       flex: 1 1 240px;
     }
 
-    .hauling-addon-box {
+    .sub-panel-box {
       display: none;
       background: #141414;
       border: 1px solid #3c3c34;
       border-left: 4px solid var(--cub-gold);
       border-radius: 6px;
-      padding: 11px 12px;
+      padding: 12px;
       margin-bottom: 14px;
     }
 
@@ -504,7 +505,7 @@
                 <option value="Fall / Spring Cleanup">Fall / Spring Cleanup (Taxable — 7% PA/Allegheny)</option>
                 <option value="Shrub & Hedge Trimming">Shrub &amp; Hedge Trimming (Taxable — 7% PA/Allegheny)</option>
                 <option value="Light Hauling & Brush / Debris Removal">Light Hauling &amp; Brush / Debris Removal (Non-Taxable)</option>
-                <option value="Two-Stage Snow Removal (Paved/Concrete Only)">Two-Stage Snow Removal — Paved/Concrete Driveway Only (No Gravel)</option>
+                <option value="Residential Snow Removal (Paved/Concrete Only)">Residential Snow Removal — Paved/Concrete Only (No Gravel)</option>
               </select>
             </div>
             <div>
@@ -521,13 +522,46 @@
             </div>
           </div>
 
-          <div id="haulingAddonBox" class="hauling-addon-box">
+          <!-- RESIDENTIAL SNOW REMOVAL DRIVEWAY SQ FT COUNTER -->
+          <div id="snowSqFtBox" class="sub-panel-box">
+            <div class="field-row-2" style="margin-bottom: 6px;">
+              <div>
+                <label for="drivewayPreset">Driveway Size Quick-Pick</label>
+                <select id="drivewayPreset" onchange="window.joeyApplySnowPreset && window.joeyApplySnowPreset()">
+                  <option value="450">1-Car / Short Driveway (~450 sq ft)</option>
+                  <option value="850" selected>2-Car Standard Driveway (~850 sq ft)</option>
+                  <option value="1400">3-Car / Long Driveway (~1,400 sq ft)</option>
+                  <option value="2200">Large / Turnaround Driveway (~2,200 sq ft)</option>
+                </select>
+              </div>
+              <div>
+                <label for="drivewaySqFtInput">Driveway Square Feet (Sq Ft)</label>
+                <input
+                  id="drivewaySqFtInput"
+                  name="driveway_sq_ft"
+                  type="number"
+                  min="100"
+                  max="15000"
+                  step="50"
+                  value="850"
+                  oninput="window.joeyRecalc && window.joeyRecalc()"
+                  onchange="window.joeyRecalc && window.joeyRecalc()"
+                />
+              </div>
+            </div>
+            <div id="snowSqFtHelper" style="font-size: 0.82rem; color: var(--muted);">
+              Paved or concrete driveways only—adjust the square footage above to update your ballpark snow estimate.
+            </div>
+          </div>
+
+          <!-- LIGHT HAULING 7x14 TRAILER DISPOSAL ALLOWANCE -->
+          <div id="haulingAddonBox" class="sub-panel-box">
             <label class="check-label" for="dumpFeeCheck">
               <input type="checkbox" id="dumpFeeCheck" name="dump_fee_applies" value="Yes (+$35 disposal allowance)" onchange="window.joeyRecalc && window.joeyRecalc()" />
               <span>Heavy Debris / Transfer Station Dump Fee Applies (+$35 disposal allowance — Non-Taxable)</span>
             </label>
             <div style="font-size: 0.82rem; color: var(--muted); margin-top: 4px; padding-left: 27px;">
-              2026 Toyota Tundra SR bed hauling (no trailer). Check this if disposal fees apply.
+              7x14 trailer hauling (brush, branches, yard debris, cleanouts). Check this if transfer station fees apply.
             </div>
           </div>
 
@@ -549,7 +583,7 @@
             <textarea
               id="customerNotes"
               name="notes"
-              placeholder="Share what needs hauled, gate codes, yard layout details, pets, gravel driveway notes, or anything else Joe should see..."
+              placeholder="Share what needs hauled, driveway details, gate codes, yard layout, pets, gravel driveway notes, or anything else Joe should see..."
             ></textarea>
           </div>
 
@@ -580,20 +614,20 @@
         </div>
 
         <div id="gravelFlagBox" class="gravel-flag">
-          NO-GO FLAG: Gravel driveways are excluded from 26&quot; two-stage snow removal.
+          NO-GO FLAG: Gravel driveways are excluded from residential snow removal.
         </div>
 
         <div class="metric-grid">
           <div class="metric">
-            <div class="metric-label">Parcel Size</div>
+            <div class="metric-label" id="metric1Label">Parcel Size</div>
             <div id="metricParcel" class="metric-val">0.38 ac (16,553 sq ft)</div>
           </div>
           <div class="metric">
-            <div class="metric-label">Turf vs. Hardscape</div>
+            <div class="metric-label" id="metric2Label">Turf vs. Hardscape</div>
             <div id="metricTurf" class="metric-val">78% Turf / 22% Other</div>
           </div>
           <div class="metric">
-            <div class="metric-label">Approx. Perimeter</div>
+            <div class="metric-label" id="metric3Label">Approx. Perimeter</div>
             <div id="metricPerimeter" class="metric-val">~512 ft outline</div>
           </div>
           <div class="metric">
@@ -672,7 +706,7 @@
             <button type="submit" id="reviewSubmitBtn" class="btn btn-gold">Submit Review</button>
             <a
               class="btn btn-outline"
-              href="https://www.google.com/search?q=Joey+Joe%27s+Lawn+Care+Wexford+PA"
+              href="https://www.google.com/search?q=Joey+Joe%27s+Lawn+Care+Wexford+PA+reviews"
               target="_blank"
               rel="noopener"
             >Review on Google ↗</a>
@@ -695,6 +729,10 @@
       const serviceSelect = document.getElementById("serviceType");
       const frequencyLabel = document.getElementById("frequencyLabel");
       const frequencySelect = document.getElementById("serviceFrequency");
+      const snowSqFtBox = document.getElementById("snowSqFtBox");
+      const drivewayPreset = document.getElementById("drivewayPreset");
+      const drivewaySqFtInput = document.getElementById("drivewaySqFtInput");
+      const snowSqFtHelper = document.getElementById("snowSqFtHelper");
       const haulingAddonBox = document.getElementById("haulingAddonBox");
       const dumpFeeCheck = document.getElementById("dumpFeeCheck");
       const conditionsSelect = document.getElementById("lotConditions");
@@ -709,6 +747,9 @@
       const activeServiceBadge = document.getElementById("activeServiceBadge");
       const ballparkRangeEl = document.getElementById("ballparkRange");
       const ballparkMathEl = document.getElementById("ballparkMath");
+      const metric1Label = document.getElementById("metric1Label");
+      const metric2Label = document.getElementById("metric2Label");
+      const metric3Label = document.getElementById("metric3Label");
       const metricParcelEl = document.getElementById("metricParcel");
       const metricTurfEl = document.getElementById("metricTurf");
       const metricPerimeterEl = document.getElementById("metricPerimeter");
@@ -750,7 +791,9 @@
       function syncFrequencyOptionsForService(forceReset) {
         const category = getServiceCategory();
 
+        snowSqFtBox.style.display = category === "snow" ? "block" : "none";
         haulingAddonBox.style.display = category === "hauling" ? "block" : "none";
+
         if (category !== "hauling") {
           dumpFeeCheck.checked = false;
         }
@@ -774,11 +817,11 @@
             '<option value="One-Time Shrub & Hedge Trim" selected>One-Time Shrub &amp; Hedge Trim</option>' +
             '<option value="Twice-a-Year Trim (Spring & Fall)">Twice-a-Year Trim (Spring &amp; Fall)</option>';
         } else if (category === "hauling") {
-          frequencyLabel.textContent = "2026 Toyota Tundra Bed Load Size";
+          frequencyLabel.textContent = "Hauling Load Size (7x14 Trailer)";
           frequencySelect.innerHTML =
-            '<option value="Small Pickup Load (1/3 Tundra Bed)" selected>Small Pickup Load (1/3 Tundra Bed)</option>' +
-            '<option value="Medium Brush / Yard Debris Load (2/3 Bed)">Medium Brush / Yard Debris Load (2/3 Bed)</option>' +
-            '<option value="Full Tundra Bed Load (Level Bed)">Full Tundra Bed Load (Level Bed)</option>';
+            '<option value="Small Load (1/3 of 7x14 Trailer)" selected>Small Load (1/3 of 7x14 Trailer)</option>' +
+            '<option value="Medium Load (2/3 of 7x14 Trailer)">Medium Load (2/3 of 7x14 Trailer)</option>' +
+            '<option value="Full 7x14 Trailer Load (Level)">Full 7x14 Trailer Load (Level)</option>';
         } else {
           frequencyLabel.textContent = "Schedule / Cut Frequency";
           frequencySelect.innerHTML =
@@ -787,6 +830,11 @@
             '<option value="One-Time / Overgrown Cut">One-Time / Overgrown Cut</option>';
         }
       }
+
+      window.joeyApplySnowPreset = function () {
+        drivewaySqFtInput.value = drivewayPreset.value;
+        updateLotAndEstimate(false);
+      };
 
       function updateMapPreview(lat, lon, labelText, zoomLevel) {
         const z = zoomLevel || 17;
@@ -915,8 +963,8 @@
         }
         if (category === "hauling") {
           return {
-            name: "2026 Toyota Tundra SR (4WD Truck Bed)",
-            reason: "matched for light hauling, brush & yard debris transport (no trailer)",
+            name: "2026 Toyota Tundra SR + 7x14 Trailer",
+            reason: "matched for light hauling, brush & yard debris transport",
             surcharge: 0,
             blocked: false
           };
@@ -969,6 +1017,9 @@
         const perimeterFt = sideFt * 4;
         const distMiles = liveMiles !== null ? liveMiles : 4.2;
 
+        const driveSqFt = Math.max(100, parseInt(drivewaySqFtInput.value, 10) || 850);
+        const approxCarBays = Math.max(1, Math.round(driveSqFt / 425));
+
         const radiusLabel =
           distMiles <= 7
             ? `~${distMiles} mi (Within 7-mi Wexford zone)`
@@ -983,11 +1034,12 @@
         let serviceBase = 52;
         if (isCleanup) serviceBase = 115;
         else if (isShrub) serviceBase = 80;
-        else if (isSnow) serviceBase = 80;
-        else if (isHauling) {
-          if (freq.startsWith("Small")) serviceBase = 75;
-          else if (freq.startsWith("Medium")) serviceBase = 115;
-          else serviceBase = 160;
+        else if (isSnow) {
+          serviceBase = Math.max(60, Math.round(52 + driveSqFt * 0.032));
+        } else if (isHauling) {
+          if (freq.startsWith("Small")) serviceBase = 85;
+          else if (freq.startsWith("Medium")) serviceBase = 135;
+          else serviceBase = 185;
         }
 
         const dumpAddon = isHauling && dumpFeeCheck.checked ? 35 : 0;
@@ -1005,6 +1057,13 @@
             freqMultiplier = 1.22;
             freqTag = "One-Time / Overgrown";
           }
+        } else if (isSnow) {
+          if (freq.startsWith("Priority")) {
+            freqMultiplier = 1.15;
+            freqTag = `Priority Watch • ${driveSqFt.toLocaleString()} sq ft`;
+          } else {
+            freqTag = `Per-Snowfall • ${driveSqFt.toLocaleString()} sq ft`;
+          }
         } else if (isHauling && dumpFeeCheck.checked) {
           freqTag = `${freq} + $35 Dump Fee Allowance`;
         }
@@ -1012,19 +1071,32 @@
         const travelAdd = distMiles > 7 ? 15 : 0;
         const lotAdd = isSnow || isHauling ? 0 : (sqFt / 1000) * 1.15;
         const preTaxLow = Math.round((serviceBase + lotAdd) * freqMultiplier + equip.surcharge + travelAdd + dumpAddon);
-        const preTaxHigh = preTaxLow + (isHauling ? 30 : 20);
+        const preTaxHigh = preTaxLow + (isHauling ? 35 : 20);
 
         const finalLow = isTaxable ? Math.round(preTaxLow * 1.07) : preTaxLow;
         const finalHigh = isTaxable ? Math.round(preTaxHigh * 1.07) : preTaxHigh;
 
-        metricParcelEl.textContent = `${acres} ac (${sqFt.toLocaleString()} sq ft)`;
-        metricTurfEl.textContent = `${turfPct}% Turf / ${otherPct}% Other`;
-        metricPerimeterEl.textContent = `~${perimeterFt.toLocaleString()} ft outline`;
+        if (isSnow) {
+          metric1Label.textContent = "Driveway Area";
+          metric2Label.textContent = "Approx. Car Width";
+          metric3Label.textContent = "Surface Rule";
+          metricParcelEl.textContent = `${driveSqFt.toLocaleString()} sq ft`;
+          metricTurfEl.textContent = `~${approxCarBays}-Car Paved/Concrete`;
+          metricPerimeterEl.textContent = "No Gravel Allowed";
+          snowSqFtHelper.textContent = `Calculated for ${driveSqFt.toLocaleString()} sq ft (~${approxCarBays}-car paved/concrete driveway).`;
+        } else {
+          metric1Label.textContent = "Parcel Size";
+          metric2Label.textContent = "Turf vs. Hardscape";
+          metric3Label.textContent = "Approx. Perimeter";
+          metricParcelEl.textContent = `${acres} ac (${sqFt.toLocaleString()} sq ft)`;
+          metricTurfEl.textContent = `${turfPct}% Turf / ${otherPct}% Other`;
+          metricPerimeterEl.textContent = `~${perimeterFt.toLocaleString()} ft outline`;
+        }
         metricRadiusEl.textContent = radiusLabel;
 
         if (equip.blocked) {
           ballparkRangeEl.textContent = "No-Go (Gravel)";
-          ballparkMathEl.textContent = "Gravel driveways are excluded from two-stage snow removal.";
+          ballparkMathEl.textContent = "Gravel driveways are excluded from residential snow removal.";
         } else {
           ballparkRangeEl.textContent = `$${finalLow} – $${finalHigh}`;
           ballparkMathEl.textContent = isTaxable
@@ -1039,7 +1111,9 @@
           ? `No-Go Gravel Snow Inquiry — ${custName}`
           : `New Estimate ($${finalLow} – $${finalHigh}) — ${custName}`;
 
-        aiLotSummaryField.value = `${acres} ac (${sqFt} sq ft, ${liveSource}) | ${turfPct}% turf / ${otherPct}% hardscape | ~${perimeterFt} ft perimeter | ${radiusLabel}`;
+        aiLotSummaryField.value = isSnow
+          ? `Driveway: ${driveSqFt} sq ft (~${approxCarBays}-car paved/concrete) | Parcel: ${acres} ac (${liveSource}) | ${radiusLabel}`
+          : `${acres} ac (${sqFt} sq ft, ${liveSource}) | ${turfPct}% turf / ${otherPct}% hardscape | ~${perimeterFt} ft perimeter | ${radiusLabel}`;
         aiMowerMatchField.value = `${equip.name} (${equip.reason})`;
         ballparkSummaryField.value = equip.blocked
           ? "NO-GO FLAG: Gravel driveway excluded from snow removal"
