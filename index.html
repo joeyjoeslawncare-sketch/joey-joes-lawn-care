@@ -905,7 +905,7 @@
               <label for="cleanupDisposalMode">Leaf / Debris Handling</label>
               <select id="cleanupDisposalMode" name="cleanup_disposal_mode" onchange="window.joeyRecalc && window.joeyRecalc()">
                 <option value="Blow to Curb / Woodline ($150.00 Min. — Non-Taxable)" selected>Blow to Curb / Woodline ($150 Min. • No Tax)</option>
-                <option value="Mulch Leaves Up (Mow Rate + % Upcharge — PA Tax Applies)">Mulch Leaves Up (No Bag/Haul — PA Tax Applies)</option>
+                <option value="Mulch Leaves Up (Mow Rate + % Upcharge — PA Tax Applies)">Mulch Leaves Up (Mow Rate + % Upcharge • PA Tax)</option>
                 <option value="Bag &amp; Haul-Away (Solo Bagging — Non-Taxable)">Bag &amp; Haul-Away (Solo Bagging • No Tax)</option>
                 <option value="Heavy Leaves &amp; Brush — Loader &amp; Trailer Haul-Away (Non-Taxable)">Heavy Leaves &amp; Brush — Loader &amp; Trailer Haul-Away (No Tax)</option>
               </select>
@@ -913,14 +913,14 @@
             <div>
               <label for="cleanupLeafCover">Tree &amp; Leaf Density</label>
               <select id="cleanupLeafCover" name="cleanup_leaf_density" onchange="window.joeyRecalc && window.joeyRecalc()">
-                <option value="Light / Scattered Leaves">Light / Scattered Leaves</option>
-                <option value="Standard Yard / Oak &amp; Maple Cover" selected>Standard Yard / Oak &amp; Maple Cover</option>
-                <option value="Heavy / Deep Blanket + Brush">Heavy / Deep Blanket + Brush</option>
+                <option value="Light / Scattered Leaves">Light / Scattered Leaves (+10% on Mow Rate)</option>
+                <option value="Standard Yard / Oak &amp; Maple Cover" selected>Standard Yard / Oak &amp; Maple (+15% on Mow Rate)</option>
+                <option value="Heavy / Deep Blanket + Brush">Heavy / Deep Blanket (+25% on Mow Rate)</option>
               </select>
             </div>
           </div>
           <div id="cleanupPricingHelper" style="font-size: 0.8rem; color: var(--muted);">
-            Scaled by your lot size &amp; leaf density. Blow-to-curb/woodline is non-taxable; mulching leaves in place prices as your standard mow rate + % upcharge (+7% PA/Allegheny tax).
+            Scaled by your lot size, notes &amp; leaf density. Blow-to-curb/woodline is non-taxable; mulching leaves in place is your mow rate + % upcharge (+7% PA/Allegheny tax).
           </div>
         </div>
 
@@ -1028,7 +1028,7 @@
             name="notes"
             oninput="window.joeyRecalc && window.joeyRecalc()"
             onchange="window.joeyRecalc && window.joeyRecalc()"
-            placeholder="Anything helpful for Joe—like hills, tall grass, gates/pets, shrubs, salt requests, or extra brush..."
+            placeholder="Anything helpful for Joe—like front yard only, hills, tall grass, gates/pets, shrubs, salt requests, or extra brush..."
           ></textarea>
         </div>
 
@@ -1784,23 +1784,35 @@
         const hasExtraLoad = /\b(extra\s+load|heavy\s+load|brush\s+pile|branches|debris|dump\s+fee|two\s+loads|full\s+load|logs|stumps|loader)\b/.test(notesLower);
         const hasExtraShrubs = /\b(shrub|shrubs|bush|bushes|hedge|hedges|tall\s+hedge|trimming)\b/.test(notesLower);
 
+        const isFrontOnly = /\b(front\s*yard\s*(only)?|only\s*(the\s*)?front(\s*yard|\s*lawn)?|just\s*(the\s*)?front)\b/.test(notesLower);
+        const isBackOnly = !isFrontOnly && /\b(back\s*yard\s*(only)?|backyard\s*(only)?|only\s*(the\s*)?back(\s*yard|\s*lawn)?|just\s*(the\s*)?back)\b/.test(notesLower);
+
+        let areaScaleMultiplier = 1.0;
         let notesPriceAdjust = 0;
         const notesFlags = [];
 
+        if (isFrontOnly) {
+          areaScaleMultiplier = 0.4;
+          notesFlags.push("Front Yard Only (~40% area)");
+        } else if (isBackOnly) {
+          areaScaleMultiplier = 0.6;
+          notesFlags.push("Back Yard Only (~60% area)");
+        }
+
         if (hasHill) {
-          notesPriceAdjust += category === "cleanup" ? 45 : 14;
+          notesPriceAdjust += category === "cleanup" ? 10 : 12;
           notesFlags.push("Hill/Slope");
         }
         if (hasOvergrown) {
-          notesPriceAdjust += category === "cleanup" ? 55 : 28;
+          notesPriceAdjust += category === "cleanup" ? 18 : 25;
           notesFlags.push("Overgrown/Tall Growth");
         }
         if (hasObstacles) {
-          notesPriceAdjust += category === "cleanup" ? 20 : 6;
+          notesPriceAdjust += category === "cleanup" ? 6 : 6;
           notesFlags.push("Gates/Obstacles");
         }
         if (hasExtraLoad && (category === "hauling" || category === "cleanup")) {
-          notesPriceAdjust += 75;
+          notesPriceAdjust += 65;
           notesFlags.push("Extra Load/Debris");
         }
         if (hasExtraShrubs && category !== "shrub") {
@@ -1865,6 +1877,7 @@
 
         return {
           equip,
+          areaScaleMultiplier,
           notesPriceAdjust,
           notesFlags
         };
@@ -1924,7 +1937,11 @@
             : `~${distMiles} mi (Within ~7-mile Wexford zone)`
           : "Distance checked with address";
 
-        const { equip, notesPriceAdjust, notesFlags } = analyzeNotesAndConditions(category, cond, notes);
+        const { equip, areaScaleMultiplier, notesPriceAdjust, notesFlags } = analyzeNotesAndConditions(
+          category,
+          cond,
+          notes
+        );
 
         gravelFlagBox.style.display = equip.blocked ? "block" : "none";
         radiusWarnBox.style.display = outsideCoreZone ? "block" : "none";
@@ -1932,12 +1949,18 @@
         mobileStickyService.textContent = service;
         inlineEstServiceLabel.textContent = `Ballpark Estimator — ${service.split("(")[0].trim()}`;
 
+        const effectiveSqFt = Math.round(sqFt * areaScaleMultiplier);
+        const effectiveAcres = +(effectiveSqFt / 43560).toFixed(2);
+
         if (!hasLotData) {
           inlineLotMeasureMain.textContent = "0.00 ac (0 sq ft)";
           inlineLotMeasureSub.textContent = "Enter your address or outline your yard in Step 1 above.";
         } else if (isSnow) {
           inlineLotMeasureMain.textContent = `${driveSqFt.toLocaleString()} sq ft`;
           inlineLotMeasureSub.textContent = `~${approxCarBays}-car paved/concrete driveway • ${radiusLabel}`;
+        } else if (areaScaleMultiplier < 1) {
+          inlineLotMeasureMain.textContent = `${effectiveAcres} ac (${effectiveSqFt.toLocaleString()} sq ft)`;
+          inlineLotMeasureSub.textContent = `Partial yard (~${Math.round(areaScaleMultiplier * 100)}% of ${acres} ac lot) • ${radiusLabel}`;
         } else if (customOutlineSqFt) {
           inlineLotMeasureMain.textContent = `${acres} ac (${sqFt.toLocaleString()} sq ft)`;
           inlineLotMeasureSub.textContent = `Custom yard outline • ${radiusLabel}`;
@@ -1957,8 +1980,8 @@
           notesImpactBanner.textContent = "";
         }
 
-        // Standard residential mowing price used for Mowing and Mulch-Leaves-Up (% upcharge on mow price)
-        const mowingBaseRate = 52 + (sqFt / 1000) * 1.15;
+        // Standard residential mow price before any leaf-mulching % upcharge
+        const standardMowBase = 52 + (effectiveSqFt / 1000) * 1.15;
 
         let serviceBase = 52;
         let cleanupAddon = 0;
@@ -1974,25 +1997,26 @@
 
         if (isCleanup) {
           const coverVal = cleanupLeafCover.value;
-          const sqFtOver10k = Math.max(0, (sqFt - 10000) / 1000);
+          const sqFtOver10k = Math.max(0, (effectiveSqFt - 10000) / 1000);
 
           if (isCleanupMulchUp) {
-            // Treated as standard mow price + % upcharge (no bagging or removal)
-            serviceBase = mowingBaseRate;
+            // Standard mow price + % upcharge (no bagging/removal, no extra leaf-density dollar add-on)
+            serviceBase = standardMowBase;
             cleanupLotScale = 0;
+            cleanupAddon = 0;
             if (coverVal.startsWith("Heavy")) {
-              silentUpchargeMultiplier = 1.35; // +35% upcharge on mow price
-              cleanupDensityShort = "Heavy Leaves (+35% on Mow Rate)";
-            } else if (coverVal.startsWith("Standard")) {
               silentUpchargeMultiplier = 1.25; // +25% upcharge on mow price
-              cleanupDensityShort = "Oak & Maple (+25% on Mow Rate)";
-            } else {
+              cleanupDensityShort = "Heavy Leaves (+25% on Mow Price)";
+            } else if (coverVal.startsWith("Standard")) {
               silentUpchargeMultiplier = 1.15; // +15% upcharge on mow price
-              cleanupDensityShort = "Light Leaves (+15% on Mow Rate)";
+              cleanupDensityShort = "Oak & Maple (+15% on Mow Price)";
+            } else {
+              silentUpchargeMultiplier = 1.10; // +10% upcharge on mow price
+              cleanupDensityShort = "Light Leaves (+10% on Mow Price)";
             }
             cleanupModeShort = "Mulch Leaves Up (Mow Price + % Upcharge • PA Tax Applies)";
           } else if (isCleanupLoaderHaul) {
-            serviceBase = 240;
+            serviceBase = Math.round(240 * (areaScaleMultiplier < 1 ? 0.65 + areaScaleMultiplier * 0.35 : 1));
             cleanupLotScale = sqFtOver10k * 16.5;
             cleanupModeShort = "Heavy Leaves & Brush — Loader & Trailer Haul-Away (No Tax)";
             if (coverVal.startsWith("Heavy")) {
@@ -2005,10 +2029,364 @@
               cleanupDensityShort = "Light Leaves";
             }
           } else if (isCleanupBagHaul) {
-            serviceBase = 195;
+            serviceBase = Math.round(195 * (areaScaleMultiplier < 1 ? 0.6 + areaScaleMultiplier * 0.4 : 1));
             cleanupLotScale = sqFtOver10k * 10.5;
             silentUpchargeMultiplier *= 1.15;
             cleanupModeShort = "Bag & Haul-Away (Solo Bagging • No Tax)";
             if (coverVal.startsWith("Heavy")) {
               cleanupDensityShort = "Heavy Blanket + Brush";
               cleanupAddon += 75;
+            } else if (coverVal.startsWith("Standard")) {
+              cleanupDensityShort = "Oak & Maple Cover";
+              cleanupAddon += 30;
+            } else {
+              cleanupDensityShort = "Light Leaves";
+            }
+          } else {
+            serviceBase = Math.round(150 * (areaScaleMultiplier < 1 ? 0.65 + areaScaleMultiplier * 0.35 : 1));
+            cleanupLotScale = sqFtOver10k * 7.5;
+            cleanupModeShort = "Blow to Curb / Woodline ($150 Min. • No Tax)";
+            if (coverVal.startsWith("Heavy")) {
+              cleanupDensityShort = "Heavy Blanket + Brush";
+              cleanupAddon += 75;
+            } else if (coverVal.startsWith("Standard")) {
+              cleanupDensityShort = "Oak & Maple Cover";
+              cleanupAddon += 30;
+            } else {
+              cleanupDensityShort = "Light Leaves";
+            }
+          }
+        } else if (isShrub) {
+          const gVal = shrubGroupSize.value;
+          const hVal = shrubHeightType.value;
+          if (gVal.startsWith("Small")) serviceBase = 85;
+          else if (gVal.startsWith("Standard")) serviceBase = 125;
+          else if (gVal.startsWith("Large")) serviceBase = 185;
+          else serviceBase = 255;
+
+          if (hVal.startsWith("Tall")) serviceBase += 35;
+          else if (hVal.startsWith("Overgrown")) serviceBase += 65;
+
+          if (areaScaleMultiplier < 1) {
+            serviceBase = Math.round(serviceBase * (0.65 + areaScaleMultiplier * 0.35));
+          }
+        } else if (isSnow) {
+          serviceBase = Math.max(60, Math.round(52 + driveSqFt * 0.032));
+        } else if (isHauling) {
+          if (freq.startsWith("Small")) serviceBase = 245;
+          else if (freq.startsWith("Medium")) serviceBase = 445;
+          else serviceBase = 725;
+        }
+
+        const dumpAddon = isHauling && dumpFeeCheck.checked ? 35 : 0;
+
+        let freqMultiplier = 1;
+        let freqTag = freq;
+        const isOneTimeMow = isMowing && freq.startsWith("One-Time");
+
+        if (isMowing) {
+          if (freq.startsWith("Weekly")) {
+            freqMultiplier = 0.9;
+            freqTag = mowBaggingCheck.checked
+              ? "Weekly Repeat Route (~10% savings) • Bagging"
+              : "Weekly Repeat Route (~10% savings)";
+          } else if (freq.startsWith("Bi-Weekly")) {
+            freqMultiplier = 1.0;
+            freqTag = mowBaggingCheck.checked
+              ? "Bi-Weekly Repeat Route • Bagging"
+              : "Bi-Weekly Repeat Route";
+          } else {
+            freqMultiplier = 1.25;
+            freqTag = mowBaggingCheck.checked
+              ? "One-Time / Overgrown Cut ($150.00 min.) • Bagging"
+              : "One-Time / Overgrown Cut ($150.00 min.)";
+          }
+        } else if (isCleanup) {
+          if (freq.startsWith("Spring + Fall")) {
+            freqMultiplier = 0.94;
+            freqTag = `${cleanupModeShort} • ${cleanupDensityShort} (Spring + Fall Rate)`;
+          } else {
+            freqTag = `${cleanupModeShort} • ${cleanupDensityShort}`;
+          }
+        } else if (isShrub) {
+          if (freq.startsWith("Twice-a-Year")) {
+            freqMultiplier = 0.92;
+            freqTag = `${shrubGroupSize.value} • Spring & Fall Repeat`;
+          } else {
+            freqTag = `${shrubGroupSize.value} • One-Time Trim`;
+          }
+        } else if (isSnow) {
+          const prefix = freq.startsWith("Priority") ? "Priority Watch" : "Per-Snowfall";
+          freqTag = `${prefix} • ${driveSqFt.toLocaleString()} sq ft • ${saltLabel}`;
+        } else if (isHauling && dumpFeeCheck.checked) {
+          freqTag = `${freq} + Dump Fee Allowance`;
+        }
+
+        const travelAdd = outsideCoreZone ? 20 : 0;
+        const lotAdd = isSnow || isHauling || isShrub || isCleanup ? 0 : (effectiveSqFt / 1000) * 1.15;
+        let preTaxLow = Math.round(
+          ((serviceBase + cleanupLotScale + lotAdd) * freqMultiplier * silentUpchargeMultiplier) +
+            cleanupAddon +
+            notesPriceAdjust +
+            travelAdd +
+            dumpAddon +
+            saltAddon
+        );
+
+        if (isOneTimeMow && preTaxLow < 150) {
+          preTaxLow = 150;
+        }
+        if (isCleanupBlowOnly && preTaxLow < 150) {
+          preTaxLow = 150;
+        }
+
+        const spread = isCleanupLoaderHaul
+          ? Math.max(95, Math.round(preTaxLow * 0.24))
+          : isHauling && freq.startsWith("Full")
+          ? 225
+          : isCleanupMulchUp
+          ? 12
+          : isCleanup
+          ? 45
+          : isHauling || isShrub || notesPriceAdjust >= 20
+          ? 40
+          : 18;
+        const preTaxHigh = preTaxLow + spread;
+
+        const finalLow = isTaxable ? Math.round(preTaxLow * 1.07) : preTaxLow;
+        const finalHigh = isTaxable ? Math.round(preTaxHigh * 1.07) : preTaxHigh;
+
+        if (isCleanup) {
+          const pctLabel = Math.round((silentUpchargeMultiplier - 1) * 100);
+          cleanupPricingHelper.textContent = isCleanupMulchUp
+            ? `Scaled for ${effectiveAcres} ac (${effectiveSqFt.toLocaleString()} sq ft) • Mow price + ${pctLabel}% leaf-mulching upcharge (no bagging/removal • 7% PA/Allegheny tax applies).`
+            : `Scaled for ${effectiveAcres} ac (${effectiveSqFt.toLocaleString()} sq ft) • ${cleanupDisposalMode.value} • ${cleanupLeafCover.value}.`;
+        } else if (isSnow) {
+          snowSqFtHelper.textContent = `Calculated for ${driveSqFt.toLocaleString()} sq ft (~${approxCarBays}-car paved/concrete driveway) • ${saltLabel}.`;
+        }
+
+        const notesSuffix = notesFlags.length > 0 ? ` • Notes: ${notesFlags.join(", ")}` : "";
+
+        if (equip.blocked) {
+          inlineBallparkMain.textContent = "$0 (No-Go)";
+          inlineBallparkSub.textContent = "Gravel driveways are excluded from residential snow removal.";
+          mobileStickyPrice.textContent = "$0 (No-Go)";
+        } else if (!step2Completed || !hasLotData) {
+          inlineBallparkMain.textContent = "$0";
+          inlineBallparkSub.textContent = "Stays at $0 until Step 2 is complete—tap \"See Ballpark Estimate\" below.";
+          mobileStickyPrice.textContent = "$0";
+        } else {
+          const priceStr = `$${finalLow.toLocaleString()} – $${finalHigh.toLocaleString()}`;
+          const detailStr = isTaxable
+            ? `${freqTag}${notesSuffix} • Est. incl. 7% PA/Allegheny tax.`
+            : `${freqTag}${notesSuffix} • Non-taxable in PA.`;
+          inlineBallparkMain.textContent = priceStr;
+          inlineBallparkSub.textContent = detailStr;
+          mobileStickyPrice.textContent = priceStr;
+        }
+
+        emailSubjectField.value = equip.blocked
+          ? `No-Go Gravel Snow Inquiry — ${custName}`
+          : `New Estimate ($${finalLow.toLocaleString()} – $${finalHigh.toLocaleString()}) — ${custName}`;
+
+        aiLotSummaryField.value = isCleanup
+          ? `Cleanup: ${cleanupDisposalMode.value} | Cover: ${cleanupLeafCover.value} | Taxed: ${isTaxable ? "Yes (7%)" : "No"} | Lot: ${effectiveAcres} ac (${effectiveSqFt} sq ft of ${sqFt} sq ft, ${liveSource}) | ${radiusLabel}`
+          : isSnow
+          ? `Driveway: ${driveSqFt} sq ft (~${approxCarBays}-car paved/concrete) | Salt: ${saltVal} | Area: ${acres} ac (${sqFt} sq ft, ${liveSource}) | ${radiusLabel}`
+          : isShrub
+          ? `Shrubs: ${shrubGroupSize.value} (${shrubHeightType.value}) | Area: ${effectiveAcres} ac (${effectiveSqFt} sq ft, ${liveSource}) | ${radiusLabel}`
+          : `${effectiveAcres} ac (${effectiveSqFt} sq ft, ${liveSource}) | ~${perimeterFt} ft perimeter | ${radiusLabel}`;
+        aiMowerMatchField.value = `${equip.name} (${equip.reason})${notesSuffix}`;
+        ballparkSummaryField.value = equip.blocked
+          ? "NO-GO FLAG: Gravel driveway excluded from snow removal"
+          : `$${finalLow.toLocaleString()} – $${finalHigh.toLocaleString()} (${freqTag}${notesSuffix}${isTaxable ? ", est. incl. 7% PA/Allegheny tax" : " — non-taxable in PA"})`;
+      }
+
+      calculateEstimateBtn.addEventListener("click", function () {
+        if (!hasAddressOrLotReady()) {
+          addressInput.focus();
+          step2Completed = false;
+          updateLotAndEstimate(false);
+          formStatus.className = "status-msg status-err";
+          formStatus.textContent = "Complete Step 1 first: enter your property address (or outline your yard on the map) so we can measure your lot.";
+          return;
+        }
+        step2Completed = true;
+        formStatus.className = "status-msg";
+        formStatus.textContent = "";
+        updateLotAndEstimate(false);
+      });
+
+      window.joeyHandleServiceChange = function () {
+        updateLotAndEstimate(true);
+      };
+
+      window.joeyRecalc = function () {
+        updateLotAndEstimate(false);
+      };
+
+      firstNameInput.addEventListener("input", getCustomerFullName);
+      lastNameInput.addEventListener("input", function () {
+        getCustomerFullName();
+        updateLotAndEstimate(false);
+      });
+
+      copySummaryBtn.addEventListener("click", async function () {
+        if (hasAddressOrLotReady()) {
+          step2Completed = true;
+        }
+        updateLotAndEstimate(false);
+        const cName = getCustomerFullName();
+        const cPhone = document.getElementById("customerPhone").value.trim() || "N/A";
+        const cAddr = addressInput.value.trim() || "Address pending";
+        const cNotes = notesInput.value.trim() || "None";
+        const summaryText = [
+          `JOEY JOE'S LAWN CARE — ESTIMATE SUMMARY`,
+          `Customer: ${cName} (${cPhone})`,
+          `Address: ${cAddr}`,
+          `Service: ${serviceSelect.value} — ${frequencySelect.value}`,
+          `Ballpark: ${ballparkSummaryField.value}`,
+          `Lot/Outline: ${aiLotSummaryField.value}`,
+          `Equipment Match: ${aiMowerMatchField.value}`,
+          `Notes: ${cNotes}`
+        ].join("\n");
+
+        try {
+          await navigator.clipboard.writeText(summaryText);
+          formStatus.className = "status-msg status-ok";
+          formStatus.textContent = "Copied estimate summary to clipboard—ready to paste into Text or Clover!";
+        } catch (err) {
+          formStatus.className = "status-msg status-ok";
+          formStatus.textContent = summaryText;
+        }
+      });
+
+      photoInput.addEventListener("change", function () {
+        const files = Array.from(photoInput.files || []);
+        photoList.innerHTML = "";
+        if (!files.length) {
+          const li = document.createElement("li");
+          li.textContent = "No photos selected yet.";
+          photoList.appendChild(li);
+          photosSummaryField.value = "None selected on form";
+          return;
+        }
+        files.forEach((f) => {
+          const li = document.createElement("li");
+          const kb = Math.max(1, Math.round(f.size / 1024));
+          li.textContent = `${f.name} (${kb} KB)`;
+          photoList.appendChild(li);
+        });
+        photosSummaryField.value = files.map((f) => f.name).join(", ");
+      });
+
+      measureBtn.addEventListener("click", function () {
+        runLiveParcelLookup();
+      });
+
+      addressInput.addEventListener("input", function () {
+        mapAddressInput.value = addressInput.value;
+      });
+
+      addressInput.addEventListener("change", function () {
+        liveSqFt = null;
+        liveMiles = null;
+        if (!customOutlineSqFt) {
+          liveSource = "Estimated default";
+        }
+        syncGoogleMapLocation(addressInput.value);
+        updateLotAndEstimate(false);
+      });
+
+      notesInput.addEventListener("input", function () {
+        updateLotAndEstimate(false);
+      });
+
+      form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        if (hasAddressOrLotReady()) {
+          step2Completed = true;
+        }
+        updateLotAndEstimate(false);
+        if (submitBtn.disabled) return;
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Sending...";
+        formStatus.className = "status-msg status-ok";
+        formStatus.textContent = "Sending your estimate & lot details to Joe...";
+
+        try {
+          const formData = new FormData(form);
+          const resp = await fetch(form.action, {
+            method: "POST",
+            body: formData
+          });
+          const data = await resp.json();
+          if (data.success) {
+            formStatus.className = "status-msg status-ok";
+            formStatus.textContent =
+              "Sent to Joey Joe's Lawn Care! For large photo batches, you can also text photos straight to (724) 321-1833.";
+          } else {
+            formStatus.className = "status-msg status-err";
+            formStatus.textContent =
+              data.message || "Could not send automatically—text Joe at (724) 321-1833 with your address and photos.";
+          }
+        } catch (err) {
+          formStatus.className = "status-msg status-err";
+          formStatus.textContent =
+            "Network issue submitting form—text or call Joe directly at (724) 321-1833.";
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Send Request to Joe";
+        }
+      });
+
+      reviewForm.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const rName = document.getElementById("reviewerName").value.trim();
+        const rRating = document.getElementById("reviewRating").value;
+        if (!rName) return;
+
+        reviewSubjectField.value = `New Customer Review (${rRating.split(" ")[0]}) — ${rName}`;
+        reviewSubmitBtn.disabled = true;
+        reviewSubmitBtn.textContent = "Sending Review...";
+        reviewStatus.className = "status-msg status-ok";
+        reviewStatus.textContent = "Sending your review to Joe...";
+
+        try {
+          const rFormData = new FormData(reviewForm);
+          const resp = await fetch(reviewForm.action, {
+            method: "POST",
+            body: rFormData
+          });
+          const data = await resp.json();
+          if (data.success) {
+            reviewStatus.className = "status-msg status-ok";
+            reviewStatus.textContent = "Thank you! Your review was sent directly to Joe.";
+            reviewForm.reset();
+          } else {
+            reviewStatus.className = "status-msg status-err";
+            reviewStatus.textContent = "Could not send review right now—feel free to text Joe at (724) 321-1833.";
+          }
+        } catch (err) {
+          reviewStatus.className = "status-msg status-err";
+          reviewStatus.textContent = "Network error sending review—please try again in a moment.";
+        } finally {
+          reviewSubmitBtn.disabled = false;
+          reviewSubmitBtn.textContent = "Submit Review";
+        }
+      });
+
+      function bootSync() {
+        updateLotAndEstimate(true);
+        loadLocalWeather(WEXFORD_LAT, WEXFORD_LON, "Wexford");
+      }
+
+      window.addEventListener("DOMContentLoaded", bootSync);
+      window.addEventListener("pageshow", bootSync);
+      setTimeout(bootSync, 150);
+      bootSync();
+    })();
+  </script>
+</body>
+</html>
