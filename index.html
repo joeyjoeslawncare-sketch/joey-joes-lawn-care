@@ -434,7 +434,7 @@
     <div class="header-inner">
       <div>
         <h1 class="brand-title">JOEY JOE'S LAWN CARE</h1>
-        <p class="brand-sub">Wexford &amp; Surrounding Areas • Solo Operator • Ballpark Lot &amp; Photo Estimates</p>
+        <p class="brand-sub">Wexford &amp; Cranberry Twp Areas • Solo Operator • Ballpark Lot &amp; Photo Estimates</p>
         <div class="live-strip" aria-live="polite">
           <span><strong id="liveDateText">Loading date...</strong></span>
           <span>•</span>
@@ -467,7 +467,7 @@
         <section class="card">
           <h2>1. Customer Information, Address &amp; Yard / Driveway / Slope Photos</h2>
           <p class="hint">
-            First name, last name, email, phone, and property address are required so Joe can verify your property and send your estimate.
+            First name, last name, email, phone, and property address are required so Joe can verify your property, county tax rate, and estimate.
           </p>
 
           <div class="field-row-2">
@@ -511,7 +511,7 @@
           <div class="field-row-addr">
             <div>
               <label for="cityField">City *</label>
-              <input id="cityField" name="City" type="text" required placeholder="e.g., Wexford" />
+              <input id="cityField" name="City" type="text" required placeholder="e.g., Wexford or Cranberry Twp" />
             </div>
             <div>
               <label for="stateField">State *</label>
@@ -519,16 +519,16 @@
             </div>
             <div>
               <label for="zipField">ZIP Code *</label>
-              <input id="zipField" name="ZIP Code" type="text" required placeholder="15090" />
+              <input id="zipField" name="ZIP Code" type="text" required placeholder="15090 / 16066" />
             </div>
           </div>
 
           <div id="lookupStatus" class="hint" style="margin-top: -6px; margin-bottom: 14px;">
-            Pick an address suggestion to auto-fill and measure your lot, or click Measure Lot for Allegheny County parcel &amp; Wexford radius check.
+            Pick an address suggestion to auto-fill and measure your lot, or click Measure Lot for parcel &amp; Wexford radius check.
           </div>
 
           <div class="photo-box">
-            <strong>Send Yard, Driveway, or Steep-Slope Photos (Text or Dropbox)</strong>
+            <strong>Send Yard, Driveway, Mulch Bed or Steep-Slope Photos (Text or Dropbox)</strong>
             <p class="hint" style="margin: 4px 0 8px;">
               Text photos directly to Joe or upload/drop a Dropbox link—sending photos never adds a duplicate charge on top of your selected lot conditions.
             </p>
@@ -536,7 +536,7 @@
               <a class="btn btn-gold" href="sms:+17243211833">Text Photos to (724) 321-1833</a>
               <a
                 class="btn btn-black"
-                href="https://www.dropbox.com/request"
+                href="https://www.dropbox.com/request/"
                 target="_blank"
                 rel="noopener"
               >Open Dropbox Photo Drop</a>
@@ -556,16 +556,16 @@
         <section class="card">
           <h2>2. Service, Frequency &amp; Lot Conditions</h2>
           <p class="hint">
-            Single-pass ballpark pricing comes directly from your service, schedule options, lot conditions, and parcel check.
+            Routine lawn mowing is taxable in PA (7% Allegheny County / 6% Butler County &amp; Cranberry Twp); seasonal cleanup, mulch/bed work, standalone shrub trimming, and snow removal are non-taxable.
           </p>
 
           <div class="field-row-2">
             <div>
               <label for="serviceType">Service Requested</label>
               <select id="serviceType" name="Service Requested">
-                <option value="Lawn Mowing, Edging & Blowing" selected>Lawn Mowing, Edging &amp; Blowing (Taxable — 7% PA/Allegheny)</option>
-                <option value="Fall / Spring Cleanup">Fall / Spring Cleanup (Taxable — 7% PA/Allegheny)</option>
-                <option value="Shrub & Hedge Trimming">Shrub &amp; Hedge Trimming (Taxable — 7% PA/Allegheny)</option>
+                <option value="Lawn Mowing, Edging & Blowing" selected>Lawn Mowing, Edging &amp; Blowing (Taxable: 7% Allegheny / 6% Butler)</option>
+                <option value="Fall / Spring Cleanup">Fall / Spring Cleanup (Non-Taxable — Seasonal Cleanup)</option>
+                <option value="Shrub & Hedge Trimming">Shrub &amp; Hedge Trimming (Non-Taxable — Standalone/Bed Trim)</option>
                 <option value="Snow Removal (Paved/Concrete Only)">Snow Removal — Paved/Concrete Driveway Only (No Gravel)</option>
               </select>
             </div>
@@ -593,11 +593,11 @@
           </div>
 
           <div class="field">
-            <label for="customerNotes">Notes (Gate Codes, Hills, Gravel Driveways, Pets or Requests)</label>
+            <label for="customerNotes">Notes (Mulch Requests, Gate Codes, Hills, Gravel Driveways, Pets)</label>
             <textarea
               id="customerNotes"
               name="Customer Notes"
-              placeholder="Share gate codes, yard layout details, pets, gravel driveway notes, or anything else Joe should see..."
+              placeholder="Share mulch/bed cleanup details, gate codes, yard layout, pets, gravel driveway notes, or anything else Joe should see..."
             ></textarea>
           </div>
 
@@ -622,7 +622,7 @@
           <div id="priceBannerLabel"><strong>Ballpark Starting Range</strong></div>
           <div id="ballparkRange" class="ballpark-price">$68 – $90</div>
           <div id="ballparkMath" style="font-size: 0.85rem; color: #dcdcdc;">
-            Includes 7% PA/Allegheny tax on taxable lawn/cleanup/shrub services.
+            Routine mowing includes 7% Allegheny or 6% Butler/Cranberry tax; cleanup, mulch &amp; snow are non-taxable.
           </div>
         </div>
 
@@ -740,6 +740,19 @@
       let urlConfirmedRate = null;
       let lastServiceCategory = "";
 
+      function getCountyTaxInfo() {
+        const city = cityInput.value.trim().toLowerCase();
+        const zip = zipInput.value.trim().slice(0, 5);
+        const butlerZips = ["16066", "16046", "16063", "16033", "16037", "16059", "16053", "16023", "16001", "16002"];
+        const butlerTowns = ["cranberry", "mars", "seven fields", "zelienople", "evans city", "harmony", "valencia", "callery", "renfrew", "butler", "adams"];
+        const isButler = butlerZips.includes(zip) || butlerTowns.some((t) => city.includes(t));
+
+        if (isButler) {
+          return { rate: 0.06, label: "6% PA/Butler tax" };
+        }
+        return { rate: 0.07, label: "7% PA/Allegheny tax" };
+      }
+
       function syncFrequencyOptionsForService() {
         const service = serviceSelect.value.toLowerCase();
         let category = "mowing";
@@ -755,7 +768,7 @@
         if (category === "snow") {
           frequencyLabel.textContent = "Snow Dispatch Option";
           frequencySelect.innerHTML =
-            '<option value="Per-Snowfall / Event Dispatch (Paved/Concrete Only)" selected>Per-Snowfall / Event Dispatch (Paved/Concrete Only)</option>' +
+            '<option value="Per-Snowfall Event (Paved/Concrete Only)" selected>Per-Snowfall Event (Paved/Concrete Only)</option>' +
             '<option value="Priority Storm Watch Dispatch">Priority Storm Watch Dispatch</option>';
         } else if (category === "cleanup") {
           frequencyLabel.textContent = "Cleanup Schedule";
@@ -941,7 +954,7 @@
 
         measureBtn.disabled = true;
         measureBtn.textContent = "Measuring...";
-        lookupStatus.textContent = "Checking Allegheny County parcel boundaries, map preview & Wexford distance...";
+        lookupStatus.textContent = "Checking parcel boundaries, map preview & Wexford distance...";
 
         try {
           let lat = knownLat;
@@ -992,7 +1005,7 @@
           }
 
           liveSqFt = null;
-          liveSource = "Distance matched (outside Allegheny GIS polygon)";
+          liveSource = "Distance matched (Butler / outer parcel baseline)";
           lookupStatus.textContent = `Location found (~${liveMiles} mi from Wexford); using standard parcel baseline.`;
           updateLotAndEstimate();
         } catch (err) {
@@ -1063,6 +1076,8 @@
 
         const isSnow = service.toLowerCase().includes("snow");
         const isMowing = service.toLowerCase().includes("mowing");
+        const isTaxable = isMowing;
+        const taxInfo = getCountyTaxInfo();
 
         const sqFt = liveSqFt || 16553;
         const acres = +(sqFt / 43560).toFixed(2);
@@ -1101,7 +1116,7 @@
             freqTag = "One-Time / Overgrown";
           }
         } else if (isSnow) {
-          freqTag = freq.includes("Priority") ? "Priority Storm Watch" : "Per-Snowfall Dispatch";
+          freqTag = freq.includes("Priority") ? "Priority Storm Watch" : "Per-Snowfall Event";
         } else {
           freqTag = freq;
         }
@@ -1111,8 +1126,8 @@
         const preTaxLow = Math.round((serviceBase + lotAdd) * freqMultiplier + equip.surcharge + travelAdd);
         const preTaxHigh = preTaxLow + 20;
 
-        const finalLow = isSnow ? preTaxLow : Math.round(preTaxLow * 1.07);
-        const finalHigh = isSnow ? preTaxHigh : Math.round(preTaxHigh * 1.07);
+        const finalLow = isTaxable ? Math.round(preTaxLow * (1 + taxInfo.rate)) : preTaxLow;
+        const finalHigh = isTaxable ? Math.round(preTaxHigh * (1 + taxInfo.rate)) : preTaxHigh;
 
         metricParcelEl.textContent = `${acres} ac (${sqFt.toLocaleString()} sq ft)`;
         metricTurfEl.textContent = `${turfPct}% Turf / ${otherPct}% Other`;
@@ -1124,7 +1139,7 @@
           rightCardSub.textContent = "Confirmed rate agreed with customer — ready for dispatch.";
           priceBannerLabel.innerHTML = "<strong>APPROVED &amp; CONFIRMED RATE</strong>";
           ballparkRangeEl.textContent = `$${urlConfirmedRate.toFixed(2)}`;
-          ballparkMathEl.textContent = `${cleanServiceName} • ${freqTag} • ${isSnow ? "Non-taxable snow service" : "Includes 7% PA/Allegheny tax"}`;
+          ballparkMathEl.textContent = `${cleanServiceName} • ${freqTag} • ${isTaxable ? `Includes ${taxInfo.label}` : "Non-taxable service"}`;
           emailSubjectField.value = `APPROVED ESTIMATE ($${urlConfirmedRate.toFixed(2)}) — ${cleanServiceName} | ${custName}`;
           ballparkSummaryField.value = `APPROVED: $${urlConfirmedRate.toFixed(2)} — ${cleanServiceName} (${freqTag})`;
           submitBtn.textContent = "Send Approved Estimate";
@@ -1139,9 +1154,9 @@
             ballparkMathEl.textContent = "Gravel driveways are excluded from snow removal.";
           } else {
             ballparkRangeEl.textContent = `$${finalLow} – $${finalHigh}`;
-            ballparkMathEl.textContent = isSnow
-              ? `${freqTag} for paved/concrete driveway (${radiusLabel}).`
-              : `${freqTag} • Incl. 7% PA/Allegheny tax • ${acres} ac (~${turfPct}% turf), ${radiusLabel}.`;
+            ballparkMathEl.textContent = isTaxable
+              ? `${freqTag} • Incl. ${taxInfo.label} • ${acres} ac (~${turfPct}% turf), ${radiusLabel}.`
+              : `${freqTag} • Non-taxable service • ${acres} ac (${radiusLabel}).`;
           }
 
           emailSubjectField.value = equip.blocked
@@ -1150,7 +1165,7 @@
 
           ballparkSummaryField.value = equip.blocked
             ? "NO-GO FLAG: Gravel driveway excluded from snow removal"
-            : `$${finalLow} – $${finalHigh} (${freqTag}${isSnow ? " — paved/concrete snow" : ", incl. 7% PA/Allegheny tax"})`;
+            : `$${finalLow} – $${finalHigh} (${freqTag}${isTaxable ? `, incl. ${taxInfo.label}` : " — non-taxable"})`;
         }
 
         aiLotSummaryField.value = `${acres} ac (${sqFt} sq ft, ${liveSource}) | ${turfPct}% turf / ${otherPct}% hardscape | ~${perimeterFt} ft perimeter | ${radiusLabel}`;
