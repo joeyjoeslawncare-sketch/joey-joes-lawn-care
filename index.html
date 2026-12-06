@@ -985,8 +985,8 @@
             <label for="snowSaltOption">Salt / Ice Melt Option</label>
             <select id="snowSaltOption" name="snow_salt_option" onchange="window.joeyRecalc && window.joeyRecalc()">
               <option value="No Salt (Clear Only)" selected>No Salt — Clear Paved / Concrete Only</option>
-              <option value="Salt / Ice Melt Treatment (+$20)">Add Salt / Ice Melt Treatment (+$20)</option>
-              <option value="Salt + Priority Ice Control (+$35)">Add Salt + Priority Ice Control (+$35)</option>
+              <option value="Salt / Ice Melt Treatment (+$25)">Add Salt / Ice Melt Treatment (+$25)</option>
+              <option value="Salt + Priority Ice Control (+$40)">Add Salt + Priority Ice Control (+$40)</option>
             </select>
           </div>
           <div id="snowSqFtHelper" style="font-size: 0.8rem; color: var(--muted);">
@@ -996,8 +996,8 @@
 
         <div id="haulingAddonBox" class="sub-panel-box">
           <label class="check-label" for="dumpFeeCheck">
-            <input type="checkbox" id="dumpFeeCheck" name="dump_fee_applies" value="Yes (+$35 disposal allowance)" onchange="window.joeyRecalc && window.joeyRecalc()" />
-            <span>Heavy Debris / Transfer Station Dump Fee Applies (+$35 disposal allowance)</span>
+            <input type="checkbox" id="dumpFeeCheck" name="dump_fee_applies" value="Yes (+$40 disposal allowance)" onchange="window.joeyRecalc && window.joeyRecalc()" />
+            <span>Heavy Debris / Transfer Station Dump Fee Applies (+$40 disposal allowance)</span>
           </label>
         </div>
 
@@ -1071,7 +1071,7 @@
         </div>
 
         <div id="radiusWarnBox" class="radius-warn-box">
-          TRAVEL CHECK: Address is beyond the 7-mile Wexford core zone (+$20 travel allowance included).
+          TRAVEL CHECK: Address is beyond the 7-mile Wexford core zone (+$25 travel allowance included).
         </div>
 
         <div class="turnstile-wrap">
@@ -1382,8 +1382,8 @@
         const reasons = [];
 
         if (/\b(overgrown|tall\s+grass|high\s+grass|knee\s+high|waist\s+high|neglected|jungle|months)\b/.test(lower)) {
-          delta += 35;
-          reasons.push("tall/overgrown grass (+$35)");
+          delta += 45;
+          reasons.push("tall/overgrown grass (+$45)");
         }
         if (/\b(front\s+yard\s+only|front\s+only|just\s+the\s+front)\b/.test(lower)) {
           delta -= 15;
@@ -1394,24 +1394,24 @@
           reasons.push("back yard only (-$10)");
         }
         if (/\b(steep|hill|hills|sloped|slope|bank|embankment)\b/.test(lower)) {
-          delta += 20;
-          reasons.push("hill/slope (+$20)");
+          delta += 25;
+          reasons.push("hill/slope (+$25)");
         }
         if (/\b(gate|fenced|narrow\s+gate|dog|dogs|pet|pets)\b/.test(lower)) {
-          delta += 10;
-          reasons.push("gate/pets (+$10)");
+          delta += 15;
+          reasons.push("gate/pets (+$15)");
         }
         if (/\b(shrub|shrubs|hedge|hedges|bush|bushes|trim|trimming|prune)\b/.test(lower)) {
-          delta += 25;
-          reasons.push("shrub/hedge notes (+$25)");
+          delta += 30;
+          reasons.push("shrub/hedge notes (+$30)");
         }
         if (/\b(heavy\s+leaves|deep\s+leaves|brush|branches|limbs|sticks|acorns)\b/.test(lower)) {
-          delta += 30;
-          reasons.push("heavy leaves/brush (+$30)");
+          delta += 35;
+          reasons.push("heavy leaves/brush (+$35)");
         }
         if (/\b(extra\s+salt|heavy\s+salt|de-?ice|ice\s+melt|walkway|steps|sidewalk)\b/.test(lower)) {
-          delta += 15;
-          reasons.push("extra salt/walkway (+$15)");
+          delta += 20;
+          reasons.push("extra salt/walkway (+$20)");
         }
 
         return { delta, reasons };
@@ -1537,7 +1537,7 @@
         const freq = frequencySelect.value;
         const cond = conditionsSelect.value;
         const notesAdj = computeNotesAdjustment();
-        const travelAddon = liveMiles !== null && liveMiles > 7 ? 20 : 0;
+        const travelAddon = liveMiles !== null && liveMiles > 7 ? 25 : 0;
 
         const isGravelSnow =
           category === "snow" &&
@@ -1555,7 +1555,7 @@
           notesImpactBanner.textContent = "";
         }
 
-        let base = 55;
+        let base = 75;
         let label = "Ballpark Estimate";
         let detail = "";
 
@@ -1563,10 +1563,10 @@
           const dSqFt = Math.max(100, parseInt(drivewaySqFtInput.value, 10) || 850);
           const saltVal = snowSaltOption.value;
           const saltFee =
-            saltVal.indexOf("+$35") >= 0 ? 35 : saltVal.indexOf("+$20") >= 0 ? 20 : 0;
-          const planMult = freq.indexOf("Seasonal") >= 0 ? 0.9 : 1.0;
+            saltVal.indexOf("+$40") >= 0 ? 40 : saltVal.indexOf("+$25") >= 0 ? 25 : 0;
+          const planMult = freq.indexOf("Seasonal") >= 0 ? 0.92 : 1.0;
 
-          base = Math.round((45 + (dSqFt / 850) * 20 + saltFee) * planMult);
+          base = Math.round((60 + (dSqFt / 850) * 28 + saltFee) * planMult);
           label = `Snow Estimate (${dSqFt.toLocaleString()} sq ft)`;
           detail = isGravelSnow
             ? "Gravel driveways excluded from snow removal."
@@ -1575,25 +1575,25 @@
             ? "NO-GO: Gravel driveways are not serviced for snow removal."
             : `Driveway: ${dSqFt.toLocaleString()} sq ft • ${saltVal} • Paved/concrete only.`;
         } else if (category === "hauling") {
-          const dumpFee = dumpFeeCheck.checked ? 35 : 0;
+          const dumpFee = dumpFeeCheck.checked ? 40 : 0;
           const loadMult =
-            freq.indexOf("Full") >= 0 ? 1.45 : freq.indexOf("Medium") >= 0 ? 1.2 : 1.0;
-          base = Math.round(95 * loadMult) + dumpFee;
+            freq.indexOf("Full") >= 0 ? 1.5 : freq.indexOf("Medium") >= 0 ? 1.25 : 1.0;
+          base = Math.round(125 * loadMult) + dumpFee;
           label = "Hauling Estimate (7x14 Trailer)";
-          detail = `${freq}${dumpFee > 0 ? " + $35 dump fee" : ""}`;
+          detail = `${freq}${dumpFee > 0 ? " + $40 dump fee" : ""}`;
         } else if (category === "shrubs") {
           const grp = shrubGroupSize.value;
           const hgt = shrubHeightType.value;
-          let grpBase = 85;
-          if (grp.indexOf("3–5") >= 0) grpBase = 65;
-          else if (grp.indexOf("11–20") >= 0) grpBase = 130;
-          else if (grp.indexOf("20+") >= 0) grpBase = 195;
+          let grpBase = 110;
+          if (grp.indexOf("3–5") >= 0) grpBase = 85;
+          else if (grp.indexOf("11–20") >= 0) grpBase = 165;
+          else if (grp.indexOf("20+") >= 0) grpBase = 240;
 
           let hgtAddon = 0;
-          if (hgt.indexOf("6–8 ft") >= 0) hgtAddon = 25;
-          else if (hgt.indexOf("Overgrown") >= 0) hgtAddon = 55;
+          if (hgt.indexOf("6–8 ft") >= 0) hgtAddon = 35;
+          else if (hgt.indexOf("Overgrown") >= 0) hgtAddon = 70;
 
-          const bagAddon = freq.indexOf("Bag / Haul") >= 0 ? 30 : 0;
+          const bagAddon = freq.indexOf("Bag / Haul") >= 0 ? 35 : 0;
           base = grpBase + hgtAddon + bagAddon;
           label = "Shrub / Hedge Estimate";
           detail = `${grp} • ${hgt}`;
@@ -1601,13 +1601,13 @@
           const mode = cleanupDisposalMode.value;
           const cover = cleanupLeafCover.value;
           const coverMult =
-            cover.indexOf("Heavy") >= 0 ? 1.35 : cover.indexOf("Light") >= 0 ? 0.85 : 1.0;
+            cover.indexOf("Heavy") >= 0 ? 1.4 : cover.indexOf("Light") >= 0 ? 0.9 : 1.0;
           let modeAddon = 0;
-          if (mode.indexOf("Loader & Trailer") >= 0) modeAddon = 85;
-          else if (mode.indexOf("Bag & Haul-Away") >= 0) modeAddon = 55;
-          else if (mode.indexOf("Mulch") >= 0) modeAddon = 20;
+          if (mode.indexOf("Loader & Trailer") >= 0) modeAddon = 95;
+          else if (mode.indexOf("Bag & Haul-Away") >= 0) modeAddon = 65;
+          else if (mode.indexOf("Mulch") >= 0) modeAddon = 25;
 
-          base = Math.round((125 + acres * 160) * coverMult) + modeAddon;
+          base = Math.round((150 + acres * 195) * coverMult) + modeAddon;
           if (mode.indexOf("$150.00 Min.") >= 0 || freq.indexOf("$150.00 Min.") >= 0) {
             base = Math.max(150, base);
           }
@@ -1617,31 +1617,31 @@
         } else {
           const ratePerAcre =
             freq.indexOf("Bi-Weekly") >= 0
-              ? 135
+              ? 180
               : freq.indexOf("One-Time") >= 0
-              ? 175
-              : 105;
-          const bagAddon = mowBaggingCheck.checked ? 20 : 0;
-          base = Math.round(32 + acres * ratePerAcre) + bagAddon;
+              ? 225
+              : 145;
+          const bagAddon = mowBaggingCheck.checked ? 25 : 0;
+          base = Math.round(55 + acres * ratePerAcre) + bagAddon;
           if (freq.indexOf("One-Time") >= 0) {
             base = Math.max(150, base);
           } else {
-            base = Math.max(45, base);
+            base = Math.max(65, base);
           }
           label = "Mowing Estimate";
-          detail = `${freq}${mowBaggingCheck.checked ? " + Bagging (+$20)" : ""}`;
+          detail = `${freq}${mowBaggingCheck.checked ? " + Bagging (+$25)" : ""}`;
         }
 
         let condAddon = 0;
-        if (cond.indexOf("Multiple Hazards") >= 0) condAddon = 25;
-        else if (cond.indexOf("Steep Hill") >= 0) condAddon = 15;
+        if (cond.indexOf("Multiple Hazards") >= 0) condAddon = 35;
+        else if (cond.indexOf("Steep Hill") >= 0) condAddon = 25;
         else if (cond.indexOf("Fenced") >= 0 || cond.indexOf("Pets") >= 0 || cond.indexOf("Obstacles") >= 0) {
-          condAddon = 10;
+          condAddon = 15;
         }
 
-        const adjusted = Math.max(45, base + condAddon + travelAddon + notesAdj.delta);
-        const low = isGravelSnow ? 0 : Math.round((adjusted * 0.92) / 5) * 5;
-        const high = isGravelSnow ? 0 : Math.max(low + 10, Math.round((adjusted * 1.12) / 5) * 5);
+        const adjusted = Math.max(65, base + condAddon + travelAddon + notesAdj.delta);
+        const low = isGravelSnow ? 0 : Math.round((adjusted * 0.94) / 5) * 5;
+        const high = isGravelSnow ? 0 : Math.max(low + 15, Math.round((adjusted * 1.15) / 5) * 5);
 
         inlineEstServiceLabel.textContent = label;
 
@@ -1653,7 +1653,7 @@
           ballparkSummaryField.value = "NO-GO: Gravel driveway excluded from snow removal";
         } else {
           inlineBallparkMain.textContent = `$${low} – $${high}`;
-          inlineBallparkSub.textContent = `${detail} • Ballpark range (final quote confirmed on site/photos).`;
+          inlineBallparkSub.textContent = `${detail} • Wexford ballpark range (final quote confirmed on site/photos).`;
           mobileStickyService.textContent = label.split(" (")[0];
           mobileStickyPrice.textContent = `$${low}–$${high}`;
           ballparkSummaryField.value = `$${low} – $${high} (${service} | ${freq} | ${formatLotDisplay(sqFt)})`;
