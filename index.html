@@ -782,7 +782,7 @@
       <section class="card section-gap">
         <h2>Request a Lawn &amp; Snow Estimate — Step 1: Property &amp; Lot Check</h2>
         <p class="hint">
-          Enter your contact info and address (or outline your yard) in Step 1, then complete Step 2 below to unlock your ballpark estimate.
+          Enter your contact info and address (or outline your yard) in Step 1, then complete Step 2 below to refine your ballpark estimate.
         </p>
 
         <div class="repeat-banner">
@@ -827,7 +827,7 @@
             </div>
           </div>
           <div id="lookupStatus" class="hint" style="margin-top: 6px; margin-bottom: 0;">
-            Step 1: Check your lot size or outline your yard above—then complete Step 2 below to reveal your estimate.
+            Uses a default 0.20 ac residential estimate until you check an address or outline your yard.
           </div>
 
           <div id="yardOutlineDrawer" class="map-drawer-panel" aria-label="All-in-one lot check and yard outline map">
@@ -1045,10 +1045,10 @@
           <div class="inline-readout-box">
             <div>
               <div class="inline-readout-label">Lot Measurement</div>
-              <div id="inlineLotMeasureMain" class="inline-readout-value">0.00 ac (0 sq ft)</div>
+              <div id="inlineLotMeasureMain" class="inline-readout-value">0.20 ac (8,712 sq ft)</div>
             </div>
             <div id="inlineLotMeasureSub" class="inline-readout-sub">
-              Check your address or outline your yard in Step 1 above.
+              Default estimate until you check an address or outline your yard.
             </div>
           </div>
 
@@ -1276,7 +1276,7 @@
       let customOutlinePerimeterFt = null;
       let customOutlinePointsCount = 0;
       let liveMiles = null;
-      let liveSource = "Estimated default";
+      let liveSource = "Default residential estimate";
       let lastServiceCategory = "";
 
       let leafletMap = null;
@@ -1284,10 +1284,6 @@
       let outlineLatLngs = [];
       let outlinePolygonLayer = null;
       let outlineMarkersGroup = null;
-
-      function hasAddressOrLotReady() {
-        return Boolean((addressInput.value || "").trim()) || Boolean(customOutlineSqFt) || Boolean(liveSqFt);
-      }
 
       function syncGoogleMapLocation(queryText) {
         const cleanQuery = (queryText || "").trim() || "Wexford, PA";
@@ -1533,7 +1529,7 @@
         return `${acres} ac (${safeSqFt.toLocaleString()} sq ft)`;
       }
 
-      function computeEstimate(forceShowPrice) {
+      function computeEstimate() {
         const sqFt = customOutlineSqFt || liveSqFt || 8712;
         const acres = sqFt / 43560;
         const service = serviceSelect.value;
@@ -1557,23 +1553,6 @@
         } else {
           notesImpactBanner.style.display = "none";
           notesImpactBanner.textContent = "";
-        }
-
-        const ready = forceShowPrice || hasAddressOrLotReady();
-
-        if (!ready) {
-          inlineEstServiceLabel.textContent = "Ballpark Estimator (Step 2)";
-          inlineBallparkMain.textContent = "Complete Step 1 & 2";
-          inlineBallparkSub.textContent =
-            "Enter an address or outline your yard in Step 1, pick your options in Step 2, then tap 'See Ballpark Estimate'.";
-          mobileStickyService.textContent = "Step 1 & 2 Needed";
-          mobileStickyPrice.textContent = "See Est.";
-          ballparkSummaryField.value = "Pending Step 1 & Step 2 completion";
-          return {
-            low: 0,
-            high: 0,
-            summaryText: "Pending Step 1 & Step 2 completion"
-          };
         }
 
         let base = 55;
@@ -1688,27 +1667,21 @@
       }
 
       function recalcAll() {
-        const activeSqFt = customOutlineSqFt || liveSqFt || 0;
-        if (activeSqFt > 0) {
-          inlineLotMeasureMain.textContent = formatLotDisplay(activeSqFt);
-          if (customOutlineSqFt) {
-            const perimText = customOutlinePerimeterFt
-              ? ` • ~${Math.round(customOutlinePerimeterFt).toLocaleString()} ft perimeter`
-              : "";
-            inlineLotMeasureSub.textContent = `Custom yard outline (${customOutlinePointsCount} pts)${perimText}`;
-          } else {
-            const distText = liveMiles !== null ? ` • ~${liveMiles.toFixed(1)} mi from Wexford` : "";
-            inlineLotMeasureSub.textContent = `${liveSource}${distText}`;
-          }
-        } else if ((addressInput.value || "").trim()) {
-          inlineLotMeasureMain.textContent = "8,712 sq ft (0.20 ac est.)";
-          inlineLotMeasureSub.textContent = "Tap 'Check Lot Size & Distance' or outline your yard for exact measurement.";
+        const effectiveSqFt = customOutlineSqFt || liveSqFt || 8712;
+        inlineLotMeasureMain.textContent = formatLotDisplay(effectiveSqFt);
+
+        if (customOutlineSqFt) {
+          const perimText = customOutlinePerimeterFt
+            ? ` • ~${Math.round(customOutlinePerimeterFt).toLocaleString()} ft perimeter`
+            : "";
+          inlineLotMeasureSub.textContent = `Custom yard outline (${customOutlinePointsCount} pts)${perimText}`;
+        } else if (liveSqFt) {
+          const distText = liveMiles !== null ? ` • ~${liveMiles.toFixed(1)} mi from Wexford` : "";
+          inlineLotMeasureSub.textContent = `${liveSource}${distText}`;
         } else {
-          inlineLotMeasureMain.textContent = "0.00 ac (0 sq ft)";
-          inlineLotMeasureSub.textContent = "Check your address or outline your yard in Step 1 above.";
+          inlineLotMeasureSub.textContent = "Default 0.20 ac residential estimate until checked or outlined.";
         }
 
-        const effectiveSqFt = customOutlineSqFt || liveSqFt || 8712;
         const mowerMatch = getMowerMatch(effectiveSqFt, conditionsSelect.value);
         aiMowerMatchField.value = mowerMatch;
         aiLotSummaryField.value =
@@ -1716,7 +1689,7 @@
           (liveMiles !== null ? ` • ${liveMiles.toFixed(1)} mi from Wexford` : "") +
           ` • ${mowerMatch}`;
 
-        computeEstimate(false);
+        computeEstimate();
       }
 
       window.joeyRecalc = recalcAll;
@@ -1918,7 +1891,7 @@
             }
 
             lookupStatus.textContent =
-              `Located (~${miles.toFixed(1)} mi from Wexford) • ${formatLotDisplay(liveSqFt)}. Refine with the Yard Outline Map or complete Step 2 below.`;
+              `Located (~${miles.toFixed(1)} mi from Wexford) • ${formatLotDisplay(liveSqFt)}. Refine with the Yard Outline Map or adjust Step 2 below.`;
             recalcAll();
             return;
           }
@@ -1930,7 +1903,7 @@
         liveSqFt = 8712;
         liveSource = "Estimated residential lot (fallback)";
         lookupStatus.textContent =
-          `Address noted (${query}) • Using ${formatLotDisplay(liveSqFt)}. Complete Step 2 below for your ballpark estimate.`;
+          `Address noted (${query}) • Using ${formatLotDisplay(liveSqFt)}. Adjust Step 2 below for your ballpark estimate.`;
         recalcAll();
       }
 
@@ -2000,7 +1973,7 @@
       });
 
       calculateEstimateBtn.addEventListener("click", function () {
-        const est = computeEstimate(true);
+        const est = computeEstimate();
         formStatus.className = "status-msg status-ok";
         formStatus.innerHTML =
           `<strong>Ballpark Estimate Ready:</strong> ${est.summaryText}. ` +
@@ -2026,7 +1999,7 @@
         fullNameCombined.value = combinedName;
 
         const sqFt = customOutlineSqFt || liveSqFt || 8712;
-        const est = computeEstimate(true);
+        const est = computeEstimate();
 
         return [
           "JOEY JOE'S LAWN CARE — ESTIMATE REQUEST",
@@ -2091,6 +2064,22 @@
                 `<strong>Sent to Joe!</strong> Your estimate request is in. ` +
                 `Need to send photos right away? <a href="sms:+17243211833" style="color:var(--cub-gold);font-weight:700;">Text Joe at (724) 321-1833</a>.`;
               form.reset();
+              liveSqFt = null;
+              customOutlineSqFt = null;
+              customOutlinePerimeterFt = null;
+              customOutlinePointsCount = 0;
+              liveMiles = null;
+              liveSource = "Default residential estimate";
+              outlineLatLngs = [];
+              if (outlineMarkersGroup) outlineMarkersGroup.clearLayers();
+              if (outlinePolygonLayer && leafletMap) {
+                leafletMap.removeLayer(outlinePolygonLayer);
+                outlinePolygonLayer = null;
+              }
+              lookupStatus.textContent =
+                "Uses a default 0.20 ac residential estimate until you check an address or outline your yard.";
+              photoList.innerHTML = "<li>No photos selected yet.</li>";
+              photosSummaryField.value = "None selected on form";
               handleServiceChange();
             } else {
               formStatus.className = "status-msg status-err";
