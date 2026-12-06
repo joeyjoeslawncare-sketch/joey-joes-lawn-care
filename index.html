@@ -262,7 +262,7 @@
       border-color: var(--gold);
     }
 
-    /* SATELLITE / STREET HYBRID MAP SHELL */
+    /* UPGRADED SATELLITE / STREET HYBRID MAP WITH DRAGGABLE CORNER HANDLES */
     .unified-map-shell {
       background: #121418;
       border: 1px solid var(--line);
@@ -286,18 +286,23 @@
 
     #integratedMap {
       width: 100%;
-      height: 300px;
+      height: 340px;
       border-radius: 6px;
       border: 1px solid var(--line);
       z-index: 1;
     }
 
-    .blockade-corner-dot {
-      width: 12px;
-      height: 12px;
+    .drag-handle-dot {
+      width: 16px;
+      height: 16px;
       border-radius: 50%;
-      border: 2px solid #0c0d0f;
-      box-shadow: 0 0 6px rgba(0, 0, 0, 0.75);
+      border: 2.5px solid #0c0d0f;
+      box-shadow: 0 0 8px rgba(0, 0, 0, 0.9);
+      cursor: grab;
+    }
+
+    .drag-handle-dot:active {
+      cursor: grabbing;
     }
 
     .mini-lot-strip {
@@ -321,12 +326,20 @@
       padding: 7px 10px;
     }
 
+    .mini-lot-card.snow-card {
+      border-left-color: #58a6ff;
+    }
+
     .mini-lot-lbl {
       font-size: 0.7rem;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--gold);
       font-weight: 800;
+    }
+
+    .mini-lot-card.snow-card .mini-lot-lbl {
+      color: #58a6ff;
     }
 
     .mini-lot-val {
@@ -377,7 +390,6 @@
       color: var(--gold-bright);
     }
 
-    /* SERVICE & CHECKBOX GRIDS */
     .service-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
@@ -397,7 +409,7 @@
       }
     }
 
-    /* BALANCED 1-TO-2 SPLIT STAGE (NO EMPTY BLACK HOLES) */
+    /* BALANCED STAGE — ZERO OPEN BLACK SPOTS */
     .active-options-stage {
       display: grid;
       grid-template-columns: 1fr;
@@ -463,7 +475,23 @@
       margin-bottom: 9px;
     }
 
-    /* MULTI-PHOTO PICKER & THUMBNAILS */
+    .loader-alert {
+      display: none;
+      margin-top: 9px;
+      padding: 9px 11px;
+      border-radius: 7px;
+      background: rgba(247, 181, 0, 0.12);
+      border: 1px solid var(--gold);
+      border-left: 4px solid var(--gold-bright);
+      color: var(--gold-bright);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .loader-alert.visible {
+      display: block;
+    }
+
     .photo-box {
       background: #121418;
       border: 1px dashed var(--gold);
@@ -530,7 +558,6 @@
       color: var(--muted);
     }
 
-    /* BALLPARK ESTIMATE BANNER */
     .summary-banner {
       background: #0d0e11;
       border: 1px solid var(--line);
@@ -601,7 +628,6 @@
       color: var(--danger-ink);
     }
 
-    /* 6 CREW COLUMNS & 6 HOMEOWNER Q&AS */
     .crew-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -689,7 +715,7 @@
       <div class="header-top">
         <div>
           <h1 class="brand-title">JOEY JOE'S LAWN CARE &amp; SNOW REMOVAL</h1>
-          <p class="brand-sub">Wexford, PA (15090) • Solo Operator • Wexford &amp; Surrounding Area Estimator</p>
+          <p class="brand-sub">Wexford &amp; Cranberry, PA (15090) • Solo Operator • Local Area Estimator</p>
         </div>
         <div class="header-actions">
           <a class="btn btn-gold" href="sms:+17243211833">Text Joe: (724) 321-1833</a>
@@ -699,9 +725,9 @@
       </div>
 
       <div class="weather-strip" id="weatherStrip">
-        <div class="weather-title">☁️ Wexford, PA 3-Day Forecast (Turf &amp; Snow Watch)</div>
+        <div class="weather-title">☁️ Wexford / Cranberry 3-Day Forecast (Turf &amp; Snow Watch)</div>
         <div class="weather-days" id="weatherDaysContainer">
-          <span class="weather-pill">Loading 3-day Wexford outlook...</span>
+          <span class="weather-pill">Loading 3-day local outlook...</span>
         </div>
       </div>
     </div>
@@ -724,21 +750,21 @@
 
         <h2>Estimate Builder — Satellite / Street Map, Services &amp; Ballpark Quote</h2>
         <p class="hint">
-          Switch between Satellite Hybrid and Street Map views, cover your yard or snow area cleanly, check your yard/tree/slope details, and see your live Wexford-area ballpark quote.
+          Switch between Satellite + Streets and Street Map views, drag the corner handles over your yard and snow area, check your yard/tree/slope details, and see your live Wexford &amp; Cranberry ballpark quote.
         </p>
 
-        <!-- STEP 1: SATELLITE HYBRID / STREET MAP + WIDER AREA COVER -->
+        <!-- STEP 1: UPGRADED SATELLITE HYBRID / STREET MAP WITH DRAGGABLE HANDLES -->
         <div class="sub-heading">1. Map Area Cover &amp; Property Address</div>
         <div class="unified-map-shell">
           <div class="map-controls">
             <button type="button" class="btn btn-subtle active-mode" id="viewHybridBtn">Satellite + Streets</button>
             <button type="button" class="btn btn-subtle" id="viewStreetBtn">Street Map</button>
-            <button type="button" class="btn btn-subtle" id="editLawnBtn">Cover Lawn Area</button>
-            <button type="button" class="btn btn-subtle" id="editSnowBtn">Cover Snow Area</button>
-            <button type="button" class="btn btn-subtle" id="doneBlockadeBtn" style="display: none;">Done Covering</button>
+            <button type="button" class="btn btn-subtle" id="editLawnBtn">Redraw Lawn Cover</button>
+            <button type="button" class="btn btn-subtle" id="editSnowBtn">Redraw Snow Cover</button>
+            <button type="button" class="btn btn-subtle" id="doneBlockadeBtn" style="display: none;">Done Redrawing</button>
             <button type="button" class="btn btn-subtle" id="resetOutlineBtn">Reset Wide Cover</button>
             <span id="lookupStatus" style="font-size: 0.78rem; color: var(--muted); align-self: center; margin-left: auto;">
-              Satellite + Streets • Wide Yard &amp; Driveway Cover • Wexford, PA (15090)
+              Drag yellow or blue corner dots to resize • Satellite + Streets • Wexford &amp; Cranberry, PA
             </span>
           </div>
 
@@ -748,12 +774,12 @@
             <div class="mini-lot-card">
               <div class="mini-lot-lbl">Lawn / Lot Area Cover</div>
               <div class="mini-lot-val" id="miniLawnVal">0.62 ac (26,878 sq ft)</div>
-              <div class="mini-lot-sub" id="miniLawnSub">Wide area cover • click corners or pick lot size</div>
+              <div class="mini-lot-sub" id="miniLawnSub">Drag yellow corner dots or pick lot size</div>
             </div>
-            <div class="mini-lot-card">
+            <div class="mini-lot-card snow-card">
               <div class="mini-lot-lbl">Paved Snow Area Cover</div>
               <div class="mini-lot-val" id="miniSnowVal">850 sq ft (~2-Car)</div>
-              <div class="mini-lot-sub" id="miniSnowSub">Wide driveway cover • paved/concrete only</div>
+              <div class="mini-lot-sub" id="miniSnowSub">Drag blue corner dots • paved/concrete only</div>
             </div>
           </div>
         </div>
@@ -819,7 +845,7 @@
           </label>
         </div>
 
-        <div class="active-options-stage" id="activeOptionsStage">
+        <div class="active-options-stage split-two" id="activeOptionsStage">
           <!-- MOWING OPTIONS -->
           <div id="mowingOptionsPanel" class="sub-panel">
             <div class="sub-panel-title">Lawn Mowing Options</div>
@@ -890,6 +916,13 @@
                 <input type="checkbox" id="cleanupMulchGoCheck" name="cleanup_mulch_go_checkbox" value="Mulch-and-Go service" />
                 <span><strong>Mulch-and-Go</strong><br /><small>Includes mulching work (taxable)</small></span>
               </label>
+              <label class="pill-check" style="grid-column: 1 / -1;">
+                <input type="checkbox" id="cleanupLoaderCheck" name="cleanup_loader_truck_requested" value="Loader-truck removal requested" />
+                <span><strong>Request Loader-Truck Removal (Heavy / Oversized Piles)</strong><br /><small>For heavy/oversized leaf, brush, or debris piles needing a loader truck</small></span>
+              </label>
+            </div>
+            <div id="cleanupLoaderAlert" class="loader-alert">
+              Alert: Loader-truck removal is for heavy or oversized debris loads and typically adds around $300–$500 depending on volume and disposal. Blowing to a woods edge or curbside pile avoids loader-truck charges.
             </div>
           </div>
 
@@ -999,6 +1032,13 @@
                 <input type="checkbox" id="haulNonTaxInfo" name="haul_nontax_info" value="Non-taxable hauling service" checked />
                 <span><strong>Non-Taxable Hauling</strong><br /><small>No sales tax on hauling</small></span>
               </label>
+              <label class="pill-check" style="grid-column: 1 / -1;">
+                <input type="checkbox" id="haulingLoaderCheck" name="hauling_loader_truck_requested" value="Loader-truck removal requested" />
+                <span><strong>Request Loader-Truck Removal (Heavy Load)</strong><br /><small>For heavy or bulky loads needing a loader truck</small></span>
+              </label>
+            </div>
+            <div id="haulingLoaderAlert" class="loader-alert">
+              Alert: Loader-truck removal is for heavy or bulky loads and typically adds around $300–$500 depending on volume and disposal.
             </div>
           </div>
 
@@ -1088,7 +1128,7 @@
 
         <div class="summary-banner" id="ballparkBox">
           <div style="font-size: 0.78rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted);" id="quoteHeading">
-            BALLPARK ROUGH QUOTE (WEXFORD &amp; SURROUNDING AREA)
+            BALLPARK ROUGH QUOTE (WEXFORD &amp; CRANBERRY AREA)
           </div>
           <div id="ballparkRange" class="ballpark-price">$50 – $70</div>
           <div id="ballparkSubline" style="font-size: 0.84rem; color: var(--muted);">
@@ -1165,7 +1205,7 @@
           <span class="crew-tag">4WD Tow Rig</span>
           <div class="crew-name">Tank — 2026 Toyota Tundra SR</div>
           <p class="crew-desc">
-            Four-wheel-drive muscle that hauls the whole operation through Wexford hills and winter slush with zero drama and all-day reliability.
+            Four-wheel-drive muscle that hauls the whole operation through Wexford and Cranberry hills and winter slush with zero drama and all-day reliability.
           </p>
         </div>
 
@@ -1205,7 +1245,7 @@
         <div class="qa-item">
           <div class="qa-q">2. Why won't you mow my lawn in the rain?</div>
           <p class="qa-a">
-            Wet grass bends and tears instead of slicing cleanly, clumps under the deck, spreads lawn fungus, and heavy commercial tires can leave ruts in soft Wexford soil.
+            Wet grass bends and tears instead of slicing cleanly, clumps under the deck, spreads lawn fungus, and heavy commercial tires can leave ruts in soft Wexford and Cranberry soil.
           </p>
         </div>
 
@@ -1294,6 +1334,8 @@
       const cleanupSticksCheck = document.getElementById("cleanupSticksCheck");
       const cleanupHaulCheck = document.getElementById("cleanupHaulCheck");
       const cleanupMulchGoCheck = document.getElementById("cleanupMulchGoCheck");
+      const cleanupLoaderCheck = document.getElementById("cleanupLoaderCheck");
+      const cleanupLoaderAlert = document.getElementById("cleanupLoaderAlert");
 
       const shrubCountSelect = document.getElementById("shrubCountSelect");
       const shrubHaulCheck = document.getElementById("shrubHaulCheck");
@@ -1307,6 +1349,8 @@
 
       const haulingLoadSelect = document.getElementById("haulingLoadSelect");
       const dumpFeeCheck = document.getElementById("dumpFeeCheck");
+      const haulingLoaderCheck = document.getElementById("haulingLoaderCheck");
+      const haulingLoaderAlert = document.getElementById("haulingLoaderAlert");
       const customerNotes = document.getElementById("customerNotes");
 
       const photoInput = document.getElementById("photoFiles");
@@ -1366,11 +1410,11 @@
             .join("");
         } catch (err) {
           weatherDaysContainer.innerHTML =
-            '<span class="weather-pill">⛅ Wexford, PA (15090) • Check local radar for turf dryness &amp; snowfall</span>';
+            '<span class="weather-pill">⛅ Wexford &amp; Cranberry, PA • Check local radar for turf dryness &amp; snowfall</span>';
         }
       }
 
-      // SATELLITE HYBRID & STREET MAP
+      // SATELLITE HYBRID & STREET MAP WITH DRAGGABLE HANDLES
       const map = L.map("integratedMap").setView([HOME_LAT, HOME_LON], 18);
 
       const satBaseLayer = L.tileLayer(
@@ -1409,14 +1453,14 @@
           if (!map.hasLayer(streetMapLayer)) streetMapLayer.addTo(map);
           viewStreetBtn.classList.add("active-mode");
           viewHybridBtn.classList.remove("active-mode");
-          lookupStatus.textContent = "Street Map • Roads & Lot View • Wexford, PA (15090)";
+          lookupStatus.textContent = "Drag yellow or blue corner dots to resize • Street Map • Wexford & Cranberry, PA";
         } else {
           if (map.hasLayer(streetMapLayer)) map.removeLayer(streetMapLayer);
           if (!map.hasLayer(satBaseLayer)) satBaseLayer.addTo(map);
           if (!map.hasLayer(streetLabelsOverlay)) streetLabelsOverlay.addTo(map);
           viewHybridBtn.classList.add("active-mode");
           viewStreetBtn.classList.remove("active-mode");
-          lookupStatus.textContent = "Satellite + Streets • Wide Yard & Driveway Cover • Wexford, PA (15090)";
+          lookupStatus.textContent = "Drag yellow or blue corner dots to resize • Satellite + Streets • Wexford & Cranberry, PA";
         }
       }
 
@@ -1434,7 +1478,7 @@
       let snowPoints = [];
       let customLawnMode = false;
       let customSnowMode = false;
-      let activeEditMode = null;
+      let redrawMode = null;
       let suggestTimer = null;
 
       function computeLatLngPolygonSqFt(latLngs) {
@@ -1480,9 +1524,9 @@
           lawnPoints = makeWideCoverBox(pinLatLng, lawnTarget, 1.35);
         }
         if (!customSnowMode) {
-          const snowTarget = Math.max(850, Number(drivewayPreset.value) || 850);
+          const snowTarget = Math.max(1200, (Number(drivewayPreset.value) || 850) + 550);
           snowPoints = makeWideCoverBox(
-            L.latLng(pinLatLng.lat - 0.00005, pinLatLng.lng + 0.00005),
+            L.latLng(pinLatLng.lat - 0.00004, pinLatLng.lng + 0.00004),
             snowTarget,
             1.75
           );
@@ -1515,57 +1559,63 @@
         return 850;
       }
 
-      function drawAreaCover(layerGroup, pts, strokeColor, fillColor, isCustom, isActiveLayer) {
+      function drawDraggableAreaCover(layerGroup, pts, targetKind, strokeColor, fillColor, isCustom) {
         if (!Array.isArray(pts) || !pts.length) return;
         if (pts.length >= 3) {
           L.polygon(pts, {
             color: strokeColor,
             weight: 3,
             fillColor: fillColor,
-            fillOpacity: isActiveLayer ? 0.36 : 0.24,
+            fillOpacity: targetKind === "lawn" ? 0.24 : 0.30,
             dashArray: isCustom ? null : "6,4"
           }).addTo(layerGroup);
         } else if (pts.length === 2) {
           L.polyline(pts, { color: strokeColor, weight: 3 }).addTo(layerGroup);
         }
 
-        if (isCustom || isActiveLayer) {
-          pts.forEach((pt) => {
-            L.marker(pt, {
-              interactive: false,
-              icon: L.divIcon({
-                className: "",
-                html: `<div class="blockade-corner-dot" style="background:${strokeColor};"></div>`,
-                iconSize: [12, 12],
-                iconAnchor: [6, 6]
-              })
-            }).addTo(layerGroup);
+        pts.forEach((pt, idx) => {
+          const handle = L.marker(pt, {
+            draggable: true,
+            icon: L.divIcon({
+              className: "",
+              html: `<div class="drag-handle-dot" style="background:${strokeColor};"></div>`,
+              iconSize: [16, 16],
+              iconAnchor: [8, 8]
+            })
+          }).addTo(layerGroup);
+
+          handle.on("drag", function (e) {
+            pts[idx] = e.target.getLatLng();
+            if (targetKind === "lawn") customLawnMode = true;
+            if (targetKind === "snow") customSnowMode = true;
+            renderMapAndMiniBox();
+            recalculate();
           });
-        }
+        });
       }
 
       function renderMapAndMiniBox() {
         lawnLayer.clearLayers();
         snowLayer.clearLayers();
 
-        drawAreaCover(lawnLayer, lawnPoints, "#ffd24c", "#f7b500", customLawnMode, activeEditMode === "lawn");
-        drawAreaCover(snowLayer, snowPoints, "#58a6ff", "#3b82f6", customSnowMode, activeEditMode === "snow");
+        drawDraggableAreaCover(lawnLayer, lawnPoints, "lawn", "#ffd24c", "#f7b500", customLawnMode);
+        drawDraggableAreaCover(snowLayer, snowPoints, "snow", "#58a6ff", "#3b82f6", customSnowMode);
 
         const lSq = getEffectiveLawnSqFt();
         const lAc = (lSq / SQFT_PER_ACRE).toFixed(2);
         miniLawnVal.textContent = `${lAc} ac (${lSq.toLocaleString()} sq ft)`;
         miniLawnSub.textContent = customLawnMode
-          ? `Custom area cover (${lawnPoints.length} points)`
+          ? `Custom dragged cover (${lawnPoints.length} points)`
           : lotSizeSelect.value
-          ? "Selected lot size cover"
-          : `${parcelSource} • click corners to adjust`;
+          ? "Selected lot size • drag yellow dots to adjust"
+          : `${parcelSource} • drag yellow dots to adjust`;
 
         const sSq = getEffectiveSnowSqFt();
         const approxCars = Math.max(1, Math.round(sSq / 425));
         miniSnowVal.textContent = `${sSq.toLocaleString()} sq ft (~${approxCars}-Car)`;
         miniSnowSub.textContent = customSnowMode
-          ? `Custom snow cover (${snowPoints.length} points)`
-          : "Wide paved/concrete driveway cover";
+          ? `Custom dragged snow cover (${snowPoints.length} points)`
+          : "Drag blue corner dots • paved/concrete only";
       }
 
       async function checkAlleghenyParcelAndMove(lat, lon, label) {
@@ -1612,53 +1662,55 @@
       });
 
       map.on("click", function (e) {
-        if (!activeEditMode) return;
-        if (activeEditMode === "lawn") {
-          if (!customLawnMode) {
-            lawnPoints = [];
-            customLawnMode = true;
-          }
+        if (!redrawMode) return;
+        if (redrawMode === "lawn") {
           lawnPoints.push(e.latlng);
-          lookupStatus.textContent = `Lawn area: ${lawnPoints.length} point${lawnPoints.length === 1 ? "" : "s"} — click more or "Done Covering"`;
-        } else if (activeEditMode === "snow") {
-          if (!customSnowMode) {
-            snowPoints = [];
-            customSnowMode = true;
-          }
+          customLawnMode = true;
+          lookupStatus.textContent = `Lawn cover: ${lawnPoints.length} point${lawnPoints.length === 1 ? "" : "s"} — drag corners or click "Done Redrawing"`;
+        } else if (redrawMode === "snow") {
           snowPoints.push(e.latlng);
-          lookupStatus.textContent = `Snow area: ${snowPoints.length} point${snowPoints.length === 1 ? "" : "s"} — click more or "Done Covering"`;
+          customSnowMode = true;
+          lookupStatus.textContent = `Snow cover: ${snowPoints.length} point${snowPoints.length === 1 ? "" : "s"} — drag corners or click "Done Redrawing"`;
         }
         renderMapAndMiniBox();
         recalculate();
       });
 
-      function setBlockadeMode(mode) {
-        activeEditMode = mode;
-        editLawnBtn.classList.toggle("active-mode", activeEditMode === "lawn");
-        editSnowBtn.classList.toggle("active-mode", activeEditMode === "snow");
-        doneBlockadeBtn.style.display = activeEditMode ? "inline-flex" : "none";
+      function setRedrawMode(mode) {
+        redrawMode = mode;
+        editLawnBtn.classList.toggle("active-mode", redrawMode === "lawn");
+        editSnowBtn.classList.toggle("active-mode", redrawMode === "snow");
+        doneBlockadeBtn.style.display = redrawMode ? "inline-flex" : "none";
 
-        if (activeEditMode === "lawn") {
-          lookupStatus.textContent = "Click points on map to cover full lawn area.";
-        } else if (activeEditMode === "snow") {
-          lookupStatus.textContent = "Click points on map to cover full paved snow area.";
+        if (redrawMode === "lawn") {
+          lawnPoints = [];
+          customLawnMode = true;
+          lookupStatus.textContent = "Click points to redraw lawn cover, then drag corner dots as needed.";
+        } else if (redrawMode === "snow") {
+          snowPoints = [];
+          customSnowMode = true;
+          lookupStatus.textContent = "Click points to redraw snow cover, then drag corner dots as needed.";
         } else {
           applyMapStyle(mapStyle);
         }
         renderMapAndMiniBox();
       }
 
-      editLawnBtn.addEventListener("click", () => setBlockadeMode(activeEditMode === "lawn" ? null : "lawn"));
-      editSnowBtn.addEventListener("click", () => setBlockadeMode(activeEditMode === "snow" ? null : "snow"));
-      doneBlockadeBtn.addEventListener("click", () => setBlockadeMode(null));
+      editLawnBtn.addEventListener("click", () => setRedrawMode(redrawMode === "lawn" ? null : "lawn"));
+      editSnowBtn.addEventListener("click", () => setRedrawMode(redrawMode === "snow" ? null : "snow"));
+      doneBlockadeBtn.addEventListener("click", () => setRedrawMode(null));
 
       resetOutlineBtn.addEventListener("click", function () {
         customLawnMode = false;
         customSnowMode = false;
+        redrawMode = null;
+        editLawnBtn.classList.remove("active-mode");
+        editSnowBtn.classList.remove("active-mode");
+        doneBlockadeBtn.style.display = "none";
         rebuildWideCovers();
-        setBlockadeMode(null);
+        renderMapAndMiniBox();
         recalculate();
-        lookupStatus.textContent = "Wide yard & driveway covers reset";
+        applyMapStyle(mapStyle);
       });
 
       async function fetchAddressSuggestions(rawQuery, autoPickFirst) {
@@ -1813,7 +1865,6 @@
             name: "NO-GO FLAG — Gravel Driveway Excluded",
             reason: "Snowzilla (26\" two-stage Cub Cadet snow blower) does not service gravel driveways",
             surcharge: 0,
-            loaderAllowance: 0,
             blocked: true
           };
         }
@@ -1822,7 +1873,6 @@
             name: "Snowzilla (26\" Two-Stage Cub Cadet Snow Blower)",
             reason: "matched for paved / concrete snow removal",
             surcharge: 0,
-            loaderAllowance: 0,
             blocked: false
           };
         }
@@ -1831,7 +1881,6 @@
             name: "Tank (2026 Toyota Tundra SR) + Pothole Pogo (7x14 Trailer)",
             reason: "matched for light hauling & yard debris transport",
             surcharge: 0,
-            loaderAllowance: 0,
             blocked: false
           };
         }
@@ -1840,7 +1889,6 @@
             name: "Mr. Meow (Cub Cadet Pro HW 348 Walk-Behind)",
             reason: "assigned for hills / slopes",
             surcharge: 12,
-            loaderAllowance: 0,
             blocked: false
           };
         }
@@ -1854,20 +1902,18 @@
             name: "Claptrap (Cub Cadet Pro X 434 Stand-On)",
             reason: "matched for tight gates, fences, pools, or play areas",
             surcharge: 6,
-            loaderAllowance: 0,
             blocked: false
           };
         }
         return {
           name: "Boomer (Cub Cadet Pro X 660 EFI Stand-On)",
-          reason: acres >= 0.5 ? "matched for larger Wexford acreage" : "matched for standard residential turf",
+          reason: acres >= 0.5 ? "matched for larger Wexford / Cranberry acreage" : "matched for standard residential turf",
           surcharge: acres >= 0.5 ? 8 : 0,
-          loaderAllowance: 0,
           blocked: false
         };
       }
 
-      // WEXFORD & SURROUNDING AREA PRICING (NO $25 MARKUPS, NO UPCHARGE TAGS ON UI, NO TAX ON CLEANUP UNLESS MULCH-AND-GO)
+      // WEXFORD & CRANBERRY SOLO-OPERATOR PRICING (NO $25 MARKUPS, NO UPCHARGE TAGS ON UI, NO TAX ON CLEANUP UNLESS MULCH-AND-GO, LOADER ALERT ON CLEANUP/HAULING)
       function recalculate() {
         syncPillUI();
         const selected = getSelectedServices();
@@ -1887,9 +1933,24 @@
         haulingOptionsPanel.style.display = hasHauling ? "block" : "none";
         snowOptionsPanel.style.display = hasSnow ? "block" : "none";
 
-        if (!hasHauling) dumpFeeCheck.checked = false;
+        if (!hasCleanup) cleanupLoaderCheck.checked = false;
+        if (!hasHauling) {
+          dumpFeeCheck.checked = false;
+          haulingLoaderCheck.checked = false;
+        }
 
-        activeOptionsStage.classList.toggle("split-two", selected.length >= 2);
+        cleanupLoaderAlert.classList.toggle("visible", hasCleanup && cleanupLoaderCheck.checked);
+        haulingLoaderAlert.classList.toggle("visible", hasHauling && haulingLoaderCheck.checked);
+
+        const visiblePanelCount =
+          (hasMowing ? 1 : 0) +
+          (hasCleanup ? 1 : 0) +
+          (hasShrub ? 1 : 0) +
+          (hasYardWork ? 1 : 0) +
+          (hasHauling ? 1 : 0) +
+          (hasSnow ? 1 : 0);
+
+        activeOptionsStage.classList.toggle("split-two", visiblePanelCount >= 2);
 
         const lawnSq = getEffectiveLawnSqFt();
         const lawnAcres = +(lawnSq / SQFT_PER_ACRE).toFixed(2);
@@ -1924,7 +1985,7 @@
         let totalHigh = 0;
         let estCosts = 8;
 
-        // 1. LAWN MOWING (Wexford / Greater Pittsburgh going rate ~ $47-$88+ by lot size)
+        // 1. LAWN MOWING (Wexford / Cranberry going rate for solo operator)
         if (hasMowing) {
           const lotTierAdd = Math.max(0, (lawnSq / 1000 - 10) * 1.15);
           const accessAdd = obstacles.length * 3;
@@ -1938,7 +1999,7 @@
           jobLines.push({ name: "Lawn Mowing", range: `$${low} – $${high}` });
         }
 
-        // 2. SPRING / FALL CLEANUP (0% tax unless Mulch-and-Go is selected; heavy jobs protect loader/haul margin)
+        // 2. SPRING / FALL CLEANUP (0% tax unless Mulch-and-Go is selected; loader-truck checkbox adds ~$300-$500 allowance)
         if (hasCleanup) {
           let volBase = 95;
           if (cleanupLevelSelect.value === "medium") volBase = 145;
@@ -1951,29 +2012,22 @@
             cleanupDisposalSelect.value === "mulch_and_go" || cleanupMulchGoCheck.checked;
           const wantsHaulOff =
             cleanupDisposalSelect.value === "haul_away" || cleanupHaulCheck.checked || isMulchAndGo;
+          const wantsLoader = cleanupLoaderCheck.checked;
 
           const haulAdd = wantsHaulOff ? 65 : 0;
           const bedAdd = cleanupBedsCheck.checked ? 18 : 0;
           const limbAdd = cleanupSticksCheck.checked ? 18 : 0;
           const treeAdd = treeFactorCount * 22 + (obstacles.includes("hill_slope") ? 18 : 0);
+          const loaderAdd = wantsLoader ? 325 : 0;
 
-          // Heavy multi-acre or heavy-volume jobs that could require loader/extra haul time factor in a protective allowance
-          const heavyLoaderAllowance =
-            (cleanupLevelSelect.value === "heavy" && lawnAcres >= 0.75) ||
-            (wantsHaulOff && lawnAcres >= 1.0 && treeFactorCount >= 1)
-              ? 185
-              : cleanupLevelSelect.value === "heavy" && wantsHaulOff
-              ? 95
-              : 0;
-
-          const rawCleanup = volBase + acreAdd + haulAdd + bedAdd + limbAdd + treeAdd + heavyLoaderAllowance;
+          const rawCleanup = volBase + acreAdd + haulAdd + bedAdd + limbAdd + treeAdd + loaderAdd;
           const taxMult = isMulchAndGo ? 1.07 : 1.0;
           const low = Math.round(rawCleanup * taxMult);
-          const high = low + (heavyLoaderAllowance > 0 ? 65 : 35);
+          const high = low + (wantsLoader ? 175 : 35);
 
           totalLow += low;
           totalHigh += high;
-          estCosts += 10 + (wantsHaulOff ? 22 : 0) + heavyLoaderAllowance;
+          estCosts += 10 + (wantsHaulOff ? 22 : 0) + (wantsLoader ? 350 : 0);
 
           jobLines.push({
             name: isMulchAndGo ? "Cleanup / Mulch-and-Go" : "Spring / Fall Cleanup",
@@ -1997,22 +2051,20 @@
           jobLines.push({ name: "Shrub Trimming", range: `$${low} – $${high}` });
         }
 
-        // 4. LIGHT HAULING (Non-taxable)
+        // 4. LIGHT HAULING (Non-taxable; loader-truck checkbox adds ~$300-$500 allowance)
         if (hasHauling) {
           let haulBase = 85;
           if (haulingLoadSelect.value === "medium") haulBase = 135;
-          else if (haulingLoadSelect.value === "full") {
-            haulBase = 185;
-            if (notes.toLowerCase().includes("loader") || notes.toLowerCase().includes("heavy")) {
-              haulBase += 165;
-            }
-          }
+          else if (haulingLoadSelect.value === "full") haulBase = 185;
+
+          const wantsHaulLoader = haulingLoaderCheck.checked;
+          const haulLoaderAdd = wantsHaulLoader ? 325 : 0;
           const dumpAdd = dumpFeeCheck.checked ? 35 : 0;
-          const low = Math.round(haulBase + dumpAdd);
-          const high = low + 30;
+          const low = Math.round(haulBase + dumpAdd + haulLoaderAdd);
+          const high = low + (wantsHaulLoader ? 175 : 30);
           totalLow += low;
           totalHigh += high;
-          estCosts += 14 + dumpAdd + (haulBase >= 300 ? 220 : 0);
+          estCosts += 14 + dumpAdd + (wantsHaulLoader ? 350 : 0);
           jobLines.push({ name: "Light Hauling (Non-taxable)", range: `$${low} – $${high}` });
         }
 
@@ -2048,7 +2100,7 @@
           quoteHeading.textContent =
             jobLines.length > 1
               ? `COMBINED BALLPARK ESTIMATE (${jobLines.length} SERVICES)`
-              : "BALLPARK ROUGH QUOTE (WEXFORD & SURROUNDING AREA)";
+              : "BALLPARK ROUGH QUOTE (WEXFORD & CRANBERRY AREA)";
           ballparkRange.textContent = `$${totalLow} – $${totalHigh}`;
           ballparkSubline.textContent = `${hasMowing ? freqTag + " • " : ""}${lawnAcres} ac lot cover • Ballpark estimate only until verified`;
           jobBreakdown.innerHTML = jobLines
@@ -2066,7 +2118,7 @@
         aiMowerMatchField.value = `${equip.name} (${equip.reason})`;
         candiceBgField.value = equip.blocked
           ? "Background check: Gravel driveway flagged No-Go for snow"
-          : `Background check: Est. low $${totalLow} minus ~$${estCosts} est. fuel/disposal/heavy-job allowance = ~$${netBeforeLabor} before labor`;
+          : `Background check: Est. low $${totalLow} minus ~$${estCosts} est. fuel/disposal/loader allowance = ~$${netBeforeLabor} before labor`;
         ballparkSummaryField.value = equip.blocked
           ? "NO-GO FLAG: Gravel driveway excluded from snow removal"
           : `$${totalLow} – $${totalHigh} (${jobLines.map((j) => `${j.name}: ${j.range}`).join(" | ")})`;
@@ -2083,6 +2135,7 @@
         cleanupSticksCheck,
         cleanupHaulCheck,
         cleanupMulchGoCheck,
+        cleanupLoaderCheck,
         shrubCountSelect,
         shrubHaulCheck,
         shrubTallHedgeCheck,
@@ -2091,7 +2144,8 @@
         snowSaltSelect,
         snowSurfaceSelect,
         haulingLoadSelect,
-        dumpFeeCheck
+        dumpFeeCheck,
+        haulingLoaderCheck
       ].forEach((el) => el.addEventListener("change", recalculate));
 
       lotSizeSelect.addEventListener("change", function () {
