@@ -708,7 +708,7 @@
     <div class="header-inner">
       <div>
         <h1 class="brand-title">JOEY JOE'S LAWN CARE</h1>
-        <p class="brand-sub">Wexford &amp; Surrounding Areas • Solo Operator</p>
+        <p class="brand-sub">Wexford &amp; Surrounding Areas • 7-Mile Core Route</p>
       </div>
       <div class="header-actions">
         <a class="btn btn-gold" href="sms:+17243211833">Text Joe</a>
@@ -782,7 +782,7 @@
       <section class="card section-gap">
         <h2>Request a Lawn &amp; Snow Estimate — Step 1: Property &amp; Lot Check</h2>
         <p class="hint">
-          Enter your contact info and address (or outline your yard) in Step 1, then complete Step 2 below to refine your ballpark estimate.
+          Addresses automatically search within 7 miles of Wexford first in the background. Enter your contact info and address (or outline your yard), then adjust Step 2 below.
         </p>
 
         <div class="repeat-banner">
@@ -792,22 +792,22 @@
         <div class="field-row-2">
           <div>
             <label for="firstName">First Name *</label>
-            <input id="firstName" name="first_name" type="text" required placeholder="e.g., Alex" />
+            <input id="firstName" name="first_name" type="text" autocomplete="given-name" required placeholder="e.g., Alex" />
           </div>
           <div>
             <label for="lastName">Last Name *</label>
-            <input id="lastName" name="last_name" type="text" required placeholder="e.g., Morgan" />
+            <input id="lastName" name="last_name" type="text" autocomplete="family-name" required placeholder="e.g., Morgan" />
           </div>
         </div>
 
         <div class="field-row-2">
           <div>
             <label for="customerPhone">Best Phone (Call or Text) *</label>
-            <input id="customerPhone" name="phone" type="tel" required placeholder="e.g., (724) 555-0148" />
+            <input id="customerPhone" name="phone" type="tel" autocomplete="tel" required placeholder="e.g., (724) 555-0148" />
           </div>
           <div>
             <label for="customerEmail">Email (Optional)</label>
-            <input id="customerEmail" name="email" type="email" placeholder="e.g., you@example.com" />
+            <input id="customerEmail" name="email" type="email" autocomplete="email" placeholder="e.g., you@example.com" />
           </div>
         </div>
 
@@ -818,6 +818,7 @@
               id="propertyAddress"
               name="address"
               type="text"
+              autocomplete="street-address"
               required
               placeholder="e.g., 186 Pine Meadow Rd, Wexford, PA 15090"
             />
@@ -827,7 +828,7 @@
             </div>
           </div>
           <div id="lookupStatus" class="hint" style="margin-top: 6px; margin-bottom: 0;">
-            Uses a default 0.20 ac residential estimate until you check an address or outline your yard.
+            Anchored to Wexford, PA (7-mile core route). Uses a default 0.20 ac residential estimate until checked or outlined.
           </div>
 
           <div id="yardOutlineDrawer" class="map-drawer-panel" aria-label="All-in-one lot check and yard outline map">
@@ -985,8 +986,8 @@
             <label for="snowSaltOption">Salt / Ice Melt Option</label>
             <select id="snowSaltOption" name="snow_salt_option" onchange="window.joeyRecalc && window.joeyRecalc()">
               <option value="No Salt (Clear Only)" selected>No Salt — Clear Paved / Concrete Only</option>
-              <option value="Salt / Ice Melt Treatment (+$25)">Add Salt / Ice Melt Treatment (+$25)</option>
-              <option value="Salt + Priority Ice Control (+$40)">Add Salt + Priority Ice Control (+$40)</option>
+              <option value="Salt / Ice Melt Treatment (+$20)">Add Salt / Ice Melt Treatment (+$20)</option>
+              <option value="Salt + Priority Ice Control (+$35)">Add Salt + Priority Ice Control (+$35)</option>
             </select>
           </div>
           <div id="snowSqFtHelper" style="font-size: 0.8rem; color: var(--muted);">
@@ -996,8 +997,8 @@
 
         <div id="haulingAddonBox" class="sub-panel-box">
           <label class="check-label" for="dumpFeeCheck">
-            <input type="checkbox" id="dumpFeeCheck" name="dump_fee_applies" value="Yes (+$40 disposal allowance)" onchange="window.joeyRecalc && window.joeyRecalc()" />
-            <span>Heavy Debris / Transfer Station Dump Fee Applies (+$40 disposal allowance)</span>
+            <input type="checkbox" id="dumpFeeCheck" name="dump_fee_applies" value="Yes (+$35 disposal allowance)" onchange="window.joeyRecalc && window.joeyRecalc()" />
+            <span>Heavy Debris / Transfer Station Dump Fee Applies (+$35 disposal allowance)</span>
           </label>
         </div>
 
@@ -1048,7 +1049,7 @@
               <div id="inlineLotMeasureMain" class="inline-readout-value">0.20 ac (8,712 sq ft)</div>
             </div>
             <div id="inlineLotMeasureSub" class="inline-readout-sub">
-              Default estimate until you check an address or outline your yard.
+              Default 0.20 ac residential estimate until checked or outlined.
             </div>
           </div>
 
@@ -1071,7 +1072,7 @@
         </div>
 
         <div id="radiusWarnBox" class="radius-warn-box">
-          TRAVEL CHECK: Address is beyond the 7-mile Wexford core zone (+$25 travel allowance included).
+          TRAVEL CHECK: Address is beyond the 7-mile Wexford core zone (+$20 travel allowance included).
         </div>
 
         <div class="turnstile-wrap">
@@ -1181,6 +1182,7 @@
     (function () {
       const WEXFORD_LAT = 40.6317;
       const WEXFORD_LON = -80.0562;
+      const WEXFORD_VIEWBOX = "-80.35,40.85,-79.75,40.40";
 
       const firstNameInput = document.getElementById("firstName");
       const lastNameInput = document.getElementById("lastName");
@@ -1285,8 +1287,15 @@
       let outlinePolygonLayer = null;
       let outlineMarkersGroup = null;
 
+      function normalizeLocalQuery(rawText) {
+        const trimmed = (rawText || "").trim();
+        if (!trimmed) return "";
+        const hasStateOrZip = /\b(pa|pennsylvania|\d{5})\b/i.test(trimmed);
+        return hasStateOrZip ? trimmed : `${trimmed}, PA`;
+      }
+
       function syncGoogleMapLocation(queryText) {
-        const cleanQuery = (queryText || "").trim() || "Wexford, PA";
+        const cleanQuery = normalizeLocalQuery(queryText) || "Wexford, PA";
         if (googleMapIframe) {
           googleMapIframe.src = `https://maps.google.com/maps?q=${encodeURIComponent(cleanQuery)}&t=&z=14&ie=UTF8&iwloc=&output=embed`;
         }
@@ -1382,8 +1391,8 @@
         const reasons = [];
 
         if (/\b(overgrown|tall\s+grass|high\s+grass|knee\s+high|waist\s+high|neglected|jungle|months)\b/.test(lower)) {
-          delta += 45;
-          reasons.push("tall/overgrown grass (+$45)");
+          delta += 35;
+          reasons.push("tall/overgrown grass (+$35)");
         }
         if (/\b(front\s+yard\s+only|front\s+only|just\s+the\s+front)\b/.test(lower)) {
           delta -= 15;
@@ -1394,24 +1403,24 @@
           reasons.push("back yard only (-$10)");
         }
         if (/\b(steep|hill|hills|sloped|slope|bank|embankment)\b/.test(lower)) {
-          delta += 25;
-          reasons.push("hill/slope (+$25)");
+          delta += 20;
+          reasons.push("hill/slope (+$20)");
         }
         if (/\b(gate|fenced|narrow\s+gate|dog|dogs|pet|pets)\b/.test(lower)) {
-          delta += 15;
-          reasons.push("gate/pets (+$15)");
+          delta += 10;
+          reasons.push("gate/pets (+$10)");
         }
         if (/\b(shrub|shrubs|hedge|hedges|bush|bushes|trim|trimming|prune)\b/.test(lower)) {
-          delta += 30;
-          reasons.push("shrub/hedge notes (+$30)");
+          delta += 25;
+          reasons.push("shrub/hedge notes (+$25)");
         }
         if (/\b(heavy\s+leaves|deep\s+leaves|brush|branches|limbs|sticks|acorns)\b/.test(lower)) {
-          delta += 35;
-          reasons.push("heavy leaves/brush (+$35)");
+          delta += 30;
+          reasons.push("heavy leaves/brush (+$30)");
         }
         if (/\b(extra\s+salt|heavy\s+salt|de-?ice|ice\s+melt|walkway|steps|sidewalk)\b/.test(lower)) {
-          delta += 20;
-          reasons.push("extra salt/walkway (+$20)");
+          delta += 15;
+          reasons.push("extra salt/walkway (+$15)");
         }
 
         return { delta, reasons };
@@ -1537,7 +1546,7 @@
         const freq = frequencySelect.value;
         const cond = conditionsSelect.value;
         const notesAdj = computeNotesAdjustment();
-        const travelAddon = liveMiles !== null && liveMiles > 7 ? 25 : 0;
+        const travelAddon = liveMiles !== null && liveMiles > 7 ? 20 : 0;
 
         const isGravelSnow =
           category === "snow" &&
@@ -1555,7 +1564,7 @@
           notesImpactBanner.textContent = "";
         }
 
-        let base = 75;
+        let base = 65;
         let label = "Ballpark Estimate";
         let detail = "";
 
@@ -1563,10 +1572,10 @@
           const dSqFt = Math.max(100, parseInt(drivewaySqFtInput.value, 10) || 850);
           const saltVal = snowSaltOption.value;
           const saltFee =
-            saltVal.indexOf("+$40") >= 0 ? 40 : saltVal.indexOf("+$25") >= 0 ? 25 : 0;
-          const planMult = freq.indexOf("Seasonal") >= 0 ? 0.92 : 1.0;
+            saltVal.indexOf("+$35") >= 0 ? 35 : saltVal.indexOf("+$20") >= 0 ? 20 : 0;
+          const planMult = freq.indexOf("Seasonal") >= 0 ? 0.9 : 1.0;
 
-          base = Math.round((60 + (dSqFt / 850) * 28 + saltFee) * planMult);
+          base = Math.round((50 + (dSqFt / 850) * 22 + saltFee) * planMult);
           label = `Snow Estimate (${dSqFt.toLocaleString()} sq ft)`;
           detail = isGravelSnow
             ? "Gravel driveways excluded from snow removal."
@@ -1575,25 +1584,25 @@
             ? "NO-GO: Gravel driveways are not serviced for snow removal."
             : `Driveway: ${dSqFt.toLocaleString()} sq ft • ${saltVal} • Paved/concrete only.`;
         } else if (category === "hauling") {
-          const dumpFee = dumpFeeCheck.checked ? 40 : 0;
+          const dumpFee = dumpFeeCheck.checked ? 35 : 0;
           const loadMult =
-            freq.indexOf("Full") >= 0 ? 1.5 : freq.indexOf("Medium") >= 0 ? 1.25 : 1.0;
-          base = Math.round(125 * loadMult) + dumpFee;
+            freq.indexOf("Full") >= 0 ? 1.45 : freq.indexOf("Medium") >= 0 ? 1.2 : 1.0;
+          base = Math.round(105 * loadMult) + dumpFee;
           label = "Hauling Estimate (7x14 Trailer)";
-          detail = `${freq}${dumpFee > 0 ? " + $40 dump fee" : ""}`;
+          detail = `${freq}${dumpFee > 0 ? " + $35 dump fee" : ""}`;
         } else if (category === "shrubs") {
           const grp = shrubGroupSize.value;
           const hgt = shrubHeightType.value;
-          let grpBase = 110;
-          if (grp.indexOf("3–5") >= 0) grpBase = 85;
-          else if (grp.indexOf("11–20") >= 0) grpBase = 165;
-          else if (grp.indexOf("20+") >= 0) grpBase = 240;
+          let grpBase = 95;
+          if (grp.indexOf("3–5") >= 0) grpBase = 75;
+          else if (grp.indexOf("11–20") >= 0) grpBase = 145;
+          else if (grp.indexOf("20+") >= 0) grpBase = 210;
 
           let hgtAddon = 0;
-          if (hgt.indexOf("6–8 ft") >= 0) hgtAddon = 35;
-          else if (hgt.indexOf("Overgrown") >= 0) hgtAddon = 70;
+          if (hgt.indexOf("6–8 ft") >= 0) hgtAddon = 30;
+          else if (hgt.indexOf("Overgrown") >= 0) hgtAddon = 60;
 
-          const bagAddon = freq.indexOf("Bag / Haul") >= 0 ? 35 : 0;
+          const bagAddon = freq.indexOf("Bag / Haul") >= 0 ? 30 : 0;
           base = grpBase + hgtAddon + bagAddon;
           label = "Shrub / Hedge Estimate";
           detail = `${grp} • ${hgt}`;
@@ -1601,13 +1610,13 @@
           const mode = cleanupDisposalMode.value;
           const cover = cleanupLeafCover.value;
           const coverMult =
-            cover.indexOf("Heavy") >= 0 ? 1.4 : cover.indexOf("Light") >= 0 ? 0.9 : 1.0;
+            cover.indexOf("Heavy") >= 0 ? 1.35 : cover.indexOf("Light") >= 0 ? 0.88 : 1.0;
           let modeAddon = 0;
-          if (mode.indexOf("Loader & Trailer") >= 0) modeAddon = 95;
-          else if (mode.indexOf("Bag & Haul-Away") >= 0) modeAddon = 65;
-          else if (mode.indexOf("Mulch") >= 0) modeAddon = 25;
+          if (mode.indexOf("Loader & Trailer") >= 0) modeAddon = 85;
+          else if (mode.indexOf("Bag & Haul-Away") >= 0) modeAddon = 55;
+          else if (mode.indexOf("Mulch") >= 0) modeAddon = 20;
 
-          base = Math.round((150 + acres * 195) * coverMult) + modeAddon;
+          base = Math.round((135 + acres * 165) * coverMult) + modeAddon;
           if (mode.indexOf("$150.00 Min.") >= 0 || freq.indexOf("$150.00 Min.") >= 0) {
             base = Math.max(150, base);
           }
@@ -1617,31 +1626,31 @@
         } else {
           const ratePerAcre =
             freq.indexOf("Bi-Weekly") >= 0
-              ? 180
+              ? 145
               : freq.indexOf("One-Time") >= 0
-              ? 225
-              : 145;
-          const bagAddon = mowBaggingCheck.checked ? 25 : 0;
-          base = Math.round(55 + acres * ratePerAcre) + bagAddon;
+              ? 185
+              : 115;
+          const bagAddon = mowBaggingCheck.checked ? 20 : 0;
+          base = Math.round(42 + acres * ratePerAcre) + bagAddon;
           if (freq.indexOf("One-Time") >= 0) {
             base = Math.max(150, base);
           } else {
-            base = Math.max(65, base);
+            base = Math.max(55, base);
           }
           label = "Mowing Estimate";
-          detail = `${freq}${mowBaggingCheck.checked ? " + Bagging (+$25)" : ""}`;
+          detail = `${freq}${mowBaggingCheck.checked ? " + Bagging (+$20)" : ""}`;
         }
 
         let condAddon = 0;
-        if (cond.indexOf("Multiple Hazards") >= 0) condAddon = 35;
-        else if (cond.indexOf("Steep Hill") >= 0) condAddon = 25;
+        if (cond.indexOf("Multiple Hazards") >= 0) condAddon = 25;
+        else if (cond.indexOf("Steep Hill") >= 0) condAddon = 15;
         else if (cond.indexOf("Fenced") >= 0 || cond.indexOf("Pets") >= 0 || cond.indexOf("Obstacles") >= 0) {
-          condAddon = 15;
+          condAddon = 10;
         }
 
-        const adjusted = Math.max(65, base + condAddon + travelAddon + notesAdj.delta);
-        const low = isGravelSnow ? 0 : Math.round((adjusted * 0.94) / 5) * 5;
-        const high = isGravelSnow ? 0 : Math.max(low + 15, Math.round((adjusted * 1.15) / 5) * 5);
+        const adjusted = Math.max(55, base + condAddon + travelAddon + notesAdj.delta);
+        const low = isGravelSnow ? 0 : Math.round((adjusted * 0.92) / 5) * 5;
+        const high = isGravelSnow ? 0 : Math.max(low + 10, Math.round((adjusted * 1.12) / 5) * 5);
 
         inlineEstServiceLabel.textContent = label;
 
@@ -1653,7 +1662,7 @@
           ballparkSummaryField.value = "NO-GO: Gravel driveway excluded from snow removal";
         } else {
           inlineBallparkMain.textContent = `$${low} – $${high}`;
-          inlineBallparkSub.textContent = `${detail} • Wexford ballpark range (final quote confirmed on site/photos).`;
+          inlineBallparkSub.textContent = `${detail} • Ballpark range (final quote confirmed on site/photos).`;
           mobileStickyService.textContent = label.split(" (")[0];
           mobileStickyPrice.textContent = `$${low}–$${high}`;
           ballparkSummaryField.value = `$${low} – $${high} (${service} | ${freq} | ${formatLotDisplay(sqFt)})`;
@@ -1837,6 +1846,40 @@
         }
       }
 
+      async function queryLocalNominatim(searchStr, boundedToWexford) {
+        const boundedParam = boundedToWexford ? "&bounded=1" : "";
+        const url =
+          "https://nominatim.openstreetmap.org/search?format=json&limit=5&countrycodes=us" +
+          `&viewbox=${encodeURIComponent(WEXFORD_VIEWBOX)}${boundedParam}` +
+          `&q=${encodeURIComponent(searchStr)}`;
+        const resp = await fetch(url, {
+          headers: { Accept: "application/json" }
+        });
+        const list = await resp.json();
+        if (!Array.isArray(list) || list.length === 0) return null;
+
+        let best = list[0];
+        let bestDist = haversineMiles(
+          WEXFORD_LAT,
+          WEXFORD_LON,
+          parseFloat(best.lat),
+          parseFloat(best.lon)
+        );
+        for (let i = 1; i < list.length; i++) {
+          const d = haversineMiles(
+            WEXFORD_LAT,
+            WEXFORD_LON,
+            parseFloat(list[i].lat),
+            parseFloat(list[i].lon)
+          );
+          if (d < bestDist) {
+            best = list[i];
+            bestDist = d;
+          }
+        }
+        return best;
+      }
+
       async function lookupAddressAndMeasure(rawAddress, centerMapOnly) {
         const query = (rawAddress || "").trim();
         if (!query) {
@@ -1844,29 +1887,26 @@
           return;
         }
 
-        syncGoogleMapLocation(query);
-        loadLocalWeather(WEXFORD_LAT, WEXFORD_LON, "Wexford");
+        const localQuery = normalizeLocalQuery(query);
+        syncGoogleMapLocation(localQuery);
 
         if (!centerMapOnly) {
-          lookupStatus.textContent = "Checking property coordinates, distance from Wexford & lot estimate...";
+          lookupStatus.textContent = "Checking Wexford 7-mile radius, coordinates & lot estimate...";
         }
 
         try {
-          const url =
-            "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=" +
-            encodeURIComponent(query);
-          const resp = await fetch(url, {
-            headers: { Accept: "application/json" }
-          });
-          const results = await resp.json();
+          let match = await queryLocalNominatim(localQuery, true);
+          if (!match) {
+            match = await queryLocalNominatim(localQuery, false);
+          }
 
-          if (Array.isArray(results) && results.length > 0) {
-            const lat = parseFloat(results[0].lat);
-            const lon = parseFloat(results[0].lon);
+          if (match) {
+            const lat = parseFloat(match.lat);
+            const lon = parseFloat(match.lon);
             const miles = haversineMiles(WEXFORD_LAT, WEXFORD_LON, lat, lon);
             liveMiles = miles;
 
-            const dispName = (results[0].display_name || "").toLowerCase();
+            const dispName = (match.display_name || "").toLowerCase();
             const isRuralOrLargerLot =
               dispName.indexOf("twp") >= 0 ||
               dispName.indexOf("township") >= 0 ||
@@ -1883,15 +1923,16 @@
             openMapLink.href = `https://maps.google.com/?q=${lat.toFixed(6)},${lon.toFixed(6)}`;
             mapTitleLabel.textContent = `Yard Map — ${query}`;
 
-            const townMatch = (results[0].display_name || "").split(",")[1];
+            const townMatch = (match.display_name || "").split(",")[1];
             loadLocalWeather(lat, lon, (townMatch && townMatch.trim()) || "Wexford");
 
             if (yardOutlineDrawer.classList.contains("is-open")) {
               ensureLeafletMap(lat, lon);
             }
 
+            const zoneLabel = miles <= 7 ? "Inside 7-mi Wexford core" : "Outside 7-mi core (+$20 travel)";
             lookupStatus.textContent =
-              `Located (~${miles.toFixed(1)} mi from Wexford) • ${formatLotDisplay(liveSqFt)}. Refine with the Yard Outline Map or adjust Step 2 below.`;
+              `Located (~${miles.toFixed(1)} mi from Wexford • ${zoneLabel}) • ${formatLotDisplay(liveSqFt)}.`;
             recalcAll();
             return;
           }
@@ -1899,11 +1940,11 @@
           // Fallback if geocoder is rate-limited or offline
         }
 
-        liveMiles = 4.5;
+        liveMiles = 3.5;
         liveSqFt = 8712;
-        liveSource = "Estimated residential lot (fallback)";
+        liveSource = "Estimated Wexford-area residential lot";
         lookupStatus.textContent =
-          `Address noted (${query}) • Using ${formatLotDisplay(liveSqFt)}. Adjust Step 2 below for your ballpark estimate.`;
+          `Address noted (${localQuery}) • Using ${formatLotDisplay(liveSqFt)} inside 7-mile Wexford core.`;
         recalcAll();
       }
 
@@ -1913,9 +1954,9 @@
 
       addressInput.addEventListener("change", function () {
         const val = (addressInput.value || "").trim();
-        if (val.length >= 6) {
+        if (val.length >= 5) {
           mapAddressInput.value = val;
-          syncGoogleMapLocation(val);
+          lookupAddressAndMeasure(val, false);
         }
       });
 
@@ -2077,7 +2118,7 @@
                 outlinePolygonLayer = null;
               }
               lookupStatus.textContent =
-                "Uses a default 0.20 ac residential estimate until you check an address or outline your yard.";
+                "Anchored to Wexford, PA (7-mile core route). Uses a default 0.20 ac residential estimate until checked or outlined.";
               photoList.innerHTML = "<li>No photos selected yet.</li>";
               photosSummaryField.value = "None selected on form";
               handleServiceChange();
