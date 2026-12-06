@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Joey Joe's Lawn Care &amp; Snow Removal — Estimate, Map &amp; Quick Check</title>
+  <title>Joey Joe's Lawn Care &amp; Snow Removal — Estimate &amp; Lot Check</title>
   <link
     rel="stylesheet"
     href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
@@ -809,7 +809,7 @@
           </div>
           <div id="ballparkRange" class="ballpark-price">$86 – $106</div>
           <div id="ballparkSubline" style="font-size: 0.84rem; color: var(--muted);">
-            Lawn Mowing • Weekly (Standard Rate) • Incl. 7% PA/Allegheny tax
+            Weekly (Standard Rate) • 0.62 ac lot check
           </div>
           <div id="jobBreakdown" class="job-breakdown"></div>
         </div>
@@ -1433,7 +1433,6 @@
             .join("");
         }
 
-        // Background Candice & Auto-Equipment fields sent in form submission
         const netBeforeLabor = Math.max(0, totalLow - estSupplyFuel);
         const custName = document.getElementById("customerName").value.trim() || "Customer";
         emailSubjectField.value = equip.blocked
