@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Joey Joe's Lawn Care | Wexford &amp; Area Lawn &amp; Snow Estimates</title>
+  <title>Joey Joe's Lawn Care | Rough Estimate &amp; Service Request</title>
   <link
     rel="stylesheet"
     href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
@@ -12,18 +12,18 @@
   />
   <style>
     :root {
-      --bg-page: #0c0d10;
-      --bg-card: #15171c;
-      --bg-panel: #1b1e25;
-      --bg-input: #222630;
-      --cub-gold: #f2b705;
-      --cub-gold-bright: #ffd43b;
-      --cub-gold-soft: rgba(242, 183, 5, 0.14);
-      --text-main: #f3f5f8;
-      --text-muted: #aeb5c2;
-      --line: #2d323d;
-      --ok-bg: rgba(46, 160, 67, 0.15);
-      --ok-line: #2ea043;
+      --bg-main: #0e0f11;
+      --bg-card: #16181c;
+      --bg-input: #1f2228;
+      --bg-subtle: #121418;
+      --gold: #f2b705;
+      --gold-bright: #ffd036;
+      --gold-dim: rgba(242, 183, 5, 0.16);
+      --text-main: #f4f5f7;
+      --text-muted: #b0b6c2;
+      --border: #2c313a;
+      --accent-green: #2ea043;
+      --warn-bg: rgba(242, 183, 5, 0.1);
     }
 
     * {
@@ -32,77 +32,74 @@
 
     body {
       margin: 0;
-      background: var(--bg-page);
-      color: var(--text-main);
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-main);
+      color: var(--text-main);
       line-height: 1.5;
     }
 
-    .wrap {
+    .container {
       max-width: 960px;
       margin: 0 auto;
-      padding: 18px 14px 60px;
+      padding: 20px 16px 56px;
+    }
+
+    header.hero {
+      background: linear-gradient(135deg, #16181c 0%, #1d1a11 100%);
+      border: 1px solid var(--gold);
+      border-radius: 12px;
+      padding: 22px 20px;
+      margin-bottom: 18px;
+    }
+
+    header.hero .eyebrow {
+      display: inline-block;
+      background: var(--gold);
+      color: #111;
+      font-weight: 800;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    header.hero h1 {
+      margin: 0 0 8px;
+      font-size: 1.85rem;
+      color: var(--gold-bright);
+    }
+
+    header.hero p {
+      margin: 0;
+      color: var(--text-muted);
     }
 
     .card {
       background: var(--bg-card);
-      border: 1px solid var(--line);
+      border: 1px solid var(--border);
       border-radius: 12px;
       padding: 18px;
+      margin-bottom: 18px;
     }
 
-    .section-gap {
-      margin-top: 18px;
-    }
-
-    .brand-header {
-      border: 1px solid var(--cub-gold);
-      background: linear-gradient(135deg, #15171c 0%, #1f1a0d 100%);
-      border-radius: 12px;
-      padding: 20px 18px;
-    }
-
-    .brand-tag {
-      display: inline-block;
-      background: var(--cub-gold);
-      color: #111;
-      font-weight: 800;
-      font-size: 0.76rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 3px 10px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-    }
-
-    h1 {
+    .card h2 {
       margin: 0 0 6px;
-      font-size: 1.75rem;
-      color: var(--cub-gold-bright);
+      font-size: 1.2rem;
+      color: var(--gold);
     }
 
-    h2 {
-      margin: 0 0 8px;
-      font-size: 1.22rem;
-      color: var(--cub-gold);
-    }
-
-    h3 {
-      margin: 14px 0 8px;
-      font-size: 1.02rem;
-      color: var(--cub-gold-bright);
-    }
-
-    .hint {
-      margin: 0 0 12px;
+    .card .subtitle {
+      margin: 0 0 14px;
       color: var(--text-muted);
-      font-size: 0.9rem;
+      font-size: 0.92rem;
     }
 
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
     }
 
     .grid-3 {
@@ -111,11 +108,12 @@
       gap: 10px;
     }
 
-    label.lbl {
+    label.field-label {
       display: block;
       font-weight: 600;
-      font-size: 0.88rem;
-      margin-bottom: 5px;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      color: var(--text-main);
     }
 
     input[type="text"],
@@ -126,411 +124,361 @@
       width: 100%;
       background: var(--bg-input);
       color: var(--text-main);
-      border: 1px solid var(--line);
+      border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 9px 12px;
-      font-size: 0.94rem;
+      padding: 10px 12px;
+      font-size: 0.95rem;
     }
 
     input:focus,
     select:focus,
     textarea:focus {
-      outline: 2px solid var(--cub-gold);
-      border-color: var(--cub-gold);
+      outline: 2px solid var(--gold);
+      border-color: var(--gold);
     }
 
-    .autocomplete-wrap {
-      position: relative;
-    }
-
-    .suggestions-list {
-      position: absolute;
-      top: 100%;
-      left: 0;
-      right: 0;
-      background: #1c2029;
-      border: 1px solid var(--cub-gold);
+    .check-pill {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
       border-radius: 8px;
-      margin-top: 4px;
-      z-index: 40;
-      display: none;
-      max-height: 220px;
-      overflow-y: auto;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
-    }
-
-    .suggestion-item {
-      padding: 9px 12px;
-      font-size: 0.86rem;
+      padding: 10px 12px;
       cursor: pointer;
-      border-bottom: 1px solid #2a2f3a;
+      font-size: 0.92rem;
     }
 
-    .suggestion-item:last-child {
-      border-bottom: none;
+    .check-pill input[type="checkbox"] {
+      margin-top: 3px;
+      accent-color: var(--gold);
+      transform: scale(1.1);
+      flex: 0 0 auto;
     }
 
-    .suggestion-item:hover {
-      background: var(--cub-gold-soft);
-      color: var(--cub-gold-bright);
+    .check-pill.active {
+      border-color: var(--gold);
+      background: var(--gold-dim);
     }
 
-    .btn-row {
+    .map-toolbar {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 10px;
+      align-items: center;
+      margin-bottom: 10px;
     }
 
     button {
       background: var(--bg-input);
       color: var(--text-main);
-      border: 1px solid var(--line);
+      border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 8px 13px;
+      padding: 9px 14px;
       font-weight: 600;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       cursor: pointer;
     }
 
     button:hover {
-      border-color: var(--cub-gold);
+      border-color: var(--gold);
     }
 
-    button.btn-gold {
-      background: var(--cub-gold);
+    button.primary {
+      background: var(--gold);
       color: #111;
-      border-color: var(--cub-gold);
+      border-color: var(--gold);
       font-weight: 800;
     }
 
-    button.btn-gold:hover {
-      background: var(--cub-gold-bright);
+    button.primary:hover {
+      background: var(--gold-bright);
     }
 
-    button.mode-btn.active {
-      background: var(--cub-gold);
+    button.mode-btn.active-mode {
+      background: var(--gold);
       color: #111;
-      border-color: var(--cub-gold);
+      border-color: var(--gold);
     }
 
-    .map-drawer-panel {
-      margin-top: 12px;
-      background: var(--bg-panel);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 12px;
-    }
-
-    #yardMap {
-      height: 330px;
+    #propertyMap {
+      height: 360px;
       width: 100%;
-      border-radius: 8px;
-      border: 1px solid var(--line);
+      border-radius: 10px;
+      border: 1px solid var(--border);
       z-index: 1;
     }
 
-    .inline-readout-box {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
+    .readout-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 10px;
       margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: 8px;
-      background: var(--bg-input);
-      border: 1px solid var(--line);
     }
 
-    .inline-readout-label {
+    .readout-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+    }
+
+    .readout-box strong {
+      display: block;
+      color: var(--gold);
       font-size: 0.78rem;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      color: var(--cub-gold);
-      font-weight: 700;
+      margin-bottom: 2px;
     }
 
-    .inline-readout-value {
-      font-size: 1.05rem;
-      font-weight: 800;
-    }
-
-    .inline-readout-sub {
-      font-size: 0.84rem;
+    .status-note {
+      margin-top: 8px;
+      font-size: 0.86rem;
       color: var(--text-muted);
     }
 
-    .check-card {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      background: var(--bg-input);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 9px 11px;
-      cursor: pointer;
-      font-size: 0.9rem;
-    }
-
-    .check-card input[type="checkbox"] {
-      margin-top: 2px;
-      accent-color: var(--cub-gold);
-      transform: scale(1.1);
-      flex: 0 0 auto;
-    }
-
-    .check-card.active {
-      border-color: var(--cub-gold);
-      background: var(--cub-gold-soft);
-    }
-
-    .sub-group {
+    .fallback-box {
       margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px solid var(--line);
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px dashed var(--gold);
+      background: var(--warn-bg);
     }
 
-    .estimator-panel {
+    .conditional-panel {
       margin-top: 14px;
-      background: var(--bg-panel);
-      border: 1px solid var(--cub-gold);
-      border-radius: 10px;
-      padding: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
     }
 
-    .est-line {
+    .estimate-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--gold);
+      border-radius: 10px;
+      padding: 16px;
+      margin-top: 14px;
+    }
+
+    .line-item {
       display: flex;
       justify-content: space-between;
+      align-items: baseline;
       gap: 12px;
-      padding: 7px 0;
-      border-bottom: 1px solid #262b36;
-      font-size: 0.93rem;
+      padding: 8px 0;
+      border-bottom: 1px solid #22262e;
+      font-size: 0.95rem;
     }
 
-    .est-line:last-of-type {
+    .line-item:last-of-type {
       border-bottom: none;
     }
 
-    .est-total {
+    .total-row {
       display: flex;
       justify-content: space-between;
+      align-items: baseline;
       gap: 12px;
       margin-top: 10px;
-      padding-top: 10px;
-      border-top: 2px solid var(--cub-gold);
-      font-size: 1.12rem;
+      padding-top: 12px;
+      border-top: 2px solid var(--gold);
+      font-size: 1.15rem;
       font-weight: 800;
-      color: var(--cub-gold-bright);
+      color: var(--gold-bright);
     }
 
-    .status-msg {
-      margin-top: 10px;
-      padding: 10px 12px;
+    .disclaimer {
+      margin-top: 12px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .submit-banner {
+      margin-top: 12px;
+      padding: 12px;
       border-radius: 8px;
-      font-size: 0.88rem;
+      background: rgba(46, 160, 67, 0.14);
+      border: 1px solid var(--accent-green);
+      color: #d8f5de;
+      font-size: 0.9rem;
       display: none;
     }
 
-    .status-ok {
-      display: block;
-      background: var(--ok-bg);
-      border: 1px solid var(--ok-line);
-      color: #dcfce7;
-    }
-
-    .status-err {
-      display: block;
-      background: var(--cub-gold-soft);
-      border: 1px solid var(--cub-gold);
-      color: var(--cub-gold-bright);
-    }
-
-    .tiny-note {
+    .osm-credit {
       margin-top: 8px;
       font-size: 0.78rem;
       color: var(--text-muted);
     }
 
-    .tiny-note a {
-      color: var(--cub-gold);
+    .osm-credit a {
+      color: var(--gold);
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header class="brand-header">
-      <span class="brand-tag">Joey Joe's Lawn Care &bull; Wexford &amp; Area</span>
-      <h1>Lawn &amp; Snow Rough Estimate Request</h1>
-      <p class="hint" style="margin-bottom: 0;">
-        Enter your address or pick a size—the map starts with a starter outline and live square footage right away so you can edit if anything looks off.
+  <div class="container">
+    <header class="hero">
+      <span class="eyebrow">Joey Joe's Lawn Care &bull; Solo Service</span>
+      <h1>Rough Estimate &amp; Property Check</h1>
+      <p>
+        Enter your address to sync the map up top, review or outline your property, pick one or multiple services, and click <strong>Get Rough Estimate</strong> for an itemized ballpark.
       </p>
     </header>
 
-    <!-- WEXFORD & AREA WEATHER -->
-    <section class="card section-gap" id="weatherCard">
-      <h2 id="weatherCardTitle" style="margin: 0;">Wexford &amp; Area Weather</h2>
-      <p class="hint" id="weatherSummaryText" style="margin-top: 6px; margin-bottom: 0;">
-        Check turf dryness before mowing or bagging clippings, and watch accumulation &amp; road conditions around Wexford, PA for snow removal.
-      </p>
-    </section>
-
-    <!-- STEP 1: PROPERTY & LOT CHECK -->
-    <section class="card section-gap" id="step1Section">
-      <h2>Request a Lawn &amp; Snow Estimate — Step 1: Property &amp; Lot Check</h2>
-      <p class="hint">
-        Type your street address for autofill suggestions, or drag the pin / edit the starter outline on the map—or pick your own lot size below (starts unselected).
+    <!-- 1. PROPERTY ADDRESS & MAP VIEW -->
+    <section class="card" id="mapSection">
+      <h2>1. Property Address &amp; Map View</h2>
+      <p class="subtitle">
+        Your address moves the map and drops a movable pin right on the property. Trace your lawn or snow area on the map—or use the size selector below if you prefer not to draw.
       </p>
 
       <div class="grid-2">
-        <div class="autocomplete-wrap">
-          <label class="lbl" for="addressInput">Street Address (Wexford &amp; Surrounding Area)</label>
+        <div>
+          <label class="field-label" for="addressInput">Street Address</label>
           <input
             type="text"
             id="addressInput"
-            placeholder="Start typing an address, e.g., 231 McKinney Rd, Wexford, PA"
-            autocomplete="off"
+            placeholder="e.g., 231 McKinney Rd, Wexford, PA 15090"
+            autocomplete="street-address"
           />
-          <div class="suggestions-list" id="addressSuggestions" role="listbox"></div>
         </div>
-
         <div>
-          <label class="lbl" for="lotSizeSelect">Lot Size (Starts Unselected — Never Locked)</label>
+          <label class="field-label" for="lotSizeSelect">Select Your Own Lot Size (Starts Unselected)</label>
           <select id="lotSizeSelect">
-            <option value="" selected>-- Unselected (Uses map outline or pick size) --</option>
-            <option value="5000">~5,000 sq ft (0.11 ac)</option>
-            <option value="8712">~8,712 sq ft (0.20 ac)</option>
-            <option value="12000">~12,000 sq ft (0.28 ac)</option>
-            <option value="18000">~18,000 sq ft (0.41 ac)</option>
-            <option value="28000">~28,000 sq ft (0.64 ac)</option>
-            <option value="43560">~43,560 sq ft (1.00 ac)</option>
-            <option value="75000">~75,000 sq ft (1.72 ac)</option>
-            <option value="108900">~108,900 sq ft (2.50 ac)</option>
+            <option value="" selected>-- Select lot size or draw on map --</option>
+            <option value="5000">Compact Lot (~5,000 sq ft / ~0.11 ac)</option>
+            <option value="10000">Standard Lot (~10,000 sq ft / ~0.23 ac)</option>
+            <option value="18000">Larger Lot (~18,000 sq ft / ~0.41 ac)</option>
+            <option value="28000">Half-Acre+ Yard (~28,000 sq ft / ~0.64 ac)</option>
+            <option value="43560">~1.00 Acre Property (43,560 sq ft)</option>
+            <option value="75000">~1.75 Acre Property (75,000 sq ft)</option>
+            <option value="108900">~2.50 Acre Property (108,900 sq ft)</option>
           </select>
         </div>
       </div>
 
-      <div id="lookupStatus" class="hint" style="margin-top: 8px; margin-bottom: 0;">
-        Starter outline active around Wexford, PA—type an address, drag the pin, or adjust corners if needed.
+      <div class="map-toolbar" style="margin-top: 12px;">
+        <button type="button" id="locateBtn">Center Map on Address</button>
+        <button type="button" class="mode-btn" id="drawLawnBtn">Outline Lawn / Yard</button>
+        <button type="button" class="mode-btn" id="drawSnowBtn">Outline Paved Snow Area</button>
+        <button type="button" id="undoPointBtn">Undo Last Point</button>
+        <button type="button" id="clearShapeBtn">Clear Outline</button>
       </div>
 
-      <div id="yardOutlineDrawer" class="map-drawer-panel" aria-label="All-in-one lot check and yard outline map">
-        <div class="btn-row" style="margin-top: 0; margin-bottom: 10px;">
-          <button type="button" class="btn-gold" id="findAddressBtn">Locate &amp; Outline Address</button>
-          <button type="button" class="mode-btn" id="editLawnModeBtn">Edit Lawn Outline</button>
-          <button type="button" class="mode-btn" id="editSnowModeBtn">Edit Snow Outline</button>
-          <button type="button" id="resetStarterOutlineBtn">Reset Starter Outline</button>
-          <button type="button" id="clearOutlineBtn">Clear Shapes</button>
+      <div id="propertyMap" role="region" aria-label="Interactive property map"></div>
+
+      <div class="readout-bar">
+        <div class="readout-box">
+          <strong>Map Pin &amp; Address Status</strong>
+          <span id="pinStatusText">Type an address above to center the map or drag the pin to adjust.</span>
         </div>
-
-        <div id="yardMap"></div>
-
-        <div class="inline-readout-box">
-          <div>
-            <div class="inline-readout-label">Lot / Lawn Measurement</div>
-            <div id="inlineLotMeasureMain" class="inline-readout-value">0.20 ac (8,712 sq ft)</div>
-          </div>
-          <div id="inlineLotMeasureSub" class="inline-readout-sub">
-            Starter outline around pin — click corners to adjust if wrong.
-          </div>
+        <div class="readout-box">
+          <strong>Lawn / Yard Size</strong>
+          <span id="lawnReadoutText">Not set yet (draw lawn outline or choose lot size)</span>
         </div>
-
-        <div class="inline-readout-box">
-          <div>
-            <div class="inline-readout-label">Paved Snow Measurement</div>
-            <div id="inlineSnowMeasureMain" class="inline-readout-value">~900 sq ft (2-car starter)</div>
-          </div>
-          <div id="inlineSnowMeasureSub" class="inline-readout-sub">
-            Starter snow outline or pick 1–4 car size in Snow options below.
-          </div>
+        <div class="readout-box">
+          <strong>Paved Snow Size</strong>
+          <span id="snowReadoutText">Not set yet (draw snow outline or pick 1–4 car size)</span>
         </div>
       </div>
 
-      <div class="tiny-note">
-        Map &amp; geocoding: &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors &amp; Nominatim. Starter outlines are approximate visual guides for rough estimates—not a property survey.
+      <div class="fallback-box" id="sizeFallbackBox">
+        <strong>Need a quick size without tracing corners?</strong>
+        <div class="status-note" id="fallbackMessage">
+          If your GPS/map outline didn't catch or you prefer not to trace, pick a lot size above—or for snow removal, pick a 1–4 car driveway size in the Snow section below.
+        </div>
+      </div>
+
+      <div class="osm-credit">
+        Map tiles &amp; geocoding: &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors &amp; Nominatim. Approximate boundary visuals are for rough estimates only, not a property survey.
       </div>
     </section>
 
-    <!-- STEP 2: SERVICES, OPTIONS & BALLPARK ESTIMATOR -->
-    <section class="card section-gap" id="step2Section">
-      <h2>Step 2: Select One or Multiple Services &amp; Options</h2>
-      <p class="hint">
-        Check one job or multiple jobs. Yard obstacles only apply to mowing/cleanup—never to snow removal.
+    <!-- 2. SELECT ONE OR MULTIPLE SERVICES -->
+    <section class="card" id="servicesSection">
+      <h2>2. Select One or Multiple Services</h2>
+      <p class="subtitle">
+        Pick one job or combine multiple services on the same property. Each selected job gets its own rough estimate inside the box below.
       </p>
 
-      <div class="grid-3">
-        <label class="check-card active">
+      <div class="grid-3" id="serviceChoices">
+        <label class="check-pill active">
           <input type="checkbox" name="service" value="mowing" checked />
           <span><strong>Lawn Mowing</strong><br /><small>Cut, trim, edge &amp; blow</small></span>
         </label>
-        <label class="check-card">
+        <label class="check-pill">
           <input type="checkbox" name="service" value="cleanup" />
           <span><strong>Fall / Spring Cleanup</strong><br /><small>Leaf &amp; yard debris cleanup</small></span>
         </label>
-        <label class="check-card">
+        <label class="check-pill">
           <input type="checkbox" name="service" value="snow" />
-          <span><strong>Snow Removal</strong><br /><small>Driveways &amp; walkways</small></span>
+          <span><strong>Snow Removal</strong><br /><small>Paved driveways &amp; walkways</small></span>
         </label>
       </div>
 
-      <!-- LAWN / YARD OPTIONS (NEVER APPLIED TO SNOW) -->
-      <div class="sub-group" id="lawnOptionsGroup">
-        <h3>Lawn &amp; Yard Options (Mowing / Cleanup Only)</h3>
+      <!-- MOWING & YARD OPTIONS (NEVER APPLIED TO SNOW REMOVAL) -->
+      <div class="conditional-panel" id="lawnOptionsPanel">
+        <h3 style="margin: 0 0 8px; color: var(--gold); font-size: 1.05rem;">Lawn &amp; Yard Details (Mowing / Cleanup Only)</h3>
 
-        <div class="grid-2" style="margin-bottom: 10px;">
+        <div class="grid-2" style="margin-bottom: 12px;">
           <div>
-            <label class="lbl" for="clippingsSelect">Clippings Option</label>
+            <label class="field-label" for="clippingsSelect">Mowing Clippings Preference</label>
             <select id="clippingsSelect">
-              <option value="standard" selected>Standard Mulch &amp; Blow (Included)</option>
-              <option value="bag">Bag Clippings (+ Bagging &amp; Haul Upcharge)</option>
+              <option value="mulch_blow" selected>Standard Mulch &amp; Blow (Included)</option>
+              <option value="bag_clippings">Bag Clippings (+ Bagging &amp; Disposal Upcharge)</option>
             </select>
           </div>
           <div>
-            <label class="lbl" for="turfConditionSelect">Grass / Turf Height</label>
-            <select id="turfConditionSelect">
-              <option value="normal" selected>Normal Routine Cut</option>
-              <option value="tall">Tall / Overgrown Cut</option>
+            <label class="field-label" for="grassHeightSelect">Current Turf Condition</label>
+            <select id="grassHeightSelect">
+              <option value="normal" selected>Normal Routine Height</option>
+              <option value="overgrown">Tall / Overgrown First Cut</option>
             </select>
           </div>
         </div>
 
-        <label class="lbl">Yard Obstacles &amp; Access (Lawn / Yard Only)</label>
-        <div class="grid-3">
-          <label class="check-card">
+        <label class="field-label">Yard &amp; Access Features (Applies to Lawn / Yard Work Only)</label>
+        <div class="grid-3" id="yardObstacles">
+          <label class="check-pill">
             <input type="checkbox" name="yardObstacle" value="small_gate" />
-            <span>Small Gate (&lt; 42")</span>
+            <span>Small Gate (&lt; 42" width)</span>
           </label>
-          <label class="check-card">
+          <label class="check-pill">
             <input type="checkbox" name="yardObstacle" value="fence" />
-            <span>Fence</span>
+            <span>Fenced Yard / Perimeter</span>
           </label>
-          <label class="check-card">
+          <label class="check-pill">
             <input type="checkbox" name="yardObstacle" value="pool" />
-            <span>Pool</span>
+            <span>Pool / Pool Deck</span>
           </label>
-          <label class="check-card">
+          <label class="check-pill">
             <input type="checkbox" name="yardObstacle" value="swing_set" />
-            <span>Swing Set</span>
+            <span>Swing Set / Play Area</span>
           </label>
-          <label class="check-card">
+          <label class="check-pill">
             <input type="checkbox" name="yardObstacle" value="back_yard" />
-            <span>Back Yard</span>
+            <span>Back Yard Included</span>
           </label>
-          <label class="check-card">
+          <label class="check-pill">
             <input type="checkbox" name="yardObstacle" value="slope" />
-            <span>Slope / Hill</span>
+            <span>Steep / Sloped Terrain</span>
           </label>
         </div>
       </div>
 
-      <!-- SNOW OPTIONS (ISOLATED FROM YARD OBSTACLES) -->
-      <div class="sub-group" id="snowOptionsGroup" style="display: none;">
-        <h3>Snow Removal Options (Paved Surfaces Only — No Yard Obstacle Fees)</h3>
+      <!-- SNOW REMOVAL OPTIONS (ISOLATED FROM YARD OBSTACLES) -->
+      <div class="conditional-panel" id="snowOptionsPanel" style="display: none;">
+        <h3 style="margin: 0 0 8px; color: var(--gold); font-size: 1.05rem;">Snow Removal Details (Paved Surfaces Only)</h3>
+        <p class="subtitle" style="margin-bottom: 10px;">
+          Outline paved snow areas on the map above, or pick a driveway size below if you prefer not to draw. Yard items like fences, pools, or swing sets do not add snow fees.
+        </p>
+
         <div class="grid-2">
           <div>
-            <label class="lbl" for="snowCarSizeSelect">Driveway Size (1–4 Car Option if Not Outlining)</label>
+            <label class="field-label" for="snowCarSizeSelect">Driveway Size (If Not Outlining on Map)</label>
             <select id="snowCarSizeSelect">
-              <option value="" selected>-- Uses snow outline or pick 1–4 car size --</option>
+              <option value="" selected>-- Use map outline or pick car size --</option>
               <option value="1_car">1-Car Driveway (~450 sq ft)</option>
               <option value="2_car">2-Car Driveway (~900 sq ft)</option>
               <option value="3_car">3-Car Driveway (~1,450 sq ft)</option>
@@ -538,74 +486,77 @@
             </select>
           </div>
           <div>
-            <label class="lbl" for="snowSurfaceSelect">Surface Type</label>
+            <label class="field-label" for="snowSurfaceSelect">Surface &amp; Snow Note</label>
             <select id="snowSurfaceSelect">
-              <option value="paved" selected>Paved / Concrete</option>
-              <option value="gravel">Gravel / Unpaved</option>
+              <option value="paved" selected>Paved / Concrete (Serviced)</option>
+              <option value="gravel">Gravel / Unpaved (Confirm Availability)</option>
             </select>
           </div>
         </div>
       </div>
 
-      <div class="btn-row">
-        <button type="button" class="btn-gold" id="calculateEstimateBtn">Get Rough Estimate</button>
+      <div style="margin-top: 16px;">
+        <button type="button" class="primary" id="getEstimateBtn">Get Rough Estimate</button>
       </div>
 
-      <!-- BALLPARK ESTIMATOR BOX -->
-      <div class="estimator-panel" id="estimatorPanel">
-        <div style="font-weight: 800; color: var(--cub-gold); margin-bottom: 6px;">
-          Ballpark Estimator — Rough Estimates by Selected Job
+      <!-- ITEMIZED ESTIMATE BOX -->
+      <div class="estimate-box" id="estimateBox" aria-live="polite">
+        <div style="font-weight: 700; color: var(--gold); margin-bottom: 6px;">
+          Rough Estimate Breakdown
         </div>
-        <div id="estimateBreakdown" class="hint" style="margin-bottom: 0;">
-          Click <strong>Get Rough Estimate</strong> to see individual rough estimates for each selected job plus the combined total.
+        <div id="estimateLines" style="color: var(--text-muted);">
+          Select your services and property size/outline, then click <strong>Get Rough Estimate</strong> to see individual estimates for each selected job plus the combined total.
         </div>
-      </div>
-
-      <!-- STEP 3: CONTACT & REQUEST SUBMISSION -->
-      <div class="sub-group" id="step3Section">
-        <h2>Step 3: Send Request</h2>
-        <p class="hint">
-          Send your details and rough estimate breakdown so Joe can review and reply.
-        </p>
-
-        <form id="estimateForm">
-          <div class="grid-2">
-            <div>
-              <label class="lbl" for="fullName">Your Name</label>
-              <input type="text" id="fullName" required placeholder="Your name" />
-            </div>
-            <div>
-              <label class="lbl" for="phone">Phone Number</label>
-              <input type="tel" id="phone" required placeholder="(724) 555-0199" />
-            </div>
-          </div>
-
-          <div class="grid-2" style="margin-top: 10px;">
-            <div>
-              <label class="lbl" for="email">Email Address</label>
-              <input type="email" id="email" required placeholder="you@example.com" />
-            </div>
-            <div>
-              <label class="lbl" for="notes">Notes (Gates, Pets, Corrections)</label>
-              <input type="text" id="notes" placeholder="Any corrections to outline or special notes" />
-            </div>
-          </div>
-
-          <div class="btn-row">
-            <button type="submit" class="btn-gold">Submit Rough Estimate Request</button>
-          </div>
-
-          <div id="formStatus" class="status-msg" role="status"></div>
-        </form>
+        <div class="disclaimer">
+          Rough estimates are ballpark ranges based on the property size and options selected—not a binding quote or property survey. Final pricing is confirmed on-site or by photo.
+        </div>
       </div>
     </section>
 
-    <!-- LEAVE A REVIEW -->
-    <section class="card section-gap" id="reviewSection">
-      <h2>★ Leave a Review for Joey Joe's Lawn Care</h2>
-      <p class="hint" style="margin-bottom: 0;">
-        Already had lawn mowing, yard cleanup, or snow removal done? Share quick feedback after your service is wrapped up.
+    <!-- 3. SEND YOUR ROUGH ESTIMATE REQUEST -->
+    <section class="card" id="requestSection">
+      <h2>3. Send Your Rough Estimate Request</h2>
+      <p class="subtitle">
+        Ready to send this over? Enter your contact details below.
       </p>
+
+      <form id="requestForm">
+        <div class="grid-2">
+          <div>
+            <label class="field-label" for="customerName">Your Name</label>
+            <input type="text" id="customerName" required placeholder="Full name" />
+          </div>
+          <div>
+            <label class="field-label" for="customerPhone">Phone Number</label>
+            <input type="tel" id="customerPhone" required placeholder="(724) 555-0199" />
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top: 12px;">
+          <div>
+            <label class="field-label" for="customerEmail">Email Address</label>
+            <input type="email" id="customerEmail" required placeholder="you@example.com" />
+          </div>
+          <div>
+            <label class="field-label" for="preferredContact">Preferred Follow-Up</label>
+            <select id="preferredContact">
+              <option value="Text / Call" selected>Text or Call</option>
+              <option value="Email">Email</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="margin-top: 12px;">
+          <label class="field-label" for="customerNotes">Property Notes (Gates, Pets, Special Requests)</label>
+          <textarea id="customerNotes" rows="3" placeholder="Anything helpful to know before we take a look..."></textarea>
+        </div>
+
+        <div style="margin-top: 14px;">
+          <button type="submit" class="primary">Submit Service Request</button>
+        </div>
+
+        <div class="submit-banner" id="submitBanner"></div>
+      </form>
     </section>
   </div>
 
@@ -617,7 +568,6 @@
   <script>
     (function () {
       const SQFT_PER_ACRE = 43560;
-      const WEXFORD_CENTER = [40.6306, -80.0567];
       const SNOW_CAR_SQFT = {
         "1_car": 450,
         "2_car": 900,
@@ -626,559 +576,517 @@
       };
 
       const addressInput = document.getElementById("addressInput");
-      const addressSuggestions = document.getElementById("addressSuggestions");
       const lotSizeSelect = document.getElementById("lotSizeSelect");
-      const lookupStatus = document.getElementById("lookupStatus");
-      const findAddressBtn = document.getElementById("findAddressBtn");
-      const editLawnModeBtn = document.getElementById("editLawnModeBtn");
-      const editSnowModeBtn = document.getElementById("editSnowModeBtn");
-      const resetStarterOutlineBtn = document.getElementById("resetStarterOutlineBtn");
-      const clearOutlineBtn = document.getElementById("clearOutlineBtn");
+      const locateBtn = document.getElementById("locateBtn");
+      const drawLawnBtn = document.getElementById("drawLawnBtn");
+      const drawSnowBtn = document.getElementById("drawSnowBtn");
+      const undoPointBtn = document.getElementById("undoPointBtn");
+      const clearShapeBtn = document.getElementById("clearShapeBtn");
 
-      const inlineLotMeasureMain = document.getElementById("inlineLotMeasureMain");
-      const inlineLotMeasureSub = document.getElementById("inlineLotMeasureSub");
-      const inlineSnowMeasureMain = document.getElementById("inlineSnowMeasureMain");
-      const inlineSnowMeasureSub = document.getElementById("inlineSnowMeasureSub");
+      const pinStatusText = document.getElementById("pinStatusText");
+      const lawnReadoutText = document.getElementById("lawnReadoutText");
+      const snowReadoutText = document.getElementById("snowReadoutText");
+      const fallbackMessage = document.getElementById("fallbackMessage");
 
-      const lawnOptionsGroup = document.getElementById("lawnOptionsGroup");
-      const snowOptionsGroup = document.getElementById("snowOptionsGroup");
+      const lawnOptionsPanel = document.getElementById("lawnOptionsPanel");
+      const snowOptionsPanel = document.getElementById("snowOptionsPanel");
       const clippingsSelect = document.getElementById("clippingsSelect");
-      const turfConditionSelect = document.getElementById("turfConditionSelect");
+      const grassHeightSelect = document.getElementById("grassHeightSelect");
       const snowCarSizeSelect = document.getElementById("snowCarSizeSelect");
       const snowSurfaceSelect = document.getElementById("snowSurfaceSelect");
 
-      const calculateEstimateBtn = document.getElementById("calculateEstimateBtn");
-      const estimateBreakdown = document.getElementById("estimateBreakdown");
-      const estimateForm = document.getElementById("estimateForm");
-      const formStatus = document.getElementById("formStatus");
+      const getEstimateBtn = document.getElementById("getEstimateBtn");
+      const estimateLines = document.getElementById("estimateLines");
+      const requestForm = document.getElementById("requestForm");
+      const submitBanner = document.getElementById("submitBanner");
 
-      const yardMap = L.map("yardMap").setView(WEXFORD_CENTER, 17);
+      const map = L.map("propertyMap").setView([40.6306, -80.0567], 15);
       L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
         maxZoom: 20,
         attribution: "&copy; OpenStreetMap contributors"
-      }).addTo(yardMap);
+      }).addTo(map);
 
-      let pinLatLng = L.latLng(WEXFORD_CENTER[0], WEXFORD_CENTER[1]);
-      const pinMarker = L.marker(pinLatLng, { draggable: true }).addTo(yardMap);
-
-      let lawnPolygonPoints = [];
-      let snowPolygonPoints = [];
-      let customLawnEdited = false;
-      let customSnowEdited = false;
-      let editMode = null; // "lawn" | "snow" | null
-
-      const lawnLayerGroup = L.layerGroup().addTo(yardMap);
-      const snowLayerGroup = L.layerGroup().addTo(yardMap);
-
-      let suggestTimer = null;
+      let propertyMarker = null;
+      let activeDrawMode = null;
+      let lawnPoints = [];
+      let snowPoints = [];
+      let lawnLayer = L.layerGroup().addTo(map);
+      let snowLayer = L.layerGroup().addTo(map);
+      let addressDebounceTimer = null;
 
       function formatArea(sqFt) {
-        const safe = Math.max(0, Math.round(sqFt));
-        const ac = (safe / SQFT_PER_ACRE).toFixed(2);
-        return `${ac} ac (${safe.toLocaleString()} sq ft)`;
+        if (!sqFt || sqFt <= 0) return "";
+        const rounded = Math.round(sqFt);
+        const acres = (rounded / SQFT_PER_ACRE).toFixed(2);
+        return `${rounded.toLocaleString()} sq ft (${acres} ac)`;
       }
 
       function computePolygonSqFt(latLngs) {
         if (!Array.isArray(latLngs) || latLngs.length < 3) return 0;
         const avgLatRad =
-          latLngs.reduce((acc, p) => acc + p.lat, 0) / latLngs.length * (Math.PI / 180);
-        const mPerLat = 111132.92 - 559.82 * Math.cos(2 * avgLatRad) + 1.175 * Math.cos(4 * avgLatRad);
-        const mPerLng = 111412.84 * Math.cos(avgLatRad) - 93.5 * Math.cos(3 * avgLatRad);
+          latLngs.reduce((sum, p) => sum + p.lat, 0) / latLngs.length * (Math.PI / 180);
+        const metersPerDegLat = 111132.92 - 559.82 * Math.cos(2 * avgLatRad) + 1.175 * Math.cos(4 * avgLatRad);
+        const metersPerDegLng = 111412.84 * Math.cos(avgLatRad) - 93.5 * Math.cos(3 * avgLatRad);
 
         const origin = latLngs[0];
-        const pts = latLngs.map((p) => [
-          (p.lng - origin.lng) * mPerLng,
-          (p.lat - origin.lat) * mPerLat
+        const coords = latLngs.map((pt) => [
+          (pt.lng - origin.lng) * metersPerDegLng,
+          (pt.lat - origin.lat) * metersPerDegLat
         ]);
 
-        let area2 = 0;
-        for (let i = 0; i < pts.length; i++) {
-          const [x1, y1] = pts[i];
-          const [x2, y2] = pts[(i + 1) % pts.length];
-          area2 += x1 * y2 - x2 * y1;
+        let twiceArea = 0;
+        for (let i = 0; i < coords.length; i++) {
+          const [x1, y1] = coords[i];
+          const [x2, y2] = coords[(i + 1) % coords.length];
+          twiceArea += x1 * y2 - x2 * y1;
         }
-        return Math.abs(area2) * 0.5 * 10.7639104;
+        const sqMeters = Math.abs(twiceArea) * 0.5;
+        return sqMeters * 10.7639104;
       }
 
-      // Build a starter rectangle around a center point with a target area in sq ft
-      function buildStarterBox(centerLatLng, targetSqFt, widthRatio) {
-        const sqMeters = targetSqFt / 10.7639104;
-        const widthM = Math.sqrt(sqMeters * widthRatio);
-        const depthM = sqMeters / widthM;
+      function renderShapes() {
+        lawnLayer.clearLayers();
+        snowLayer.clearLayers();
 
-        const latRad = centerLatLng.lat * (Math.PI / 180);
-        const dLat = (depthM / 2) / 111132.92;
-        const dLng = (widthM / 2) / (111412.84 * Math.cos(latRad));
+        if (lawnPoints.length === 1) {
+          L.circleMarker(lawnPoints[0], { radius: 6, color: "#f2b705", fillOpacity: 1 }).addTo(lawnLayer);
+        } else if (lawnPoints.length === 2) {
+          L.polyline(lawnPoints, { color: "#f2b705", weight: 3, dashArray: "6,4" }).addTo(lawnLayer);
+        } else if (lawnPoints.length >= 3) {
+          L.polygon(lawnPoints, {
+            color: "#f2b705",
+            weight: 3,
+            fillColor: "#f2b705",
+            fillOpacity: 0.25
+          }).addTo(lawnLayer);
+        }
 
-        return [
-          L.latLng(centerLatLng.lat + dLat, centerLatLng.lng - dLng),
-          L.latLng(centerLatLng.lat + dLat, centerLatLng.lng + dLng),
-          L.latLng(centerLatLng.lat - dLat, centerLatLng.lng + dLng),
-          L.latLng(centerLatLng.lat - dLat, centerLatLng.lng - dLng)
-        ];
+        if (snowPoints.length === 1) {
+          L.circleMarker(snowPoints[0], { radius: 6, color: "#58a6ff", fillOpacity: 1 }).addTo(snowLayer);
+        } else if (snowPoints.length === 2) {
+          L.polyline(snowPoints, { color: "#58a6ff", weight: 3, dashArray: "6,4" }).addTo(snowLayer);
+        } else if (snowPoints.length >= 3) {
+          L.polygon(snowPoints, {
+            color: "#58a6ff",
+            weight: 3,
+            fillColor: "#58a6ff",
+            fillOpacity: 0.25
+          }).addTo(snowLayer);
+        }
+
+        updateSizeReadouts();
       }
 
-      function applyStarterOutlines(centerLatLng) {
-        const selectedLotSqFt = Number(lotSizeSelect.value) || 8712;
-        if (!customLawnEdited) {
-          lawnPolygonPoints = buildStarterBox(centerLatLng, selectedLotSqFt, 1.25);
+      function getEffectiveLawnSqFt() {
+        if (lawnPoints.length >= 3) {
+          return computePolygonSqFt(lawnPoints);
         }
-        if (!customSnowEdited) {
-          const snowTarget = snowCarSizeSelect.value && SNOW_CAR_SQFT[snowCarSizeSelect.value]
-            ? SNOW_CAR_SQFT[snowCarSizeSelect.value]
-            : 900;
-          snowPolygonPoints = buildStarterBox(
-            L.latLng(centerLatLng.lat - 0.00004, centerLatLng.lng + 0.00004),
-            snowTarget,
-            1.6
-          );
-        }
+        const selectedLot = Number(lotSizeSelect.value);
+        return selectedLot > 0 ? selectedLot : 0;
       }
 
-      function getLawnSqFt() {
-        if (customLawnEdited && lawnPolygonPoints.length >= 3) {
-          return computePolygonSqFt(lawnPolygonPoints);
-        }
-        if (lotSizeSelect.value) {
-          return Number(lotSizeSelect.value);
-        }
-        if (lawnPolygonPoints.length >= 3) {
-          return computePolygonSqFt(lawnPolygonPoints);
-        }
-        return 8712;
-      }
-
-      function getSnowSqFt() {
-        if (customSnowEdited && snowPolygonPoints.length >= 3) {
-          return computePolygonSqFt(snowPolygonPoints);
+      function getEffectiveSnowSqFt() {
+        if (snowPoints.length >= 3) {
+          return computePolygonSqFt(snowPoints);
         }
         if (snowCarSizeSelect.value && SNOW_CAR_SQFT[snowCarSizeSelect.value]) {
           return SNOW_CAR_SQFT[snowCarSizeSelect.value];
         }
-        if (snowPolygonPoints.length >= 3) {
-          return computePolygonSqFt(snowPolygonPoints);
-        }
-        return 900;
+        return 0;
       }
 
-      function drawMapShapes() {
-        lawnLayerGroup.clearLayers();
-        snowLayerGroup.clearLayers();
-
-        if (lawnPolygonPoints.length >= 3) {
-          L.polygon(lawnPolygonPoints, {
-            color: "#f2b705",
-            weight: 2.5,
-            fillColor: "#f2b705",
-            fillOpacity: 0.2,
-            dashArray: customLawnEdited ? null : "5,5"
-          }).addTo(lawnLayerGroup);
-        } else if (lawnPolygonPoints.length === 2) {
-          L.polyline(lawnPolygonPoints, { color: "#f2b705", weight: 2.5 }).addTo(lawnLayerGroup);
-        }
-
-        if (snowPolygonPoints.length >= 3) {
-          L.polygon(snowPolygonPoints, {
-            color: "#58a6ff",
-            weight: 2.5,
-            fillColor: "#58a6ff",
-            fillOpacity: 0.22,
-            dashArray: customSnowEdited ? null : "5,5"
-          }).addTo(snowLayerGroup);
-        } else if (snowPolygonPoints.length === 2) {
-          L.polyline(snowPolygonPoints, { color: "#58a6ff", weight: 2.5 }).addTo(snowLayerGroup);
-        }
-
-        const lawnArea = getLawnSqFt();
-        inlineLotMeasureMain.textContent = formatArea(lawnArea);
-        if (customLawnEdited) {
-          inlineLotMeasureSub.textContent = `Custom outline (${lawnPolygonPoints.length} pts) — editable`;
+      function updateSizeReadouts() {
+        if (lawnPoints.length >= 3) {
+          lawnReadoutText.textContent = `Outlined: ${formatArea(computePolygonSqFt(lawnPoints))}`;
+        } else if (lawnPoints.length > 0) {
+          lawnReadoutText.textContent = `Tracing (${lawnPoints.length} pts — click at least 3 corners)`;
         } else if (lotSizeSelect.value) {
-          inlineLotMeasureSub.textContent = "Selected lot size — edit outline anytime";
+          lawnReadoutText.textContent = `Selected Size: ${formatArea(Number(lotSizeSelect.value))}`;
         } else {
-          inlineLotMeasureSub.textContent = "Starter outline around pin — click corners to adjust if wrong";
+          lawnReadoutText.textContent = "Not set yet (draw lawn outline or choose lot size)";
         }
 
-        const snowArea = getSnowSqFt();
-        inlineSnowMeasureMain.textContent = `${Math.round(snowArea).toLocaleString()} sq ft`;
-        if (customSnowEdited) {
-          inlineSnowMeasureSub.textContent = `Custom snow outline (${snowPolygonPoints.length} pts) — editable`;
-        } else if (snowCarSizeSelect.value) {
-          inlineSnowMeasureSub.textContent = snowCarSizeSelect.options[snowCarSizeSelect.selectedIndex].text;
+        if (snowPoints.length >= 3) {
+          snowReadoutText.textContent = `Outlined: ${formatArea(computePolygonSqFt(snowPoints))}`;
+        } else if (snowPoints.length > 0) {
+          snowReadoutText.textContent = `Tracing (${snowPoints.length} pts — click at least 3 corners)`;
+        } else if (snowCarSizeSelect.value && SNOW_CAR_SQFT[snowCarSizeSelect.value]) {
+          snowReadoutText.textContent = snowCarSizeSelect.options[snowCarSizeSelect.selectedIndex].text;
         } else {
-          inlineSnowMeasureSub.textContent = "Starter snow outline or pick 1–4 car size below";
+          snowReadoutText.textContent = "Not set yet (draw snow outline or pick 1–4 car size)";
         }
       }
 
-      function movePinAndRefresh(lat, lng, statusMessage) {
-        pinLatLng = L.latLng(lat, lng);
-        pinMarker.setLatLng(pinLatLng);
-        yardMap.setView(pinLatLng, 18);
-        applyStarterOutlines(pinLatLng);
-        drawMapShapes();
-        if (statusMessage) {
-          lookupStatus.textContent = statusMessage;
+      function setPinAt(lat, lng, labelText) {
+        if (!propertyMarker) {
+          propertyMarker = L.marker([lat, lng], { draggable: true }).addTo(map);
+          propertyMarker.on("dragend", function (e) {
+            const pos = e.target.getLatLng();
+            pinStatusText.textContent = `Pin adjusted (${pos.lat.toFixed(5)}, ${pos.lng.toFixed(5)}) — outline or select size below.`;
+          });
+        } else {
+          propertyMarker.setLatLng([lat, lng]);
         }
+        map.setView([lat, lng], 18);
+        pinStatusText.textContent = labelText;
       }
 
-      pinMarker.on("dragend", function (e) {
-        const pos = e.target.getLatLng();
-        movePinAndRefresh(
-          pos.lat,
-          pos.lng,
-          `Pin adjusted (${pos.lat.toFixed(5)}, ${pos.lng.toFixed(5)}) — starter outline updated around pin.`
-        );
-      });
+      async function geocodeAddress(query) {
+        const trimmed = (query || "").trim();
+        if (trimmed.length < 6) return;
 
-      yardMap.on("click", function (e) {
-        if (!editMode) return;
-        if (editMode === "lawn") {
-          if (!customLawnEdited) {
-            lawnPolygonPoints = [];
-            customLawnEdited = true;
-          }
-          lawnPolygonPoints.push(e.latlng);
-        } else if (editMode === "snow") {
-          if (!customSnowEdited) {
-            snowPolygonPoints = [];
-            customSnowEdited = true;
-          }
-          snowPolygonPoints.push(e.latlng);
-        }
-        drawMapShapes();
-      });
-
-      function setEditMode(nextMode) {
-        editMode = editMode === nextMode ? null : nextMode;
-        editLawnModeBtn.classList.toggle("active", editMode === "lawn");
-        editSnowModeBtn.classList.toggle("active", editMode === "snow");
-        if (editMode === "lawn") {
-          lookupStatus.textContent = "Editing Lawn Outline: click corners on the map to trace your lawn.";
-        } else if (editMode === "snow") {
-          lookupStatus.textContent = "Editing Snow Outline: click corners on the map to trace paved snow areas.";
-        }
-      }
-
-      editLawnModeBtn.addEventListener("click", () => setEditMode("lawn"));
-      editSnowModeBtn.addEventListener("click", () => setEditMode("snow"));
-
-      resetStarterOutlineBtn.addEventListener("click", function () {
-        editMode = null;
-        editLawnModeBtn.classList.remove("active");
-        editSnowModeBtn.classList.remove("active");
-        customLawnEdited = false;
-        customSnowEdited = false;
-        applyStarterOutlines(pinLatLng);
-        drawMapShapes();
-        lookupStatus.textContent = "Reset to starter outlines around the current pin.";
-      });
-
-      clearOutlineBtn.addEventListener("click", function () {
-        editMode = null;
-        editLawnModeBtn.classList.remove("active");
-        editSnowModeBtn.classList.remove("active");
-        customLawnEdited = true;
-        customSnowEdited = true;
-        lawnPolygonPoints = [];
-        snowPolygonPoints = [];
-        drawMapShapes();
-        lookupStatus.textContent = "Cleared shapes — click corners to draw or choose a size from the dropdown.";
-      });
-
-      async function searchAddresses(query, autoSelectFirst) {
-        const q = (query || "").trim();
-        if (q.length < 4) {
-          addressSuggestions.style.display = "none";
-          return;
-        }
-
-        // Bias search box to Wexford / Northern Allegheny area while allowing full queries
-        const biasedQuery = /pa\b|pennsylvania|wexford|pittsburgh|cranberry|warrendale|sewickley/i.test(q)
-          ? q
-          : `${q}, Wexford, PA`;
-
-        const viewbox = "-80.25,40.48,-79.85,40.82";
-        const url = `https://nominatim.openstreetmap.org/search?format=json&limit=5&addressdetails=1&viewbox=${encodeURIComponent(viewbox)}&bounded=0&q=${encodeURIComponent(biasedQuery)}`;
-
+        pinStatusText.textContent = "Looking up address on map...";
         try {
-          const res = await fetch(url, { headers: { Accept: "application/json" } });
-          if (!res.ok) return;
-          const results = await res.json();
-          if (!Array.isArray(results) || results.length === 0) {
-            addressSuggestions.style.display = "none";
-            if (autoSelectFirst) {
-              lookupStatus.textContent =
-                "Address not found automatically—drag the pin on the map or pick a lot size.";
-            }
-            return;
+          const url = `https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(trimmed)}`;
+          const res = await fetch(url, {
+            headers: { Accept: "application/json" }
+          });
+          if (!res.ok) throw new Error("Lookup failed");
+          const data = await res.json();
+          if (Array.isArray(data) && data.length > 0) {
+            const lat = parseFloat(data[0].lat);
+            const lon = parseFloat(data[0].lon);
+            setPinAt(lat, lon, `Matched: ${data[0].display_name} (drag pin if needed)`);
+            fallbackMessage.textContent =
+              "Address pinned on map. Trace your lawn or snow area on the map—or pick your own lot/driveway size below.";
+          } else {
+            pinStatusText.textContent =
+              "Address not found automatically—pan/click the map or choose your own lot size below.";
+            fallbackMessage.textContent =
+              "GPS/map lookup didn't catch that address—select your own lot size above or click directly on the map.";
           }
-
-          if (autoSelectFirst) {
-            const top = results[0];
-            addressInput.value = top.display_name;
-            addressSuggestions.style.display = "none";
-            movePinAndRefresh(
-              parseFloat(top.lat),
-              parseFloat(top.lon),
-              `Pinned: ${top.display_name} (drag pin or edit outline if needed)`
-            );
-            return;
-          }
-
-          addressSuggestions.innerHTML = results
-            .map(
-              (item) => `
-              <div class="suggestion-item" data-lat="${item.lat}" data-lon="${item.lon}" data-label="${item.display_name.replace(/"/g, "&quot;")}">
-                ${item.display_name}
-              </div>
-            `
-            )
-            .join("");
-          addressSuggestions.style.display = "block";
-        } catch (e) {
-          addressSuggestions.style.display = "none";
+        } catch (err) {
+          pinStatusText.textContent =
+            "Map lookup unavailable right now—use the size selector or outline directly on the map.";
+          fallbackMessage.textContent =
+            "Map lookup didn't connect—select your own lot size above or choose a 1–4 car snow size.";
         }
       }
-
-      addressSuggestions.addEventListener("click", function (e) {
-        const item = e.target.closest(".suggestion-item");
-        if (!item) return;
-        const label = item.getAttribute("data-label");
-        const lat = parseFloat(item.getAttribute("data-lat"));
-        const lon = parseFloat(item.getAttribute("data-lon"));
-        addressInput.value = label;
-        addressSuggestions.style.display = "none";
-        movePinAndRefresh(lat, lon, `Pinned: ${label} (drag pin or edit outline if needed)`);
-      });
-
-      document.addEventListener("click", function (e) {
-        if (!e.target.closest(".autocomplete-wrap")) {
-          addressSuggestions.style.display = "none";
-        }
-      });
 
       addressInput.addEventListener("input", function () {
-        clearTimeout(suggestTimer);
-        suggestTimer = setTimeout(() => {
-          searchAddresses(addressInput.value, false);
-        }, 450);
+        clearTimeout(addressDebounceTimer);
+        addressDebounceTimer = setTimeout(() => {
+          geocodeAddress(addressInput.value);
+        }, 700);
       });
 
-      findAddressBtn.addEventListener("click", function () {
-        searchAddresses(addressInput.value, true);
+      addressInput.addEventListener("change", function () {
+        clearTimeout(addressDebounceTimer);
+        geocodeAddress(addressInput.value);
+      });
+
+      locateBtn.addEventListener("click", function () {
+        geocodeAddress(addressInput.value);
+      });
+
+      function setDrawMode(mode) {
+        activeDrawMode = activeDrawMode === mode ? null : mode;
+        drawLawnBtn.classList.toggle("active-mode", activeDrawMode === "lawn");
+        drawSnowBtn.classList.toggle("active-mode", activeDrawMode === "snow");
+        if (activeDrawMode === "lawn") {
+          pinStatusText.textContent = "Outline mode: Click corners around the lawn/yard on the map.";
+        } else if (activeDrawMode === "snow") {
+          pinStatusText.textContent = "Outline mode: Click corners around the paved driveway/walkway on the map.";
+        }
+      }
+
+      drawLawnBtn.addEventListener("click", () => setDrawMode("lawn"));
+      drawSnowBtn.addEventListener("click", () => setDrawMode("snow"));
+
+      map.on("click", function (e) {
+        if (!activeDrawMode) return;
+        if (activeDrawMode === "lawn") {
+          lawnPoints.push(e.latlng);
+        } else if (activeDrawMode === "snow") {
+          snowPoints.push(e.latlng);
+        }
+        renderShapes();
+      });
+
+      undoPointBtn.addEventListener("click", function () {
+        if (activeDrawMode === "snow" && snowPoints.length > 0) {
+          snowPoints.pop();
+        } else if (lawnPoints.length > 0) {
+          lawnPoints.pop();
+        } else if (snowPoints.length > 0) {
+          snowPoints.pop();
+        }
+        renderShapes();
+      });
+
+      clearShapeBtn.addEventListener("click", function () {
+        if (activeDrawMode === "snow") {
+          snowPoints = [];
+        } else if (activeDrawMode === "lawn") {
+          lawnPoints = [];
+        } else {
+          lawnPoints = [];
+          snowPoints = [];
+        }
+        renderShapes();
       });
 
       lotSizeSelect.addEventListener("change", function () {
-        if (lotSizeSelect.value) {
-          customLawnEdited = false;
-          applyStarterOutlines(pinLatLng);
+        if (lotSizeSelect.value && lawnPoints.length >= 3) {
+          lawnPoints = [];
+          renderShapes();
+        } else {
+          updateSizeReadouts();
         }
-        drawMapShapes();
       });
 
       snowCarSizeSelect.addEventListener("change", function () {
-        if (snowCarSizeSelect.value) {
-          customSnowEdited = false;
-          applyStarterOutlines(pinLatLng);
+        if (snowCarSizeSelect.value && snowPoints.length >= 3) {
+          snowPoints = [];
+          renderShapes();
+        } else {
+          updateSizeReadouts();
         }
-        drawMapShapes();
       });
 
-      function syncCheckCards() {
-        document.querySelectorAll(".check-card").forEach((card) => {
-          const cb = card.querySelector('input[type="checkbox"]');
-          if (cb) card.classList.toggle("active", cb.checked);
+      function syncPillStates() {
+        document.querySelectorAll(".check-pill").forEach((pill) => {
+          const cb = pill.querySelector('input[type="checkbox"]');
+          if (cb) pill.classList.toggle("active", cb.checked);
         });
       }
 
       function getSelectedServices() {
-        return Array.from(document.querySelectorAll('input[name="service"]:checked')).map((el) => el.value);
+        return Array.from(document.querySelectorAll('input[name="service"]:checked')).map(
+          (el) => el.value
+        );
       }
 
       function getSelectedYardObstacles() {
-        return Array.from(document.querySelectorAll('input[name="yardObstacle"]:checked')).map((el) => el.value);
+        return Array.from(document.querySelectorAll('input[name="yardObstacle"]:checked')).map(
+          (el) => el.value
+        );
       }
 
-      function syncServiceVisibility() {
-        syncCheckCards();
+      function syncServicePanels() {
+        syncPillStates();
         const selected = getSelectedServices();
-        lawnOptionsGroup.style.display =
-          selected.includes("mowing") || selected.includes("cleanup") ? "block" : "none";
-        snowOptionsGroup.style.display = selected.includes("snow") ? "block" : "none";
+        const hasLawnWork = selected.includes("mowing") || selected.includes("cleanup");
+        const hasSnow = selected.includes("snow");
+        lawnOptionsPanel.style.display = hasLawnWork ? "block" : "none";
+        snowOptionsPanel.style.display = hasSnow ? "block" : "none";
       }
 
-      document.querySelectorAll('input[name="service"], input[name="yardObstacle"]').forEach((cb) => {
-        cb.addEventListener("change", syncServiceVisibility);
+      document.querySelectorAll('input[name="service"]').forEach((cb) => {
+        cb.addEventListener("change", syncServicePanels);
+      });
+      document.querySelectorAll('input[name="yardObstacle"]').forEach((cb) => {
+        cb.addEventListener("change", syncPillStates);
       });
 
-      function roundFive(v) {
-        return Math.max(25, Math.round(v / 5) * 5);
+      function roundToFive(num) {
+        return Math.max(25, Math.round(num / 5) * 5);
       }
 
-      function buildEstimates() {
+      function calculateRoughEstimates() {
         const services = getSelectedServices();
         if (services.length === 0) {
-          return { error: "Select at least one service to see a rough estimate." };
+          return {
+            error: "Please check at least one service (Lawn Mowing, Fall / Spring Cleanup, or Snow Removal) first."
+          };
         }
 
-        const lawnSqFt = getLawnSqFt();
-        const snowSqFt = getSnowSqFt();
-        const obstacles = getSelectedYardObstacles();
-        const bagClippings = clippingsSelect.value === "bag";
-        const tallGrass = turfConditionSelect.value === "tall";
+        const lawnSqFt = getEffectiveLawnSqFt();
+        const snowSqFt = getEffectiveSnowSqFt();
+        const needsLawnSize = services.includes("mowing") || services.includes("cleanup");
+        const needsSnowSize = services.includes("snow");
 
-        const jobLines = [];
-        let sumLow = 0;
-        let sumHigh = 0;
+        if (needsLawnSize && lawnSqFt <= 0) {
+          return {
+            error:
+              "Please outline your lawn/yard on the map or pick a lot size under 'Select Your Own Lot Size' so lawn/cleanup estimates aren't guessed blindly."
+          };
+        }
+
+        if (needsSnowSize && snowSqFt <= 0) {
+          return {
+            error:
+              "For Snow Removal, outline your paved snow area on the map or pick a 1–4 car driveway size in the Snow Removal section."
+          };
+        }
+
+        const obstacles = getSelectedYardObstacles();
+        const obstacleCount = obstacles.length;
+        const bagClippings = clippingsSelect.value === "bag_clippings";
+        const overgrown = grassHeightSelect.value === "overgrown";
+
+        const items = [];
+        let minTotal = 0;
+        let maxTotal = 0;
 
         if (services.includes("mowing")) {
-          const acres = lawnSqFt / SQFT_PER_ACRE;
-          let low = 45 + acres * 38 + obstacles.length * 5;
-          let high = 60 + acres * 48 + obstacles.length * 8;
+          const lawnAcres = lawnSqFt / SQFT_PER_ACRE;
+          let baseLow = 45 + lawnAcres * 38;
+          let baseHigh = 58 + lawnAcres * 48;
 
-          if (tallGrass) {
-            low *= 1.25;
-            high *= 1.35;
+          if (obstacleCount > 0) {
+            baseLow += obstacleCount * 5;
+            baseHigh += obstacleCount * 8;
+          }
+          if (overgrown) {
+            baseLow *= 1.25;
+            baseHigh *= 1.35;
           }
           if (bagClippings) {
-            low += 15 + acres * 10;
-            high += 25 + acres * 15;
+            baseLow += 15 + lawnAcres * 10;
+            baseHigh += 25 + lawnAcres * 15;
           }
 
-          const rLow = roundFive(low);
-          const rHigh = Math.max(rLow + 10, roundFive(high));
-          sumLow += rLow;
-          sumHigh += rHigh;
+          const low = roundToFive(baseLow);
+          const high = Math.max(low + 10, roundToFive(baseHigh));
+          minTotal += low;
+          maxTotal += high;
 
-          const notes = [bagClippings ? "Bag Clippings upcharge" : "Standard Mulch & Blow"];
-          if (obstacles.length) notes.push(`${obstacles.length} yard feature(s)`);
-          if (tallGrass) notes.push("tall grass");
+          const detailParts = [
+            bagClippings ? "Bag Clippings upcharge included" : "Standard Mulch & Blow"
+          ];
+          if (obstacleCount > 0) detailParts.push(`${obstacleCount} yard feature(s)`);
+          if (overgrown) detailParts.push("tall first-cut note");
 
-          jobLines.push({
-            name: "Lawn Mowing",
-            meta: notes.join(" • "),
-            low: rLow,
-            high: rHigh
+          items.push({
+            label: "Lawn Mowing",
+            detail: detailParts.join(" • "),
+            low,
+            high
           });
         }
 
         if (services.includes("cleanup")) {
-          const acres = lawnSqFt / SQFT_PER_ACRE;
-          let low = 95 + acres * 85;
-          let high = 135 + acres * 115;
+          const lawnAcres = lawnSqFt / SQFT_PER_ACRE;
+          let cleanLow = 95 + lawnAcres * 85;
+          let cleanHigh = 135 + lawnAcres * 115;
 
           if (obstacles.includes("fence") || obstacles.includes("pool") || obstacles.includes("swing_set")) {
-            low += 15;
-            high += 25;
+            cleanLow += 15;
+            cleanHigh += 25;
           }
 
-          const rLow = roundFive(low);
-          const rHigh = Math.max(rLow + 20, roundFive(high));
-          sumLow += rLow;
-          sumHigh += rHigh;
+          const low = roundToFive(cleanLow);
+          const high = Math.max(low + 20, roundToFive(cleanHigh));
+          minTotal += low;
+          maxTotal += high;
 
-          jobLines.push({
-            name: "Fall / Spring Cleanup",
-            meta: `${formatArea(lawnSqFt)} yard scope`,
-            low: rLow,
-            high: rHigh
+          items.push({
+            label: "Fall / Spring Cleanup",
+            detail: "Leaves & yard debris based on yard size",
+            low,
+            high
           });
         }
 
         if (services.includes("snow")) {
-          // Yard obstacles are strictly excluded from snow calculations
-          let low = 40 + (snowSqFt / 450) * 14;
-          let high = 55 + (snowSqFt / 450) * 20;
+          let snowLow = 40 + (snowSqFt / 450) * 14;
+          let snowHigh = 55 + (snowSqFt / 450) * 20;
 
           if (snowSurfaceSelect.value === "gravel") {
-            low += 15;
-            high += 25;
+            snowLow += 15;
+            snowHigh += 25;
           }
 
-          const rLow = roundFive(low);
-          const rHigh = Math.max(rLow + 10, roundFive(high));
-          sumLow += rLow;
-          sumHigh += rHigh;
+          const low = roundToFive(snowLow);
+          const high = Math.max(low + 10, roundToFive(snowHigh));
+          minTotal += low;
+          maxTotal += high;
 
-          jobLines.push({
-            name: "Snow Removal",
-            meta:
+          items.push({
+            label: "Snow Removal",
+            detail:
               snowSurfaceSelect.value === "gravel"
-                ? `${Math.round(snowSqFt).toLocaleString()} sq ft • Gravel note`
-                : `${Math.round(snowSqFt).toLocaleString()} sq ft • Paved only (yard obstacles excluded)`,
-            low: rLow,
-            high: rHigh
+                ? "Gravel surface note (confirm availability)"
+                : "Paved driveway/walkway (yard obstacles excluded)",
+            low,
+            high
           });
         }
 
-        const multiDiscountLow = jobLines.length >= 2 ? roundFive(sumLow * 0.08) : 0;
-        const multiDiscountHigh = jobLines.length >= 2 ? roundFive(sumHigh * 0.08) : 0;
+        let multiCreditLow = 0;
+        let multiCreditHigh = 0;
+        if (items.length >= 2) {
+          multiCreditLow = roundToFive(minTotal * 0.08);
+          multiCreditHigh = roundToFive(maxTotal * 0.08);
+        }
 
         return {
-          jobLines,
-          totalLow: Math.max(25, sumLow - multiDiscountLow),
-          totalHigh: Math.max(40, sumHigh - multiDiscountHigh),
-          isMulti: jobLines.length >= 2
+          items,
+          combinedLow: Math.max(25, minTotal - multiCreditLow),
+          combinedHigh: Math.max(40, maxTotal - multiCreditHigh),
+          hasMultiCredit: items.length >= 2
         };
       }
 
-      calculateEstimateBtn.addEventListener("click", function () {
-        const res = buildEstimates();
-        if (res.error) {
-          estimateBreakdown.innerHTML = `<span style="color: var(--cub-gold-bright);">${res.error}</span>`;
+      getEstimateBtn.addEventListener("click", function () {
+        const result = calculateRoughEstimates();
+        if (result.error) {
+          estimateLines.innerHTML = `<div style="color: var(--gold-bright);">${result.error}</div>`;
           return;
         }
 
-        let html = res.jobLines
+        let html = result.items
           .map(
-            (line) => `
-            <div class="est-line">
+            (item) => `
+            <div class="line-item">
               <div>
-                <strong>${line.name}</strong>
-                <div style="font-size: 0.8rem; color: var(--text-muted);">${line.meta}</div>
+                <strong>${item.label}</strong>
+                <div style="font-size: 0.82rem; color: var(--text-muted);">${item.detail}</div>
               </div>
-              <div style="font-weight: 700; white-space: nowrap;">$${line.low} – $${line.high}</div>
+              <div style="font-weight: 700; white-space: nowrap;">$${item.low} – $${item.high}</div>
             </div>
           `
           )
           .join("");
 
-        if (res.isMulti) {
+        if (result.hasMultiCredit) {
           html += `
-            <div class="est-line" style="font-size: 0.84rem; color: var(--text-muted);">
+            <div class="line-item" style="font-size: 0.86rem; color: var(--text-muted);">
               <div>Combined Multi-Service Efficiency Adjustment</div>
-              <div>Included</div>
+              <div>Applied</div>
             </div>
           `;
         }
 
+        const totalHeading =
+          result.items.length > 1 ? "Combined Rough Estimate" : "Rough Estimate Total";
+
         html += `
-          <div class="est-total">
-            <span>${res.isMulti ? "Combined Rough Estimate" : "Rough Estimate Total"}</span>
-            <span>$${res.totalLow} – $${res.totalHigh}</span>
+          <div class="total-row">
+            <span>${totalHeading}</span>
+            <span>$${result.combinedLow} – $${result.combinedHigh}</span>
           </div>
         `;
 
-        estimateBreakdown.innerHTML = html;
+        estimateLines.innerHTML = html;
       });
 
-      estimateForm.addEventListener("submit", function (e) {
+      requestForm.addEventListener("submit", function (e) {
         e.preventDefault();
-        const res = buildEstimates();
-        if (res.error) {
-          formStatus.className = "status-msg status-err";
-          formStatus.textContent = res.error;
+        const result = calculateRoughEstimates();
+        if (result.error) {
+          submitBanner.style.display = "block";
+          submitBanner.style.borderColor = "var(--gold)";
+          submitBanner.style.background = "var(--warn-bg)";
+          submitBanner.style.color = "var(--gold-bright)";
+          submitBanner.textContent = result.error;
           return;
         }
 
-        const perJobSummary = res.jobLines.map((l) => `${l.name}: $${l.low}–$${l.high}`).join(" | ");
-        formStatus.className = "status-msg status-ok";
-        formStatus.textContent = `Ready to send for ${addressInput.value.trim() || "Wexford area"} — ${perJobSummary} (Total: $${res.totalLow}–$${res.totalHigh}).`;
+        const summary = result.items
+          .map((i) => `${i.label}: $${i.low}–$${i.high}`)
+          .join(" | ");
+
+        submitBanner.style.display = "block";
+        submitBanner.style.borderColor = "var(--accent-green)";
+        submitBanner.style.background = "rgba(46, 160, 67, 0.14)";
+        submitBanner.style.color = "#d8f5de";
+        submitBanner.textContent = `Request prepared for ${addressInput.value.trim() || "your property"} — ${summary} (Combined: $${result.combinedLow}–$${result.combinedHigh}).`;
       });
 
-      applyStarterOutlines(pinLatLng);
-      drawMapShapes();
-      syncServiceVisibility();
+      syncServicePanels();
+      updateSizeReadouts();
     })();
   </script>
 </body>
