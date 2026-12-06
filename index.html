@@ -4,15 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>Joey Joe's Lawn Care — Lawn &amp; Snow Estimates, Lot Check &amp; Reviews</title>
-  <link
-    rel="stylesheet"
-    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-    crossorigin=""
-  />
-  <script
-    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-    crossorigin=""
-  ></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <style>
     :root {
       --bg: #111111;
@@ -27,13 +20,8 @@
       --cub-gold-soft: #26200d;
       --accent-bg: #151515;
     }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html,
-    body {
+    * { box-sizing: border-box; }
+    html, body {
       margin: 0;
       padding: 0;
       width: 100%;
@@ -46,14 +34,12 @@
       line-height: 1.45;
       -webkit-text-size-adjust: 100%;
     }
-
     header {
       background: #0a0a0a;
       color: var(--ink);
       border-bottom: 5px solid var(--cub-gold);
       padding: 14px 16px;
     }
-
     .header-inner {
       max-width: 1040px;
       margin: 0 auto;
@@ -63,7 +49,6 @@
       align-items: center;
       gap: 12px;
     }
-
     .brand-title {
       margin: 0;
       font-size: 1.42rem;
@@ -71,20 +56,17 @@
       font-weight: 800;
       color: var(--cub-gold);
     }
-
     .brand-sub {
       margin: 3px 0 0;
       font-size: 0.88rem;
       color: var(--muted);
     }
-
     .header-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
       align-items: center;
     }
-
     .btn {
       display: inline-flex;
       align-items: center;
@@ -99,61 +81,17 @@
       cursor: pointer;
       min-height: 42px;
     }
-
-    .btn-sm {
-      padding: 7px 10px;
-      min-height: 36px;
-      font-size: 0.83rem;
-    }
-
-    .btn-gold {
-      background: var(--cub-gold);
-      color: #111111;
-    }
-
-    .btn-gold:hover {
-      background: var(--cub-gold-dark);
-    }
-
-    .btn-black {
-      background: #262626;
-      color: var(--cub-gold);
-      border: 1.5px solid var(--cub-gold);
-    }
-
-    .btn-black:hover {
-      background: #333333;
-    }
-
-    .btn-outline {
-      background: transparent;
-      color: var(--cub-gold);
-      border: 1.5px solid var(--cub-gold);
-    }
-
-    .btn-outline:hover {
-      background: var(--cub-gold-soft);
-    }
-
-    .btn:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
-
-    .mobile-sticky-bar {
-      display: none;
-    }
-
-    .page-shell {
-      max-width: 1040px;
-      margin: 16px auto 36px;
-      padding: 0 14px;
-    }
-
-    .section-gap {
-      margin-bottom: 14px;
-    }
-
+    .btn-sm { padding: 7px 10px; min-height: 36px; font-size: 0.83rem; }
+    .btn-gold { background: var(--cub-gold); color: #111111; }
+    .btn-gold:hover { background: var(--cub-gold-dark); }
+    .btn-black { background: #262626; color: var(--cub-gold); border: 1.5px solid var(--cub-gold); }
+    .btn-black:hover { background: #333333; }
+    .btn-outline { background: transparent; color: var(--cub-gold); border: 1.5px solid var(--cub-gold); }
+    .btn-outline:hover { background: var(--cub-gold-soft); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .mobile-sticky-bar { display: none; }
+    .page-shell { max-width: 1040px; margin: 16px auto 36px; padding: 0 14px; }
+    .section-gap { margin-bottom: 14px; }
     .card {
       background: var(--card);
       border: 1px solid var(--line);
@@ -163,13 +101,7 @@
       width: 100%;
       max-width: 100%;
     }
-
-    .card h2 {
-      margin: 0 0 4px;
-      font-size: 1.16rem;
-      color: var(--cub-gold);
-    }
-
+    .card h2 { margin: 0 0 4px; font-size: 1.16rem; color: var(--cub-gold); }
     .form-sub-divider {
       margin: 18px 0 12px;
       padding-top: 14px;
@@ -179,39 +111,12 @@
       color: var(--cub-gold);
       letter-spacing: 0.2px;
     }
-
-    .hint {
-      margin: 0 0 12px;
-      color: var(--muted);
-      font-size: 0.86rem;
-    }
-
-    .field {
-      margin-bottom: 13px;
-    }
-
-    .field-row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 13px;
-    }
-
-    label {
-      display: block;
-      font-weight: 700;
-      font-size: 0.88rem;
-      margin-bottom: 5px;
-      color: var(--ink);
-    }
-
-    input[type="text"],
-    input[type="tel"],
-    input[type="email"],
-    input[type="number"],
-    input[type="file"],
-    select,
-    textarea {
+    .hint { margin: 0 0 12px; color: var(--muted); font-size: 0.86rem; }
+    .field { margin-bottom: 13px; }
+    .field-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 13px; }
+    .field-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 8px; }
+    label { display: block; font-weight: 700; font-size: 0.88rem; margin-bottom: 5px; color: var(--ink); }
+    input[type="text"], input[type="tel"], input[type="email"], input[type="number"], input[type="file"], select, textarea {
       width: 100%;
       max-width: 100%;
       padding: 10px 12px;
@@ -222,37 +127,15 @@
       background: #121212;
       color: var(--ink);
     }
-
-    input::placeholder,
-    textarea::placeholder {
-      color: #7c7c75;
-    }
-
-    input:focus,
-    select:focus,
-    textarea:focus {
+    input::placeholder, textarea::placeholder { color: #7c7c75; }
+    input:focus, select:focus, textarea:focus {
       outline: none;
       border-color: var(--cub-gold);
       box-shadow: 0 0 0 2px rgba(247, 181, 0, 0.25);
     }
-
-    textarea {
-      min-height: 82px;
-      resize: vertical;
-    }
-
-    .address-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      position: relative;
-    }
-
-    .address-input-wrap {
-      position: relative;
-      width: 100%;
-    }
-
+    textarea { min-height: 82px; resize: vertical; }
+    .address-stack { display: flex; flex-direction: column; gap: 8px; position: relative; }
+    .address-input-wrap { position: relative; width: 100%; }
     .address-suggestions-list {
       display: none;
       position: absolute;
@@ -268,11 +151,7 @@
       overflow-y: auto;
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.75);
     }
-
-    .address-suggestions-list.is-open {
-      display: block;
-    }
-
+    .address-suggestions-list.is-open { display: block; }
     .address-suggestion-item {
       display: block;
       width: 100%;
@@ -286,39 +165,15 @@
       font-size: 0.9rem;
       cursor: pointer;
     }
-
-    .address-suggestion-item:last-child {
-      border-bottom: none;
-    }
-
-    .address-suggestion-item:hover,
-    .address-suggestion-item:focus {
+    .address-suggestion-item:last-child { border-bottom: none; }
+    .address-suggestion-item:hover, .address-suggestion-item:focus {
       background: var(--cub-gold-soft);
       color: var(--cub-gold);
       outline: none;
     }
-
-    .address-suggestion-sub {
-      display: block;
-      font-size: 0.77rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .address-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      align-items: stretch;
-    }
-
-    .row-inline {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
+    .address-suggestion-sub { display: block; font-size: 0.77rem; color: var(--muted); margin-top: 2px; }
+    .address-actions { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: stretch; }
+    .row-inline { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
     .sub-panel-box {
       display: none;
       background: #141414;
@@ -328,7 +183,6 @@
       padding: 12px;
       margin-bottom: 13px;
     }
-
     .repeat-banner {
       background: var(--cub-gold-soft);
       border: 1px solid #7d600a;
@@ -340,11 +194,7 @@
       color: var(--ink);
       line-height: 1.45;
     }
-
-    .repeat-banner strong {
-      color: var(--cub-gold);
-    }
-
+    .repeat-banner strong { color: var(--cub-gold); }
     .check-label {
       display: flex;
       align-items: flex-start;
@@ -355,7 +205,6 @@
       font-weight: 700;
       color: var(--ink);
     }
-
     .check-label input[type="checkbox"] {
       width: 20px;
       height: 20px;
@@ -364,7 +213,6 @@
       accent-color: var(--cub-gold);
       cursor: pointer;
     }
-
     .photo-box {
       background: var(--accent-bg);
       border: 1.5px dashed var(--cub-gold);
@@ -374,27 +222,9 @@
       font-size: 0.86rem;
       color: var(--ink);
     }
-
-    .photo-box a {
-      color: var(--cub-gold);
-      font-weight: 700;
-    }
-
-    .photo-list {
-      margin: 6px 0 0;
-      padding-left: 18px;
-      font-size: 0.82rem;
-      color: var(--muted);
-      word-break: break-word;
-    }
-
-    .inline-live-readout-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin: 14px 0;
-    }
-
+    .photo-box a { color: var(--cub-gold); font-weight: 700; }
+    .photo-list { margin: 6px 0 0; padding-left: 18px; font-size: 0.82rem; color: var(--muted); word-break: break-word; }
+    .inline-live-readout-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0; }
     .inline-readout-box {
       background: #0d0d0d;
       border: 1.5px solid #3a3a35;
@@ -405,7 +235,6 @@
       flex-direction: column;
       justify-content: space-between;
     }
-
     .inline-readout-label {
       font-size: 0.78rem;
       font-weight: 800;
@@ -414,36 +243,9 @@
       color: var(--cub-gold);
       margin-bottom: 4px;
     }
-
-    .inline-readout-value {
-      font-size: 1.45rem;
-      font-weight: 800;
-      color: var(--ink);
-      line-height: 1.2;
-      margin-bottom: 4px;
-    }
-
-    .inline-readout-value.is-gold {
-      color: var(--cub-gold);
-    }
-
-    .inline-readout-sub {
-      font-size: 0.81rem;
-      color: var(--muted);
-      line-height: 1.35;
-    }
-
-    .notes-impact-pill {
-      display: none;
-      margin-top: 6px;
-      padding: 5px 9px;
-      border-radius: 5px;
-      background: #1f1907;
-      border: 1px solid #755908;
-      font-size: 0.78rem;
-      color: #fde68a;
-    }
-
+    .inline-readout-value { font-size: 1.45rem; font-weight: 800; color: var(--ink); line-height: 1.2; margin-bottom: 4px; }
+    .inline-readout-value.is-gold { color: var(--cub-gold); }
+    .inline-readout-sub { font-size: 0.81rem; color: var(--muted); line-height: 1.35; }
     .radius-warn-box {
       display: none;
       background: #261e09;
@@ -456,7 +258,6 @@
       font-size: 0.84rem;
       font-weight: 700;
     }
-
     .gravel-flag {
       display: none;
       background: #2b1212;
@@ -469,7 +270,6 @@
       font-size: 0.86rem;
       font-weight: 700;
     }
-
     .weather-hero-box {
       background: #0d0d0d;
       border: 1px solid #333330;
@@ -481,35 +281,10 @@
       gap: 14px;
       align-items: center;
     }
-
-    .weather-top-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .weather-temp-main {
-      font-size: 1.65rem;
-      font-weight: 800;
-      color: var(--cub-gold);
-      line-height: 1.1;
-    }
-
-    .weather-cond-label {
-      font-size: 0.88rem;
-      color: var(--ink);
-      font-weight: 700;
-      margin-top: 2px;
-    }
-
-    .weather-meta-line {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
+    .weather-top-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .weather-temp-main { font-size: 1.65rem; font-weight: 800; color: var(--cub-gold); line-height: 1.1; }
+    .weather-cond-label { font-size: 0.88rem; color: var(--ink); font-weight: 700; margin-top: 2px; }
+    .weather-meta-line { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
     .crew-status-pill {
       display: inline-block;
       background: var(--cub-gold-soft);
@@ -520,39 +295,11 @@
       padding: 5px 9px;
       border-radius: 5px;
     }
-
-    .forecast-strip {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
-    .forecast-day {
-      background: #141414;
-      border: 1px solid #2b2b27;
-      border-radius: 5px;
-      padding: 7px 8px;
-      text-align: center;
-    }
-
-    .forecast-day-name {
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--cub-gold);
-    }
-
-    .forecast-day-temp {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--ink);
-      margin: 2px 0;
-    }
-
-    .forecast-day-sub {
-      font-size: 0.72rem;
-      color: var(--muted);
-    }
-
+    .forecast-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .forecast-day { background: #141414; border: 1px solid #2b2b27; border-radius: 5px; padding: 7px 8px; text-align: center; }
+    .forecast-day-name { font-size: 0.75rem; font-weight: 700; color: var(--cub-gold); }
+    .forecast-day-temp { font-size: 0.85rem; font-weight: 700; color: var(--ink); margin: 2px 0; }
+    .forecast-day-sub { font-size: 0.72rem; color: var(--muted); }
     .map-drawer-panel {
       display: none;
       background: #141414;
@@ -561,96 +308,18 @@
       padding: 12px;
       margin-top: 10px;
     }
-
-    .map-drawer-panel.is-open {
-      display: block;
-    }
-
-    .map-preview-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 8px;
-      font-size: 0.85rem;
-    }
-
-    .map-preview-head a {
-      color: var(--cub-gold);
-      font-weight: 700;
-      text-decoration: none;
-    }
-
-    .map-search-row {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 6px;
-      margin-bottom: 8px;
-    }
-
-    .draw-toolbar {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      margin-bottom: 8px;
-    }
-
-    .draw-status {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-bottom: 8px;
-      line-height: 1.35;
-    }
-
-    .yard-canvas-map {
-      width: 100%;
-      height: 240px;
-      border: 1px solid #444440;
-      border-radius: 5px;
-      background: #0d0d0d;
-      z-index: 1;
-    }
-
-    .google-map-embed-wrap {
-      width: 100%;
-      height: 260px;
-      border: 1px solid #444440;
-      border-radius: 6px;
-      overflow: hidden;
-      background: #0d0d0d;
-    }
-
-    .google-map-embed-wrap iframe {
-      width: 100%;
-      height: 100%;
-      border: 0;
-      display: block;
-    }
-
-    .status-msg {
-      margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: 6px;
-      font-size: 0.88rem;
-      display: none;
-    }
-
-    .status-ok {
-      display: block;
-      background: #111111;
-      border: 1px solid var(--cub-gold);
-      border-left: 5px solid var(--cub-gold);
-      color: var(--ink);
-    }
-
-    .status-err {
-      display: block;
-      background: #2b1212;
-      border: 1px solid #ef4444;
-      color: #fca5a5;
-    }
-
+    .map-drawer-panel.is-open { display: block; }
+    .map-preview-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; font-size: 0.85rem; }
+    .map-preview-head a { color: var(--cub-gold); font-weight: 700; text-decoration: none; }
+    .map-search-row { display: grid; grid-template-columns: 1fr auto; gap: 6px; margin-bottom: 8px; }
+    .draw-toolbar { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px; }
+    .draw-status { font-size: 0.82rem; color: var(--muted); margin-bottom: 8px; line-height: 1.35; }
+    .yard-canvas-map { width: 100%; height: 240px; border: 1px solid #444440; border-radius: 5px; background: #0d0d0d; z-index: 1; }
+    .google-map-embed-wrap { width: 100%; height: 260px; border: 1px solid #444440; border-radius: 6px; overflow: hidden; background: #0d0d0d; }
+    .google-map-embed-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .status-msg { margin-top: 10px; padding: 10px 12px; border-radius: 6px; font-size: 0.88rem; display: none; }
+    .status-ok { display: block; background: #111111; border: 1px solid var(--cub-gold); border-left: 5px solid var(--cub-gold); color: var(--ink); }
+    .status-err { display: block; background: #2b1212; border: 1px solid #ef4444; color: #fca5a5; }
     .footer-terms-box {
       background: #151515;
       border: 1px solid var(--line);
@@ -662,43 +331,16 @@
       color: var(--muted);
       line-height: 1.5;
     }
-
-    .footer-terms-box strong {
-      color: var(--cub-gold);
-    }
-
+    .footer-terms-box strong { color: var(--cub-gold); }
     @media (max-width: 860px) {
-      .weather-hero-box,
-      .inline-live-readout-grid {
-        grid-template-columns: 1fr;
-        gap: 12px;
-      }
+      .weather-hero-box, .inline-live-readout-grid, .field-row-3 { grid-template-columns: 1fr; gap: 12px; }
     }
-
     @media (max-width: 820px) {
-      header {
-        padding: 14px 12px;
-      }
-
-      .brand-title {
-        font-size: 1.32rem;
-      }
-
-      .brand-sub {
-        font-size: 0.84rem;
-      }
-
-      .header-actions {
-        width: 100%;
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 8px;
-      }
-
-      .header-actions .btn-review-wide {
-        grid-column: 1 / -1;
-      }
-
+      header { padding: 14px 12px; }
+      .brand-title { font-size: 1.32rem; }
+      .brand-sub { font-size: 0.84rem; }
+      .header-actions { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .header-actions .btn-review-wide { grid-column: 1 / -1; }
       .mobile-sticky-bar {
         display: flex;
         justify-content: space-between;
@@ -711,44 +353,14 @@
         border-bottom: 2px solid var(--cub-gold);
         padding: 9px 14px;
       }
-
-      .mobile-sticky-price {
-        font-size: 1.05rem;
-        font-weight: 800;
-        color: var(--cub-gold);
-      }
-
-      .mobile-sticky-sub {
-        font-size: 0.76rem;
-        color: var(--muted);
-      }
-
-      .page-shell {
-        margin: 12px auto 28px;
-        padding: 0 10px;
-      }
-
-      .card {
-        padding: 14px;
-      }
-
-      .field-row-2 {
-        grid-template-columns: 1fr;
-        gap: 10px;
-      }
-
-      .address-actions {
-        grid-template-columns: 1fr;
-      }
-
-      .row-inline {
-        flex-direction: column;
-        align-items: stretch;
-      }
-
-      .row-inline .btn {
-        width: 100%;
-      }
+      .mobile-sticky-price { font-size: 1.05rem; font-weight: 800; color: var(--cub-gold); }
+      .mobile-sticky-sub { font-size: 0.76rem; color: var(--muted); }
+      .page-shell { margin: 12px auto 28px; padding: 0 10px; }
+      .card { padding: 14px; }
+      .field-row-2 { grid-template-columns: 1fr; gap: 10px; }
+      .address-actions { grid-template-columns: 1fr; }
+      .row-inline { flex-direction: column; align-items: stretch; }
+      .row-inline .btn { width: 100%; }
     }
   </style>
 </head>
@@ -769,7 +381,7 @@
 
   <div class="mobile-sticky-bar">
     <div>
-      <div class="mobile-sticky-sub" id="mobileStickyService">Ballpark Estimate</div>
+      <div class="mobile-sticky-sub" id="mobileStickyService">Rough Estimate</div>
       <div class="mobile-sticky-price" id="mobileStickyPrice">$0</div>
     </div>
     <a class="btn btn-gold" href="#inlineReadoutBar" style="padding: 8px 12px; min-height: 38px; font-size: 0.85rem;">Estimate ↓</a>
@@ -780,13 +392,10 @@
       <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
         <div>
           <h2 id="weatherCardTitle" style="margin: 0;">Wexford &amp; Area Weather</h2>
-          <p class="hint" style="margin: 2px 0 0;">
-            Live local forecast for mowing, cleanups &amp; paved snow clearing.
-          </p>
+          <p class="hint" style="margin: 2px 0 0;">Live local forecast for mowing, cleanups &amp; paved snow clearing.</p>
         </div>
         <span class="crew-status-pill" id="crewWeatherBadge">Live Forecast</span>
       </div>
-
       <div class="weather-hero-box">
         <div class="weather-top-row">
           <div>
@@ -795,7 +404,6 @@
             <div class="weather-meta-line" id="weatherMetaLine">Wind &amp; precipitation loading...</div>
           </div>
         </div>
-
         <div class="forecast-strip" id="forecastStrip">
           <div class="forecast-day">
             <div class="forecast-day-name">Today</div>
@@ -822,7 +430,6 @@
       <input type="hidden" name="from_name" value="Joey Joe's Lawn Care Website" />
       <input type="hidden" id="fullNameCombined" name="name" value="" />
       <input type="checkbox" name="botcheck" style="display:none;" />
-
       <input type="hidden" id="ai_lot_summary" name="ai_lot_measurement" value="" />
       <input type="hidden" id="ai_mower_match" name="ai_auto_mower_match" value="" />
       <input type="hidden" id="ballpark_estimate_summary" name="ballpark_estimate" value="" />
@@ -831,11 +438,10 @@
       <section class="card section-gap">
         <h2>Request a Lawn &amp; Snow Estimate — Step 1: Property &amp; Lot Check</h2>
         <p class="hint">
-          Start typing your street address for instant Wexford-area suggestions, or outline your yard on the map, then adjust Step 2 below.
+          Start typing your street address for instant Wexford-area suggestions, or outline your yard on the map, then choose your service in Step 2.
         </p>
-
         <div class="repeat-banner">
-          <strong>Heads Up Before You Fill This Out — Repeat Route Priority:</strong> Weekly &amp; Bi-Weekly spots lock in your regular day and best route rate. Looking for just a <strong>one-time / overgrown mow</strong> or a standalone <strong>blow-to-curb cleanup</strong>? Those carry a <strong>$150.00 minimum</strong>.
+          <strong>Repeat Route Priority:</strong> Weekly &amp; Bi-Weekly spots lock in your regular day and best route rate. All mowing quotes include cut, trim, edge, and blow.
         </div>
 
         <div class="field-row-2">
@@ -855,7 +461,7 @@
             <input id="customerPhone" name="phone" type="tel" autocomplete="tel" required placeholder="e.g., (724) 555-0148" />
           </div>
           <div>
-            <label for="customerEmail">Email (Optional)</label>
+            <label for="customerEmail">Email (Optional — for Estimate Confirmation)</label>
             <input id="customerEmail" name="email" type="email" autocomplete="email" placeholder="e.g., you@example.com" />
           </div>
         </div>
@@ -864,19 +470,13 @@
           <label for="propertyAddress">Property Street Address, City &amp; ZIP *</label>
           <div class="address-stack">
             <div class="address-input-wrap">
-              <input
-                id="propertyAddress"
-                name="address"
-                type="text"
-                autocomplete="off"
-                required
-                placeholder="Start typing street address (e.g., 186 Pine Meadow Rd, Wexford)..."
-              />
+              <input id="propertyAddress" name="address" type="text" autocomplete="off" required placeholder="Start typing street address (e.g., 186 Pine Meadow Rd, Wexford)..." />
               <div id="addressSuggestions" class="address-suggestions-list" role="listbox" aria-label="Address suggestions"></div>
             </div>
             <div class="address-actions">
               <button type="button" id="measureBtn" class="btn btn-black">Check Lot Size &amp; Distance</button>
               <button type="button" id="openOutlineDrawerBtn" class="btn btn-gold">Lot Check &amp; Yard Outline Map</button>
+              <button type="button" id="resetAddressBtn" class="btn btn-outline">Clear / Change</button>
             </div>
           </div>
           <div id="lookupStatus" class="hint" style="margin-top: 6px; margin-bottom: 0;">
@@ -891,27 +491,19 @@
                 <button type="button" id="closeOutlineDrawerBtn" class="btn btn-outline btn-sm" style="min-height: 28px; padding: 4px 8px;">Hide ✕</button>
               </div>
             </div>
-
             <div class="map-search-row">
-              <input
-                id="mapAddressInput"
-                type="text"
-                placeholder="Enter property street address, city & ZIP..."
-              />
+              <input id="mapAddressInput" type="text" placeholder="Enter property street address, city & ZIP..." />
               <button type="button" id="mapGoBtn" class="btn btn-black btn-sm">Find &amp; Measure</button>
             </div>
-
             <div class="draw-toolbar">
               <button type="button" id="applyOutlineBtn" class="btn btn-gold btn-sm" disabled>Use Outlined Area</button>
               <button type="button" id="undoPointBtn" class="btn btn-outline btn-sm" disabled>Undo Point</button>
               <button type="button" id="clearOutlineBtn" class="btn btn-outline btn-sm">Clear Outline</button>
               <button type="button" id="toggleDrawModeBtn" class="btn btn-black btn-sm">Drawing: ON</button>
             </div>
-
             <div id="drawStatusText" class="draw-status">
               Tap corners around your yard on the map (3+ points), then tap "Use Outlined Area".
             </div>
-
             <div id="yardMapCanvas" class="yard-canvas-map"></div>
           </div>
         </div>
@@ -921,42 +513,28 @@
         <div class="field-row-2">
           <div>
             <label for="serviceType">Service Requested</label>
-            <select
-              id="serviceType"
-              name="service_requested"
-              onchange="window.joeyHandleServiceChange && window.joeyHandleServiceChange()"
-              oninput="window.joeyHandleServiceChange && window.joeyHandleServiceChange()"
-            >
+            <select id="serviceType" name="service_requested" onchange="window.joeyHandleServiceChange && window.joeyHandleServiceChange()" oninput="window.joeyHandleServiceChange && window.joeyHandleServiceChange()">
               <option value="Lawn Mowing, Edging & Blowing" selected>Lawn Mowing, Edging &amp; Blowing</option>
-              <option value="Residential Snow Removal (Paved/Concrete Only)">Residential Snow Removal — Paved/Concrete Only (No Gravel)</option>
               <option value="Fall / Spring Cleanup">Fall / Spring Cleanup</option>
+              <option value="Residential Snow Removal (Paved/Concrete Only)">Residential Snow Removal — Paved/Concrete Only (No Gravel)</option>
               <option value="Shrub & Hedge Trimming">Shrub &amp; Hedge Trimming — Multi-Bush / Row</option>
               <option value="Light Hauling & Brush / Debris Removal">Light Hauling &amp; Brush / Debris Removal (7x14 Trailer)</option>
             </select>
           </div>
           <div>
-            <label for="serviceFrequency" id="frequencyLabel">Schedule / Cut Frequency</label>
-            <select
-              id="serviceFrequency"
-              name="schedule_or_load_size"
-              onchange="window.joeyRecalc && window.joeyRecalc()"
-            >
-              <option value="Weekly Repeat Route (Best Route Rate)" selected>Weekly Repeat Route (Best Route Rate)</option>
-              <option value="Bi-Weekly Repeat Route (Every 2 Weeks)">Bi-Weekly Repeat Route (Every 2 Weeks)</option>
-              <option value="One-Time / Overgrown Cut ($150.00 Min.)">One-Time / Overgrown Cut ($150.00 Min.)</option>
+            <label for="serviceFrequency" id="frequencyLabel">Schedule / Cut Type</label>
+            <select id="serviceFrequency" name="schedule_or_load_size" onchange="window.joeyRecalc && window.joeyRecalc()">
+              <option value="Weekly Repeat Route" selected>Weekly Repeat Route</option>
+              <option value="Bi-Weekly Repeat Route">Bi-Weekly Repeat Route</option>
+              <option value="One-Time Mow">One-Time Mow</option>
+              <option value="Overgrown Mow">Overgrown Mow</option>
             </select>
           </div>
         </div>
 
         <div id="mowingBagBox" class="sub-panel-box" style="display: block;">
           <label class="check-label" for="mowBaggingCheck">
-            <input
-              type="checkbox"
-              id="mowBaggingCheck"
-              name="mow_bagging_requested"
-              value="Yes (Bagging requested)"
-              onchange="window.joeyRecalc && window.joeyRecalc()"
-            />
+            <input type="checkbox" id="mowBaggingCheck" name="mow_bagging_requested" value="Yes (Bagging requested)" onchange="window.joeyRecalc && window.joeyRecalc()" />
             <span>Bag Clippings / Leaves on Lawn</span>
           </label>
         </div>
@@ -966,23 +544,23 @@
             <div>
               <label for="cleanupDisposalMode">Leaf / Debris Handling</label>
               <select id="cleanupDisposalMode" name="cleanup_disposal_mode" onchange="window.joeyRecalc && window.joeyRecalc()">
-                <option value="Blow to Curb / Woodline ($150.00 Min.)" selected>Blow to Curb / Woodline ($150 Min.)</option>
-                <option value="Mulch Leaves Up (Mow Rate + Upcharge)">Mulch Leaves Up (Mow Rate + Upcharge)</option>
-                <option value="Bag &amp; Haul-Away (Solo Bagging)">Bag &amp; Haul-Away (Solo Bagging)</option>
-                <option value="Heavy Leaves &amp; Brush — Loader &amp; Trailer Haul-Away">Heavy Leaves &amp; Brush — Loader &amp; Trailer Haul-Away</option>
+                <option value="Mulch Up and Go" selected>Mulch Up and Go</option>
+                <option value="Blow to Curb / Woodline">Blow to Curb / Woodline</option>
+                <option value="Bag & Haul-Away (Solo Bagging)">Bag &amp; Haul-Away (Solo Bagging)</option>
+                <option value="Heavy Leaves & Brush — Loader & Trailer Haul-Away">Heavy Leaves &amp; Brush — Loader &amp; Trailer Haul-Away</option>
               </select>
             </div>
             <div>
               <label for="cleanupLeafCover">Tree &amp; Leaf Density</label>
               <select id="cleanupLeafCover" name="cleanup_leaf_density" onchange="window.joeyRecalc && window.joeyRecalc()">
                 <option value="Light / Scattered Leaves">Light / Scattered Leaves</option>
-                <option value="Standard Yard / Oak &amp; Maple Cover" selected>Standard Yard / Oak &amp; Maple</option>
+                <option value="Standard Yard / Oak & Maple Cover" selected>Standard Yard / Oak &amp; Maple</option>
                 <option value="Heavy / Deep Blanket + Brush">Heavy / Deep Blanket + Brush</option>
               </select>
             </div>
           </div>
           <div id="cleanupPricingHelper" style="font-size: 0.8rem; color: var(--muted);">
-            Scaled by your lot size, notes &amp; leaf density.
+            Scaled by measured lot area, leaf density &amp; selected handling.
           </div>
         </div>
 
@@ -1009,56 +587,47 @@
         </div>
 
         <div id="snowSqFtBox" class="sub-panel-box">
-          <div class="field-row-2" style="margin-bottom: 8px;">
+          <div class="field-row-3">
             <div>
-              <label for="drivewayPreset">Driveway Size Quick-Pick</label>
-              <select id="drivewayPreset" onchange="window.joeyApplySnowPreset && window.joeyApplySnowPreset()">
-                <option value="450">1-Car / Short Driveway (~450 sq ft)</option>
-                <option value="850" selected>2-Car Standard Driveway (~850 sq ft)</option>
-                <option value="1400">3-Car / Long Driveway (~1,400 sq ft)</option>
-                <option value="2200">Large / Turnaround Driveway (~2,200 sq ft)</option>
+              <label for="snowDrivewaySize">Driveway Size (Paved / Concrete Only)</label>
+              <select id="snowDrivewaySize" name="snow_driveway_size" onchange="window.joeyRecalc && window.joeyRecalc()">
+                <option value="1-2 Car Driveway" selected>1–2 Car Driveway</option>
+                <option value="4-Car / Large Paved Driveway">4-Car / Large Paved Driveway</option>
               </select>
             </div>
             <div>
-              <label for="drivewaySqFtInput">Driveway Square Feet (Sq Ft)</label>
-              <input
-                id="drivewaySqFtInput"
-                name="driveway_sq_ft"
-                type="number"
-                min="100"
-                max="15000"
-                step="50"
-                value="850"
-                oninput="window.joeyRecalc && window.joeyRecalc()"
-                onchange="window.joeyRecalc && window.joeyRecalc()"
-              />
+              <label for="snowSlopeOption">Driveway Slope</label>
+              <select id="snowSlopeOption" name="snow_slope_option" onchange="window.joeyRecalc && window.joeyRecalc()">
+                <option value="No Hill" selected>No Hill</option>
+                <option value="Hill">Hill</option>
+              </select>
+            </div>
+            <div>
+              <label for="snowSaltOption">Salt / Ice Melt</label>
+              <select id="snowSaltOption" name="snow_salt_option" onchange="window.joeyRecalc && window.joeyRecalc()">
+                <option value="No Salt" selected>No Salt</option>
+                <option value="Standard Salt">Standard Salt</option>
+                <option value="Pet-Friendly Salt">Pet-Friendly Salt</option>
+              </select>
             </div>
           </div>
-          <div style="margin-bottom: 6px;">
-            <label for="snowSaltOption">Salt / Ice Melt Option</label>
-            <select id="snowSaltOption" name="snow_salt_option" onchange="window.joeyRecalc && window.joeyRecalc()">
-              <option value="No Salt (Clear Only)" selected>No Salt — Clear Paved / Concrete Only</option>
-              <option value="Salt / Ice Melt Treatment (+$20)">Add Salt / Ice Melt Treatment (+$20)</option>
-              <option value="Salt + Priority Ice Control (+$35)">Add Salt + Priority Ice Control (+$35)</option>
-            </select>
-          </div>
           <div id="snowSqFtHelper" style="font-size: 0.8rem; color: var(--muted);">
-            Paved or concrete driveways only—no gravel driveways.
+            Paved or concrete driveways only — no gravel driveways.
           </div>
         </div>
 
         <div id="haulingAddonBox" class="sub-panel-box">
           <label class="check-label" for="dumpFeeCheck">
-            <input type="checkbox" id="dumpFeeCheck" name="dump_fee_applies" value="Yes (+$35 disposal allowance)" onchange="window.joeyRecalc && window.joeyRecalc()" />
-            <span>Heavy Debris / Transfer Station Dump Fee Applies (+$35 disposal allowance)</span>
+            <input type="checkbox" id="dumpFeeCheck" name="dump_fee_applies" value="Yes (Transfer station dump fee applies)" onchange="window.joeyRecalc && window.joeyRecalc()" />
+            <span>Heavy Debris / Transfer Station Dump Fee Applies</span>
           </label>
         </div>
 
         <div class="field-row-2">
           <div>
-            <label for="lotConditions">Yard Access &amp; Surface</label>
+            <label for="lotConditions">Yard Access &amp; Terrain</label>
             <select id="lotConditions" name="mowing_lot_conditions" onchange="window.joeyRecalc && window.joeyRecalc()">
-              <option value="Open Yard / Paved Driveway / Standard Access" selected>Open Yard / Paved Driveway / Standard Access</option>
+              <option value="Open Yard / Standard Access" selected>Open Yard / Standard Access</option>
               <option value="Fenced Yard / Narrow Gate">Fenced Yard / Narrow Gate</option>
               <option value="Pets in Yard / Keep Gate Closed">Pets in Yard / Keep Gate Closed</option>
               <option value="Trampoline, Swing Set or Yard Obstacles">Trampoline, Swing Set or Yard Obstacles</option>
@@ -1068,53 +637,51 @@
             </select>
           </div>
           <div>
-            <label for="photoFiles">Upload Yard, Shrub, Hauling or Driveway Photos (Optional)</label>
-            <input id="photoFiles" type="file" accept="image/*" multiple />
+            <label for="preferredWindow">Preferred Estimate Window</label>
+            <select id="preferredWindow" name="preferred_estimate_window">
+              <option value="Morning (7:30 AM – 11:30 AM)" selected>Morning (7:30 AM – 11:30 AM)</option>
+              <option value="Midday / Afternoon (11:30 AM – 4:00 PM)">Midday / Afternoon (11:30 AM – 4:00 PM)</option>
+              <option value="Late Afternoon (4:00 PM – 6:30 PM)">Late Afternoon (4:00 PM – 6:30 PM)</option>
+              <option value="Any Open Slot / Text to Confirm">Any Open Slot / Text to Confirm</option>
+            </select>
           </div>
         </div>
 
-        <div class="photo-box" style="margin-top: 0; margin-bottom: 13px;">
-          <div>
-            <strong>Prefer texting photos?</strong>
-            <a href="sms:+17243211833">Text Joe straight at (724) 321-1833</a>.
+        <div class="field">
+          <label for="photoFiles">Upload Yard, Shrub, Hauling or Driveway Photos (Optional)</label>
+          <input id="photoFiles" type="file" accept="image/*" multiple />
+          <div class="photo-box">
+            <div><strong>Prefer texting photos?</strong> <a href="sms:+17243211833">Text Joe straight at (724) 321-1833</a>.</div>
+            <ul id="photoList" class="photo-list">
+              <li>No photos selected yet.</li>
+            </ul>
           </div>
-          <ul id="photoList" class="photo-list">
-            <li>No photos selected yet.</li>
-          </ul>
         </div>
 
         <div class="field">
           <label for="customerNotes">Notes (Optional)</label>
-          <textarea
-            id="customerNotes"
-            name="notes"
-            oninput="window.joeyRecalc && window.joeyRecalc()"
-            onchange="window.joeyRecalc && window.joeyRecalc()"
-            placeholder="Anything helpful for Joe—like front yard only, hills, tall grass, gates/pets, shrubs, salt requests, or extra brush..."
-          ></textarea>
+          <textarea id="customerNotes" name="notes" oninput="window.joeyRecalc && window.joeyRecalc()" onchange="window.joeyRecalc && window.joeyRecalc()" placeholder="Anything helpful for Joe—like front yard only, hills, tall grass, gates/pets, shrubs, or extra brush..."></textarea>
         </div>
 
         <div id="inlineReadoutBar" class="inline-live-readout-grid">
           <div class="inline-readout-box">
             <div>
-              <div class="inline-readout-label">Lot Measurement</div>
+              <div class="inline-readout-label">Property Measurement</div>
               <div id="inlineLotMeasureMain" class="inline-readout-value">0.20 ac (8,712 sq ft)</div>
             </div>
             <div id="inlineLotMeasureSub" class="inline-readout-sub">
               Default 0.20 ac residential estimate until checked or outlined.
             </div>
           </div>
-
           <div class="inline-readout-box">
             <div>
-              <div class="inline-readout-label" id="inlineEstServiceLabel">Ballpark Estimator</div>
+              <div class="inline-readout-label" id="inlineEstServiceLabel">Rough Estimate</div>
               <div id="inlineBallparkMain" class="inline-readout-value is-gold">$0</div>
             </div>
             <div>
               <div id="inlineBallparkSub" class="inline-readout-sub">
-                Auto-calculates from your selections and updates as you change options.
+                Final rough estimate based on your measured property &amp; selections.
               </div>
-              <div id="notesImpactBanner" class="notes-impact-pill"></div>
             </div>
           </div>
         </div>
@@ -1122,18 +689,16 @@
         <div id="gravelFlagBox" class="gravel-flag">
           NO-GO FLAG: Gravel driveways are excluded from residential snow removal.
         </div>
-
         <div id="radiusWarnBox" class="radius-warn-box">
-          TRAVEL CHECK: Address is beyond the 7-mile Wexford core zone (+$20 travel allowance included).
+          TRAVEL CHECK: Address is beyond the 7-mile Wexford core zone.
         </div>
 
         <div class="row-inline">
-          <button type="button" id="calculateEstimateBtn" class="btn btn-gold">See Ballpark Estimate</button>
+          <button type="button" id="calculateEstimateBtn" class="btn btn-gold">See Rough Estimate</button>
           <button type="submit" id="submitBtn" class="btn btn-black">Send Request to Joe</button>
           <a class="btn btn-outline" href="sms:+17243211833">Text Joe Directly</a>
           <button type="button" id="copySummaryBtn" class="btn btn-outline">Copy Summary</button>
         </div>
-
         <div id="formStatus" class="status-msg" role="status"></div>
       </section>
     </form>
@@ -1141,41 +706,22 @@
     <section class="card section-gap" id="googleMapCard">
       <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px;">
         <h2 style="margin: 0;">Google Maps — Wexford Service Area</h2>
-        <a
-          id="googleMapsDirectLink"
-          href="https://www.google.com/maps/search/?api=1&query=Wexford%2C%20PA"
-          target="_blank"
-          rel="noopener"
-          style="color: var(--cub-gold); font-size: 0.84rem; font-weight: 700; text-decoration: none;"
-        >Open in Google Maps ↗</a>
+        <a id="googleMapsDirectLink" href="https://www.google.com/maps/search/?api=1&query=Wexford%2C%20PA" target="_blank" rel="noopener" style="color: var(--cub-gold); font-size: 0.84rem; font-weight: 700; text-decoration: none;">Open in Google Maps ↗</a>
       </div>
-      <p class="hint">
-        Updates automatically as you pick or enter an address above.
-      </p>
-
+      <p class="hint">Updates automatically as you pick or enter an address above.</p>
       <div class="google-map-embed-wrap">
-        <iframe
-          id="googleMapIframe"
-          title="Google Maps Wexford PA"
-          src="https://maps.google.com/maps?q=Wexford,PA&t=&z=13&ie=UTF8&iwloc=&output=embed"
-          loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade"
-        ></iframe>
+        <iframe id="googleMapIframe" title="Google Maps Wexford PA" src="https://maps.google.com/maps?q=Wexford,PA&t=&z=13&ie=UTF8&iwloc=&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
       </div>
     </section>
 
     <section class="card" id="reviewSection">
       <h2>★ Leave a Review for Joey Joe's Lawn Care</h2>
-      <p class="hint">
-        Happy with your lawn cut, cleanup, hauling, delivery, or snow clearing? Drop a quick review for Joe below or post on Google.
-      </p>
-
+      <p class="hint">Happy with your lawn cut, cleanup, hauling, or snow clearing? Drop a quick review for Joe below or post on Google.</p>
       <form id="reviewForm" action="https://api.web3forms.com/submit" method="POST">
         <input type="hidden" name="access_key" value="0e458b0d-e463-4d04-b140-12e613e7ea4a" />
         <input type="hidden" name="from_name" value="Joey Joe's Lawn Care Reviews" />
         <input type="hidden" id="reviewSubjectField" name="subject" value="New Customer Review — Joey Joe's Lawn Care" />
         <input type="checkbox" name="botcheck" style="display:none;" />
-
         <div class="field-row-2">
           <div>
             <label for="reviewerName">Your Name *</label>
@@ -1192,34 +738,20 @@
             </select>
           </div>
         </div>
-
         <div class="field">
           <label for="reviewComment">Your Review *</label>
-          <textarea
-            id="reviewComment"
-            name="review_text"
-            required
-            style="min-height: 70px;"
-            placeholder="Tell neighbors in Wexford & surrounding areas how Joe did..."
-          ></textarea>
+          <textarea id="reviewComment" name="review_text" required style="min-height: 70px;" placeholder="Tell neighbors in Wexford & surrounding areas how Joe did..."></textarea>
         </div>
-
         <div class="row-inline">
           <button type="submit" id="reviewSubmitBtn" class="btn btn-gold">Submit Review</button>
-          <a
-            class="btn btn-outline"
-            href="https://www.google.com/maps/search/?api=1&query=Joey+Joe's+Lawn+Care+Wexford+PA"
-            target="_blank"
-            rel="noopener"
-          >Review on Google ↗</a>
+          <a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&query=Joey+Joe's+Lawn+Care+Wexford+PA" target="_blank" rel="noopener">Review on Google ↗</a>
         </div>
-
         <div id="reviewStatus" class="status-msg" role="status"></div>
       </form>
     </section>
 
     <footer class="footer-terms-box">
-      <strong>Payment &amp; Service Terms:</strong> Payment due upon completion via Clover Go, cash, check, or debit. Approved exception invoices require a card on file with a 3-day payment window. One-time / overgrown mows and blow-to-curb cleanups carry a $150.00 minimum. Gravel driveways are excluded from residential snow removal. Solo operator—ground/curb/garage access only.
+      <strong>Payment &amp; Service Terms:</strong> Payment due upon completion via Clover Go, cash, check, or debit. Approved exception invoices require a card on file with a 3-day payment window. Gravel driveways are excluded from residential snow removal. Solo operator—ground/curb/garage access only.
     </footer>
   </main>
 
@@ -1232,19 +764,19 @@
       const firstNameInput = document.getElementById("firstName");
       const lastNameInput = document.getElementById("lastName");
       const fullNameCombined = document.getElementById("fullNameCombined");
-
       const addressInput = document.getElementById("propertyAddress");
       const addressSuggestionsBox = document.getElementById("addressSuggestions");
       const measureBtn = document.getElementById("measureBtn");
       const openOutlineDrawerBtn = document.getElementById("openOutlineDrawerBtn");
+      const resetAddressBtn = document.getElementById("resetAddressBtn");
       const closeOutlineDrawerBtn = document.getElementById("closeOutlineDrawerBtn");
       const yardOutlineDrawer = document.getElementById("yardOutlineDrawer");
       const mapAddressInput = document.getElementById("mapAddressInput");
       const mapGoBtn = document.getElementById("mapGoBtn");
       const toggleDrawModeBtn = document.getElementById("toggleDrawModeBtn");
-
       const calculateEstimateBtn = document.getElementById("calculateEstimateBtn");
       const lookupStatus = document.getElementById("lookupStatus");
+
       const serviceSelect = document.getElementById("serviceType");
       const frequencyLabel = document.getElementById("frequencyLabel");
       const frequencySelect = document.getElementById("serviceFrequency");
@@ -1262,8 +794,8 @@
       const shrubHeightType = document.getElementById("shrubHeightType");
 
       const snowSqFtBox = document.getElementById("snowSqFtBox");
-      const drivewayPreset = document.getElementById("drivewayPreset");
-      const drivewaySqFtInput = document.getElementById("drivewaySqFtInput");
+      const snowDrivewaySize = document.getElementById("snowDrivewaySize");
+      const snowSlopeOption = document.getElementById("snowSlopeOption");
       const snowSaltOption = document.getElementById("snowSaltOption");
       const snowSqFtHelper = document.getElementById("snowSqFtHelper");
 
@@ -1271,13 +803,16 @@
       const dumpFeeCheck = document.getElementById("dumpFeeCheck");
 
       const conditionsSelect = document.getElementById("lotConditions");
+      const preferredWindowSelect = document.getElementById("preferredWindow");
       const notesInput = document.getElementById("customerNotes");
       const photoInput = document.getElementById("photoFiles");
       const photoList = document.getElementById("photoList");
+
       const form = document.getElementById("estimateForm");
       const submitBtn = document.getElementById("submitBtn");
       const copySummaryBtn = document.getElementById("copySummaryBtn");
       const formStatus = document.getElementById("formStatus");
+
       const gravelFlagBox = document.getElementById("gravelFlagBox");
       const radiusWarnBox = document.getElementById("radiusWarnBox");
 
@@ -1286,8 +821,6 @@
       const inlineEstServiceLabel = document.getElementById("inlineEstServiceLabel");
       const inlineBallparkMain = document.getElementById("inlineBallparkMain");
       const inlineBallparkSub = document.getElementById("inlineBallparkSub");
-      const notesImpactBanner = document.getElementById("notesImpactBanner");
-
       const mobileStickyService = document.getElementById("mobileStickyService");
       const mobileStickyPrice = document.getElementById("mobileStickyPrice");
 
@@ -1300,7 +833,6 @@
 
       const googleMapIframe = document.getElementById("googleMapIframe");
       const googleMapsDirectLink = document.getElementById("googleMapsDirectLink");
-
       const mapTitleLabel = document.getElementById("mapTitleLabel");
       const openMapLink = document.getElementById("openMapLink");
       const applyOutlineBtn = document.getElementById("applyOutlineBtn");
@@ -1325,6 +857,7 @@
       let customOutlinePointsCount = 0;
       let liveMiles = null;
       let liveSource = "Default residential estimate";
+      let locatedAddressLock = "";
       let lastServiceCategory = "";
 
       let leafletMap = null;
@@ -1332,7 +865,6 @@
       let outlineLatLngs = [];
       let outlinePolygonLayer = null;
       let outlineMarkersGroup = null;
-
       let suggestTimer = null;
       let suggestAbortCtrl = null;
 
@@ -1358,40 +890,61 @@
         addressSuggestionsBox.innerHTML = "";
       }
 
+      function resetLotMeasurementOnly() {
+        liveSqFt = null;
+        customOutlineSqFt = null;
+        customOutlinePerimeterFt = null;
+        customOutlinePointsCount = 0;
+        liveMiles = null;
+        liveSource = "Default residential estimate";
+        locatedAddressLock = "";
+        outlineLatLngs = [];
+        if (outlineMarkersGroup) outlineMarkersGroup.clearLayers();
+        if (outlinePolygonLayer && leafletMap) {
+          leafletMap.removeLayer(outlinePolygonLayer);
+          outlinePolygonLayer = null;
+        }
+        if (undoPointBtn) undoPointBtn.disabled = true;
+        if (applyOutlineBtn) applyOutlineBtn.disabled = true;
+        if (drawStatusText) {
+          drawStatusText.textContent = 'Tap corners around your yard on the map (3+ points), then tap "Use Outlined Area".';
+        }
+      }
+
+      function resetAddressCompletely(clearInputBox) {
+        if (clearInputBox) {
+          addressInput.value = "";
+          mapAddressInput.value = "";
+        }
+        closeSuggestions();
+        resetLotMeasurementOnly();
+        syncGoogleMapLocation("Wexford, PA");
+        openMapLink.href = "https://maps.google.com/?q=40.631700,-80.056200";
+        mapTitleLabel.textContent = "All-in-One Lot Check & Yard Outline";
+        lookupStatus.textContent = "Anchored to Wexford, PA (7-mile core route). Uses a default 0.20 ac residential estimate until checked or outlined.";
+        recalcAll();
+      }
+
+      resetAddressBtn.addEventListener("click", function () {
+        resetAddressCompletely(true);
+        addressInput.focus();
+      });
+
       function formatPhotonFeature(feat) {
         const props = (feat && feat.properties) || {};
         const coords = (feat && feat.geometry && feat.geometry.coordinates) || [];
         const lon = parseFloat(coords[0]);
         const lat = parseFloat(coords[1]);
         if (Number.isNaN(lat) || Number.isNaN(lon)) return null;
-
-        const streetLine = [props.housenumber, props.street || props.name]
-          .filter(Boolean)
-          .join(" ")
-          .trim();
+        const streetLine = [props.housenumber, props.street || props.name].filter(Boolean).join(" ").trim();
         const cityPart = props.city || props.town || props.village || props.locality || "";
         const statePart = props.state === "Pennsylvania" ? "PA" : (props.state || "");
         const zipPart = props.postcode || "";
-
-        const cityStateZip = [
-          cityPart,
-          [statePart, zipPart].filter(Boolean).join(" ")
-        ]
-          .filter(Boolean)
-          .join(", ")
-          .trim();
-
+        const cityStateZip = [cityPart, [statePart, zipPart].filter(Boolean).join(" ")].filter(Boolean).join(", ").trim();
         const fullLabel = [streetLine, cityStateZip].filter(Boolean).join(", ");
         if (!fullLabel) return null;
-
         const miles = haversineMiles(WEXFORD_LAT, WEXFORD_LON, lat, lon);
-        return {
-          fullLabel,
-          cityStateZip,
-          lat,
-          lon,
-          miles
-        };
+        return { fullLabel, cityStateZip, lat, lon, miles };
       }
 
       async function fetchAddressSuggestions(rawInput) {
@@ -1400,65 +953,47 @@
           closeSuggestions();
           return;
         }
-
-        if (suggestAbortCtrl) {
-          suggestAbortCtrl.abort();
-        }
+        if (suggestAbortCtrl) suggestAbortCtrl.abort();
         suggestAbortCtrl = new AbortController();
-
         try {
-          const url =
-            `https://photon.komoot.io/api/?q=${encodeURIComponent(q)}` +
-            `&lat=${WEXFORD_LAT}&lon=${WEXFORD_LON}&limit=7&lang=en`;
+          const url = `https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&lat=${WEXFORD_LAT}&lon=${WEXFORD_LON}&limit=7&lang=en`;
           const resp = await fetch(url, { signal: suggestAbortCtrl.signal });
           const data = await resp.json();
           const features = Array.isArray(data && data.features) ? data.features : [];
-
           const seen = new Set();
           const candidates = [];
-
           for (let i = 0; i < features.length; i++) {
             const parsed = formatPhotonFeature(features[i]);
-            if (!parsed) continue;
-            if (parsed.miles > 35) continue;
+            if (!parsed || parsed.miles > 35) continue;
             const key = parsed.fullLabel.toLowerCase();
             if (seen.has(key)) continue;
             seen.add(key);
             candidates.push(parsed);
           }
-
           candidates.sort((a, b) => a.miles - b.miles);
           const topList = candidates.slice(0, 5);
-
           if (topList.length === 0) {
             closeSuggestions();
             return;
           }
-
           addressSuggestionsBox.innerHTML = "";
           topList.forEach(function (item) {
             const btn = document.createElement("button");
             btn.type = "button";
             btn.className = "address-suggestion-item";
             btn.setAttribute("role", "option");
-            const zoneTag =
-              item.miles <= 7
-                ? `${item.miles.toFixed(1)} mi from Wexford • Inside 7-mi core`
-                : `${item.miles.toFixed(1)} mi from Wexford`;
-            btn.innerHTML =
-              `<strong>${item.fullLabel}</strong>` +
-              `<span class="address-suggestion-sub">${zoneTag}</span>`;
-
+            const zoneTag = item.miles <= 7
+              ? `${item.miles.toFixed(1)} mi from Wexford • Inside 7-mi core`
+              : `${item.miles.toFixed(1)} mi from Wexford`;
+            btn.innerHTML = `<strong>${item.fullLabel}</strong><span class="address-suggestion-sub">${zoneTag}</span>`;
             btn.addEventListener("click", function () {
               addressInput.value = item.fullLabel;
               mapAddressInput.value = item.fullLabel;
               closeSuggestions();
               applyLocatedCoordinates(item.fullLabel, item.lat, item.lon, item.fullLabel);
             });
-
             addressSuggestionsBox.appendChild(btn);
           });
-
           addressSuggestionsBox.classList.add("is-open");
         } catch (err) {
           if (err && err.name === "AbortError") return;
@@ -1469,13 +1004,20 @@
       addressInput.addEventListener("input", function () {
         clearTimeout(suggestTimer);
         const val = (addressInput.value || "").trim();
+        if (locatedAddressLock && val.toLowerCase() !== locatedAddressLock.toLowerCase()) {
+          resetLotMeasurementOnly();
+          lookupStatus.textContent = val
+            ? 'Address changed — pick a suggestion or tap "Check Lot Size & Distance".'
+            : "Anchored to Wexford, PA (7-mile core route). Uses a default 0.20 ac residential estimate until checked or outlined.";
+          recalcAll();
+        }
         if (val.length < 3) {
           closeSuggestions();
           return;
         }
         suggestTimer = setTimeout(function () {
           fetchAddressSuggestions(val);
-        }, 240);
+        }, 220);
       });
 
       document.addEventListener("click", function (e) {
@@ -1489,12 +1031,8 @@
         if (code === 1 || code === 2) return { label: "Mostly Clear", icon: "🌤️", mode: "dry" };
         if (code === 3) return { label: "Overcast", icon: "☁️", mode: "dry" };
         if (code === 45 || code === 48) return { label: "Fog / Mist", icon: "🌫️", mode: "damp" };
-        if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) {
-          return { label: "Rain / Showers", icon: "🌧️", mode: "rain" };
-        }
-        if ((code >= 71 && code <= 77) || (code >= 85 && code <= 86)) {
-          return { label: "Snow / Flurries", icon: "❄️", mode: "snow" };
-        }
+        if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) return { label: "Rain / Showers", icon: "🌧️", mode: "rain" };
+        if ((code >= 71 && code <= 77) || (code >= 85 && code <= 86)) return { label: "Snow / Flurries", icon: "❄️", mode: "snow" };
         if (code >= 95) return { label: "Thunderstorms", icon: "⛈️", mode: "rain" };
         return { label: "Partly Cloudy", icon: "⛅", mode: "dry" };
       }
@@ -1503,24 +1041,18 @@
         const targetLat = typeof lat === "number" ? lat : WEXFORD_LAT;
         const targetLon = typeof lon === "number" ? lon : WEXFORD_LON;
         const displayTown = townLabel || "Wexford";
-
         try {
-          const url =
-            `https://api.open-meteo.com/v1/forecast?latitude=${targetLat.toFixed(4)}&longitude=${targetLon.toFixed(4)}` +
+          const url = `https://api.open-meteo.com/v1/forecast?latitude=${targetLat.toFixed(4)}&longitude=${targetLon.toFixed(4)}` +
             `&current=temperature_2m,precipitation,weather_code,wind_speed_10m` +
             `&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max` +
             `&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=America%2FNew_York&forecast_days=3`;
-
           const res = await fetch(url);
           const data = await res.json();
           if (!data || !data.current || !data.daily) return;
-
           const curTemp = Math.round(data.current.temperature_2m);
           const curWind = Math.round(data.current.wind_speed_10m);
           const curInfo = decodeWeatherCode(data.current.weather_code);
-          const todayPrecipProb = data.daily.precipitation_probability_max
-            ? data.daily.precipitation_probability_max[0]
-            : 0;
+          const todayPrecipProb = data.daily.precipitation_probability_max ? data.daily.precipitation_probability_max[0] : 0;
 
           weatherCardTitle.textContent = `${displayTown} & Area Weather`;
           weatherTempMain.textContent = `${curInfo.icon} ${curTemp}°F`;
@@ -1540,17 +1072,12 @@
           const lows = data.daily.temperature_2m_min || [];
           const codes = data.daily.weather_code || [];
           const probs = data.daily.precipitation_probability_max || [];
-
           let html = "";
           for (let i = 0; i < Math.min(3, days.length); i++) {
             const dObj = new Date(days[i] + "T12:00:00");
-            const dayName =
-              i === 0
-                ? "Today"
-                : dObj.toLocaleDateString("en-US", { weekday: "short" });
+            const dayName = i === 0 ? "Today" : dObj.toLocaleDateString("en-US", { weekday: "short" });
             const dInfo = decodeWeatherCode(codes[i]);
-            html +=
-              `<div class="forecast-day">` +
+            html += `<div class="forecast-day">` +
               `<div class="forecast-day-name">${dayName} ${dInfo.icon}</div>` +
               `<div class="forecast-day-temp">${Math.round(highs[i])}° / ${Math.round(lows[i])}°</div>` +
               `<div class="forecast-day-sub">${probs[i] ?? 0}% precip</div>` +
@@ -1562,48 +1089,20 @@
         }
       }
 
-      function computeNotesAdjustment() {
+      function computeNotesDelta() {
         const raw = (notesInput.value || "").trim();
         const lower = raw.toLowerCase();
-        if (!raw) return { delta: 0, reasons: [] };
-
+        if (!raw) return 0;
         let delta = 0;
-        const reasons = [];
-
-        if (/\b(overgrown|tall\s+grass|high\s+grass|knee\s+high|waist\s+high|neglected|jungle|months)\b/.test(lower)) {
-          delta += 35;
-          reasons.push("tall/overgrown grass (+$35)");
-        }
-        if (/\b(front\s+yard\s+only|front\s+only|just\s+the\s+front)\b/.test(lower)) {
-          delta -= 15;
-          reasons.push("front yard only (-$15)");
-        }
-        if (/\b(back\s*yard\s+only|back\s+only|rear\s+yard\s+only)\b/.test(lower)) {
-          delta -= 10;
-          reasons.push("back yard only (-$10)");
-        }
-        if (/\b(steep|hill|hills|sloped|slope|bank|embankment)\b/.test(lower)) {
-          delta += 20;
-          reasons.push("hill/slope (+$20)");
-        }
-        if (/\b(gate|fenced|narrow\s+gate|dog|dogs|pet|pets)\b/.test(lower)) {
-          delta += 10;
-          reasons.push("gate/pets (+$10)");
-        }
-        if (/\b(shrub|shrubs|hedge|hedges|bush|bushes|trim|trimming|prune)\b/.test(lower)) {
-          delta += 25;
-          reasons.push("shrub/hedge notes (+$25)");
-        }
-        if (/\b(heavy\s+leaves|deep\s+leaves|brush|branches|limbs|sticks|acorns)\b/.test(lower)) {
-          delta += 30;
-          reasons.push("heavy leaves/brush (+$30)");
-        }
-        if (/\b(extra\s+salt|heavy\s+salt|de-?ice|ice\s+melt|walkway|steps|sidewalk)\b/.test(lower)) {
-          delta += 15;
-          reasons.push("extra salt/walkway (+$15)");
-        }
-
-        return { delta, reasons };
+        if (/\b(overgrown|tall\s+grass|high\s+grass|knee\s+high|waist\s+high|neglected|jungle)\b/.test(lower)) delta += 30;
+        if (/\b(front\s+yard\s+only|front\s+only|just\s+the\s+front)\b/.test(lower)) delta -= 12;
+        if (/\b(back\s*yard\s+only|back\s+only|rear\s+yard\s+only)\b/.test(lower)) delta -= 8;
+        if (/\b(steep|hill|hills|sloped|slope|bank|embankment)\b/.test(lower)) delta += 20;
+        if (/\b(gate|fenced|narrow\s+gate|dog|dogs|pet|pets)\b/.test(lower)) delta += 8;
+        if (/\b(shrub|shrubs|hedge|hedges|bush|bushes|trim|trimming|prune)\b/.test(lower)) delta += 25;
+        if (/\b(heavy\s+leaves|deep\s+leaves|brush|branches|limbs|sticks|acorns)\b/.test(lower)) delta += 35;
+        if (/\b(walkway|steps|sidewalk|apron)\b/.test(lower)) delta += 12;
+        return delta;
       }
 
       function getServiceCategory(serviceText) {
@@ -1619,11 +1118,9 @@
         if (category === "snow") {
           frequencyLabel.textContent = "Snow Clearing Plan";
           frequencySelect.innerHTML =
-            `<option value="Per-Snowfall Event (Paved/Concrete Only)">Per-Snowfall Event (Paved/Concrete Only)</option>` +
+            `<option value="Per-Snowfall Event">Per-Snowfall Event</option>` +
             `<option value="Seasonal Priority Snow Plan">Seasonal Priority Snow Plan</option>`;
-          if (currentFreq === "Seasonal Priority Snow Plan") {
-            frequencySelect.value = currentFreq;
-          }
+          if (currentFreq === "Seasonal Priority Snow Plan") frequencySelect.value = currentFreq;
         } else if (category === "hauling") {
           frequencyLabel.textContent = "Load / Haul Size";
           frequencySelect.innerHTML =
@@ -1642,46 +1139,34 @@
           frequencySelect.innerHTML =
             `<option value="Trim Only (Sweep & Leave)">Trim Only (Sweep &amp; Leave)</option>` +
             `<option value="Trim + Bag / Haul Clippings">Trim + Bag / Haul Clippings</option>`;
-          if (
-            currentFreq === "Trim Only (Sweep & Leave)" ||
-            currentFreq === "Trim + Bag / Haul Clippings"
-          ) {
+          if (currentFreq === "Trim Only (Sweep & Leave)" || currentFreq === "Trim + Bag / Haul Clippings") {
             frequencySelect.value = currentFreq;
           }
         } else if (category === "cleanup") {
           frequencyLabel.textContent = "Cleanup Timing";
           frequencySelect.innerHTML =
-            `<option value="One-Time Seasonal Cleanup ($150.00 Min.)">One-Time Seasonal Cleanup ($150.00 Min.)</option>` +
+            `<option value="One-Time Seasonal Cleanup">One-Time Seasonal Cleanup</option>` +
             `<option value="Spring + Fall Bundle">Spring + Fall Bundle</option>`;
-          if (
-            currentFreq === "One-Time Seasonal Cleanup ($150.00 Min.)" ||
-            currentFreq === "Spring + Fall Bundle"
-          ) {
+          if (currentFreq === "One-Time Seasonal Cleanup" || currentFreq === "Spring + Fall Bundle") {
             frequencySelect.value = currentFreq;
           }
         } else {
-          frequencyLabel.textContent = "Schedule / Cut Frequency";
+          frequencyLabel.textContent = "Schedule / Cut Type";
           frequencySelect.innerHTML =
-            `<option value="Weekly Repeat Route (Best Route Rate)">Weekly Repeat Route (Best Route Rate)</option>` +
-            `<option value="Bi-Weekly Repeat Route (Every 2 Weeks)">Bi-Weekly Repeat Route (Every 2 Weeks)</option>` +
-            `<option value="One-Time / Overgrown Cut ($150.00 Min.)">One-Time / Overgrown Cut ($150.00 Min.)</option>`;
+            `<option value="Weekly Repeat Route">Weekly Repeat Route</option>` +
+            `<option value="Bi-Weekly Repeat Route">Bi-Weekly Repeat Route</option>` +
+            `<option value="One-Time Mow">One-Time Mow</option>` +
+            `<option value="Overgrown Mow">Overgrown Mow</option>`;
           if (
-            currentFreq === "Weekly Repeat Route (Best Route Rate)" ||
-            currentFreq === "Bi-Weekly Repeat Route (Every 2 Weeks)" ||
-            currentFreq === "One-Time / Overgrown Cut ($150.00 Min.)"
+            currentFreq === "Weekly Repeat Route" ||
+            currentFreq === "Bi-Weekly Repeat Route" ||
+            currentFreq === "One-Time Mow" ||
+            currentFreq === "Overgrown Mow"
           ) {
             frequencySelect.value = currentFreq;
           }
         }
       }
-
-      function applySnowPreset() {
-        const presetSqFt = parseInt(drivewayPreset.value, 10) || 850;
-        drivewaySqFtInput.value = String(presetSqFt);
-        recalcAll();
-      }
-
-      window.joeyApplySnowPreset = applySnowPreset;
 
       function handleServiceChange() {
         const category = getServiceCategory(serviceSelect.value);
@@ -1689,16 +1174,13 @@
           syncFrequencyOptionsForService(category);
           lastServiceCategory = category;
         }
-
         mowingBagBox.style.display = category === "mowing" ? "block" : "none";
         cleanupOptionsBox.style.display = category === "cleanup" ? "block" : "none";
         shrubGroupBox.style.display = category === "shrubs" ? "block" : "none";
         snowSqFtBox.style.display = category === "snow" ? "block" : "none";
         haulingAddonBox.style.display = category === "hauling" ? "block" : "none";
-
         recalcAll();
       }
-
       window.joeyHandleServiceChange = handleServiceChange;
 
       function getMowerMatch(sqFt, conditions) {
@@ -1718,6 +1200,51 @@
         return `${acres} ac (${safeSqFt.toLocaleString()} sq ft)`;
       }
 
+      // Real-world Wexford / Cranberry Twp / North Hills PA benchmarks (competitive + profitable)
+      function getRealWorldMowBase(acres) {
+        if (acres <= 0.10) return 32 + acres * 140;     // ~3,000 sq ft (0.07 ac) -> ~$42
+        if (acres <= 0.35) return 36 + acres * 95;      // 0.20 ac -> ~$55; 0.35 ac -> ~$69
+        if (acres <= 0.75) return 45 + acres * 85;      // 0.50 ac -> ~$88
+        return 52 + acres * 83;                         // 1.00 ac -> ~$135 before slope/extras
+      }
+
+      function getRealWorldSingleCleanupBase(acres, cover, mode) {
+        // Base scales smoothly from small pass up to 1.0+ acre wooded lots
+        let areaBase;
+        if (acres <= 0.10) {
+          areaBase = 55 + acres * 450;                  // ~3,000 sq ft -> ~$86
+        } else if (acres <= 0.35) {
+          areaBase = 95 + acres * 420;                  // 0.20 ac -> ~$179
+        } else {
+          areaBase = 145 + acres * 395;                 // 1.00 ac -> ~$540 base before heavy/bagging/hill
+        }
+
+        const coverMult = cover.indexOf("Heavy") >= 0 ? 1.32 : cover.indexOf("Light") >= 0 ? 0.85 : 1.0;
+
+        if (mode === "Mulch Up and Go") {
+          // Separate from $150 blow-to-curb minimum: light/medium mulching pass scaled to yard size
+          const mulchBase = acres <= 0.10 ? 45 + acres * 220 : 52 + acres * 155;
+          return Math.round(mulchBase * (cover.indexOf("Heavy") >= 0 ? 1.25 : 1.0));
+        }
+
+        let modeMult = 1.0;
+        let modeFlat = 0;
+        if (mode.indexOf("Bag & Haul-Away") >= 0) {
+          modeMult = 1.22;
+          modeFlat = 45;
+        } else if (mode.indexOf("Loader & Trailer") >= 0) {
+          modeMult = 1.30;
+          modeFlat = 75;
+        }
+
+        let singleTotal = Math.round(areaBase * coverMult * modeMult) + modeFlat;
+        // Blow to Curb / Woodline carries $150.00 minimum in background math
+        if (mode === "Blow to Curb / Woodline") {
+          singleTotal = Math.max(150, singleTotal);
+        }
+        return singleTotal;
+      }
+
       function computeEstimate() {
         const sqFt = customOutlineSqFt || liveSqFt || 8712;
         const acres = sqFt / 43560;
@@ -1725,115 +1252,107 @@
         const category = getServiceCategory(service);
         const freq = frequencySelect.value;
         const cond = conditionsSelect.value;
-        const notesAdj = computeNotesAdjustment();
+        const notesDelta = computeNotesDelta();
         const travelAddon = liveMiles !== null && liveMiles > 7 ? 20 : 0;
 
         const isGravelSnow =
           category === "snow" &&
           (cond.indexOf("Gravel") >= 0 || /\bgravel\b/i.test(notesInput.value || ""));
-
         gravelFlagBox.style.display = isGravelSnow ? "block" : "none";
         radiusWarnBox.style.display = travelAddon > 0 ? "block" : "none";
 
-        if (notesAdj.reasons.length > 0) {
-          notesImpactBanner.style.display = "block";
-          const signStr = notesAdj.delta > 0 ? `+$${notesAdj.delta}` : notesAdj.delta < 0 ? `-$${Math.abs(notesAdj.delta)}` : "$0";
-          notesImpactBanner.textContent = `Notes applied (${signStr}): ${notesAdj.reasons.join(", ")}`;
-        } else {
-          notesImpactBanner.style.display = "none";
-          notesImpactBanner.textContent = "";
-        }
-
-        let base = 65;
-        let label = "Ballpark Estimate";
+        let base = 60;
+        let label = "Rough Estimate";
         let detail = "";
 
         if (category === "snow") {
-          const dSqFt = Math.max(100, parseInt(drivewaySqFtInput.value, 10) || 850);
+          const driveSize = snowDrivewaySize.value;
+          const slopeVal = snowSlopeOption.value;
           const saltVal = snowSaltOption.value;
-          const saltFee =
-            saltVal.indexOf("+$35") >= 0 ? 35 : saltVal.indexOf("+$20") >= 0 ? 20 : 0;
-          const planMult = freq.indexOf("Seasonal") >= 0 ? 0.9 : 1.0;
 
-          base = Math.round((50 + (dSqFt / 850) * 22 + saltFee) * planMult);
-          label = `Snow Estimate (${dSqFt.toLocaleString()} sq ft)`;
+          const driveBase = driveSize.indexOf("4-Car") >= 0 ? 85 : 52;
+          const hillAddon = slopeVal === "Hill" ? (driveSize.indexOf("4-Car") >= 0 ? 20 : 12) : 0;
+          // Salt math reflects 50 lb bag spikes ($10-$50/bag) + pet-friendly blend cost
+          let saltAddon = 0;
+          if (saltVal === "Standard Salt") {
+            saltAddon = driveSize.indexOf("4-Car") >= 0 ? 18 : 12;
+          } else if (saltVal === "Pet-Friendly Salt") {
+            saltAddon = driveSize.indexOf("4-Car") >= 0 ? 34 : 22;
+          }
+          const planMult = freq === "Seasonal Priority Snow Plan" ? 0.92 : 1.0;
+
+          base = Math.round((driveBase + hillAddon + saltAddon) * planMult);
+          label = "Snow Rough Estimate";
           detail = isGravelSnow
             ? "Gravel driveways excluded from snow removal."
-            : `${freq} • ${saltVal}`;
+            : `${driveSize} • ${slopeVal} • ${saltVal}`;
           snowSqFtHelper.textContent = isGravelSnow
             ? "NO-GO: Gravel driveways are not serviced for snow removal."
-            : `Driveway: ${dSqFt.toLocaleString()} sq ft • ${saltVal} • Paved/concrete only.`;
+            : `Paved/concrete driveways only (no gravel) • ${driveSize} • ${slopeVal} • ${saltVal}.`;
         } else if (category === "hauling") {
           const dumpFee = dumpFeeCheck.checked ? 35 : 0;
-          const loadMult =
-            freq.indexOf("Full") >= 0 ? 1.45 : freq.indexOf("Medium") >= 0 ? 1.2 : 1.0;
+          const loadMult = freq.indexOf("Full") >= 0 ? 1.55 : freq.indexOf("Medium") >= 0 ? 1.25 : 1.0;
           base = Math.round(105 * loadMult) + dumpFee;
-          label = "Hauling Estimate (7x14 Trailer)";
-          detail = `${freq}${dumpFee > 0 ? " + $35 dump fee" : ""}`;
+          label = "Hauling Rough Estimate";
+          detail = `${freq}`;
         } else if (category === "shrubs") {
           const grp = shrubGroupSize.value;
           const hgt = shrubHeightType.value;
           let grpBase = 95;
-          if (grp.indexOf("3–5") >= 0) grpBase = 75;
+          if (grp.indexOf("3–5") >= 0) grpBase = 70;
           else if (grp.indexOf("11–20") >= 0) grpBase = 145;
-          else if (grp.indexOf("20+") >= 0) grpBase = 210;
+          else if (grp.indexOf("20+") >= 0) grpBase = 215;
 
           let hgtAddon = 0;
           if (hgt.indexOf("6–8 ft") >= 0) hgtAddon = 30;
-          else if (hgt.indexOf("Overgrown") >= 0) hgtAddon = 60;
+          else if (hgt.indexOf("Overgrown") >= 0) hgtAddon = 65;
 
           const bagAddon = freq.indexOf("Bag / Haul") >= 0 ? 30 : 0;
           base = grpBase + hgtAddon + bagAddon;
-          label = "Shrub / Hedge Estimate";
+          label = "Shrub / Hedge Rough Estimate";
           detail = `${grp} • ${hgt}`;
         } else if (category === "cleanup") {
           const mode = cleanupDisposalMode.value;
           const cover = cleanupLeafCover.value;
-          const coverMult =
-            cover.indexOf("Heavy") >= 0 ? 1.35 : cover.indexOf("Light") >= 0 ? 0.88 : 1.0;
-          let modeAddon = 0;
-          if (mode.indexOf("Loader & Trailer") >= 0) modeAddon = 85;
-          else if (mode.indexOf("Bag & Haul-Away") >= 0) modeAddon = 55;
-          else if (mode.indexOf("Mulch") >= 0) modeAddon = 20;
-
-          base = Math.round((135 + acres * 165) * coverMult) + modeAddon;
-          if (mode.indexOf("$150.00 Min.") >= 0 || freq.indexOf("$150.00 Min.") >= 0) {
-            base = Math.max(150, base);
-          }
-          label = "Cleanup Estimate";
-          detail = `${cover} • ${mode}`;
-          cleanupPricingHelper.textContent = `Est. ~${acres.toFixed(2)} ac • ${cover} • ${mode}`;
+          const singleCleanup = getRealWorldSingleCleanupBase(acres, cover, mode);
+          // Spring + Fall Bundle = two real seasonal cleanups (modest multi-season break, never cheap)
+          base = freq === "Spring + Fall Bundle" ? Math.round(singleCleanup * 1.82) : singleCleanup;
+          label = "Cleanup Rough Estimate";
+          detail = `${freq} • ${mode}`;
+          cleanupPricingHelper.textContent = `Measured ~${acres.toFixed(2)} ac • ${freq} • ${mode}`;
         } else {
-          const ratePerAcre =
-            freq.indexOf("Bi-Weekly") >= 0
-              ? 145
-              : freq.indexOf("One-Time") >= 0
-              ? 185
-              : 115;
-          const bagAddon = mowBaggingCheck.checked ? 20 : 0;
-          base = Math.round(42 + acres * ratePerAcre) + bagAddon;
-          if (freq.indexOf("One-Time") >= 0) {
+          // Routine & One-Time Mow scale smoothly on real-world Wexford/North Hills rates;
+          // Overgrown Mow steps up a notch for tall/heavy grass
+          const rawMow = getRealWorldMowBase(acres);
+          let freqMult = 1.0;
+          if (freq === "Bi-Weekly Repeat Route") freqMult = 1.16;
+          else if (freq === "One-Time Mow") freqMult = 1.08;
+          else if (freq === "Overgrown Mow") freqMult = 1.38;
+
+          const bagAddon = mowBaggingCheck.checked ? Math.max(15, Math.round(15 + acres * 22)) : 0;
+          base = Math.round(rawMow * freqMult) + bagAddon;
+          if (freq === "Overgrown Mow") {
             base = Math.max(150, base);
-          } else {
-            base = Math.max(55, base);
           }
-          label = "Mowing Estimate";
-          detail = `${freq}${mowBaggingCheck.checked ? " + Bagging (+$20)" : ""}`;
+          label = "Mowing Rough Estimate";
+          detail = `${freq}${mowBaggingCheck.checked ? " + Bagging" : ""}`;
         }
 
         let condAddon = 0;
-        if (cond.indexOf("Multiple Hazards") >= 0) condAddon = 25;
-        else if (cond.indexOf("Steep Hill") >= 0) condAddon = 15;
-        else if (cond.indexOf("Fenced") >= 0 || cond.indexOf("Pets") >= 0 || cond.indexOf("Obstacles") >= 0) {
+        if (cond.indexOf("Multiple Hazards") >= 0) {
+          condAddon = category === "cleanup" ? Math.round(25 + acres * 45) : 25;
+        } else if (cond.indexOf("Steep Hill") >= 0) {
+          condAddon = category === "cleanup" ? Math.round(25 + acres * 85) : Math.round(12 + acres * 22);
+        } else if (cond.indexOf("Fenced") >= 0 || cond.indexOf("Pets") >= 0 || cond.indexOf("Obstacles") >= 0) {
           condAddon = 10;
         }
 
-        const adjusted = Math.max(55, base + condAddon + travelAddon + notesAdj.delta);
-        const low = isGravelSnow ? 0 : Math.round((adjusted * 0.92) / 5) * 5;
-        const high = isGravelSnow ? 0 : Math.max(low + 10, Math.round((adjusted * 1.12) / 5) * 5);
+        const floorMin = category === "mowing" || (category === "cleanup" && cleanupDisposalMode.value === "Mulch Up and Go") ? 35 : 50;
+        const adjusted = Math.max(floorMin, base + condAddon + travelAddon + notesDelta);
+        const low = isGravelSnow ? 0 : Math.round((adjusted * 0.93) / 5) * 5;
+        const high = isGravelSnow ? 0 : Math.max(low + 10, Math.round((adjusted * 1.10) / 5) * 5);
 
         inlineEstServiceLabel.textContent = label;
-
         if (isGravelSnow) {
           inlineBallparkMain.textContent = "No-Go (Gravel)";
           inlineBallparkSub.textContent = "Gravel driveways are excluded from snow removal.";
@@ -1842,27 +1361,19 @@
           ballparkSummaryField.value = "NO-GO: Gravel driveway excluded from snow removal";
         } else {
           inlineBallparkMain.textContent = `$${low} – $${high}`;
-          inlineBallparkSub.textContent = `${detail} • Ballpark range (final quote confirmed on site/photos).`;
-          mobileStickyService.textContent = label.split(" (")[0];
+          inlineBallparkSub.textContent = `${detail} • Rough ballpark estimate based on local Wexford-area rates.`;
+          mobileStickyService.textContent = label;
           mobileStickyPrice.textContent = `$${low}–$${high}`;
           ballparkSummaryField.value = `$${low} – $${high} (${service} | ${freq} | ${formatLotDisplay(sqFt)})`;
         }
-
-        return {
-          low,
-          high,
-          summaryText: ballparkSummaryField.value
-        };
+        return { low, high, summaryText: ballparkSummaryField.value };
       }
 
       function recalcAll() {
         const effectiveSqFt = customOutlineSqFt || liveSqFt || 8712;
         inlineLotMeasureMain.textContent = formatLotDisplay(effectiveSqFt);
-
         if (customOutlineSqFt) {
-          const perimText = customOutlinePerimeterFt
-            ? ` • ~${Math.round(customOutlinePerimeterFt).toLocaleString()} ft perimeter`
-            : "";
+          const perimText = customOutlinePerimeterFt ? ` • ~${Math.round(customOutlinePerimeterFt).toLocaleString()} ft perimeter` : "";
           inlineLotMeasureSub.textContent = `Custom yard outline (${customOutlinePointsCount} pts)${perimText}`;
         } else if (liveSqFt) {
           const distText = liveMiles !== null ? ` • ~${liveMiles.toFixed(1)} mi from Wexford` : "";
@@ -1870,17 +1381,14 @@
         } else {
           inlineLotMeasureSub.textContent = "Default 0.20 ac residential estimate until checked or outlined.";
         }
-
         const mowerMatch = getMowerMatch(effectiveSqFt, conditionsSelect.value);
         aiMowerMatchField.value = mowerMatch;
         aiLotSummaryField.value =
           `${formatLotDisplay(effectiveSqFt)} (${customOutlineSqFt ? "Custom Map Outline" : liveSource})` +
           (liveMiles !== null ? ` • ${liveMiles.toFixed(1)} mi from Wexford` : "") +
           ` • ${mowerMatch}`;
-
         computeEstimate();
       }
-
       window.joeyRecalc = recalcAll;
 
       function haversineMiles(lat1, lon1, lat2, lon2) {
@@ -1890,25 +1398,16 @@
         const dLon = toRad(lon2 - lon1);
         const a =
           Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-          Math.cos(toRad(lat1)) *
-            Math.cos(toRad(lat2)) *
-            Math.sin(dLon / 2) *
-            Math.sin(dLon / 2);
+          Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
         return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
       }
 
       function computePolygonAreaSqFt(latLngs) {
         if (!Array.isArray(latLngs) || latLngs.length < 3) return 0;
-        const meanLatRad =
-          (latLngs.reduce((acc, pt) => acc + pt.lat, 0) / latLngs.length) * (Math.PI / 180);
+        const meanLatRad = (latLngs.reduce((acc, pt) => acc + pt.lat, 0) / latLngs.length) * (Math.PI / 180);
         const ftPerDegLat = 364000;
         const ftPerDegLon = 364000 * Math.cos(meanLatRad);
-
-        const pts = latLngs.map((pt) => ({
-          x: pt.lng * ftPerDegLon,
-          y: pt.lat * ftPerDegLat
-        }));
-
+        const pts = latLngs.map((pt) => ({ x: pt.lng * ftPerDegLon, y: pt.lat * ftPerDegLat }));
         let twiceArea = 0;
         for (let i = 0; i < pts.length; i++) {
           const j = (i + 1) % pts.length;
@@ -1919,11 +1418,9 @@
 
       function computePolygonPerimeterFt(latLngs) {
         if (!Array.isArray(latLngs) || latLngs.length < 2) return 0;
-        const meanLatRad =
-          (latLngs.reduce((acc, pt) => acc + pt.lat, 0) / latLngs.length) * (Math.PI / 180);
+        const meanLatRad = (latLngs.reduce((acc, pt) => acc + pt.lat, 0) / latLngs.length) * (Math.PI / 180);
         const ftPerDegLat = 364000;
         const ftPerDegLon = 364000 * Math.cos(meanLatRad);
-
         let perim = 0;
         for (let i = 0; i < latLngs.length; i++) {
           const next = latLngs[(i + 1) % latLngs.length];
@@ -1938,24 +1435,13 @@
         if (!window.L) return null;
         const lat = typeof centerLat === "number" ? centerLat : WEXFORD_LAT;
         const lon = typeof centerLon === "number" ? centerLon : WEXFORD_LON;
-
         if (!leafletMap) {
-          leafletMap = L.map("yardMapCanvas", {
-            center: [lat, lon],
-            zoom: 19,
-            maxZoom: 21
-          });
-
-          L.tileLayer(
-            "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-            {
-              maxZoom: 21,
-              attribution: "Esri World Imagery"
-            }
-          ).addTo(leafletMap);
-
+          leafletMap = L.map("yardMapCanvas", { center: [lat, lon], zoom: 19, maxZoom: 21 });
+          L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
+            maxZoom: 21,
+            attribution: "Esri World Imagery"
+          }).addTo(leafletMap);
           outlineMarkersGroup = L.layerGroup().addTo(leafletMap);
-
           leafletMap.on("click", function (e) {
             if (!drawModeActive) return;
             outlineLatLngs.push(e.latlng);
@@ -1964,11 +1450,9 @@
         } else {
           leafletMap.setView([lat, lon], 19);
         }
-
         setTimeout(function () {
           if (leafletMap) leafletMap.invalidateSize();
         }, 120);
-
         return leafletMap;
       }
 
@@ -1979,7 +1463,6 @@
           leafletMap.removeLayer(outlinePolygonLayer);
           outlinePolygonLayer = null;
         }
-
         outlineLatLngs.forEach(function (pt, idx) {
           L.circleMarker(pt, {
             radius: 5,
@@ -1991,10 +1474,8 @@
             .bindTooltip(`Corner ${idx + 1}`, { permanent: false })
             .addTo(outlineMarkersGroup);
         });
-
         undoPointBtn.disabled = outlineLatLngs.length === 0;
         applyOutlineBtn.disabled = outlineLatLngs.length < 3;
-
         if (outlineLatLngs.length >= 3) {
           outlinePolygonLayer = L.polygon(outlineLatLngs, {
             color: "#f7b500",
@@ -2002,17 +1483,13 @@
             fillColor: "#f7b500",
             fillOpacity: 0.25
           }).addTo(leafletMap);
-
           const areaSqFt = Math.round(computePolygonAreaSqFt(outlineLatLngs));
           const perimFt = Math.round(computePolygonPerimeterFt(outlineLatLngs));
-          drawStatusText.textContent =
-            `Outlined: ${formatLotDisplay(areaSqFt)} • ~${perimFt.toLocaleString()} ft perimeter (${outlineLatLngs.length} pts). Tap "Use Outlined Area".`;
+          drawStatusText.textContent = `Outlined: ${formatLotDisplay(areaSqFt)} • ~${perimFt.toLocaleString()} ft perimeter (${outlineLatLngs.length} pts). Tap "Use Outlined Area".`;
         } else if (outlineLatLngs.length > 0) {
-          drawStatusText.textContent =
-            `${outlineLatLngs.length} corner(s) placed. Tap at least ${3 - outlineLatLngs.length} more corner(s) to close the yard.`;
+          drawStatusText.textContent = `${outlineLatLngs.length} corner(s) placed. Tap at least ${3 - outlineLatLngs.length} more corner(s) to close the yard.`;
         } else {
-          drawStatusText.textContent =
-            `Tap corners around your yard on the map (3+ points), then tap "Use Outlined Area".`;
+          drawStatusText.textContent = 'Tap corners around your yard on the map (3+ points), then tap "Use Outlined Area".';
         }
       }
 
@@ -2029,17 +1506,11 @@
       function applyLocatedCoordinates(queryLabel, lat, lon, displayName) {
         const miles = haversineMiles(WEXFORD_LAT, WEXFORD_LON, lat, lon);
         liveMiles = miles;
-
+        locatedAddressLock = queryLabel;
         const dispLower = (displayName || queryLabel || "").toLowerCase();
-        const isRuralOrLargerLot =
-          dispLower.indexOf("twp") >= 0 ||
-          dispLower.indexOf("township") >= 0 ||
-          miles > 6;
-
+        const isRuralOrLargerLot = dispLower.indexOf("twp") >= 0 || dispLower.indexOf("township") >= 0 || miles > 6;
         liveSqFt = isRuralOrLargerLot ? 15246 : 8712;
-        liveSource = isRuralOrLargerLot
-          ? "Estimated residential/acreage parcel"
-          : "Estimated standard residential lot";
+        liveSource = isRuralOrLargerLot ? "Estimated residential/acreage parcel" : "Estimated standard residential lot";
         customOutlineSqFt = null;
         customOutlinePerimeterFt = null;
         customOutlinePointsCount = 0;
@@ -2056,9 +1527,8 @@
           ensureLeafletMap(lat, lon);
         }
 
-        const zoneLabel = miles <= 7 ? "Inside 7-mi Wexford core" : "Outside 7-mi core (+$20 travel)";
-        lookupStatus.textContent =
-          `Located (~${miles.toFixed(1)} mi from Wexford • ${zoneLabel}) • ${formatLotDisplay(liveSqFt)}.`;
+        const zoneLabel = miles <= 7 ? "Inside 7-mi Wexford core" : "Outside 7-mi core";
+        lookupStatus.textContent = `Located (~${miles.toFixed(1)} mi from Wexford • ${zoneLabel}) • ${formatLotDisplay(liveSqFt)}.`;
         recalcAll();
       }
 
@@ -2068,26 +1538,13 @@
           "https://nominatim.openstreetmap.org/search?format=json&limit=5&countrycodes=us" +
           `&viewbox=${encodeURIComponent(WEXFORD_VIEWBOX)}${boundedParam}` +
           `&q=${encodeURIComponent(searchStr)}`;
-        const resp = await fetch(url, {
-          headers: { Accept: "application/json" }
-        });
+        const resp = await fetch(url, { headers: { Accept: "application/json" } });
         const list = await resp.json();
         if (!Array.isArray(list) || list.length === 0) return null;
-
         let best = list[0];
-        let bestDist = haversineMiles(
-          WEXFORD_LAT,
-          WEXFORD_LON,
-          parseFloat(best.lat),
-          parseFloat(best.lon)
-        );
+        let bestDist = haversineMiles(WEXFORD_LAT, WEXFORD_LON, parseFloat(best.lat), parseFloat(best.lon));
         for (let i = 1; i < list.length; i++) {
-          const d = haversineMiles(
-            WEXFORD_LAT,
-            WEXFORD_LON,
-            parseFloat(list[i].lat),
-            parseFloat(list[i].lon)
-          );
+          const d = haversineMiles(WEXFORD_LAT, WEXFORD_LON, parseFloat(list[i].lat), parseFloat(list[i].lon));
           if (d < bestDist) {
             best = list[i];
             bestDist = d;
@@ -2102,54 +1559,39 @@
           lookupStatus.textContent = "Please enter a street address, city & ZIP first.";
           return;
         }
-
         closeSuggestions();
         const localQuery = normalizeLocalQuery(query);
         syncGoogleMapLocation(localQuery);
-
         if (!centerMapOnly) {
           lookupStatus.textContent = "Checking Wexford 7-mile radius, coordinates & lot estimate...";
         }
-
         try {
           let match = await queryLocalNominatim(localQuery, true);
-          if (!match) {
-            match = await queryLocalNominatim(localQuery, false);
-          }
-
+          if (!match) match = await queryLocalNominatim(localQuery, false);
           if (match) {
-            applyLocatedCoordinates(
-              query,
-              parseFloat(match.lat),
-              parseFloat(match.lon),
-              match.display_name || query
-            );
+            applyLocatedCoordinates(query, parseFloat(match.lat), parseFloat(match.lon), match.display_name || query);
             return;
           }
         } catch (err) {
           // Fallback if geocoder is rate-limited or offline
         }
-
         liveMiles = 3.5;
         liveSqFt = 8712;
+        locatedAddressLock = query;
         liveSource = "Estimated Wexford-area residential lot";
-        lookupStatus.textContent =
-          `Address noted (${localQuery}) • Using ${formatLotDisplay(liveSqFt)} inside 7-mile Wexford core.`;
+        lookupStatus.textContent = `Address noted (${localQuery}) • Using ${formatLotDisplay(liveSqFt)} inside 7-mile Wexford core.`;
         recalcAll();
       }
 
       measureBtn.addEventListener("click", function () {
         lookupAddressAndMeasure(addressInput.value, false);
       });
-
       openOutlineDrawerBtn.addEventListener("click", function () {
         openOutlineDrawer(addressInput.value);
       });
-
       closeOutlineDrawerBtn.addEventListener("click", function () {
         yardOutlineDrawer.classList.remove("is-open");
       });
-
       mapGoBtn.addEventListener("click", function () {
         const q = (mapAddressInput.value || addressInput.value || "").trim();
         if (q) {
@@ -2157,17 +1599,14 @@
           lookupAddressAndMeasure(q, false);
         }
       });
-
       toggleDrawModeBtn.addEventListener("click", function () {
         drawModeActive = !drawModeActive;
         toggleDrawModeBtn.textContent = drawModeActive ? "Drawing: ON" : "Drawing: PAN";
       });
-
       undoPointBtn.addEventListener("click", function () {
         outlineLatLngs.pop();
         renderOutlineOverlay();
       });
-
       clearOutlineBtn.addEventListener("click", function () {
         outlineLatLngs = [];
         customOutlineSqFt = null;
@@ -2176,21 +1615,17 @@
         renderOutlineOverlay();
         recalcAll();
       });
-
       applyOutlineBtn.addEventListener("click", function () {
         if (outlineLatLngs.length < 3) return;
         const areaSqFt = Math.round(computePolygonAreaSqFt(outlineLatLngs));
         const perimFt = Math.round(computePolygonPerimeterFt(outlineLatLngs));
         if (areaSqFt <= 0) return;
-
         customOutlineSqFt = areaSqFt;
         customOutlinePerimeterFt = perimFt;
         customOutlinePointsCount = outlineLatLngs.length;
         liveSqFt = areaSqFt;
         liveSource = "Custom Map Outline";
-
-        lookupStatus.textContent =
-          `Applied custom yard outline: ${formatLotDisplay(areaSqFt)} (~${perimFt.toLocaleString()} ft perimeter).`;
+        lookupStatus.textContent = `Applied custom yard outline: ${formatLotDisplay(areaSqFt)} (~${perimFt.toLocaleString()} ft perimeter).`;
         yardOutlineDrawer.classList.remove("is-open");
         recalcAll();
       });
@@ -2199,7 +1634,7 @@
         const est = computeEstimate();
         formStatus.className = "status-msg status-ok";
         formStatus.innerHTML =
-          `<strong>Ballpark Estimate Ready:</strong> ${est.summaryText}. ` +
+          `<strong>Rough Estimate Ready:</strong> ${est.summaryText}. ` +
           `Tap <strong>Send Request to Joe</strong> when ready to submit.`;
       });
 
@@ -2216,13 +1651,21 @@
       });
 
       function buildSummaryText() {
-        const combinedName =
-          `${(firstNameInput.value || "").trim()} ${(lastNameInput.value || "").trim()}`.trim() ||
-          "Not provided";
+        const combinedName = `${(firstNameInput.value || "").trim()} ${(lastNameInput.value || "").trim()}`.trim() || "Not provided";
         fullNameCombined.value = combinedName;
-
         const sqFt = customOutlineSqFt || liveSqFt || 8712;
         const est = computeEstimate();
+        const category = getServiceCategory(serviceSelect.value);
+        const serviceSpecifics =
+          category === "snow"
+            ? `${snowDrivewaySize.value} | ${snowSlopeOption.value} | ${snowSaltOption.value}`
+            : category === "cleanup"
+            ? `${cleanupDisposalMode.value} | ${cleanupLeafCover.value}`
+            : category === "shrubs"
+            ? `${shrubGroupSize.value} | ${shrubHeightType.value}`
+            : category === "mowing"
+            ? (mowBaggingCheck.checked ? "Bagging requested" : "Standard cut, trim, edge, blow")
+            : (dumpFeeCheck.checked ? "Dump fee applies" : "Standard haul");
 
         return [
           "JOEY JOE'S LAWN CARE — ESTIMATE REQUEST",
@@ -2231,11 +1674,13 @@
           "Email: " + ((document.getElementById("customerEmail").value || "").trim() || "Not provided"),
           "Address: " + ((addressInput.value || "").trim() || "Not provided"),
           "Service: " + serviceSelect.value,
-          "Frequency / Plan: " + frequencySelect.value,
+          "Plan / Type: " + frequencySelect.value,
+          "Service Details: " + serviceSpecifics,
+          "Preferred Window: " + preferredWindowSelect.value,
           "Lot / Area: " + formatLotDisplay(sqFt) + " (" + (customOutlineSqFt ? "Custom Outline" : liveSource) + ")",
-          "Conditions: " + conditionsSelect.value,
+          "Terrain / Access: " + conditionsSelect.value,
           "Mower Match: " + getMowerMatch(sqFt, conditionsSelect.value),
-          "Ballpark Estimate: " + est.summaryText,
+          "Rough Estimate: " + est.summaryText,
           "Notes: " + ((notesInput.value || "").trim() || "None"),
           "Photos: " + photosSummaryField.value
         ].join("\n");
@@ -2259,25 +1704,19 @@
 
       form.addEventListener("submit", function (e) {
         e.preventDefault();
-        const combinedName =
-          `${(firstNameInput.value || "").trim()} ${(lastNameInput.value || "").trim()}`.trim();
+        const combinedName = `${(firstNameInput.value || "").trim()} ${(lastNameInput.value || "").trim()}`.trim();
         fullNameCombined.value = combinedName;
         recalcAll();
-        emailSubjectField.value =
-          `New Estimate Request (${serviceSelect.value}) — ${combinedName || "Customer"}`;
-
+        emailSubjectField.value = `New Estimate Request (${serviceSelect.value}) — ${combinedName || "Customer"}`;
         submitBtn.disabled = true;
         submitBtn.textContent = "Sending...";
-
         const formData = new FormData(form);
         fetch(form.action, {
           method: "POST",
           body: formData,
           headers: { Accept: "application/json" }
         })
-          .then(function (r) {
-            return r.json();
-          })
+          .then(function (r) { return r.json(); })
           .then(function (data) {
             submitBtn.disabled = false;
             submitBtn.textContent = "Send Request to Joe";
@@ -2287,36 +1726,20 @@
                 `<strong>Sent to Joe!</strong> Your estimate request is in. ` +
                 `Need to send photos right away? <a href="sms:+17243211833" style="color:var(--cub-gold);font-weight:700;">Text Joe at (724) 321-1833</a>.`;
               form.reset();
-              liveSqFt = null;
-              customOutlineSqFt = null;
-              customOutlinePerimeterFt = null;
-              customOutlinePointsCount = 0;
-              liveMiles = null;
-              liveSource = "Default residential estimate";
-              outlineLatLngs = [];
-              if (outlineMarkersGroup) outlineMarkersGroup.clearLayers();
-              if (outlinePolygonLayer && leafletMap) {
-                leafletMap.removeLayer(outlinePolygonLayer);
-                outlinePolygonLayer = null;
-              }
-              lookupStatus.textContent =
-                "Anchored to Wexford, PA (7-mile core route). Uses a default 0.20 ac residential estimate until checked or outlined.";
+              resetAddressCompletely(true);
               photoList.innerHTML = "<li>No photos selected yet.</li>";
               photosSummaryField.value = "None selected on form";
               handleServiceChange();
             } else {
               formStatus.className = "status-msg status-err";
-              formStatus.textContent =
-                (data && data.message) ||
-                "Could not send online—please call or text Joe at (724) 321-1833.";
+              formStatus.textContent = (data && data.message) || "Could not send online—please call or text Joe at (724) 321-1833.";
             }
           })
           .catch(function () {
             submitBtn.disabled = false;
             submitBtn.textContent = "Send Request to Joe";
             formStatus.className = "status-msg status-err";
-            formStatus.textContent =
-              "Network issue sending form—please call or text Joe directly at (724) 321-1833.";
+            formStatus.textContent = "Network issue sending form—please call or text Joe directly at (724) 321-1833.";
           });
       });
 
@@ -2325,19 +1748,15 @@
         const revName = (document.getElementById("reviewerName").value || "").trim() || "Customer";
         const revRating = document.getElementById("reviewRating").value;
         reviewSubjectField.value = `New Review (${revRating}) — ${revName}`;
-
         reviewSubmitBtn.disabled = true;
         reviewSubmitBtn.textContent = "Submitting...";
-
         const formData = new FormData(reviewForm);
         fetch(reviewForm.action, {
           method: "POST",
           body: formData,
           headers: { Accept: "application/json" }
         })
-          .then(function (r) {
-            return r.json();
-          })
+          .then(function (r) { return r.json(); })
           .then(function (data) {
             reviewSubmitBtn.disabled = false;
             reviewSubmitBtn.textContent = "Submit Review";
@@ -2347,17 +1766,14 @@
               reviewForm.reset();
             } else {
               reviewStatus.className = "status-msg status-err";
-              reviewStatus.textContent =
-                (data && data.message) ||
-                "Could not submit review right now—please try again or post on Google.";
+              reviewStatus.textContent = (data && data.message) || "Could not submit review right now—please try again or post on Google.";
             }
           })
           .catch(function () {
             reviewSubmitBtn.disabled = false;
             reviewSubmitBtn.textContent = "Submit Review";
             reviewStatus.className = "status-msg status-err";
-            reviewStatus.textContent =
-              "Network issue submitting review—please try again or post on Google.";
+            reviewStatus.textContent = "Network issue submitting review—please try again or post on Google.";
           });
       });
 
