@@ -278,6 +278,7 @@
       flex-wrap: wrap;
       gap: 7px;
       margin-bottom: 8px;
+      align-items: center;
     }
 
     .map-controls .btn {
@@ -287,10 +288,18 @@
 
     #integratedMap {
       width: 100%;
-      height: 270px;
+      height: 290px;
       border-radius: 6px;
       border: 1px solid var(--line);
       z-index: 1;
+    }
+
+    .blockade-corner-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 2px solid #0c0d0f;
+      box-shadow: 0 0 6px rgba(0, 0, 0, 0.75);
     }
 
     .mini-lot-strip {
@@ -370,12 +379,24 @@
       color: var(--gold-bright);
     }
 
-    /* SERVICE & OBSTACLE PILLS */
+    /* SERVICE & CHECKBOX GRIDS */
     .service-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
       gap: 9px;
       margin-bottom: 13px;
+    }
+
+    .check-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    @media (max-width: 640px) {
+      .check-grid-2 {
+        grid-template-columns: 1fr;
+      }
     }
 
     /* 1-TO-2 SPLIT BOX FOR ACTIVE SERVICE OPTION PANELS */
@@ -406,7 +427,7 @@
       border-radius: 7px;
       padding: 9px 11px;
       cursor: pointer;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       user-select: none;
     }
 
@@ -579,11 +600,23 @@
       color: var(--danger-ink);
     }
 
-    /* CREW GRID ABOVE THE 6 HOMEOWNER Q&AS */
+    /* 6 CREW COLUMNS ABOVE THE 6 HOMEOWNER Q&AS */
     .crew-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(3, 1fr);
       gap: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .crew-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 580px) {
+      .crew-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     .qa-grid {
@@ -693,33 +726,34 @@
 
         <h2>Estimate Builder — Satellite Map, Services &amp; Ballpark Quote</h2>
         <p class="hint">
-          Check your property on the satellite map below, type your street address for instant autofill, check one service (stays a single clean box) or 2+ services (splits into 2 side-by-side columns), and see your live ballpark quote right here.
+          Cover your property or snow zone with a full blockade outline on the satellite map below, type your street address for instant autofill, check one service (single box) or 2+ services (2-column split), and see your live ballpark quote right here.
         </p>
 
-        <!-- STEP 1: LOCKED SATELLITE MAP + MINI LOT BOX + ADDRESS RIGHT UNDERNEATH -->
-        <div class="sub-heading">1. Satellite Lot Check &amp; Property Address</div>
+        <!-- STEP 1: LOCKED SATELLITE MAP + FULL BLOCKADE COVER + MINI LOT BOX + ADDRESS BELOW -->
+        <div class="sub-heading">1. Satellite Lot Check, Area Blockade &amp; Property Address</div>
         <div class="unified-map-shell">
           <div class="map-controls">
-            <button type="button" class="btn btn-subtle" id="editLawnBtn">Edit Lawn Outline</button>
-            <button type="button" class="btn btn-subtle" id="editSnowBtn">Edit Snow Outline</button>
-            <button type="button" class="btn btn-subtle" id="resetOutlineBtn">Reset Starter Outline</button>
+            <button type="button" class="btn btn-subtle" id="editLawnBtn">Blockade Lawn Area</button>
+            <button type="button" class="btn btn-subtle" id="editSnowBtn">Blockade Snow Area</button>
+            <button type="button" class="btn btn-subtle" id="doneBlockadeBtn" style="display: none;">Done Covering Area</button>
+            <button type="button" class="btn btn-subtle" id="resetOutlineBtn">Reset Starter Cover</button>
             <span id="lookupStatus" style="font-size: 0.78rem; color: var(--muted); align-self: center; margin-left: auto;">
-              Satellite View Locked • Wexford, PA (15090)
+              Satellite View Locked • Full Area Cover Ready • Wexford, PA (15090)
             </span>
           </div>
 
-          <div id="integratedMap" role="region" aria-label="Satellite property lot and snow outline map"></div>
+          <div id="integratedMap" role="region" aria-label="Satellite property lot and snow blockade map"></div>
 
           <div class="mini-lot-strip">
             <div class="mini-lot-card">
-              <div class="mini-lot-lbl">Lawn / Lot Measurement</div>
+              <div class="mini-lot-lbl">Lawn / Lot Blockade Cover</div>
               <div class="mini-lot-val" id="miniLawnVal">0.62 ac (26,878 sq ft)</div>
-              <div class="mini-lot-sub" id="miniLawnSub">Starter outline • editable</div>
+              <div class="mini-lot-sub" id="miniLawnSub">Full area cover • click corners to reshape</div>
             </div>
             <div class="mini-lot-card">
-              <div class="mini-lot-lbl">Paved Snow Area</div>
+              <div class="mini-lot-lbl">Paved Snow Blockade Cover</div>
               <div class="mini-lot-val" id="miniSnowVal">850 sq ft (~2-Car)</div>
-              <div class="mini-lot-sub" id="miniSnowSub">Starter outline or 1–4 car pick</div>
+              <div class="mini-lot-sub" id="miniSnowSub">Full area cover or 1–4 car pick</div>
             </div>
           </div>
         </div>
@@ -742,7 +776,7 @@
           <div>
             <label class="field-lbl" for="lotSizeSelect">Select Your Own Lot Size (Starts Unselected)</label>
             <select id="lotSizeSelect" name="selected_lot_size">
-              <option value="" selected>-- Unselected (Uses map / parcel size) --</option>
+              <option value="" selected>-- Unselected (Uses map cover / parcel size) --</option>
               <option value="5000">Compact Lot (~5,000 sq ft / 0.11 ac)</option>
               <option value="10000">Standard Lot (~10,000 sq ft / 0.23 ac)</option>
               <option value="16553">Medium Suburban Lot (~16,553 sq ft / 0.38 ac)</option>
@@ -757,9 +791,9 @@
         <hr class="section-divider" />
 
         <!-- STEP 2: SERVICES + 1-TO-2 SPLIT OPTIONS BOX + MULTI-PHOTO PICKER -->
-        <div class="sub-heading">2. Select Services (1 Service = Single Box • 2+ Services = 2-Column Split)</div>
+        <div class="sub-heading">2. Select Services &amp; Info Checks (1 Service = Single Box • 2+ Services = 2-Column Split)</div>
         <p class="hint">
-          Pick one job or combine multiple services—selecting 2 or more automatically splits the options area into 2 side-by-side columns.
+          Pick one job or multiple services—selecting 2 or more automatically splits the options area into 2 side-by-side columns, with clear info checkboxes on each job.
         </p>
 
         <div class="service-grid" id="serviceGrid">
@@ -777,7 +811,7 @@
           </label>
           <label class="pill-check">
             <input type="checkbox" name="service_option" value="hauling" />
-            <span><strong>Light Hauling</strong><br /><small>7x14 trailer (Non-taxable)</small></span>
+            <span><strong>Light Hauling</strong><br /><small>Sur-Track 7x14 (Non-taxable)</small></span>
           </label>
           <label class="pill-check">
             <input type="checkbox" name="service_option" value="snow" />
@@ -789,8 +823,8 @@
         <div class="active-options-stage" id="activeOptionsStage">
           <!-- MOWING OPTIONS PANEL -->
           <div id="mowingOptionsPanel" class="sub-panel">
-            <div class="sub-panel-title">Lawn Mowing Options</div>
-            <div class="field-row-2" style="margin-bottom: 0;">
+            <div class="sub-panel-title">Lawn Mowing Options &amp; Info Checks</div>
+            <div class="field-row-2" style="margin-bottom: 10px;">
               <div>
                 <label class="field-lbl" for="serviceFrequency">Schedule / Cut Frequency</label>
                 <select id="serviceFrequency" name="schedule_frequency">
@@ -807,11 +841,21 @@
                 </select>
               </div>
             </div>
+            <div class="check-grid-2">
+              <label class="pill-check active">
+                <input type="checkbox" id="mowTrimEdgeCheck" name="mow_trim_edge_info" value="Included: Cut, Trim, Edge & Blow" checked />
+                <span><strong>Cut, Trim, Edge &amp; Blow</strong><br /><small>Info: Always included on every mow</small></span>
+              </label>
+              <label class="pill-check active">
+                <input type="checkbox" id="mowHeightInfoCheck" name="mow_height_info" value="Info: 3.5-4 in PA Cool-Season Height" checked />
+                <span><strong>3.5"–4" PA Turf Height</strong><br /><small>Info: Protects roots &amp; shades crabgrass</small></span>
+              </label>
+            </div>
           </div>
 
           <!-- SPRING / FALL CLEANUP OPTIONS PANEL -->
           <div id="cleanupOptionsPanel" class="sub-panel" style="display: none;">
-            <div class="sub-panel-title">Spring / Fall Cleanup Options</div>
+            <div class="sub-panel-title">Spring / Fall Cleanup Options &amp; Info Checks</div>
             <div class="field-row-2" style="margin-bottom: 10px;">
               <div>
                 <label class="field-lbl" for="cleanupLevelSelect">Leaf &amp; Debris Volume</label>
@@ -829,7 +873,7 @@
                 </select>
               </div>
             </div>
-            <div class="service-grid" style="margin-bottom: 0;">
+            <div class="check-grid-2">
               <label class="pill-check">
                 <input type="checkbox" id="cleanupBedsCheck" name="cleanup_beds" value="Yes (+$25)" />
                 <span><strong>Clear Garden / Mulch Beds</strong><br /><small>Blow &amp; hand-clear leaves (+$25)</small></span>
@@ -838,13 +882,21 @@
                 <input type="checkbox" id="cleanupSticksCheck" name="cleanup_sticks" value="Yes (+$20)" />
                 <span><strong>Downed Branches &amp; Limbs</strong><br /><small>Bundle / stack storm debris (+$20)</small></span>
               </label>
+              <label class="pill-check">
+                <input type="checkbox" id="cleanupHaulCheck" name="cleanup_haul_checkbox" value="Yes (+$55 Haul-Off)" />
+                <span><strong>7x14 Haul-Off Check</strong><br /><small>Haul leaves/debris off-site (+$55)</small></span>
+              </label>
+              <label class="pill-check active">
+                <input type="checkbox" id="cleanupCurbInfoCheck" name="cleanup_curb_info" value="Info: Curbside/Woods Pile Included" checked />
+                <span><strong>Woods / Curbside Pile Info</strong><br /><small>Info: Included unless hauled off</small></span>
+              </label>
             </div>
           </div>
 
           <!-- SHRUB TRIMMING OPTIONS PANEL -->
           <div id="shrubOptionsPanel" class="sub-panel" style="display: none;">
-            <div class="sub-panel-title">Shrub &amp; Hedge Trimming Options</div>
-            <div class="field-row-2" style="margin-bottom: 0;">
+            <div class="sub-panel-title">Shrub &amp; Hedge Trimming Options &amp; Info Checks</div>
+            <div class="field-row-2" style="margin-bottom: 10px;">
               <div>
                 <label class="field-lbl" for="shrubCountSelect">Approx. Number of Shrubs / Bushes</label>
                 <select id="shrubCountSelect" name="shrub_count">
@@ -860,49 +912,59 @@
                 </label>
               </div>
             </div>
+            <div class="check-grid-2">
+              <label class="pill-check">
+                <input type="checkbox" id="shrubTallHedgeCheck" name="shrub_tall_hedge" value="Yes (Tall Hedge / Ladder)" />
+                <span><strong>Tall Hedge / Ladder Work</strong><br /><small>Info: High-reach trimming check</small></span>
+              </label>
+              <label class="pill-check active">
+                <input type="checkbox" id="shrubShapeInfoCheck" name="shrub_shape_info" value="Info: Natural Shape & Sweep Included" checked />
+                <span><strong>Clean Sweep &amp; Shaping</strong><br /><small>Info: Patio/walkway sweep included</small></span>
+              </label>
+            </div>
           </div>
 
           <!-- SHARED YARD OBSTACLES (APPLIES ONLY WHEN MOWING, CLEANUP, OR SHRUB IS CHECKED — NEVER SNOW) -->
           <div id="yardObstaclesPanel" class="sub-panel">
-            <div class="sub-panel-title">Yard Obstacles &amp; Access (Lawn / Yard Work Only — Never Applied to Snow)</div>
-            <div class="service-grid" style="margin-bottom: 0;">
+            <div class="sub-panel-title">Yard Obstacles &amp; Access Info Checks (Lawn / Yard Work Only — Never Snow)</div>
+            <div class="check-grid-2">
               <label class="pill-check">
                 <input type="checkbox" name="yard_obstacle" value="small_gate" />
-                <span>Small Gate (&lt; 42")</span>
+                <span><strong>Small Gate (&lt; 42")</strong><br /><small>Info: Uses Claptrap 34" deck</small></span>
               </label>
               <label class="pill-check">
                 <input type="checkbox" name="yard_obstacle" value="fence" />
-                <span>Fence</span>
+                <span><strong>Fence</strong><br /><small>Info: Extra gate &amp; edge trimming</small></span>
               </label>
               <label class="pill-check">
                 <input type="checkbox" name="yard_obstacle" value="pool" />
-                <span>Pool</span>
+                <span><strong>Pool</strong><br /><small>Info: Careful deck &amp; coping pass</small></span>
               </label>
               <label class="pill-check">
                 <input type="checkbox" name="yard_obstacle" value="swing_set" />
-                <span>Swing Set</span>
+                <span><strong>Swing Set</strong><br /><small>Info: Play-zone trim &amp; clearance</small></span>
               </label>
               <label class="pill-check">
                 <input type="checkbox" name="yard_obstacle" value="back_yard" />
-                <span>Back Yard</span>
+                <span><strong>Back Yard</strong><br /><small>Info: Rear yard access included</small></span>
               </label>
               <label class="pill-check">
                 <input type="checkbox" name="yard_obstacle" value="slope" />
-                <span>Steep Hill / Slope</span>
+                <span><strong>Steep Hill / Slope</strong><br /><small>Info: Mr. Meow walk-behind for safety</small></span>
               </label>
             </div>
           </div>
 
           <!-- LIGHT HAULING OPTIONS PANEL -->
           <div id="haulingOptionsPanel" class="sub-panel" style="display: none;">
-            <div class="sub-panel-title">Light Hauling Options (7x14 Trailer — Non-Taxable)</div>
-            <div class="field-row-2" style="margin-bottom: 0;">
+            <div class="sub-panel-title">Light Hauling Options &amp; Info Checks (Non-Taxable)</div>
+            <div class="field-row-2" style="margin-bottom: 10px;">
               <div>
-                <label class="field-lbl" for="haulingLoadSelect">7x14 Trailer Load Size</label>
+                <label class="field-lbl" for="haulingLoadSelect">Trailer Load Size</label>
                 <select id="haulingLoadSelect" name="hauling_load">
-                  <option value="small" selected>Small Load (1/3 of 7x14 Trailer)</option>
-                  <option value="medium">Medium Load (2/3 of 7x14 Trailer)</option>
-                  <option value="full">Full 7x14 Trailer Load (Level)</option>
+                  <option value="small" selected>Small Load (1/3 of Trailer)</option>
+                  <option value="medium">Medium Load (2/3 of Trailer)</option>
+                  <option value="full">Full Trailer Load (Level)</option>
                 </select>
               </div>
               <div style="display: flex; align-items: flex-end;">
@@ -912,16 +974,26 @@
                 </label>
               </div>
             </div>
+            <div class="check-grid-2">
+              <label class="pill-check active">
+                <input type="checkbox" id="haulBrushCheck" name="haul_brush_info" value="Info: Brush, Yard Debris & Light Loads" checked />
+                <span><strong>Brush &amp; Debris Hauling</strong><br /><small>Info: Pulled by Tank + Pothole Pogo</small></span>
+              </label>
+              <label class="pill-check active">
+                <input type="checkbox" id="haulNonTaxInfo" name="haul_nontax_info" value="Info: Non-Taxable Hauling Service" checked />
+                <span><strong>Non-Taxable Hauling</strong><br /><small>Info: No sales tax on hauling</small></span>
+              </label>
+            </div>
           </div>
 
           <!-- SNOW REMOVAL OPTIONS PANEL -->
           <div id="snowOptionsPanel" class="sub-panel" style="display: none;">
-            <div class="sub-panel-title">Snow Removal Options (Paved / Concrete Only)</div>
-            <div class="field-row-2" style="margin-bottom: 8px;">
+            <div class="sub-panel-title">Snow Removal Options &amp; Info Checks (Paved / Concrete Only)</div>
+            <div class="field-row-2" style="margin-bottom: 10px;">
               <div>
                 <label class="field-lbl" for="drivewayPreset">Driveway Size Quick-Pick (1–4 Car)</label>
                 <select id="drivewayPreset" name="driveway_size_preset">
-                  <option value="">-- Uses map snow outline or pick size --</option>
+                  <option value="">-- Uses map snow cover or pick size --</option>
                   <option value="450">1-Car Driveway (~450 sq ft — $55)</option>
                   <option value="850" selected>2-Car Driveway (~850 sq ft — $65)</option>
                   <option value="1400">3-Car Driveway (~1,400 sq ft — $75)</option>
@@ -937,7 +1009,7 @@
               </div>
             </div>
 
-            <div class="field-row-2" style="margin-bottom: 0;">
+            <div class="field-row-2" style="margin-bottom: 10px;">
               <div>
                 <label class="field-lbl" for="snowSaltSelect">Ice Melt / Salt ($20 per bag)</label>
                 <select id="snowSaltSelect" name="snow_salt">
@@ -954,6 +1026,17 @@
                   <option value="gravel">Gravel Driveway (No-Go for Snow)</option>
                 </select>
               </div>
+            </div>
+
+            <div class="check-grid-2">
+              <label class="pill-check">
+                <input type="checkbox" id="snowWalksCheck" name="snow_walks_checkbox" value="Yes (+$20 Walks & Steps)" />
+                <span><strong>Include Walks &amp; Steps</strong><br /><small>Quick check for +$20 walkway/steps</small></span>
+              </label>
+              <label class="pill-check active">
+                <input type="checkbox" id="snowPavedOnlyInfo" name="snow_paved_info" value="Info: Gravel Excluded (Snowzilla)" checked />
+                <span><strong>Paved / Concrete Rule Info</strong><br /><small>Info: Gravel excluded from Snowzilla</small></span>
+              </label>
             </div>
           </div>
         </div>
@@ -1030,11 +1113,11 @@
       </form>
     </section>
 
-    <!-- 1. MEET THE EQUIPMENT CREW & WHY (ABOVE THE 6 HOMEOWNER Q&AS) -->
+    <!-- 1. MEET THE EQUIPMENT CREW & WHY (ALL 6 SEPARATE RIG COLUMNS ABOVE THE 6 HOMEOWNER Q&AS) -->
     <section class="card">
       <h2>Meet the Equipment Crew &amp; Why</h2>
       <p class="hint">
-        Joey Joe runs solo so there's zero crew drama—just Cub Cadet firepower, a trusty Tundra, and the right machine matched to your yard's quirks.
+        Joey Joe runs solo so there's zero crew drama—just Cub Cadet firepower, a trusty 4WD Tundra, a bouncy trailer that owns every pothole, and a snow blower that eats snow like nothing.
       </p>
 
       <div class="crew-grid">
@@ -1063,10 +1146,26 @@
         </div>
 
         <div class="crew-item">
-          <span class="crew-tag">Hauling &amp; Paved Snow</span>
-          <div class="crew-name">2026 Toyota Tundra SR + 7x14 Trailer &amp; 26" Snow Blower</div>
+          <span class="crew-tag">4WD Tow Rig</span>
+          <div class="crew-name">Tank — 2026 Toyota Tundra SR</div>
           <p class="crew-desc">
-            Hauls off yard debris and brush cleanly on the 7x14 trailer, and clears snow on paved/concrete driveways and walkways (gravel driveways stay a hard no-go).
+            Four-wheel-drive muscle that hauls the whole operation through Wexford hills and winter slush with zero drama and all-day reliability.
+          </p>
+        </div>
+
+        <div class="crew-item">
+          <span class="crew-tag">Pothole-Bouncing Hauler</span>
+          <div class="crew-name">Pothole Pogo — 7x14 Trailer</div>
+          <p class="crew-desc">
+            Hits every bump and pothole along the route like it's got springs in its hitch while hauling mowers, brush piles, and yard cleanup loads.
+          </p>
+        </div>
+
+        <div class="crew-item">
+          <span class="crew-tag">Eats Snow Like Nothing</span>
+          <div class="crew-name">Snowzilla — 26" Two-Stage Cub Cadet Snow Blower</div>
+          <p class="crew-desc">
+            Chews through heavy Western PA snowstorms on paved and concrete driveways like they're nothing—and strictly skips gravel so nobody's siding gets a rock shower.
           </p>
         </div>
       </div>
@@ -1150,6 +1249,7 @@
 
       const editLawnBtn = document.getElementById("editLawnBtn");
       const editSnowBtn = document.getElementById("editSnowBtn");
+      const doneBlockadeBtn = document.getElementById("doneBlockadeBtn");
       const resetOutlineBtn = document.getElementById("resetOutlineBtn");
 
       const miniLawnVal = document.getElementById("miniLawnVal");
@@ -1175,12 +1275,15 @@
       const cleanupDisposalSelect = document.getElementById("cleanupDisposalSelect");
       const cleanupBedsCheck = document.getElementById("cleanupBedsCheck");
       const cleanupSticksCheck = document.getElementById("cleanupSticksCheck");
+      const cleanupHaulCheck = document.getElementById("cleanupHaulCheck");
 
       const shrubCountSelect = document.getElementById("shrubCountSelect");
       const shrubHaulCheck = document.getElementById("shrubHaulCheck");
+      const shrubTallHedgeCheck = document.getElementById("shrubTallHedgeCheck");
 
       const drivewayPreset = document.getElementById("drivewayPreset");
       const snowWalksSelect = document.getElementById("snowWalksSelect");
+      const snowWalksCheck = document.getElementById("snowWalksCheck");
       const snowSaltSelect = document.getElementById("snowSaltSelect");
       const snowSurfaceSelect = document.getElementById("snowSurfaceSelect");
 
@@ -1249,7 +1352,7 @@
         }
       }
 
-      // LOCKED SATELLITE VIEW MAP
+      // LOCKED SATELLITE VIEW MAP WITH FULL AREA BLOCKADES
       const map = L.map("integratedMap").setView([HOME_LAT, HOME_LON], 18);
       L.tileLayer(
         "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
@@ -1265,7 +1368,7 @@
       const snowLayer = L.layerGroup().addTo(map);
 
       let parcelSqFt = 26878;
-      let parcelSource = "Satellite starter baseline";
+      let parcelSource = "Full satellite starter cover";
       let lawnPoints = [];
       let snowPoints = [];
       let customLawnMode = false;
@@ -1351,47 +1454,57 @@
         return 850;
       }
 
+      function drawBlockadeShape(layerGroup, pts, strokeColor, fillColor, isCustom, isActiveLayer) {
+        if (!Array.isArray(pts) || !pts.length) return;
+        if (pts.length >= 3) {
+          L.polygon(pts, {
+            color: strokeColor,
+            weight: 3,
+            fillColor: fillColor,
+            fillOpacity: isActiveLayer ? 0.42 : 0.32,
+            dashArray: isCustom ? null : "6,4"
+          }).addTo(layerGroup);
+        } else if (pts.length === 2) {
+          L.polyline(pts, { color: strokeColor, weight: 3 }).addTo(layerGroup);
+        }
+
+        if (isCustom || isActiveLayer) {
+          pts.forEach((pt) => {
+            L.marker(pt, {
+              interactive: false,
+              icon: L.divIcon({
+                className: "",
+                html: `<div class="blockade-corner-dot" style="background:${strokeColor};"></div>`,
+                iconSize: [11, 11],
+                iconAnchor: [5.5, 5.5]
+              })
+            }).addTo(layerGroup);
+          });
+        }
+      }
+
       function renderMapAndMiniBox() {
         lawnLayer.clearLayers();
         snowLayer.clearLayers();
 
-        if (lawnPoints.length >= 3) {
-          L.polygon(lawnPoints, {
-            color: "#ffd24c",
-            weight: 2.5,
-            fillColor: "#f7b500",
-            fillOpacity: 0.24,
-            dashArray: customLawnMode ? null : "6,5"
-          }).addTo(lawnLayer);
-        } else if (lawnPoints.length === 2) {
-          L.polyline(lawnPoints, { color: "#ffd24c", weight: 2.5 }).addTo(lawnLayer);
-        }
-
-        if (snowPoints.length >= 3) {
-          L.polygon(snowPoints, {
-            color: "#58a6ff",
-            weight: 2.5,
-            fillColor: "#58a6ff",
-            fillOpacity: 0.25,
-            dashArray: customSnowMode ? null : "6,5"
-          }).addTo(snowLayer);
-        } else if (snowPoints.length === 2) {
-          L.polyline(snowPoints, { color: "#58a6ff", weight: 2.5 }).addTo(snowLayer);
-        }
+        drawBlockadeShape(lawnLayer, lawnPoints, "#ffd24c", "#f7b500", customLawnMode, activeEditMode === "lawn");
+        drawBlockadeShape(snowLayer, snowPoints, "#58a6ff", "#3b82f6", customSnowMode, activeEditMode === "snow");
 
         const lSq = getEffectiveLawnSqFt();
         const lAc = (lSq / SQFT_PER_ACRE).toFixed(2);
         miniLawnVal.textContent = `${lAc} ac (${lSq.toLocaleString()} sq ft)`;
         miniLawnSub.textContent = customLawnMode
-          ? `Custom outline (${lawnPoints.length} pts)`
+          ? `Full area blockade (${lawnPoints.length} corners)`
           : lotSizeSelect.value
-          ? "Selected lot size"
-          : `${parcelSource} • editable`;
+          ? "Selected lot size cover"
+          : `${parcelSource} • click to reshape`;
 
         const sSq = getEffectiveSnowSqFt();
         const approxCars = Math.max(1, Math.round(sSq / 425));
         miniSnowVal.textContent = `${sSq.toLocaleString()} sq ft (~${approxCars}-Car)`;
-        miniSnowSub.textContent = customSnowMode ? "Custom snow outline" : "Starter outline or 1–4 car pick";
+        miniSnowSub.textContent = customSnowMode
+          ? `Full snow blockade (${snowPoints.length} corners)`
+          : "Full area cover or 1–4 car pick";
       }
 
       async function checkAlleghenyParcelAndMove(lat, lon, label) {
@@ -1424,7 +1537,7 @@
             }
           }
         } catch (err) {
-          parcelSource = "Satellite starter outline";
+          parcelSource = "Full satellite starter cover";
         }
 
         rebuildStarterOutlines();
@@ -1445,41 +1558,46 @@
             customLawnMode = true;
           }
           lawnPoints.push(e.latlng);
+          lookupStatus.textContent = `Lawn blockade: ${lawnPoints.length} corner${lawnPoints.length === 1 ? "" : "s"} — click more or "Done Covering Area"`;
         } else if (activeEditMode === "snow") {
           if (!customSnowMode) {
             snowPoints = [];
             customSnowMode = true;
           }
           snowPoints.push(e.latlng);
+          lookupStatus.textContent = `Snow blockade: ${snowPoints.length} corner${snowPoints.length === 1 ? "" : "s"} — click more or "Done Covering Area"`;
         }
         renderMapAndMiniBox();
         recalculate();
       });
 
-      function toggleEditMode(mode) {
-        activeEditMode = activeEditMode === mode ? null : mode;
+      function setBlockadeMode(mode) {
+        activeEditMode = mode;
         editLawnBtn.classList.toggle("active-mode", activeEditMode === "lawn");
         editSnowBtn.classList.toggle("active-mode", activeEditMode === "snow");
+        doneBlockadeBtn.style.display = activeEditMode ? "inline-flex" : "none";
+
         if (activeEditMode === "lawn") {
-          lookupStatus.textContent = "Click corners on satellite map to adjust your lawn outline.";
+          lookupStatus.textContent = "Click corners on satellite map to cover full lawn area.";
         } else if (activeEditMode === "snow") {
-          lookupStatus.textContent = "Click corners on satellite map to adjust your paved snow outline.";
+          lookupStatus.textContent = "Click corners on satellite map to cover full paved snow area.";
+        } else {
+          lookupStatus.textContent = "Satellite View Locked • Full Area Cover Ready";
         }
+        renderMapAndMiniBox();
       }
 
-      editLawnBtn.addEventListener("click", () => toggleEditMode("lawn"));
-      editSnowBtn.addEventListener("click", () => toggleEditMode("snow"));
+      editLawnBtn.addEventListener("click", () => setBlockadeMode(activeEditMode === "lawn" ? null : "lawn"));
+      editSnowBtn.addEventListener("click", () => setBlockadeMode(activeEditMode === "snow" ? null : "snow"));
+      doneBlockadeBtn.addEventListener("click", () => setBlockadeMode(null));
 
       resetOutlineBtn.addEventListener("click", function () {
-        activeEditMode = null;
-        editLawnBtn.classList.remove("active-mode");
-        editSnowBtn.classList.remove("active-mode");
         customLawnMode = false;
         customSnowMode = false;
         rebuildStarterOutlines();
-        renderMapAndMiniBox();
+        setBlockadeMode(null);
         recalculate();
-        lookupStatus.textContent = "Satellite View Locked • Starter outline reset";
+        lookupStatus.textContent = "Satellite View Locked • Starter cover reset";
       });
 
       async function fetchAddressSuggestions(rawQuery, autoPickFirst) {
@@ -1632,14 +1750,14 @@
         if (isGravelSnow) {
           return {
             name: "NO-GO FLAG — Gravel Driveway Excluded",
-            reason: "26\" two-stage Cub Cadet snow blower cannot service gravel driveways",
+            reason: "Snowzilla (26\" two-stage Cub Cadet snow blower) cannot service gravel driveways",
             surcharge: 0,
             blocked: true
           };
         }
         if (selected.length === 1 && selected[0] === "snow") {
           return {
-            name: "26\" Two-Stage Cub Cadet Snow Blower",
+            name: "Snowzilla (26\" Two-Stage Cub Cadet Snow Blower)",
             reason: "matched for paved / concrete driveway snow clearing",
             surcharge: 0,
             blocked: false
@@ -1647,7 +1765,7 @@
         }
         if (selected.length === 1 && selected[0] === "hauling") {
           return {
-            name: "2026 Toyota Tundra SR + 7x14 Trailer",
+            name: "Tank (2026 Toyota Tundra SR) + Pothole Pogo (7x14 Trailer)",
             reason: "matched for light hauling, brush & debris transport",
             surcharge: 0,
             blocked: false
@@ -1760,7 +1878,8 @@
             cleanupBase = 235;
             cleanupLbl = "Heavy / Overgrown Cleanup";
           }
-          const haulOutAdd = cleanupDisposalSelect.value === "haul_away" ? 55 : 0;
+          const hasHaulOut = cleanupDisposalSelect.value === "haul_away" || cleanupHaulCheck.checked;
+          const haulOutAdd = hasHaulOut ? 55 : 0;
           const bedsAdd = cleanupBedsCheck.checked ? 25 : 0;
           const sticksAdd = cleanupSticksCheck.checked ? 20 : 0;
           const low = Math.round(
@@ -1791,14 +1910,18 @@
             shrubBase = 185;
             shrubLbl = "16+ Shrubs / Tall Hedge";
           }
+          const hedgeAdd = shrubTallHedgeCheck.checked ? 20 : 0;
           const shrubHaulAdd = shrubHaulCheck.checked ? 25 : 0;
-          const low = Math.round((shrubBase + shrubHaulAdd) * 1.07);
+          const low = Math.round((shrubBase + hedgeAdd + shrubHaulAdd) * 1.07);
           const high = low + 25;
           totalLow += low;
           totalHigh += high;
           estSupplyFuel += 5 + (shrubHaulAdd > 0 ? 10 : 0);
+          const shrubParts = [shrubLbl];
+          if (hedgeAdd) shrubParts.push("Tall Hedge");
+          if (shrubHaulAdd) shrubParts.push("Haul-Off");
           jobLines.push({
-            name: `Shrub Trimming (${shrubLbl}${shrubHaulAdd ? " + Haul-Off" : ""} • incl. 7% tax)`,
+            name: `Shrub Trimming (${shrubParts.join(" + ")} • incl. 7% tax)`,
             range: `$${low} – $${high}`
           });
         }
@@ -1811,7 +1934,7 @@
             haulLbl = "Medium 2/3 Load";
           } else if (haulingLoadSelect.value === "full") {
             haulBase = 185;
-            haulLbl = "Full 7x14 Load";
+            haulLbl = "Full Load";
           }
           const dumpAdd = dumpFeeCheck.checked ? 35 : 0;
           const low = Math.round(haulBase + dumpAdd);
@@ -1833,7 +1956,8 @@
           else if (drivewayPreset.value === "2100") snowBase = 80;
           else snowBase = Math.max(55, Math.round(48 + snowSq * 0.016));
 
-          const walksAdd = Number(snowWalksSelect.value) || 0;
+          const hasWalks = Number(snowWalksSelect.value) > 0 || snowWalksCheck.checked;
+          const walksAdd = hasWalks ? 20 : 0;
           const saltAdd = Number(snowSaltSelect.value) || 0;
           const low = Math.round(snowBase + walksAdd + saltAdd);
           const high = low + 20;
@@ -1864,7 +1988,7 @@
               ? `COMBINED BALLPARK ROUGH ESTIMATE (${jobLines.length} SERVICES)`
               : "BALLPARK ROUGH QUOTE (UPDATES AUTOMATICALLY)";
           ballparkRange.textContent = `$${totalLow} – $${totalHigh}`;
-          ballparkSubline.textContent = `${hasMowing ? freqTag + " • " : ""}${lawnAcres} ac lot check • Rough estimate only until property conditions are verified`;
+          ballparkSubline.textContent = `${hasMowing ? freqTag + " • " : ""}${lawnAcres} ac lot cover • Rough estimate only until property conditions are verified`;
           jobBreakdown.innerHTML = jobLines
             .map((j) => `<div class="job-line"><span>${j.name}</span><strong>${j.range}</strong></div>`)
             .join("");
@@ -1895,9 +2019,12 @@
         cleanupDisposalSelect,
         cleanupBedsCheck,
         cleanupSticksCheck,
+        cleanupHaulCheck,
         shrubCountSelect,
         shrubHaulCheck,
+        shrubTallHedgeCheck,
         snowWalksSelect,
+        snowWalksCheck,
         snowSaltSelect,
         snowSurfaceSelect,
         haulingLoadSelect,
