@@ -250,6 +250,64 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
+      position: relative;
+    }
+
+    .address-input-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    .address-suggestions-list {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      margin-top: 4px;
+      background: #141414;
+      border: 1.5px solid var(--cub-gold);
+      border-radius: 6px;
+      max-height: 230px;
+      overflow-y: auto;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.75);
+    }
+
+    .address-suggestions-list.is-open {
+      display: block;
+    }
+
+    .address-suggestion-item {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid #2b2b27;
+      padding: 10px 12px;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .address-suggestion-item:last-child {
+      border-bottom: none;
+    }
+
+    .address-suggestion-item:hover,
+    .address-suggestion-item:focus {
+      background: var(--cub-gold-soft);
+      color: var(--cub-gold);
+      outline: none;
+    }
+
+    .address-suggestion-sub {
+      display: block;
+      font-size: 0.77rem;
+      color: var(--muted);
+      margin-top: 2px;
     }
 
     .address-actions {
@@ -782,7 +840,7 @@
       <section class="card section-gap">
         <h2>Request a Lawn &amp; Snow Estimate — Step 1: Property &amp; Lot Check</h2>
         <p class="hint">
-          Addresses automatically search within 7 miles of Wexford first in the background. Enter your contact info and address (or outline your yard), then adjust Step 2 below.
+          Start typing your street address for instant Wexford-area suggestions, or outline your yard on the map, then adjust Step 2 below.
         </p>
 
         <div class="repeat-banner">
@@ -814,14 +872,17 @@
         <div class="field">
           <label for="propertyAddress">Property Street Address, City &amp; ZIP *</label>
           <div class="address-stack">
-            <input
-              id="propertyAddress"
-              name="address"
-              type="text"
-              autocomplete="street-address"
-              required
-              placeholder="e.g., 186 Pine Meadow Rd, Wexford, PA 15090"
-            />
+            <div class="address-input-wrap">
+              <input
+                id="propertyAddress"
+                name="address"
+                type="text"
+                autocomplete="off"
+                required
+                placeholder="Start typing street address (e.g., 186 Pine Meadow Rd, Wexford)..."
+              />
+              <div id="addressSuggestions" class="address-suggestions-list" role="listbox" aria-label="Address suggestions"></div>
+            </div>
             <div class="address-actions">
               <button type="button" id="measureBtn" class="btn btn-black">Check Lot Size &amp; Distance</button>
               <button type="button" id="openOutlineDrawerBtn" class="btn btn-gold">Lot Check &amp; Yard Outline Map</button>
@@ -1102,7 +1163,7 @@
         >Open in Google Maps ↗</a>
       </div>
       <p class="hint">
-        Updates automatically as you enter an address above.
+        Updates automatically as you pick or enter an address above.
       </p>
 
       <div class="google-map-embed-wrap">
@@ -1189,6 +1250,7 @@
       const fullNameCombined = document.getElementById("fullNameCombined");
 
       const addressInput = document.getElementById("propertyAddress");
+      const addressSuggestionsBox = document.getElementById("addressSuggestions");
       const measureBtn = document.getElementById("measureBtn");
       const openOutlineDrawerBtn = document.getElementById("openOutlineDrawerBtn");
       const closeOutlineDrawerBtn = document.getElementById("closeOutlineDrawerBtn");
@@ -1287,6 +1349,9 @@
       let outlinePolygonLayer = null;
       let outlineMarkersGroup = null;
 
+      let suggestTimer = null;
+      let suggestAbortCtrl = null;
+
       function normalizeLocalQuery(rawText) {
         const trimmed = (rawText || "").trim();
         if (!trimmed) return "";
@@ -1303,6 +1368,137 @@
           googleMapsDirectLink.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(cleanQuery)}`;
         }
       }
+
+      function closeSuggestions() {
+        addressSuggestionsBox.classList.remove("is-open");
+        addressSuggestionsBox.innerHTML = "";
+      }
+
+      function formatPhotonFeature(feat) {
+        const props = (feat && feat.properties) || {};
+        const coords = (feat && feat.geometry && feat.geometry.coordinates) || [];
+        const lon = parseFloat(coords[0]);
+        const lat = parseFloat(coords[1]);
+        if (Number.isNaN(lat) || Number.isNaN(lon)) return null;
+
+        const streetLine = [props.housenumber, props.street || props.name]
+          .filter(Boolean)
+          .join(" ")
+          .trim();
+        const cityPart = props.city || props.town || props.village || props.locality || "";
+        const statePart = props.state === "Pennsylvania" ? "PA" : (props.state || "");
+        const zipPart = props.postcode || "";
+
+        const cityStateZip = [
+          cityPart,
+          [statePart, zipPart].filter(Boolean).join(" ")
+        ]
+          .filter(Boolean)
+          .join(", ")
+          .trim();
+
+        const fullLabel = [streetLine, cityStateZip].filter(Boolean).join(", ");
+        if (!fullLabel) return null;
+
+        const miles = haversineMiles(WEXFORD_LAT, WEXFORD_LON, lat, lon);
+        return {
+          fullLabel,
+          cityStateZip,
+          lat,
+          lon,
+          miles
+        };
+      }
+
+      async function fetchAddressSuggestions(rawInput) {
+        const q = (rawInput || "").trim();
+        if (q.length < 3) {
+          closeSuggestions();
+          return;
+        }
+
+        if (suggestAbortCtrl) {
+          suggestAbortCtrl.abort();
+        }
+        suggestAbortCtrl = new AbortController();
+
+        try {
+          const url =
+            `https://photon.komoot.io/api/?q=${encodeURIComponent(q)}` +
+            `&lat=${WEXFORD_LAT}&lon=${WEXFORD_LON}&limit=7&lang=en`;
+          const resp = await fetch(url, { signal: suggestAbortCtrl.signal });
+          const data = await resp.json();
+          const features = Array.isArray(data && data.features) ? data.features : [];
+
+          const seen = new Set();
+          const candidates = [];
+
+          for (let i = 0; i < features.length; i++) {
+            const parsed = formatPhotonFeature(features[i]);
+            if (!parsed) continue;
+            if (parsed.miles > 35) continue;
+            const key = parsed.fullLabel.toLowerCase();
+            if (seen.has(key)) continue;
+            seen.add(key);
+            candidates.push(parsed);
+          }
+
+          candidates.sort((a, b) => a.miles - b.miles);
+          const topList = candidates.slice(0, 5);
+
+          if (topList.length === 0) {
+            closeSuggestions();
+            return;
+          }
+
+          addressSuggestionsBox.innerHTML = "";
+          topList.forEach(function (item) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "address-suggestion-item";
+            btn.setAttribute("role", "option");
+            const zoneTag =
+              item.miles <= 7
+                ? `${item.miles.toFixed(1)} mi from Wexford • Inside 7-mi core`
+                : `${item.miles.toFixed(1)} mi from Wexford`;
+            btn.innerHTML =
+              `<strong>${item.fullLabel}</strong>` +
+              `<span class="address-suggestion-sub">${zoneTag}</span>`;
+
+            btn.addEventListener("click", function () {
+              addressInput.value = item.fullLabel;
+              mapAddressInput.value = item.fullLabel;
+              closeSuggestions();
+              applyLocatedCoordinates(item.fullLabel, item.lat, item.lon, item.fullLabel);
+            });
+
+            addressSuggestionsBox.appendChild(btn);
+          });
+
+          addressSuggestionsBox.classList.add("is-open");
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+          closeSuggestions();
+        }
+      }
+
+      addressInput.addEventListener("input", function () {
+        clearTimeout(suggestTimer);
+        const val = (addressInput.value || "").trim();
+        if (val.length < 3) {
+          closeSuggestions();
+          return;
+        }
+        suggestTimer = setTimeout(function () {
+          fetchAddressSuggestions(val);
+        }, 240);
+      });
+
+      document.addEventListener("click", function (e) {
+        if (!addressSuggestionsBox.contains(e.target) && e.target !== addressInput) {
+          closeSuggestions();
+        }
+      });
 
       function decodeWeatherCode(code) {
         if (code === 0) return { label: "Clear Sky", icon: "☀️", mode: "dry" };
@@ -1846,6 +2042,42 @@
         }
       }
 
+      function applyLocatedCoordinates(queryLabel, lat, lon, displayName) {
+        const miles = haversineMiles(WEXFORD_LAT, WEXFORD_LON, lat, lon);
+        liveMiles = miles;
+
+        const dispLower = (displayName || queryLabel || "").toLowerCase();
+        const isRuralOrLargerLot =
+          dispLower.indexOf("twp") >= 0 ||
+          dispLower.indexOf("township") >= 0 ||
+          miles > 6;
+
+        liveSqFt = isRuralOrLargerLot ? 15246 : 8712;
+        liveSource = isRuralOrLargerLot
+          ? "Estimated residential/acreage parcel"
+          : "Estimated standard residential lot";
+        customOutlineSqFt = null;
+        customOutlinePerimeterFt = null;
+        customOutlinePointsCount = 0;
+
+        syncGoogleMapLocation(queryLabel);
+        openMapLink.href = `https://maps.google.com/?q=${lat.toFixed(6)},${lon.toFixed(6)}`;
+        mapTitleLabel.textContent = `Yard Map — ${queryLabel}`;
+
+        const townParts = (displayName || queryLabel || "").split(",");
+        const townGuess = townParts.length > 1 ? townParts[1].trim() : "Wexford";
+        loadLocalWeather(lat, lon, townGuess || "Wexford");
+
+        if (yardOutlineDrawer.classList.contains("is-open")) {
+          ensureLeafletMap(lat, lon);
+        }
+
+        const zoneLabel = miles <= 7 ? "Inside 7-mi Wexford core" : "Outside 7-mi core (+$20 travel)";
+        lookupStatus.textContent =
+          `Located (~${miles.toFixed(1)} mi from Wexford • ${zoneLabel}) • ${formatLotDisplay(liveSqFt)}.`;
+        recalcAll();
+      }
+
       async function queryLocalNominatim(searchStr, boundedToWexford) {
         const boundedParam = boundedToWexford ? "&bounded=1" : "";
         const url =
@@ -1887,6 +2119,7 @@
           return;
         }
 
+        closeSuggestions();
         const localQuery = normalizeLocalQuery(query);
         syncGoogleMapLocation(localQuery);
 
@@ -1901,39 +2134,12 @@
           }
 
           if (match) {
-            const lat = parseFloat(match.lat);
-            const lon = parseFloat(match.lon);
-            const miles = haversineMiles(WEXFORD_LAT, WEXFORD_LON, lat, lon);
-            liveMiles = miles;
-
-            const dispName = (match.display_name || "").toLowerCase();
-            const isRuralOrLargerLot =
-              dispName.indexOf("twp") >= 0 ||
-              dispName.indexOf("township") >= 0 ||
-              miles > 6;
-
-            liveSqFt = isRuralOrLargerLot ? 15246 : 8712;
-            liveSource = isRuralOrLargerLot
-              ? "Estimated residential/acreage parcel"
-              : "Estimated standard residential lot";
-            customOutlineSqFt = null;
-            customOutlinePerimeterFt = null;
-            customOutlinePointsCount = 0;
-
-            openMapLink.href = `https://maps.google.com/?q=${lat.toFixed(6)},${lon.toFixed(6)}`;
-            mapTitleLabel.textContent = `Yard Map — ${query}`;
-
-            const townMatch = (match.display_name || "").split(",")[1];
-            loadLocalWeather(lat, lon, (townMatch && townMatch.trim()) || "Wexford");
-
-            if (yardOutlineDrawer.classList.contains("is-open")) {
-              ensureLeafletMap(lat, lon);
-            }
-
-            const zoneLabel = miles <= 7 ? "Inside 7-mi Wexford core" : "Outside 7-mi core (+$20 travel)";
-            lookupStatus.textContent =
-              `Located (~${miles.toFixed(1)} mi from Wexford • ${zoneLabel}) • ${formatLotDisplay(liveSqFt)}.`;
-            recalcAll();
+            applyLocatedCoordinates(
+              query,
+              parseFloat(match.lat),
+              parseFloat(match.lon),
+              match.display_name || query
+            );
             return;
           }
         } catch (err) {
@@ -1950,14 +2156,6 @@
 
       measureBtn.addEventListener("click", function () {
         lookupAddressAndMeasure(addressInput.value, false);
-      });
-
-      addressInput.addEventListener("change", function () {
-        const val = (addressInput.value || "").trim();
-        if (val.length >= 5) {
-          mapAddressInput.value = val;
-          lookupAddressAndMeasure(val, false);
-        }
       });
 
       openOutlineDrawerBtn.addEventListener("click", function () {
