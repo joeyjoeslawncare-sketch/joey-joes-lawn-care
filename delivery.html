@@ -158,19 +158,54 @@
       border-color: var(--cub-gold);
       box-shadow: 0 0 0 2px rgba(247, 181, 0, 0.25);
     }
-    textarea { min-height: 76px; resize: vertical; }
-    .inline-live-readout-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin: 14px 0;
+    textarea { min-height: 82px; resize: vertical; }
+    .smart-scan-box {
+      display: none;
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      line-height: 1.4;
     }
-    .inline-readout-box {
+    .smart-scan-ok {
+      display: block;
+      background: #112416;
+      border: 1px solid #2e7d43;
+      border-left: 5px solid #34d399;
+      color: #d1fae5;
+    }
+    .smart-scan-warn {
+      display: block;
+      background: #2b1212;
+      border: 1px solid #8a2c2c;
+      border-left: 5px solid #ef4444;
+      color: #fca5a5;
+    }
+    .smart-scan-mixed {
+      display: block;
+      background: #261b0c;
+      border: 1px solid #9a6715;
+      border-left: 5px solid #f59e0b;
+      color: #fde68a;
+    }
+    .seneca-notice-box {
+      display: none;
+      margin-bottom: 13px;
+      padding: 10px 12px;
+      border-radius: 6px;
+      background: #1f1a0d;
+      border: 1px solid #7d600a;
+      border-left: 5px solid var(--cub-gold);
+      font-size: 0.85rem;
+      color: #fde68a;
+    }
+    .total-summary-card {
       background: #0d0d0d;
       border: 1.5px solid #3a3a35;
       border-left: 5px solid var(--cub-gold);
       border-radius: 6px;
-      padding: 12px 14px;
+      padding: 14px 16px;
+      margin: 14px 0;
     }
     .inline-readout-label {
       font-size: 0.78rem;
@@ -181,14 +216,13 @@
       margin-bottom: 4px;
     }
     .inline-readout-value {
-      font-size: 1.45rem;
+      font-size: 1.65rem;
       font-weight: 800;
-      color: var(--ink);
+      color: var(--cub-gold);
       margin-bottom: 4px;
     }
-    .inline-readout-value.is-gold { color: var(--cub-gold); }
     .inline-readout-sub {
-      font-size: 0.81rem;
+      font-size: 0.83rem;
       color: var(--muted);
     }
     .row-inline {
@@ -229,7 +263,7 @@
     }
     .footer-terms-box strong { color: var(--cub-gold); }
     @media (max-width: 760px) {
-      .field-row-2, .inline-live-readout-grid { grid-template-columns: 1fr; }
+      .field-row-2 { grid-template-columns: 1fr; }
       .row-inline { flex-direction: column; align-items: stretch; }
       .row-inline .btn { width: 100%; }
     }
@@ -254,7 +288,7 @@
     <section class="card">
       <h2>Book a Truck-Bed Run or 7x14 Trailer Haul</h2>
       <p class="hint">
-        Pick what you're getting from the dropdown, enter pickup and drop-off locations, and provide your email to receive an automatic booking receipt.
+        Select your haul type, enter pickup and drop-off addresses, and describe what you're moving to see your starting job total.
       </p>
 
       <div class="repeat-banner">
@@ -268,6 +302,8 @@
         <input type="hidden" name="replyto" id="deliveryReplyTo" value="" />
         <input type="hidden" id="deliveryAutoEstimateField" name="delivery_auto_estimate" value="" />
         <input type="hidden" id="deliveryReceiptTextField" name="booking_receipt_summary" value="" />
+        <input type="hidden" id="delHiddenMiles" name="calculated_trip_miles" value="0" />
+        <input type="hidden" id="delHazardScanField" name="smart_item_scan" value="Standard items" />
         <input type="checkbox" name="botcheck" style="display:none;" />
 
         <div class="field-row-2">
@@ -287,20 +323,12 @@
             <input id="delCustomerPhone" name="phone" type="tel" required placeholder="e.g., (724) 555-0199" />
           </div>
           <div>
-            <label for="delWhatGetting">What Are You Getting? (Select Option) *</label>
+            <label for="delWhatGetting">What Are You Getting? *</label>
             <select id="delWhatGetting" name="what_are_you_getting">
-              <option value="Truck-Bed Quick-Run (Store Pickup / TV / Dresser / Grill — $65 Base + $2.50/mi past 5 mi)" selected>
-                Truck-Bed Quick-Run — Store Pickup / TV / Dresser / Grill ($65 Base)
-              </option>
-              <option value="7x14 Trailer Haul (Brush / Yard Debris / Bulky Furniture — $110 Base + $3.00/mi past 5 mi)">
-                7x14 Trailer Haul — Brush / Yard Debris / Bulky Furniture ($110 Base)
-              </option>
-              <option value="7x14 Trailer + Dump / Transfer Station Drop (+$40 Disposal Allowance)">
-                7x14 Trailer + Dump / Transfer Station Drop (+$40 Disposal)
-              </option>
-              <option value="Multi-Stop / Appliance or Lumber Run (Downtime Block — $95 Base + $3.00/mi past 5 mi)">
-                Multi-Stop / Appliance or Lumber Run ($95 Base)
-              </option>
+              <option value="Truck-Bed Run" selected>Truck-Bed Run</option>
+              <option value="7x14 Trailer Haul">7x14 Trailer Haul</option>
+              <option value="7x14 Trailer + Landfill / Transfer Drop">7x14 Trailer + Landfill / Transfer Drop</option>
+              <option value="Multi-Stop / Appliance or Lumber Run">Multi-Stop / Appliance or Lumber Run</option>
             </select>
           </div>
         </div>
@@ -317,36 +345,30 @@
         </div>
 
         <div class="row-inline" style="margin-bottom: 13px;">
-          <button type="button" id="calcRouteMilesBtn" class="btn btn-black">Auto-Calculate Driving Miles (Free)</button>
-          <span id="routeCalcStatus" class="hint" style="margin: 0;">Enter pickup &amp; drop-off addresses above, then tap to measure route miles automatically.</span>
-        </div>
-
-        <div class="field-row-2">
-          <div>
-            <label for="delPreferredTime">Preferred Date &amp; Time *</label>
-            <input id="delPreferredTime" name="preferred_time" type="text" required placeholder="e.g., Today afternoon or Tomorrow morning" />
-          </div>
-          <div>
-            <label for="delTotalMiles">Total Trip Miles (First 5 Mi Covered in Base)</label>
-            <input id="delTotalMiles" name="total_miles" type="number" min="1" max="300" step="1" value="5" />
-          </div>
+          <button type="button" id="calcRouteMilesBtn" class="btn btn-black">Check Route &amp; Update Total</button>
+          <span id="routeCalcStatus" class="hint" style="margin: 0;">Enter pickup &amp; drop-off addresses above to calculate your starting job total.</span>
         </div>
 
         <div class="field">
-          <label for="delItemNotes">Item / Load Details (Ground/Garage/Curb Access Only)</label>
-          <textarea id="delItemNotes" name="item_details" placeholder="e.g., 65-inch TV in box, dresser, patio furniture, or yard brush..."></textarea>
+          <label for="delPreferredTime">Preferred Date &amp; Time *</label>
+          <input id="delPreferredTime" name="preferred_time" type="text" required placeholder="e.g., Today afternoon or Tomorrow morning" />
         </div>
 
-        <div class="inline-live-readout-grid">
-          <div class="inline-readout-box">
-            <div class="inline-readout-label">Mileage &amp; Tier Breakdown</div>
-            <div id="delMilesMain" class="inline-readout-value">5 base mi • 0 extra mi</div>
-            <div id="delMilesSub" class="inline-readout-sub">5 total miles • $65 base covers first 5 mi</div>
-          </div>
-          <div class="inline-readout-box">
-            <div class="inline-readout-label">Estimated Haul Total</div>
-            <div id="delAutoEstimateMain" class="inline-readout-value is-gold">$65</div>
-            <div id="delAutoEstimateSub" class="inline-readout-sub">Email receipt sent upon booking • Pay at completion.</div>
+        <div class="field">
+          <label for="delItemNotes">Item / Load Details (Tell Joe What You're Moving) *</label>
+          <textarea id="delItemNotes" name="item_details" required placeholder="e.g., Old riding mower, patio furniture, brush, dresser, or lumber..."></textarea>
+          <div id="smartScanBanner" class="smart-scan-box" role="status"></div>
+        </div>
+
+        <div id="senecaNoticeBox" class="seneca-notice-box">
+          <strong>Landfill / Transfer Scale Policy:</strong> Actual landfill scale weight and tipping fees (such as Seneca Landfill) are billed at actual cost based on load weight and material—never capped at a flat guess—so heavy 7x14 trailer or truck + trailer loads are priced fairly.
+        </div>
+
+        <div class="total-summary-card">
+          <div class="inline-readout-label">Starting Job Total</div>
+          <div id="delAutoEstimateMain" class="inline-readout-value">$0</div>
+          <div id="delAutoEstimateSub" class="inline-readout-sub">
+            Enter your info, pickup/drop-off addresses, and item details to calculate your starting job total.
           </div>
         </div>
 
@@ -365,13 +387,12 @@
     </section>
 
     <footer class="footer-terms-box">
-      <strong>Payment &amp; Haul Terms:</strong> Payment due upon completion via Clover Go, cash, check, or debit. Approved exception invoices require a card on file with a 3-day payment window. Solo operator—ground, curb, driveway, or garage access only.
+      <strong>Payment &amp; Haul Terms:</strong> Payment due upon completion via Clover Go, cash, check, or debit. Approved exception invoices require a card on file with a 3-day payment window. Solo operator—ground, curb, driveway, or garage access only. Hazardous or refrigerant appliances (junk fridges, AC units, propane, liquid paint, tires) require specialty/pro disposal.
     </footer>
   </main>
 
   <script>
     (function () {
-      const HAUL_INCLUDED_MILES = 5;
       const delCustomerName = document.getElementById("delCustomerName");
       const delCustomerEmail = document.getElementById("delCustomerEmail");
       const delCustomerPhone = document.getElementById("delCustomerPhone");
@@ -379,16 +400,17 @@
       const delPickupAddr = document.getElementById("delPickupAddr");
       const delDropoffAddr = document.getElementById("delDropoffAddr");
       const delPreferredTime = document.getElementById("delPreferredTime");
-      const delTotalMiles = document.getElementById("delTotalMiles");
       const delItemNotes = document.getElementById("delItemNotes");
       const calcRouteMilesBtn = document.getElementById("calcRouteMilesBtn");
       const routeCalcStatus = document.getElementById("routeCalcStatus");
-      const delMilesMain = document.getElementById("delMilesMain");
-      const delMilesSub = document.getElementById("delMilesSub");
+      const smartScanBanner = document.getElementById("smartScanBanner");
+      const senecaNoticeBox = document.getElementById("senecaNoticeBox");
       const delAutoEstimateMain = document.getElementById("delAutoEstimateMain");
       const delAutoEstimateSub = document.getElementById("delAutoEstimateSub");
       const deliveryAutoEstimateField = document.getElementById("deliveryAutoEstimateField");
       const deliveryReceiptTextField = document.getElementById("deliveryReceiptTextField");
+      const delHiddenMiles = document.getElementById("delHiddenMiles");
+      const delHazardScanField = document.getElementById("delHazardScanField");
       const deliveryReplyTo = document.getElementById("deliveryReplyTo");
       const deliveryEmailSubject = document.getElementById("deliveryEmailSubject");
       const deliveryForm = document.getElementById("deliveryForm");
@@ -396,60 +418,110 @@
       const copyDeliveryBtn = document.getElementById("copyDeliveryBtn");
       const deliveryStatus = document.getElementById("deliveryStatus");
 
-      function getTierPricingConfig(selectedValue) {
-        if (selectedValue.indexOf("7x14 Trailer + Dump") === 0) {
-          return { shortName: "7x14 Trailer + Dump Drop", baseFee: 110, perMileAfter: 3.0, dumpAddon: 40 };
+      let measuredMiles = 0;
+      let routeChecked = false;
+      let autoGeoTimer = null;
+
+      // Hidden labor & per-mile rates (0 free base miles)
+      function getHiddenPricingConfig(selectedValue) {
+        if (selectedValue === "7x14 Trailer + Landfill / Transfer Drop") {
+          return { name: "7x14 Trailer + Landfill / Transfer Drop", hiddenLabor: 115, hiddenPerMile: 3.0, isLandfill: true };
         }
-        if (selectedValue.indexOf("7x14 Trailer Haul") === 0) {
-          return { shortName: "7x14 Trailer Haul", baseFee: 110, perMileAfter: 3.0, dumpAddon: 0 };
+        if (selectedValue === "7x14 Trailer Haul") {
+          return { name: "7x14 Trailer Haul", hiddenLabor: 110, hiddenPerMile: 3.0, isLandfill: false };
         }
-        if (selectedValue.indexOf("Multi-Stop") === 0) {
-          return { shortName: "Multi-Stop / Appliance or Lumber Run", baseFee: 95, perMileAfter: 3.0, dumpAddon: 0 };
+        if (selectedValue === "Multi-Stop / Appliance or Lumber Run") {
+          return { name: "Multi-Stop / Appliance or Lumber Run", hiddenLabor: 95, hiddenPerMile: 3.0, isLandfill: false };
         }
-        return { shortName: "Truck-Bed Quick-Run", baseFee: 65, perMileAfter: 2.5, dumpAddon: 0 };
+        return { name: "Truck-Bed Run", hiddenLabor: 65, hiddenPerMile: 2.75, isLandfill: false };
+      }
+
+      // Built-in Smart Item & Hazard Analyzer
+      function analyzeLoadNotes(rawText) {
+        const text = (rawText || "").toLowerCase();
+        const greenMatches = [];
+        const hazardMatches = [];
+
+        const greenRules = [
+          { regex: /\b(riding\s+mower|push\s+mower|lawn\s*mower|mowers?)\b/i, label: "Old mower(s)" },
+          { regex: /\b(snow\s*blower|trimmer|weed\s*whacker|chainsaw|leaf\s*blower|small\s+engine)\b/i, label: "Yard power equipment" },
+          { regex: /\b(car\s+batter(y|ies)|equipment\s+batter(y|ies)|batter(y|ies))\b/i, label: "Car/equipment battery" },
+          { regex: /\b(gas|gasoline|fuel|gas\s+can)\b/i, label: "Fuel/gas equipment" },
+          { regex: /\b(scrap\s+metal|steel|iron|grill)\b/i, label: "Scrap/metal item" }
+        ];
+
+        const hazardRules = [
+          { regex: /\b(fridge|refrigerator|freezer|deep\s+freeze)\b/i, label: "Junk fridge/freezer (Freon/refrigerant — pro disposal required)" },
+          { regex: /\b(ac\s+unit|air\s+conditioner|window\s+ac|dehumidifier|freon|refrigerant)\b/i, label: "AC/dehumidifier (refrigerant — pro disposal required)" },
+          { regex: /\b(propane|propane\s+tank|lp\s+tank)\b/i, label: "Propane tank (pressurized hazard)" },
+          { regex: /\b(liquid\s+paint|paint\s+cans?|oil\s+drum|chemical|solvents?|asbestos|hazardous)\b/i, label: "Paint/chemicals/hazardous material" },
+          { regex: /\b(tires?|rubber\s+tires?)\b/i, label: "Tires (restricted landfill item)" },
+          { regex: /\b(crt\s+tv|old\s+tv|television|monitor)\b/i, label: "TV/electronics (e-waste restricted)" }
+        ];
+
+        greenRules.forEach(function (r) {
+          if (r.regex.test(text)) greenMatches.push(r.label);
+        });
+        hazardRules.forEach(function (r) {
+          if (r.regex.test(text)) hazardMatches.push(r.label);
+        });
+
+        const mentionsDump = /\b(dump|landfill|seneca|transfer\s+station|trash\s+run|junk\s+haul)\b/i.test(text);
+        return { greenMatches, hazardMatches, mentionsDump };
+      }
+
+      function hasMinimumInfoReady() {
+        const hasNameOrContact = Boolean((delCustomerName.value || "").trim()) &&
+          (Boolean((delCustomerEmail.value || "").trim()) || Boolean((delCustomerPhone.value || "").trim()));
+        const hasAddresses = Boolean((delPickupAddr.value || "").trim()) && Boolean((delDropoffAddr.value || "").trim());
+        return hasNameOrContact && hasAddresses;
       }
 
       function getHaulSummaryData() {
-        const totalMi = Math.max(1, parseInt(delTotalMiles.value, 10) || 5);
-        const tierCfg = getTierPricingConfig(delWhatGetting.value);
-        const coveredMi = Math.min(totalMi, HAUL_INCLUDED_MILES);
-        const billableMi = Math.max(0, totalMi - HAUL_INCLUDED_MILES);
-        const mileageCost = Math.round(billableMi * tierCfg.perMileAfter);
-        const notesText = (delItemNotes.value || "").toLowerCase();
-        const extraHaulAdjust = /\b(extra|two\s+loads|heavy|junk|dump|debris)\b/.test(notesText) ? 35 : 0;
-        const autoTotal = tierCfg.baseFee + tierCfg.dumpAddon + mileageCost + extraHaulAdjust;
+        const cfg = getHiddenPricingConfig(delWhatGetting.value);
+        const scan = analyzeLoadNotes(delItemNotes.value);
+        const ready = hasMinimumInfoReady();
+        const effectiveMiles = measuredMiles > 0 ? measuredMiles : 5;
+        const hiddenMileageCost = Math.round(effectiveMiles * cfg.hiddenPerMile);
+        const totalEstimate = ready ? (cfg.hiddenLabor + hiddenMileageCost) : 0;
 
         return {
-          totalMi,
-          tierCfg,
-          coveredMi,
-          billableMi,
-          mileageCost,
-          extraHaulAdjust,
-          autoTotal,
+          ready,
+          cfg,
+          scan,
+          effectiveMiles,
+          measuredMiles,
+          hiddenMileageCost,
+          totalEstimate,
           custName: (delCustomerName.value || "").trim() || "Customer",
           custEmail: (delCustomerEmail.value || "").trim() || "Not provided",
           custPhone: (delCustomerPhone.value || "").trim() || "Not provided",
           pickupStr: (delPickupAddr.value || "").trim() || "TBD",
           dropoffStr: (delDropoffAddr.value || "").trim() || "TBD",
           timeStr: (delPreferredTime.value || "").trim() || "Flexible",
-          itemStr: (delItemNotes.value || "").trim() || "Standard items"
+          itemStr: (delItemNotes.value || "").trim() || "Not specified"
         };
       }
 
       function buildGoogleCalendarUrl() {
         const d = getHaulSummaryData();
-        const title = `${d.tierCfg.shortName} — ${d.custName} ($${d.autoTotal.toLocaleString()})`;
+        const title = `${d.cfg.name} — ${d.custName} ($${d.totalEstimate.toLocaleString()})`;
         const location = `${d.pickupStr} -> ${d.dropoffStr}`;
+        const scanSummary = [
+          d.scan.greenMatches.length ? "Approved equipment/recycling: " + d.scan.greenMatches.join(", ") : "",
+          d.scan.hazardMatches.length ? "FLAGGED HAZARDS: " + d.scan.hazardMatches.join("; ") : ""
+        ].filter(Boolean).join(" | ") || "Standard load";
+
         const details = [
           `Customer: ${d.custName} (${d.custPhone} | ${d.custEmail})`,
           `Preferred Time: ${d.timeStr}`,
-          `Haul Option: ${delWhatGetting.value}`,
+          `Haul Type: ${d.cfg.name}`,
           `Pickup: ${d.pickupStr}`,
           `Drop-Off: ${d.dropoffStr}`,
-          `Mileage: ${d.totalMi} total mi (${d.coveredMi} base mi + ${d.billableMi} mi @ $${d.tierCfg.perMileAfter.toFixed(2)}/mi = $${d.mileageCost})`,
-          `Estimated Total: $${d.autoTotal.toLocaleString()}${d.extraHaulAdjust > 0 ? " (includes +$35 heavy/extra haul note)" : ""}`,
+          `Background Route Miles: ${d.measuredMiles > 0 ? d.measuredMiles + " mi measured" : "~" + d.effectiveMiles + " mi est."}`,
+          `Starting Job Total: $${d.totalEstimate.toLocaleString()} (plus actual landfill scale fees if applicable)`,
           `Items / Notes: ${d.itemStr}`,
+          `Smart Item Scan: ${scanSummary}`,
           `Terms: Due at completion via Clover Go, cash, check, or debit. Solo operator; ground/curb/garage access only.`
         ].join("\n");
 
@@ -459,23 +531,31 @@
           location: location,
           details: details
         });
-
         return `https://calendar.google.com/calendar/render?${params.toString()}`;
       }
 
       function buildBookingReceiptText() {
         const d = getHaulSummaryData();
         const calendarUrl = buildGoogleCalendarUrl();
+        const scanLines = [];
+        if (d.scan.greenMatches.length) {
+          scanLines.push("Approved Recycling / Equipment: " + d.scan.greenMatches.join(", "));
+        }
+        if (d.scan.hazardMatches.length) {
+          scanLines.push("FLAGGED ITEM (Pro / Specialty Handling Required): " + d.scan.hazardMatches.join("; "));
+        }
 
         return [
-          "JOEY JOE'S LAWN CARE — BOOKING RECEIPT SUMMARY",
+          "JOEY JOE'S LAWN CARE — HAUL BOOKING RECEIPT",
           "Customer: " + d.custName + " (" + d.custPhone + " | " + d.custEmail + ")",
-          "What You Are Getting: " + delWhatGetting.value,
+          "Service: " + d.cfg.name,
           "Pickup: " + d.pickupStr,
           "Drop-Off: " + d.dropoffStr,
           "Preferred Time: " + d.timeStr,
-          "Items / Notes: " + d.itemStr,
-          "Estimated Total: $" + d.autoTotal.toLocaleString() + " ($" + d.tierCfg.baseFee + " base covers first " + d.coveredMi + " mi" + (d.tierCfg.dumpAddon > 0 ? " + $" + d.tierCfg.dumpAddon + " dump fee" : "") + " + " + d.billableMi + " mi @ $" + d.tierCfg.perMileAfter.toFixed(2) + "/mi = $" + d.mileageCost + (d.extraHaulAdjust > 0 ? " + $" + d.extraHaulAdjust + " heavy/extra haul note" : "") + ")",
+          "Items / Load Details: " + d.itemStr,
+          scanLines.length ? scanLines.join("\n") : "Item Scan: Standard load",
+          "Starting Job Total: $" + d.totalEstimate.toLocaleString() + " (Starting estimate subject to load size/weight & solo access; actual landfill scale fees billed at cost if applicable)",
+          "Internal Route Note: " + (d.measuredMiles > 0 ? d.measuredMiles + " driving mi" : "~" + d.effectiveMiles + " est. mi") + " | Hidden labor $" + d.cfg.hiddenLabor + " + mileage $" + d.hiddenMileageCost,
           "Payment & Solo Terms: Due at completion via Clover Go, cash, check, or debit. Solo operator; ground/curb/garage access only.",
           "Add to Google Calendar: " + calendarUrl
         ].join("\n");
@@ -484,21 +564,59 @@
       function recalc() {
         const d = getHaulSummaryData();
         const emailStr = (delCustomerEmail.value || "").trim();
-
         deliveryReplyTo.value = emailStr;
-        delMilesMain.textContent = `${d.coveredMi} base mi • ${d.billableMi} @ $${d.tierCfg.perMileAfter.toFixed(2).replace(/\.00$/, "")}`;
-        delMilesSub.textContent = `${d.totalMi} total mi • $${d.tierCfg.baseFee} base covers first ${d.coveredMi} mi` + (d.tierCfg.dumpAddon > 0 ? ` + $${d.tierCfg.dumpAddon} dump` : "") + ` + $${d.mileageCost} mileage`;
-        delAutoEstimateMain.textContent = `$${d.autoTotal.toLocaleString()}`;
-        delAutoEstimateSub.textContent = `Option: ${d.tierCfg.shortName}` + (d.extraHaulAdjust > 0 ? " • Includes +$35 heavy/extra load allowance" : "") + (emailStr ? ` • Receipt sent to ${emailStr}` : " • Enter email for booking receipt");
-        deliveryAutoEstimateField.value = `$${d.autoTotal.toLocaleString()} (${d.tierCfg.shortName} | ${d.totalMi} total mi)`;
+
+        // Smart Item Scanner UI
+        if (d.scan.hazardMatches.length > 0 && d.scan.greenMatches.length > 0) {
+          smartScanBanner.className = "smart-scan-box smart-scan-mixed";
+          smartScanBanner.innerHTML =
+            `<strong>Approved Equipment Noted:</strong> ${d.scan.greenMatches.join(", ")} (Joe can take these).<br>` +
+            `<strong>Flagged Item Alert:</strong> ${d.scan.hazardMatches.join("; ")} — cannot go in regular landfill loads and requires specialty/pro removal.`;
+        } else if (d.scan.hazardMatches.length > 0) {
+          smartScanBanner.className = "smart-scan-box smart-scan-warn";
+          smartScanBanner.innerHTML =
+            `<strong>Flagged Item — Pro / Specialty Disposal Required:</strong> ${d.scan.hazardMatches.join("; ")}. Junk fridges, AC units, propane tanks, liquid paint, and tires cannot be dumped as regular trash.`;
+        } else if (d.scan.greenMatches.length > 0) {
+          smartScanBanner.className = "smart-scan-box smart-scan-ok";
+          smartScanBanner.innerHTML =
+            `<strong>Approved Equipment / Recycling Item:</strong> ${d.scan.greenMatches.join(", ")} detected — good to haul!`;
+        } else {
+          smartScanBanner.className = "smart-scan-box";
+          smartScanBanner.innerHTML = "";
+        }
+
+        // Seneca Landfill / Scale Notice
+        const showSenecaNotice = d.cfg.isLandfill || d.scan.mentionsDump;
+        senecaNoticeBox.style.display = showSenecaNotice ? "block" : "none";
+
+        // Display $0 until info & addresses are entered, then show clean Starting Job Total
+        if (!d.ready) {
+          delAutoEstimateMain.textContent = "$0";
+          delAutoEstimateSub.textContent = "Enter your name, contact info, and pickup/drop-off addresses above to reveal your starting job total.";
+        } else {
+          delAutoEstimateMain.textContent = `$${d.totalEstimate.toLocaleString()}`;
+          delAutoEstimateSub.textContent =
+            `Starting job total for ${d.cfg.name} (subject to load size/weight & solo ground/curb/garage access` +
+            (showSenecaNotice ? "; actual landfill scale fees billed at cost" : "") +
+            `).` + (emailStr ? ` Receipt will send to ${emailStr}.` : "");
+        }
+
+        delHiddenMiles.value = d.measuredMiles > 0 ? `${d.measuredMiles} measured mi` : `~${d.effectiveMiles} est. mi`;
+        delHazardScanField.value = [
+          d.scan.greenMatches.length ? "Approved: " + d.scan.greenMatches.join(", ") : "",
+          d.scan.hazardMatches.length ? "FLAGGED: " + d.scan.hazardMatches.join("; ") : ""
+        ].filter(Boolean).join(" | ") || "Standard load";
+
+        deliveryAutoEstimateField.value = `$${d.totalEstimate.toLocaleString()} (${d.cfg.name} | ${delHiddenMiles.value})`;
         deliveryReceiptTextField.value = buildBookingReceiptText();
-        deliveryEmailSubject.value = `Booking Receipt & Haul Request ($${d.autoTotal.toLocaleString()}) — ${d.custName}`;
+        deliveryEmailSubject.value = `Haul Booking ($${d.totalEstimate.toLocaleString()}) — ${d.custName}`;
       }
 
       async function geocodeFree(addressQuery) {
-        const res = await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&q=" + encodeURIComponent(addressQuery), {
-          headers: { Accept: "application/json" }
-        });
+        const res = await fetch(
+          "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=" + encodeURIComponent(addressQuery),
+          { headers: { Accept: "application/json" } }
+        );
         const data = await res.json();
         if (Array.isArray(data) && data.length > 0) {
           return { lat: parseFloat(data[0].lat), lon: parseFloat(data[0].lon) };
@@ -506,44 +624,72 @@
         return null;
       }
 
-      calcRouteMilesBtn.addEventListener("click", async function () {
+      async function calculateRouteSilently(isManualClick) {
         const pAddr = (delPickupAddr.value || "").trim();
         const dAddr = (delDropoffAddr.value || "").trim();
         if (!pAddr || !dAddr) {
-          routeCalcStatus.textContent = "Please enter both Pickup and Drop-Off addresses first.";
+          if (isManualClick) {
+            routeCalcStatus.textContent = "Please enter both Pickup and Drop-Off addresses first.";
+          }
           return;
         }
         calcRouteMilesBtn.disabled = true;
-        routeCalcStatus.textContent = "Calculating driving distance between pickup & drop-off...";
+        routeCalcStatus.textContent = "Checking route and updating your starting total...";
         try {
           const [pCoords, dCoords] = await Promise.all([geocodeFree(pAddr), geocodeFree(dAddr)]);
           if (pCoords && dCoords) {
-            const osrmUrl = `https://router.project-osrm.org/route/v1/driving/` + `${pCoords.lon},${pCoords.lat};${dCoords.lon},${dCoords.lat}?overview=false`;
+            const osrmUrl =
+              `https://router.project-osrm.org/route/v1/driving/` +
+              `${pCoords.lon},${pCoords.lat};${dCoords.lon},${dCoords.lat}?overview=false`;
             const routeRes = await fetch(osrmUrl);
             const routeData = await routeRes.json();
             if (routeData && routeData.routes && routeData.routes[0]) {
               const meters = routeData.routes[0].distance;
-              const miles = Math.max(1, Math.ceil(meters / 1609.344));
-              delTotalMiles.value = String(miles);
-              routeCalcStatus.textContent = `Route measured: ~${miles} driving miles between pickup & drop-off.`;
+              measuredMiles = Math.max(1, Math.ceil(meters / 1609.344));
+              routeChecked = true;
+              routeCalcStatus.textContent = "Route checked and starting job total updated below.";
               recalc();
               calcRouteMilesBtn.disabled = false;
               return;
             }
           }
-          routeCalcStatus.textContent = "Could not auto-match one address—enter total miles manually below.";
+          routeCalcStatus.textContent = "Route addresses noted — starting job total updated below.";
         } catch (err) {
-          routeCalcStatus.textContent = "Could not reach free route service—enter total miles manually below.";
+          routeCalcStatus.textContent = "Addresses noted — starting job total updated below.";
         }
         calcRouteMilesBtn.disabled = false;
+        recalc();
+      }
+
+      calcRouteMilesBtn.addEventListener("click", function () {
+        calculateRouteSilently(true);
       });
 
-      [delCustomerName, delCustomerEmail, delCustomerPhone, delWhatGetting, delPickupAddr, delDropoffAddr, delPreferredTime, delTotalMiles, delItemNotes].forEach(function (el) {
+      [delPickupAddr, delDropoffAddr].forEach(function (el) {
+        el.addEventListener("change", function () {
+          clearTimeout(autoGeoTimer);
+          autoGeoTimer = setTimeout(function () {
+            calculateRouteSilently(false);
+          }, 400);
+        });
+      });
+
+      [
+        delCustomerName,
+        delCustomerEmail,
+        delCustomerPhone,
+        delWhatGetting,
+        delPickupAddr,
+        delDropoffAddr,
+        delPreferredTime,
+        delItemNotes
+      ].forEach(function (el) {
         el.addEventListener("input", recalc);
         el.addEventListener("change", recalc);
       });
 
       copyDeliveryBtn.addEventListener("click", function () {
+        recalc();
         const text = buildBookingReceiptText();
         const calendarUrl = buildGoogleCalendarUrl();
         if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -562,8 +708,10 @@
         const custEmail = (delCustomerEmail.value || "").trim();
         const receiptText = buildBookingReceiptText();
         const calendarUrl = buildGoogleCalendarUrl();
+
         deliverySubmitBtn.disabled = true;
         deliverySubmitBtn.textContent = "Booking & Sending Receipt...";
+
         const formData = new FormData(deliveryForm);
         fetch(deliveryForm.action, {
           method: "POST",
@@ -581,6 +729,8 @@
                 `<div style="margin-top:8px;"><a class="btn btn-gold" href="${calendarUrl}" target="_blank" rel="noopener noreferrer">Add to Google Calendar</a></div>` +
                 `<pre style="white-space:pre-wrap;margin:8px 0 0;font-size:0.8rem;color:var(--muted);">${receiptText}</pre>`;
               deliveryForm.reset();
+              measuredMiles = 0;
+              routeChecked = false;
               recalc();
             } else {
               deliveryStatus.className = "status-msg status-err";
