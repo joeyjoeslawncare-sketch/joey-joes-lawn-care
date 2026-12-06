@@ -549,6 +549,8 @@
               <option value="Weekly Repeat Route (Best Route Rate)" selected>Weekly Repeat Route (Best Route Rate)</option>
               <option value="Bi-Weekly Repeat Route (Every 2 Weeks)">Bi-Weekly Repeat Route (Every 2 Weeks)</option>
               <option value="One-Time / Overgrown Cut ($150.00 Min.)">One-Time / Overgrown Cut ($150.00 Min.)</option>
+              <option value="Trim, Edge & Blow Only">Trim, Edge &amp; Blow Only</option>
+              <option value="Bagging / Leaf Mulch Cut">Bagging / Leaf Mulch Cut</option>
             </select>
           </div>
         </div>
@@ -921,7 +923,9 @@
           options: [
             "Weekly Repeat Route (Best Route Rate)",
             "Bi-Weekly Repeat Route (Every 2 Weeks)",
-            "One-Time / Overgrown Cut ($150.00 Min.)"
+            "One-Time / Overgrown Cut ($150.00 Min.)",
+            "Trim, Edge & Blow Only",
+            "Bagging / Leaf Mulch Cut"
           ]
         },
         snow: {
@@ -1134,20 +1138,19 @@
           syncFrequencyOptionsForService(category);
           lastServiceCategory = category;
         }
-        // Keep extra job checkboxes in sync so primary category isn't duplicated as an extra checkbox
         extraJobChecks.forEach((chk) => {
           if (chk.getAttribute("data-category") === category) {
             chk.checked = false;
           }
         });
         syncSubPanelsForSelectedJobs();
-        recalcAll();
+        recalcAllNow();
       }
 
       function applySnowPreset() {
         const presetSqFt = parseInt(drivewayPreset.value, 10) || 850;
         drivewaySqFtInput.value = String(presetSqFt);
-        recalcAll();
+        recalcAllNow();
       }
 
       function getMowerMatch(sqFt, conditions) {
@@ -1263,8 +1266,23 @@
         }
 
         // Default: mowing
+        if (freq.indexOf("Trim, Edge & Blow Only") >= 0) {
+          const baseTrim = Math.round((25 + acres * 75) * bundleFactor) + (mowBaggingCheck.checked ? 15 : 0);
+          const low = Math.round((baseTrim * 0.92) / 5) * 5;
+          const high = Math.max(low + 10, Math.round((baseTrim * 1.12) / 5) * 5);
+          return {
+            category: "mowing",
+            title: "Trim, Edge & Blow",
+            blocked: false,
+            low,
+            high,
+            summary: `Trim, Edge & Blow: $${low}–$${high}`
+          };
+        }
+
+        const isBagMulch = freq.indexOf("Bagging / Leaf Mulch Cut") >= 0;
         const ratePerAcre = freq.indexOf("Bi-Weekly") >= 0 ? 135 : freq.indexOf("One-Time") >= 0 ? 175 : 105;
-        const bagAddon = mowBaggingCheck.checked ? 20 : 0;
+        const bagAddon = (mowBaggingCheck.checked || isBagMulch) ? 20 : 0;
         let base = Math.round((32 + acres * ratePerAcre) * bundleFactor) + bagAddon;
         if (freq.indexOf("One-Time") >= 0) {
           base = Math.max(150, base);
@@ -1275,11 +1293,11 @@
         const high = Math.max(low + 10, Math.round((base * 1.12) / 5) * 5);
         return {
           category: "mowing",
-          title: "Lawn Mowing",
+          title: isBagMulch ? "Bagging / Leaf Mulch Cut" : "Lawn Mowing",
           blocked: false,
           low,
           high,
-          summary: `Lawn Mowing: $${low}–$${high}`
+          summary: `${isBagMulch ? "Bagging / Leaf Mulch Cut" : "Lawn Mowing"}: $${low}–$${high}`
         };
       }
 
@@ -1592,7 +1610,6 @@
         recalcAllNow();
       }
 
-      // Wire listeners cleanly once (no duplicate inline handlers fighting state)
       serviceSelect.addEventListener("change", handleServiceChange);
       frequencySelect.addEventListener("change", recalcAllNow);
       extraJobChecks.forEach((chk) => {
