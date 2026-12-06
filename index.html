@@ -245,7 +245,6 @@
     input[type="tel"],
     input[type="email"],
     input[type="number"],
-    input[type="file"],
     select,
     textarea {
       width: 100%;
@@ -379,6 +378,25 @@
       margin-bottom: 13px;
     }
 
+    /* 1-TO-2 SPLIT BOX FOR ACTIVE SERVICE OPTION PANELS */
+    .active-options-stage {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 13px;
+    }
+
+    .active-options-stage.split-two {
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+    }
+
+    @media (max-width: 780px) {
+      .active-options-stage.split-two {
+        grid-template-columns: 1fr;
+      }
+    }
+
     .pill-check {
       display: flex;
       align-items: flex-start;
@@ -389,14 +407,16 @@
       padding: 9px 11px;
       cursor: pointer;
       font-size: 0.86rem;
+      user-select: none;
     }
 
     .pill-check input[type="checkbox"] {
       margin-top: 2px;
-      width: 16px;
-      height: 16px;
+      width: 17px;
+      height: 17px;
       accent-color: var(--gold);
       flex: 0 0 auto;
+      cursor: pointer;
     }
 
     .pill-check.active {
@@ -410,16 +430,32 @@
       border-left: 4px solid var(--gold);
       border-radius: 7px;
       padding: 12px;
-      margin-bottom: 13px;
     }
 
+    .sub-panel-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--gold-bright);
+      margin-bottom: 9px;
+    }
+
+    /* MULTI-PHOTO PICKER & THUMBNAILS */
     .photo-box {
       background: #121418;
       border: 1px dashed var(--gold);
       border-radius: 7px;
-      padding: 10px 12px;
-      margin-top: 8px;
+      padding: 11px 12px;
       font-size: 0.85rem;
+    }
+
+    .photo-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      align-items: center;
+      margin-bottom: 8px;
     }
 
     .photo-box a {
@@ -427,9 +463,48 @@
       font-weight: 700;
     }
 
-    .photo-list {
-      margin: 6px 0 0;
-      padding-left: 18px;
+    .photo-thumbs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 8px;
+    }
+
+    .photo-thumb-card {
+      position: relative;
+      width: 78px;
+      height: 78px;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--gold);
+      background: #1c2029;
+    }
+
+    .photo-thumb-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-remove-btn {
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(12, 13, 15, 0.88);
+      color: var(--gold-bright);
+      font-weight: 800;
+      font-size: 0.78rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .photo-count-note {
+      font-size: 0.8rem;
       color: var(--muted);
     }
 
@@ -504,16 +579,21 @@
       color: var(--danger-ink);
     }
 
-    /* TWO INFO COLUMNS UNDERNEATH */
-    .info-columns {
+    /* CREW GRID ABOVE THE 6 HOMEOWNER Q&AS */
+    .crew-grid {
       display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 20px;
-      align-items: start;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
     }
 
-    @media (max-width: 900px) {
-      .info-columns {
+    .qa-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 780px) {
+      .qa-grid {
         grid-template-columns: 1fr;
       }
     }
@@ -524,19 +604,13 @@
       border: 1px solid var(--line);
       border-left: 3px solid var(--gold);
       border-radius: 8px;
-      padding: 11px 13px;
-      margin-bottom: 10px;
-    }
-
-    .qa-item:last-child,
-    .crew-item:last-child {
-      margin-bottom: 0;
+      padding: 12px 14px;
     }
 
     .qa-q,
     .crew-name {
       font-weight: 800;
-      font-size: 0.93rem;
+      font-size: 0.94rem;
       color: var(--gold-bright);
       margin-bottom: 4px;
     }
@@ -559,7 +633,7 @@
       border: 1px solid rgba(247, 181, 0, 0.35);
       border-radius: 4px;
       padding: 1px 6px;
-      margin-bottom: 4px;
+      margin-bottom: 5px;
     }
 
     /* PAYMENT & TERMS AT THE VERY BOTTOM */
@@ -619,7 +693,7 @@
 
         <h2>Estimate Builder — Satellite Map, Services &amp; Ballpark Quote</h2>
         <p class="hint">
-          Check your property on the satellite map below, type your street address for instant autofill, choose your services, and see your live ballpark rough quote right inside this box.
+          Check your property on the satellite map below, type your street address for instant autofill, check one service (stays a single clean box) or 2+ services (splits into 2 side-by-side columns), and see your live ballpark quote right here.
         </p>
 
         <!-- STEP 1: LOCKED SATELLITE MAP + MINI LOT BOX + ADDRESS RIGHT UNDERNEATH -->
@@ -682,10 +756,10 @@
 
         <hr class="section-divider" />
 
-        <!-- STEP 2: SERVICES, OPTIONS & CONTACT -->
-        <div class="sub-heading">2. Services, Options &amp; Contact Details</div>
+        <!-- STEP 2: SERVICES + 1-TO-2 SPLIT OPTIONS BOX + MULTI-PHOTO PICKER -->
+        <div class="sub-heading">2. Select Services (1 Service = Single Box • 2+ Services = 2-Column Split)</div>
         <p class="hint">
-          Pick one job or combine multiple services—each selected job shows its own rough range plus a combined ballpark total below.
+          Pick one job or combine multiple services—selecting 2 or more automatically splits the options area into 2 side-by-side columns.
         </p>
 
         <div class="service-grid" id="serviceGrid">
@@ -695,7 +769,7 @@
           </label>
           <label class="pill-check">
             <input type="checkbox" name="service_option" value="cleanup" />
-            <span><strong>Spring / Fall Cleanup</strong><br /><small>Leaves &amp; yard debris</small></span>
+            <span><strong>Spring / Fall Cleanup</strong><br /><small>Leaves, beds &amp; yard debris</small></span>
           </label>
           <label class="pill-check">
             <input type="checkbox" name="service_option" value="shrub" />
@@ -711,123 +785,200 @@
           </label>
         </div>
 
-        <div id="lawnOptionsPanel" class="sub-panel">
-          <div class="field-row-2" style="margin-bottom: 10px;">
-            <div>
-              <label class="field-lbl" for="serviceFrequency">Schedule / Cut Frequency</label>
-              <select id="serviceFrequency" name="schedule_frequency">
-                <option value="Weekly Service (Standard Rate)" selected>Weekly Service (Standard Rate)</option>
-                <option value="Bi-Weekly Service (Every 2 Weeks — Avg. Increase)">Bi-Weekly Service (Every 2 Weeks — Avg. Increase)</option>
-                <option value="One-Time / Overgrown Cut">One-Time / Overgrown Cut</option>
-              </select>
-            </div>
-            <div>
-              <label class="field-lbl" for="clippingsSelect">Mowing Clippings Preference</label>
-              <select id="clippingsSelect" name="clippings_preference">
-                <option value="mulch_blow" selected>Standard Mulch &amp; Blow (Included)</option>
-                <option value="bag_clippings">Bag Clippings (+ Bagging &amp; Haul Upcharge)</option>
-              </select>
-            </div>
-          </div>
-
-          <label class="field-lbl">Yard Obstacles &amp; Access (Lawn / Yard Only — Never Applied to Snow)</label>
-          <div class="service-grid" style="margin-bottom: 0;">
-            <label class="pill-check">
-              <input type="checkbox" name="yard_obstacle" value="small_gate" />
-              <span>Small Gate (&lt; 42")</span>
-            </label>
-            <label class="pill-check">
-              <input type="checkbox" name="yard_obstacle" value="fence" />
-              <span>Fence</span>
-            </label>
-            <label class="pill-check">
-              <input type="checkbox" name="yard_obstacle" value="pool" />
-              <span>Pool</span>
-            </label>
-            <label class="pill-check">
-              <input type="checkbox" name="yard_obstacle" value="swing_set" />
-              <span>Swing Set</span>
-            </label>
-            <label class="pill-check">
-              <input type="checkbox" name="yard_obstacle" value="back_yard" />
-              <span>Back Yard</span>
-            </label>
-            <label class="pill-check">
-              <input type="checkbox" name="yard_obstacle" value="slope" />
-              <span>Steep Hill / Slope</span>
-            </label>
-          </div>
-        </div>
-
-        <div id="snowOptionsPanel" class="sub-panel" style="display: none;">
-          <div class="field-row-2" style="margin-bottom: 8px;">
-            <div>
-              <label class="field-lbl" for="drivewayPreset">Driveway Size Quick-Pick (1–4 Car)</label>
-              <select id="drivewayPreset" name="driveway_size_preset">
-                <option value="">-- Uses map snow outline or pick size --</option>
-                <option value="450">1-Car Driveway (~450 sq ft — $55)</option>
-                <option value="850" selected>2-Car Driveway (~850 sq ft — $65)</option>
-                <option value="1400">3-Car Driveway (~1,400 sq ft — $75)</option>
-                <option value="2100">4-Car Driveway (~2,100 sq ft — $80)</option>
-              </select>
-            </div>
-            <div>
-              <label class="field-lbl" for="snowWalksSelect">Walkways &amp; Front Steps</label>
-              <select id="snowWalksSelect" name="snow_walks">
-                <option value="0" selected>Driveway Only (+$0)</option>
-                <option value="20">Driveway + Walkways &amp; Front Steps (+$20)</option>
-              </select>
+        <!-- 1-TO-2 SPLIT STAGE FOR ACTIVE SERVICE OPTIONS -->
+        <div class="active-options-stage" id="activeOptionsStage">
+          <!-- MOWING OPTIONS PANEL -->
+          <div id="mowingOptionsPanel" class="sub-panel">
+            <div class="sub-panel-title">Lawn Mowing Options</div>
+            <div class="field-row-2" style="margin-bottom: 0;">
+              <div>
+                <label class="field-lbl" for="serviceFrequency">Schedule / Cut Frequency</label>
+                <select id="serviceFrequency" name="schedule_frequency">
+                  <option value="Weekly Service (Standard Rate)" selected>Weekly Service (Standard Rate)</option>
+                  <option value="Bi-Weekly Service (Every 2 Weeks — Avg. Increase)">Bi-Weekly Service (Every 2 Weeks — Avg. Increase)</option>
+                  <option value="One-Time / Overgrown Cut">One-Time / Overgrown Cut</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-lbl" for="clippingsSelect">Mowing Clippings Preference</label>
+                <select id="clippingsSelect" name="clippings_preference">
+                  <option value="mulch_blow" selected>Standard Mulch &amp; Blow (Included)</option>
+                  <option value="bag_clippings">Bag Clippings (+ Bagging &amp; Haul Upcharge)</option>
+                </select>
+              </div>
             </div>
           </div>
 
-          <div class="field-row-2" style="margin-bottom: 0;">
-            <div>
-              <label class="field-lbl" for="snowSaltSelect">Ice Melt / Salt ($20 per bag)</label>
-              <select id="snowSaltSelect" name="snow_salt">
-                <option value="0" selected>No Salt Needed (0 bags — $0)</option>
-                <option value="20">1 Bag of Salt ($20)</option>
-                <option value="40">2 Bags of Salt ($40)</option>
-                <option value="60">3 Bags of Salt ($60)</option>
-              </select>
+          <!-- SPRING / FALL CLEANUP OPTIONS PANEL -->
+          <div id="cleanupOptionsPanel" class="sub-panel" style="display: none;">
+            <div class="sub-panel-title">Spring / Fall Cleanup Options</div>
+            <div class="field-row-2" style="margin-bottom: 10px;">
+              <div>
+                <label class="field-lbl" for="cleanupLevelSelect">Leaf &amp; Debris Volume</label>
+                <select id="cleanupLevelSelect" name="cleanup_volume">
+                  <option value="light" selected>Light Cleanup (Scattered leaves &amp; sticks)</option>
+                  <option value="medium">Moderate Cleanup (Full yard leaf blow &amp; bed clear)</option>
+                  <option value="heavy">Heavy / Overgrown Cleanup (Thick matted leaves &amp; branches)</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-lbl" for="cleanupDisposalSelect">Leaf &amp; Debris Disposal</label>
+                <select id="cleanupDisposalSelect" name="cleanup_disposal">
+                  <option value="woods_curb" selected>Blow to Woods / Curbside Pile (Included)</option>
+                  <option value="haul_away">Load &amp; Haul Away in 7x14 Trailer (+$55)</option>
+                </select>
+              </div>
             </div>
-            <div>
-              <label class="field-lbl" for="snowSurfaceSelect">Driveway Surface (Paved/Concrete Only)</label>
-              <select id="snowSurfaceSelect" name="snow_surface">
-                <option value="paved" selected>Paved / Concrete (Approved)</option>
-                <option value="gravel">Gravel Driveway (No-Go for Snow)</option>
-              </select>
-            </div>
-          </div>
-        </div>
-
-        <div id="haulingOptionsPanel" class="sub-panel" style="display: none;">
-          <div class="field-row-2" style="margin-bottom: 0;">
-            <div>
-              <label class="field-lbl" for="haulingLoadSelect">7x14 Trailer Load Size</label>
-              <select id="haulingLoadSelect" name="hauling_load">
-                <option value="small" selected>Small Load (1/3 of 7x14 Trailer)</option>
-                <option value="medium">Medium Load (2/3 of 7x14 Trailer)</option>
-                <option value="full">Full 7x14 Trailer Load (Level)</option>
-              </select>
-            </div>
-            <div style="display: flex; align-items: flex-end;">
-              <label class="pill-check" style="width: 100%; margin: 0;" for="dumpFeeCheck">
-                <input type="checkbox" id="dumpFeeCheck" name="dump_fee_applies" value="Yes (+$35 disposal allowance)" />
-                <span><strong>+$35 Dump Fee Allowance</strong><br /><small>Transfer station (Non-taxable)</small></span>
+            <div class="service-grid" style="margin-bottom: 0;">
+              <label class="pill-check">
+                <input type="checkbox" id="cleanupBedsCheck" name="cleanup_beds" value="Yes (+$25)" />
+                <span><strong>Clear Garden / Mulch Beds</strong><br /><small>Blow &amp; hand-clear leaves (+$25)</small></span>
+              </label>
+              <label class="pill-check">
+                <input type="checkbox" id="cleanupSticksCheck" name="cleanup_sticks" value="Yes (+$20)" />
+                <span><strong>Downed Branches &amp; Limbs</strong><br /><small>Bundle / stack storm debris (+$20)</small></span>
               </label>
             </div>
           </div>
+
+          <!-- SHRUB TRIMMING OPTIONS PANEL -->
+          <div id="shrubOptionsPanel" class="sub-panel" style="display: none;">
+            <div class="sub-panel-title">Shrub &amp; Hedge Trimming Options</div>
+            <div class="field-row-2" style="margin-bottom: 0;">
+              <div>
+                <label class="field-lbl" for="shrubCountSelect">Approx. Number of Shrubs / Bushes</label>
+                <select id="shrubCountSelect" name="shrub_count">
+                  <option value="small" selected>1–6 Small / Medium Shrubs</option>
+                  <option value="medium">7–15 Shrubs or Standard Hedge Row</option>
+                  <option value="large">16+ Shrubs or Tall Hedges (Ladder work)</option>
+                </select>
+              </div>
+              <div style="display: flex; align-items: flex-end;">
+                <label class="pill-check" style="width: 100%; margin: 0;" for="shrubHaulCheck">
+                  <input type="checkbox" id="shrubHaulCheck" name="shrub_haul" value="Yes (+$25)" />
+                  <span><strong>Haul Away Shrub Clippings</strong><br /><small>Clean sweep &amp; haul-off (+$25)</small></span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- SHARED YARD OBSTACLES (APPLIES ONLY WHEN MOWING, CLEANUP, OR SHRUB IS CHECKED — NEVER SNOW) -->
+          <div id="yardObstaclesPanel" class="sub-panel">
+            <div class="sub-panel-title">Yard Obstacles &amp; Access (Lawn / Yard Work Only — Never Applied to Snow)</div>
+            <div class="service-grid" style="margin-bottom: 0;">
+              <label class="pill-check">
+                <input type="checkbox" name="yard_obstacle" value="small_gate" />
+                <span>Small Gate (&lt; 42")</span>
+              </label>
+              <label class="pill-check">
+                <input type="checkbox" name="yard_obstacle" value="fence" />
+                <span>Fence</span>
+              </label>
+              <label class="pill-check">
+                <input type="checkbox" name="yard_obstacle" value="pool" />
+                <span>Pool</span>
+              </label>
+              <label class="pill-check">
+                <input type="checkbox" name="yard_obstacle" value="swing_set" />
+                <span>Swing Set</span>
+              </label>
+              <label class="pill-check">
+                <input type="checkbox" name="yard_obstacle" value="back_yard" />
+                <span>Back Yard</span>
+              </label>
+              <label class="pill-check">
+                <input type="checkbox" name="yard_obstacle" value="slope" />
+                <span>Steep Hill / Slope</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- LIGHT HAULING OPTIONS PANEL -->
+          <div id="haulingOptionsPanel" class="sub-panel" style="display: none;">
+            <div class="sub-panel-title">Light Hauling Options (7x14 Trailer — Non-Taxable)</div>
+            <div class="field-row-2" style="margin-bottom: 0;">
+              <div>
+                <label class="field-lbl" for="haulingLoadSelect">7x14 Trailer Load Size</label>
+                <select id="haulingLoadSelect" name="hauling_load">
+                  <option value="small" selected>Small Load (1/3 of 7x14 Trailer)</option>
+                  <option value="medium">Medium Load (2/3 of 7x14 Trailer)</option>
+                  <option value="full">Full 7x14 Trailer Load (Level)</option>
+                </select>
+              </div>
+              <div style="display: flex; align-items: flex-end;">
+                <label class="pill-check" style="width: 100%; margin: 0;" for="dumpFeeCheck">
+                  <input type="checkbox" id="dumpFeeCheck" name="dump_fee_applies" value="Yes (+$35 disposal allowance)" />
+                  <span><strong>+$35 Dump Fee Allowance</strong><br /><small>Transfer station (Non-taxable)</small></span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- SNOW REMOVAL OPTIONS PANEL -->
+          <div id="snowOptionsPanel" class="sub-panel" style="display: none;">
+            <div class="sub-panel-title">Snow Removal Options (Paved / Concrete Only)</div>
+            <div class="field-row-2" style="margin-bottom: 8px;">
+              <div>
+                <label class="field-lbl" for="drivewayPreset">Driveway Size Quick-Pick (1–4 Car)</label>
+                <select id="drivewayPreset" name="driveway_size_preset">
+                  <option value="">-- Uses map snow outline or pick size --</option>
+                  <option value="450">1-Car Driveway (~450 sq ft — $55)</option>
+                  <option value="850" selected>2-Car Driveway (~850 sq ft — $65)</option>
+                  <option value="1400">3-Car Driveway (~1,400 sq ft — $75)</option>
+                  <option value="2100">4-Car Driveway (~2,100 sq ft — $80)</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-lbl" for="snowWalksSelect">Walkways &amp; Front Steps</label>
+                <select id="snowWalksSelect" name="snow_walks">
+                  <option value="0" selected>Driveway Only (+$0)</option>
+                  <option value="20">Driveway + Walkways &amp; Front Steps (+$20)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-row-2" style="margin-bottom: 0;">
+              <div>
+                <label class="field-lbl" for="snowSaltSelect">Ice Melt / Salt ($20 per bag)</label>
+                <select id="snowSaltSelect" name="snow_salt">
+                  <option value="0" selected>No Salt Needed (0 bags — $0)</option>
+                  <option value="20">1 Bag of Salt ($20)</option>
+                  <option value="40">2 Bags of Salt ($40)</option>
+                  <option value="60">3 Bags of Salt ($60)</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-lbl" for="snowSurfaceSelect">Driveway Surface (Paved/Concrete Only)</label>
+                <select id="snowSurfaceSelect" name="snow_surface">
+                  <option value="paved" selected>Paved / Concrete (Approved)</option>
+                  <option value="gravel">Gravel Driveway (No-Go for Snow)</option>
+                </select>
+              </div>
+            </div>
+          </div>
         </div>
 
+        <!-- MULTI-PHOTO UPLOAD WITH ACCUMULATOR & THUMBNAIL PREVIEWS -->
         <div class="field">
-          <label class="field-lbl" for="photoFiles">Upload Yard, Driveway, Slope or Hauling Photos (Optional)</label>
-          <input id="photoFiles" type="file" accept="image/*" multiple />
+          <label class="field-lbl" for="photoFiles">Add Multiple Yard, Driveway, Slope or Hauling Photos (Optional)</label>
+          <input id="photoFiles" type="file" accept="image/*" multiple style="display: none;" />
           <div class="photo-box">
-            <strong>Fast camera-roll option:</strong>
-            <a href="sms:+17243211833">Text photos straight to Joe at (724) 321-1833</a>.
-            <ul id="photoList" class="photo-list">
-              <li>No photos selected yet.</li>
-            </ul>
+            <div class="photo-toolbar">
+              <button type="button" class="btn btn-outline" id="addPhotosBtn" style="padding: 7px 12px; font-size: 0.84rem;">
+                + Add Multiple Photos
+              </button>
+              <button type="button" class="btn btn-subtle" id="clearPhotosBtn" style="padding: 7px 11px; font-size: 0.8rem; display: none;">
+                Clear All
+              </button>
+              <span>
+                <strong>Fast camera-roll option:</strong>
+                <a href="sms:+17243211833">Text photos straight to Joe at (724) 321-1833</a>
+              </span>
+            </div>
+            <div class="photo-count-note" id="photoCountNote">
+              No photos added yet — tap "+ Add Multiple Photos" to select one or several shots at once.
+            </div>
+            <div class="photo-thumbs" id="photoThumbs"></div>
           </div>
         </div>
 
@@ -840,7 +991,7 @@
           <div style="font-size: 0.78rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted);" id="quoteHeading">
             BALLPARK ROUGH QUOTE (UPDATES AUTOMATICALLY)
           </div>
-          <div id="ballparkRange" class="ballpark-price">$86 – $106</div>
+          <div id="ballparkRange" class="ballpark-price">$95 – $115</div>
           <div id="ballparkSubline" style="font-size: 0.84rem; color: var(--muted);">
             Weekly (Standard Rate) • 0.62 ac lot check • Rough estimate only until property conditions are verified
           </div>
@@ -879,15 +1030,56 @@
       </form>
     </section>
 
-    <!-- TWO FUN & PRACTICAL INFO COLUMNS UNDERNEATH -->
-    <div class="info-columns">
-      <!-- LEFT INFO COLUMN: 6 REAL-WORLD HOMEOWNER Q&As -->
-      <section class="card">
-        <h2>Real-World Homeowner Questions &amp; Lawn Facts</h2>
-        <p class="hint">
-          Straight answers on how Joe cares for Western PA yards—and why certain turf and weather rules keep your property looking sharp.
-        </p>
+    <!-- 1. MEET THE EQUIPMENT CREW & WHY (ABOVE THE 6 HOMEOWNER Q&AS) -->
+    <section class="card">
+      <h2>Meet the Equipment Crew &amp; Why</h2>
+      <p class="hint">
+        Joey Joe runs solo so there's zero crew drama—just Cub Cadet firepower, a trusty Tundra, and the right machine matched to your yard's quirks.
+      </p>
 
+      <div class="crew-grid">
+        <div class="crew-item">
+          <span class="crew-tag">Open Yards &amp; Stripes</span>
+          <div class="crew-name">Boomer — Cub Cadet Pro X 660 EFI Stand-On</div>
+          <p class="crew-desc">
+            The 60" EFI big dog built for open turf and acreage—lays down stripes straighter than Joe's Sunday morning coffee order without breaking a sweat.
+          </p>
+        </div>
+
+        <div class="crew-item">
+          <span class="crew-tag">Tight Gates &amp; Obstacles</span>
+          <div class="crew-name">Claptrap — Cub Cadet Pro X 434 Stand-On</div>
+          <p class="crew-desc">
+            Compact 34" deck ninja that slips right through narrow gates and weaves around fences, pools, and swing sets like it's got power steering and a sense of humor.
+          </p>
+        </div>
+
+        <div class="crew-item">
+          <span class="crew-tag">Rare Steep-Hill Legend</span>
+          <div class="crew-name">Mr. Meow — Cub Cadet Pro HW 348 Walk-Behind</div>
+          <p class="crew-desc">
+            A rare commercial walk-behind beast built for steep slopes where a stand-on says "no thanks, I'd rather stay upright." Tough hills meet their match.
+          </p>
+        </div>
+
+        <div class="crew-item">
+          <span class="crew-tag">Hauling &amp; Paved Snow</span>
+          <div class="crew-name">2026 Toyota Tundra SR + 7x14 Trailer &amp; 26" Snow Blower</div>
+          <p class="crew-desc">
+            Hauls off yard debris and brush cleanly on the 7x14 trailer, and clears snow on paved/concrete driveways and walkways (gravel driveways stay a hard no-go).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SIX REAL-WORLD HOMEOWNER Q&AS & LAWN FACTS -->
+    <section class="card">
+      <h2>Real-World Homeowner Questions &amp; Lawn Facts</h2>
+      <p class="hint">
+        Straight answers on how Joe cares for Western PA yards—and why certain turf, slope, and weather rules keep your property looking sharp.
+      </p>
+
+      <div class="qa-grid">
         <div class="qa-item">
           <div class="qa-q">1. Why do steep hills cost more to cut than flat yards?</div>
           <p class="qa-a">
@@ -929,48 +1121,8 @@
             A two-stage snow blower picks up loose stone and launches gravel—damaging augers and risking broken windows, vehicles, or siding. Snow clearing is strictly for paved and concrete surfaces.
           </p>
         </div>
-      </section>
-
-      <!-- RIGHT INFO COLUMN: MEET THE EQUIPMENT CREW & WHY -->
-      <section class="card">
-        <h2>Meet the Equipment Crew &amp; Why</h2>
-        <p class="hint">
-          As a solo owner-operator, Joe brings the right machine for your yard's layout—so big lawns finish fast and tight gates or steep hills get handled safely.
-        </p>
-
-        <div class="crew-item">
-          <span class="crew-tag">Open Yards &amp; Stripes</span>
-          <div class="crew-name">Boomer — Cub Cadet Pro X 660 EFI Stand-On</div>
-          <p class="crew-desc">
-            The 60" fuel-injected workhorse built for open residential lawns and acreage—fast, balanced, and leaves crisp commercial stripes.
-          </p>
-        </div>
-
-        <div class="crew-item">
-          <span class="crew-tag">Narrow Gates &amp; Obstacles</span>
-          <div class="crew-name">Claptrap — Cub Cadet Pro X 434 Stand-On</div>
-          <p class="crew-desc">
-            Compact 34" deck designed to slip right through narrow backyard gates and weave cleanly around fences, pools, and swing sets without tearing turf.
-          </p>
-        </div>
-
-        <div class="crew-item">
-          <span class="crew-tag">Steep Hills &amp; Slopes</span>
-          <div class="crew-name">Mr. Meow — Cub Cadet Pro HW 348 Walk-Behind</div>
-          <p class="crew-desc">
-            A rare, heavy-duty commercial walk-behind reserved for steep hills and banks where stand-on traction isn't safe.
-          </p>
-        </div>
-
-        <div class="crew-item">
-          <span class="crew-tag">Hauling &amp; Winter Paved Clearing</span>
-          <div class="crew-name">2026 Toyota Tundra SR + 7x14 Trailer &amp; 26" Two-Stage Snow Blower</div>
-          <p class="crew-desc">
-            Clean brush and debris hauling on the 7x14 trailer, plus commercial two-stage snow clearing for paved and concrete driveways, walkways, and steps.
-          </p>
-        </div>
-      </section>
-    </div>
+      </div>
+    </section>
   </main>
 
   <!-- PAYMENT & TERMS AT THE VERY BOTTOM -->
@@ -1007,22 +1159,41 @@
 
       const serviceCheckboxes = Array.from(document.querySelectorAll('input[name="service_option"]'));
       const yardObstacleCheckboxes = Array.from(document.querySelectorAll('input[name="yard_obstacle"]'));
-      const lawnOptionsPanel = document.getElementById("lawnOptionsPanel");
-      const snowOptionsPanel = document.getElementById("snowOptionsPanel");
+
+      const activeOptionsStage = document.getElementById("activeOptionsStage");
+      const mowingOptionsPanel = document.getElementById("mowingOptionsPanel");
+      const cleanupOptionsPanel = document.getElementById("cleanupOptionsPanel");
+      const shrubOptionsPanel = document.getElementById("shrubOptionsPanel");
+      const yardObstaclesPanel = document.getElementById("yardObstaclesPanel");
       const haulingOptionsPanel = document.getElementById("haulingOptionsPanel");
+      const snowOptionsPanel = document.getElementById("snowOptionsPanel");
 
       const serviceFrequency = document.getElementById("serviceFrequency");
       const clippingsSelect = document.getElementById("clippingsSelect");
+
+      const cleanupLevelSelect = document.getElementById("cleanupLevelSelect");
+      const cleanupDisposalSelect = document.getElementById("cleanupDisposalSelect");
+      const cleanupBedsCheck = document.getElementById("cleanupBedsCheck");
+      const cleanupSticksCheck = document.getElementById("cleanupSticksCheck");
+
+      const shrubCountSelect = document.getElementById("shrubCountSelect");
+      const shrubHaulCheck = document.getElementById("shrubHaulCheck");
+
       const drivewayPreset = document.getElementById("drivewayPreset");
       const snowWalksSelect = document.getElementById("snowWalksSelect");
       const snowSaltSelect = document.getElementById("snowSaltSelect");
       const snowSurfaceSelect = document.getElementById("snowSurfaceSelect");
+
       const haulingLoadSelect = document.getElementById("haulingLoadSelect");
       const dumpFeeCheck = document.getElementById("dumpFeeCheck");
       const customerNotes = document.getElementById("customerNotes");
 
       const photoInput = document.getElementById("photoFiles");
-      const photoList = document.getElementById("photoList");
+      const addPhotosBtn = document.getElementById("addPhotosBtn");
+      const clearPhotosBtn = document.getElementById("clearPhotosBtn");
+      const photoCountNote = document.getElementById("photoCountNote");
+      const photoThumbs = document.getElementById("photoThumbs");
+
       const getRoughEstimateBtn = document.getElementById("getRoughEstimateBtn");
       const form = document.getElementById("estimateForm");
       const submitBtn = document.getElementById("submitBtn");
@@ -1382,6 +1553,65 @@
         fetchAddressSuggestions(addressInput.value, true);
       });
 
+      // MULTI-PHOTO ACCUMULATOR
+      let selectedPhotoFiles = [];
+
+      function renderPhotoThumbs() {
+        photoThumbs.innerHTML = "";
+        if (!selectedPhotoFiles.length) {
+          photoCountNote.textContent =
+            'No photos added yet — tap "+ Add Multiple Photos" to select one or several shots at once.';
+          clearPhotosBtn.style.display = "none";
+          photosSummaryField.value = "None selected on form";
+          return;
+        }
+
+        clearPhotosBtn.style.display = "inline-flex";
+        photoCountNote.textContent = `${selectedPhotoFiles.length} photo${selectedPhotoFiles.length > 1 ? "s" : ""} attached (${selectedPhotoFiles.map((f) => f.name).join(", ")})`;
+        photosSummaryField.value = selectedPhotoFiles.map((f) => f.name).join(", ");
+
+        selectedPhotoFiles.forEach((file, idx) => {
+          const card = document.createElement("div");
+          card.className = "photo-thumb-card";
+
+          const img = document.createElement("img");
+          img.alt = file.name;
+          img.src = URL.createObjectURL(file);
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "photo-remove-btn";
+          btn.title = "Remove photo";
+          btn.textContent = "×";
+          btn.addEventListener("click", function () {
+            selectedPhotoFiles.splice(idx, 1);
+            renderPhotoThumbs();
+          });
+
+          card.appendChild(img);
+          card.appendChild(btn);
+          photoThumbs.appendChild(card);
+        });
+      }
+
+      addPhotosBtn.addEventListener("click", () => photoInput.click());
+
+      photoInput.addEventListener("change", function () {
+        const incoming = Array.from(photoInput.files || []);
+        incoming.forEach((f) => {
+          const exists = selectedPhotoFiles.some((existing) => existing.name === f.name && existing.size === f.size);
+          if (!exists) selectedPhotoFiles.push(f);
+        });
+        photoInput.value = "";
+        renderPhotoThumbs();
+      });
+
+      clearPhotosBtn.addEventListener("click", function () {
+        selectedPhotoFiles = [];
+        photoInput.value = "";
+        renderPhotoThumbs();
+      });
+
       function getSelectedServices() {
         return serviceCheckboxes.filter((cb) => cb.checked).map((cb) => cb.value);
       }
@@ -1456,14 +1686,25 @@
         syncPillUI();
         const selected = getSelectedServices();
         const obstacles = getSelectedYardObstacles();
-        const hasLawn = selected.includes("mowing") || selected.includes("cleanup") || selected.includes("shrub");
-        const hasSnow = selected.includes("snow");
-        const hasHauling = selected.includes("hauling");
 
-        lawnOptionsPanel.style.display = hasLawn ? "block" : "none";
-        snowOptionsPanel.style.display = hasSnow ? "block" : "none";
+        const hasMowing = selected.includes("mowing");
+        const hasCleanup = selected.includes("cleanup");
+        const hasShrub = selected.includes("shrub");
+        const hasYardWork = hasMowing || hasCleanup || hasShrub;
+        const hasHauling = selected.includes("hauling");
+        const hasSnow = selected.includes("snow");
+
+        mowingOptionsPanel.style.display = hasMowing ? "block" : "none";
+        cleanupOptionsPanel.style.display = hasCleanup ? "block" : "none";
+        shrubOptionsPanel.style.display = hasShrub ? "block" : "none";
+        yardObstaclesPanel.style.display = hasYardWork ? "block" : "none";
         haulingOptionsPanel.style.display = hasHauling ? "block" : "none";
+        snowOptionsPanel.style.display = hasSnow ? "block" : "none";
+
         if (!hasHauling) dumpFeeCheck.checked = false;
+
+        // 1 service = single box; 2+ services = splits into 2 side-by-side columns
+        activeOptionsStage.classList.toggle("split-two", selected.length >= 2);
 
         const lawnSq = getEffectiveLawnSqFt();
         const lawnAcres = +(lawnSq / SQFT_PER_ACRE).toFixed(2);
@@ -1498,7 +1739,7 @@
         let totalHigh = 0;
         let estSupplyFuel = 8;
 
-        if (selected.includes("mowing")) {
+        if (hasMowing) {
           const bagAdd = bagClippings ? 18 + lawnAcres * 12 : 0;
           const low = Math.round(((50 + lotAdd + obstacleAdd) * freqMult + equip.surcharge + bagAdd) * 1.07);
           const high = low + 20;
@@ -1509,25 +1750,60 @@
           jobLines.push({ name: `Lawn Mowing (${note})`, range: `$${low} – $${high}` });
         }
 
-        if (selected.includes("cleanup")) {
-          const low = Math.round((110 + lotAdd * 1.35 + obstacleAdd) * 1.07);
-          const high = low + 30;
+        if (hasCleanup) {
+          let cleanupBase = 115;
+          let cleanupLbl = "Light Cleanup";
+          if (cleanupLevelSelect.value === "medium") {
+            cleanupBase = 165;
+            cleanupLbl = "Moderate Leaf Cleanup";
+          } else if (cleanupLevelSelect.value === "heavy") {
+            cleanupBase = 235;
+            cleanupLbl = "Heavy / Overgrown Cleanup";
+          }
+          const haulOutAdd = cleanupDisposalSelect.value === "haul_away" ? 55 : 0;
+          const bedsAdd = cleanupBedsCheck.checked ? 25 : 0;
+          const sticksAdd = cleanupSticksCheck.checked ? 20 : 0;
+          const low = Math.round(
+            (cleanupBase + lotAdd * 1.45 + obstacleAdd + haulOutAdd + bedsAdd + sticksAdd) * 1.07
+          );
+          const high = low + 35;
           totalLow += low;
           totalHigh += high;
-          estSupplyFuel += 7;
-          jobLines.push({ name: "Spring / Fall Cleanup (incl. 7% tax)", range: `$${low} – $${high}` });
+          estSupplyFuel += 9 + (haulOutAdd > 0 ? 18 : 0);
+
+          const extras = [cleanupLbl];
+          if (bedsAdd) extras.push("Beds");
+          if (sticksAdd) extras.push("Branches");
+          if (haulOutAdd) extras.push("7x14 Haul-Off");
+          jobLines.push({
+            name: `Spring / Fall Cleanup (${extras.join(" + ")} • incl. 7% tax)`,
+            range: `$${low} – $${high}`
+          });
         }
 
-        if (selected.includes("shrub")) {
-          const low = Math.round(78 * 1.07);
-          const high = low + 22;
+        if (hasShrub) {
+          let shrubBase = 75;
+          let shrubLbl = "1–6 Shrubs";
+          if (shrubCountSelect.value === "medium") {
+            shrubBase = 125;
+            shrubLbl = "7–15 Shrubs";
+          } else if (shrubCountSelect.value === "large") {
+            shrubBase = 185;
+            shrubLbl = "16+ Shrubs / Tall Hedge";
+          }
+          const shrubHaulAdd = shrubHaulCheck.checked ? 25 : 0;
+          const low = Math.round((shrubBase + shrubHaulAdd) * 1.07);
+          const high = low + 25;
           totalLow += low;
           totalHigh += high;
-          estSupplyFuel += 4;
-          jobLines.push({ name: "Shrub Trimming (incl. 7% tax)", range: `$${low} – $${high}` });
+          estSupplyFuel += 5 + (shrubHaulAdd > 0 ? 10 : 0);
+          jobLines.push({
+            name: `Shrub Trimming (${shrubLbl}${shrubHaulAdd ? " + Haul-Off" : ""} • incl. 7% tax)`,
+            range: `$${low} – $${high}`
+          });
         }
 
-        if (selected.includes("hauling")) {
+        if (hasHauling) {
           let haulBase = 85;
           let haulLbl = "Small 1/3 Load";
           if (haulingLoadSelect.value === "medium") {
@@ -1549,7 +1825,7 @@
           });
         }
 
-        if (selected.includes("snow")) {
+        if (hasSnow) {
           let snowBase = 65;
           if (drivewayPreset.value === "450") snowBase = 55;
           else if (drivewayPreset.value === "850") snowBase = 65;
@@ -1588,13 +1864,12 @@
               ? `COMBINED BALLPARK ROUGH ESTIMATE (${jobLines.length} SERVICES)`
               : "BALLPARK ROUGH QUOTE (UPDATES AUTOMATICALLY)";
           ballparkRange.textContent = `$${totalLow} – $${totalHigh}`;
-          ballparkSubline.textContent = `${freqTag} • ${lawnAcres} ac lot check • Rough estimate only until property conditions are verified`;
+          ballparkSubline.textContent = `${hasMowing ? freqTag + " • " : ""}${lawnAcres} ac lot check • Rough estimate only until property conditions are verified`;
           jobBreakdown.innerHTML = jobLines
             .map((j) => `<div class="job-line"><span>${j.name}</span><strong>${j.range}</strong></div>`)
             .join("");
         }
 
-        // Background Candice & AI Auto-Equipment fields sent silently with the form
         const netBeforeLabor = Math.max(0, totalLow - estSupplyFuel);
         const custName = document.getElementById("customerName").value.trim() || "Customer";
         emailSubjectField.value = equip.blocked
@@ -1613,9 +1888,21 @@
 
       serviceCheckboxes.forEach((cb) => cb.addEventListener("change", recalculate));
       yardObstacleCheckboxes.forEach((cb) => cb.addEventListener("change", recalculate));
-      [serviceFrequency, clippingsSelect, snowWalksSelect, snowSaltSelect, snowSurfaceSelect, haulingLoadSelect, dumpFeeCheck].forEach(
-        (el) => el.addEventListener("change", recalculate)
-      );
+      [
+        serviceFrequency,
+        clippingsSelect,
+        cleanupLevelSelect,
+        cleanupDisposalSelect,
+        cleanupBedsCheck,
+        cleanupSticksCheck,
+        shrubCountSelect,
+        shrubHaulCheck,
+        snowWalksSelect,
+        snowSaltSelect,
+        snowSurfaceSelect,
+        haulingLoadSelect,
+        dumpFeeCheck
+      ].forEach((el) => el.addEventListener("change", recalculate));
 
       lotSizeSelect.addEventListener("change", function () {
         if (lotSizeSelect.value) {
@@ -1642,24 +1929,6 @@
         document.getElementById("ballparkBox").scrollIntoView({ behavior: "smooth", block: "nearest" });
       });
 
-      photoInput.addEventListener("change", function () {
-        const files = Array.from(photoInput.files || []);
-        photoList.innerHTML = "";
-        if (!files.length) {
-          const li = document.createElement("li");
-          li.textContent = "No photos selected yet.";
-          photoList.appendChild(li);
-          photosSummaryField.value = "None selected on form";
-          return;
-        }
-        files.forEach((f) => {
-          const li = document.createElement("li");
-          li.textContent = `${f.name} (${Math.max(1, Math.round(f.size / 1024))} KB)`;
-          photoList.appendChild(li);
-        });
-        photosSummaryField.value = files.map((f) => f.name).join(", ");
-      });
-
       form.addEventListener("submit", async function (e) {
         e.preventDefault();
         recalculate();
@@ -1671,7 +1940,10 @@
         formStatus.textContent = "Sending your estimate & satellite lot check to Joe...";
 
         try {
-          const resp = await fetch(form.action, { method: "POST", body: new FormData(form) });
+          const fd = new FormData(form);
+          selectedPhotoFiles.forEach((file) => fd.append("attachments", file, file.name));
+
+          const resp = await fetch(form.action, { method: "POST", body: fd });
           const data = await resp.json();
           if (data.success) {
             formStatus.className = "status-msg status-ok";
