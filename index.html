@@ -258,7 +258,6 @@
     .suggestion-row:last-child { border-bottom: none; }
     .suggestion-row:hover { background: var(--gold-soft); color: var(--gold-bright); }
 
-    /* 4 Service Boxes across */
     .service-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -292,7 +291,6 @@
       .grid-3, .grid-4, .check-grid-2 { grid-template-columns: 1fr; }
     }
 
-    /* Fixed vertical order — never reverses or shoves earlier boxes down */
     .active-options-stage {
       display: flex;
       flex-direction: column;
@@ -439,17 +437,37 @@
     }
 
     .ballpark-price { font-size: 1.75rem; font-weight: 800; color: var(--gold-bright); margin: 4px 0; }
-    .job-breakdown { margin-top: 8px; padding-top: 8px; border-top: 1px solid #262a34; font-size: 0.85rem; }
-
-    .job-line {
+    .job-breakdown {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #262a34;
       display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 4px 0;
-      border-bottom: 1px dashed #222630;
+      flex-direction: column;
+      gap: 8px;
     }
 
-    .job-line:last-child { border-bottom: none; }
+    .service-quote-box {
+      background: #15181f;
+      border: 1px solid #2c323e;
+      border-left: 3px solid var(--gold);
+      border-radius: 7px;
+      padding: 9px 12px;
+      font-size: 0.85rem;
+    }
+
+    .service-quote-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      font-weight: 700;
+    }
+
+    .service-quote-note {
+      margin-top: 4px;
+      font-size: 0.79rem;
+      color: var(--muted);
+    }
 
     .gravel-flag {
       display: none;
@@ -548,6 +566,7 @@
         <input type="hidden" id="ai_mower_match" name="ai_auto_mower_match" value="" />
         <input type="hidden" id="candice_background_check" name="candice_background_notes" value="" />
         <input type="hidden" id="ballpark_estimate_summary" name="ballpark_estimate" value="" />
+        <input type="hidden" id="per_service_estimates_detail" name="per_service_estimates_and_notes" value="" />
         <input type="hidden" id="uploaded_photos_summary" name="uploaded_photos" value="None selected on form" />
 
         <h2>Estimate Builder — Satellite / Street Map, Services &amp; Ballpark Quote</h2>
@@ -608,7 +627,7 @@
 
         <div class="sub-heading">2. Select Services (4 Core Services • Fixed Order)</div>
         <p class="hint">
-          Checking a second service keeps panels in fixed order from top to bottom. Each service box has its own note box so extra details and cost triggers apply to that service only.
+          Checking a second service keeps panels in fixed order from top to bottom. Each service box has its own estimate line and note box so extra details and cost triggers apply to that service only.
         </p>
 
         <!-- 4 Service Boxes -->
@@ -634,44 +653,61 @@
         <!-- Fixed Order Panels: Mowing -> Mulch -> Spring / Fall Cleanup -> Residential Snow Removal -->
         <div class="active-options-stage" id="activeOptionsStage">
 
-          <!-- 1. LAWN MOWING -->
+          <!-- 1. LAWN MOWING (3-across rows matching Cleanup layout, 36" standard gate) -->
           <div id="mowingOptionsPanel" class="sub-panel visible">
             <div class="sub-panel-title">Lawn Mowing</div>
             <p class="panel-season-note">
-              <strong>Season:</strong> Spring through Late Fall (roughly April–November for PA cool-season grass at 3.5"–4"). Includes cut, trim, edge &amp; blow.
+              <strong>Season:</strong> Spring through Late Fall (roughly April–November for PA cool-season grass at 3.5"–4"). Includes cut, trim, edge &amp; blow. Standard gate width is <strong>36"</strong>.
             </p>
-            <div class="field-row-2" style="margin-bottom: 10px;">
-              <div>
-                <label class="field-lbl" for="serviceFrequency">Mowing Schedule</label>
-                <select id="serviceFrequency" name="schedule_frequency">
-                  <option value="Weekly Service (Standard Rate)" selected>Weekly Service (Standard Rate)</option>
-                  <option value="Bi-Weekly Service (Every 2 Weeks)">Bi-Weekly Service (Every 2 Weeks)</option>
-                  <option value="One-Time / Overgrown Cut">One-Time / Overgrown Cut</option>
-                </select>
-              </div>
-              <div>
-                <label class="field-lbl" for="clippingsSelect">Clippings Handling</label>
-                <select id="clippingsSelect" name="clippings_preference">
-                  <option value="mulch_blow" selected>Standard Mulch &amp; Blow</option>
-                  <option value="bag_clippings">Bag &amp; Haul Clippings</option>
-                </select>
-              </div>
-            </div>
-            <div class="row-group-label">Yard &amp; Access Checks</div>
+
+            <div class="row-group-label">Mowing Schedule</div>
             <div class="grid-3">
+              <label class="pill-check">
+                <input type="checkbox" class="mow-freq-check" data-freq="weekly" id="mowWeeklyCheck" name="mow_weekly" value="Weekly" checked />
+                <span><strong>Weekly</strong><br /><small>Standard weekly cut</small></span>
+              </label>
+              <label class="pill-check">
+                <input type="checkbox" class="mow-freq-check" data-freq="biweekly" id="mowBiweeklyCheck" name="mow_biweekly" value="Bi-Weekly" />
+                <span><strong>Bi-Weekly</strong><br /><small>Every 2 weeks</small></span>
+              </label>
+              <label class="pill-check">
+                <input type="checkbox" class="mow-freq-check" data-freq="onetime" id="mowOnetimeCheck" name="mow_onetime" value="One-Time / Overgrown" />
+                <span><strong>One-Time / Overgrown</strong><br /><small>Single or taller cut</small></span>
+              </label>
+            </div>
+
+            <div class="row-group-label">Clippings &amp; Terrain</div>
+            <div class="grid-3">
+              <label class="pill-check">
+                <input type="checkbox" class="mow-clip-check" data-clip="mulch" id="mowMulchBlowCheck" name="mow_mulch_blow" value="Mulch & Blow" checked />
+                <span><strong>Mulch &amp; Blow</strong><br /><small>Standard mulch &amp; blow</small></span>
+              </label>
+              <label class="pill-check">
+                <input type="checkbox" class="mow-clip-check" data-clip="bag" id="mowBagCheck" name="mow_bag_clippings" value="Bag Clippings" />
+                <span><strong>Bag Clippings</strong><br /><small>Bag &amp; haul clippings</small></span>
+              </label>
               <label class="pill-check">
                 <input type="checkbox" name="yard_obstacle" value="hill_slope" />
                 <span><strong>Hill / Slope</strong><br /><small>Sloped yard or bank</small></span>
               </label>
+            </div>
+
+            <div class="row-group-label">Gate &amp; Yard Access (Standard Gate = 36")</div>
+            <div class="grid-3">
               <label class="pill-check">
                 <input type="checkbox" name="yard_obstacle" value="small_gate" />
-                <span><strong>Narrow Gate (&lt; 42")</strong><br /><small>Tight gate or side yard</small></span>
+                <span><strong>Narrow Gate (&lt; 36")</strong><br /><small>Tighter than standard 36" gate</small></span>
               </label>
               <label class="pill-check">
                 <input type="checkbox" name="yard_obstacle" value="fence_pets" />
                 <span><strong>Fence / Pets / Obstacles</strong><br /><small>Gate latch, pool, play set or pets</small></span>
               </label>
+              <label class="pill-check">
+                <input type="checkbox" id="mowTallCheck" name="mow_tall_turf" value="Extra Tall / Thick Turf" />
+                <span><strong>Extra Tall / Thick Turf</strong><br /><small>Needs extra pass or slow cut</small></span>
+              </label>
             </div>
+
             <div class="panel-note-box">
               <label class="field-lbl" for="mowingNoteInput">Lawn Mowing Note (Applies to Lawn Mowing Only)</label>
               <textarea id="mowingNoteInput" name="mowing_note" placeholder="Gate codes, steep bank details, pet info, or mowing-specific notes..."></textarea>
@@ -727,7 +763,7 @@
           <div id="cleanupOptionsPanel" class="sub-panel">
             <div class="sub-panel-title">Spring / Fall Cleanup</div>
             <p class="panel-season-note">
-              <strong>Season:</strong> Spring &amp; Fall turnovers (and late-season leaf/debris cleanups). Starts at <strong>$150</strong> and includes blowing out beds, blowing out everything, and normal downed branches/twigs.
+              <strong>Season:</strong> Spring &amp; Fall turnovers (and late-season leaf/debris cleanups). Starts at <strong>$150</strong> and includes blowing out beds, blowing out everything, and normal downed branches/twigs. Standard gate is <strong>36"</strong>.
             </p>
 
             <!-- Top row: 3 across -> Light | Moderate | Heavy -->
@@ -765,7 +801,7 @@
             </div>
 
             <!-- Third row: Add-on & Tree / Gate / Slope checks -->
-            <div class="row-group-label">Add-On &amp; Yard / Tree Details</div>
+            <div class="row-group-label">Add-On &amp; Yard / Tree Details (Standard Gate = 36")</div>
             <div class="grid-4">
               <label class="pill-check">
                 <input type="checkbox" id="cleanupShrubAddonCheck" name="cleanup_shrub_addon" value="Shrub / Hedge Tidy-Up Add-On" />
@@ -777,7 +813,7 @@
               </label>
               <label class="pill-check">
                 <input type="checkbox" id="cleanupGateCheck" name="yard_obstacle" value="small_gate" />
-                <span><strong>Narrow Gate (&lt; 42")</strong><br /><small>Tight yard access</small></span>
+                <span><strong>Narrow Gate (&lt; 36")</strong><br /><small>Tighter than standard 36" gate</small></span>
               </label>
               <label class="pill-check">
                 <input type="checkbox" id="cleanupHillCheck" name="yard_obstacle" value="hill_slope" />
@@ -1012,7 +1048,7 @@
   </main>
 
   <footer class="site-footer">
-    <strong>Payment &amp; Terms:</strong> Payment due upon completion via Clover Go, cash, check, or debit. Approved exception invoices require a card on file with a 3-day payment window. Standard fall/spring leaf cleanup is non-taxable unless Mulch-and-Go is selected. Gravel driveways excluded from snow removal.
+    <strong>Payment &amp; Terms:</strong> Payment due upon completion via Clover Go, cash, check, or debit. Approved exception invoices require a card on file with a 3-day payment window. Standard fall/spring leaf cleanup is non-taxable unless Mulch-and-Go is selected. Standard gate width is 36". Gravel driveways excluded from snow removal.
   </footer>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
@@ -1047,8 +1083,9 @@
       const cleanupOptionsPanel = document.getElementById("cleanupOptionsPanel");
       const snowOptionsPanel = document.getElementById("snowOptionsPanel");
 
-      const serviceFrequency = document.getElementById("serviceFrequency");
-      const clippingsSelect = document.getElementById("clippingsSelect");
+      const mowFreqChecks = Array.from(document.querySelectorAll(".mow-freq-check"));
+      const mowClipChecks = Array.from(document.querySelectorAll(".mow-clip-check"));
+      const mowTallCheck = document.getElementById("mowTallCheck");
       const mowingNoteInput = document.getElementById("mowingNoteInput");
 
       const mulchYdChecks = Array.from(document.querySelectorAll(".mulch-yd-check"));
@@ -1096,6 +1133,7 @@
       const aiMowerMatchField = document.getElementById("ai_mower_match");
       const candiceBgField = document.getElementById("candice_background_check");
       const ballparkSummaryField = document.getElementById("ballpark_estimate_summary");
+      const perServiceDetailField = document.getElementById("per_service_estimates_detail");
       const photosSummaryField = document.getElementById("uploaded_photos_summary");
 
       homeBaseField.value = HOME_ADDRESS;
@@ -1517,6 +1555,17 @@
         return yardObstacleCheckboxes.filter((cb) => cb.checked).map((cb) => cb.value);
       }
 
+      function getMowingFrequencyMode() {
+        if (document.getElementById("mowOnetimeCheck").checked) return "onetime";
+        if (document.getElementById("mowBiweeklyCheck").checked) return "biweekly";
+        return "weekly";
+      }
+
+      function getMowingClippingsMode() {
+        if (document.getElementById("mowBagCheck").checked) return "bag";
+        return "mulch";
+      }
+
       function syncPillUI() {
         document.querySelectorAll(".pill-check").forEach((pill) => {
           const cb = pill.querySelector('input[type="checkbox"]');
@@ -1553,7 +1602,7 @@
         if (obstacles.includes("small_gate") || obstacles.includes("fence_pets")) {
           return {
             name: "Claptrap (Cub Cadet Pro X 434 Stand-On)",
-            reason: "matched for tight gates, fences, or yard obstacles",
+            reason: "matched for narrow gates (< 36\"), fences, or yard obstacles",
             surcharge: 6,
             blocked: false
           };
@@ -1576,7 +1625,6 @@
         const hasCleanup = selected.includes("cleanup");
         const hasSnow = selected.includes("snow");
 
-        // Fixed top-to-bottom visibility without reversing order
         mowingOptionsPanel.classList.toggle("visible", hasMowing);
         mulchOptionsPanel.classList.toggle("visible", hasMulch);
         cleanupOptionsPanel.classList.toggle("visible", hasCleanup);
@@ -1587,7 +1635,8 @@
 
         const isHeavyCleanup = hasCleanup && cleanupHeavyCheck.checked;
         const isHaulCleanup = hasCleanup && cleanupHaulCheck.checked;
-        const cleanupNoteText = cleanupNoteInput.value.trim().toLowerCase();
+        const cleanupNoteRaw = cleanupNoteInput.value.trim();
+        const cleanupNoteText = cleanupNoteRaw.toLowerCase();
         const loaderTriggered =
           (isHeavyCleanup && isHaulCleanup) ||
           (hasCleanup && cleanupLoaderCheck.checked) ||
@@ -1600,10 +1649,14 @@
         const snowSq = getEffectiveSnowSqFt();
         const snowCars = getSelectedSnowCars();
 
-        const mowNoteText = mowingNoteInput.value.trim().toLowerCase();
-        const mulchNoteText = mulchNoteInput.value.trim().toLowerCase();
-        const snowNoteText = snowNoteInput.value.trim().toLowerCase();
-        const generalNoteText = customerNotes.value.trim().toLowerCase();
+        const mowNoteRaw = mowingNoteInput.value.trim();
+        const mulchNoteRaw = mulchNoteInput.value.trim();
+        const snowNoteRaw = snowNoteInput.value.trim();
+        const mowNoteText = mowNoteRaw.toLowerCase();
+        const mulchNoteText = mulchNoteRaw.toLowerCase();
+        const snowNoteText = snowNoteRaw.toLowerCase();
+        const generalNoteRaw = customerNotes.value.trim();
+        const generalNoteText = generalNoteRaw.toLowerCase();
         const allNotes = `${mowNoteText} ${mulchNoteText} ${cleanupNoteText} ${snowNoteText} ${generalNoteText}`;
 
         const isGravelSnow = hasSnow && (snowGravelCheck.checked || snowNoteText.includes("gravel"));
@@ -1612,18 +1665,18 @@
         gravelFlagBox.style.display = equip.blocked ? "block" : "none";
         submitBtn.disabled = equip.blocked || selected.length === 0;
 
-        const freq = serviceFrequency.value;
+        const freqMode = getMowingFrequencyMode();
         let freqMult = 1.0;
         let freqTag = "Weekly (Standard Rate)";
-        if (freq.startsWith("Bi-Weekly")) {
+        if (freqMode === "biweekly") {
           freqMult = 1.15;
           freqTag = "Bi-Weekly";
-        } else if (freq.startsWith("One-Time")) {
+        } else if (freqMode === "onetime") {
           freqMult = 1.25;
           freqTag = "One-Time / Overgrown";
         }
 
-        const bagClippings = clippingsSelect.value === "bag_clippings";
+        const bagClippings = getMowingClippingsMode() === "bag";
         const treeFactorCount =
           (obstacles.includes("heavy_trees") ? 1 : 0) +
           (cleanupNoteText.includes("pin oak") || cleanupNoteText.includes("oak") ? 1 : 0);
@@ -1638,14 +1691,19 @@
           const lotTierAdd = Math.max(0, (lawnSq / 1000 - 10) * 1.15);
           const accessAdd = obstacles.length * 3;
           const bagAdd = bagClippings ? 16 + lawnAcres * 10 : 0;
+          const tallAdd = mowTallCheck.checked ? 12 : 0;
           const mowNoteAdd = mowNoteText.includes("steep") || mowNoteText.includes("overgrown") || mowNoteText.includes("tall") ? 10 : 0;
-          const mowPreTax = (48 + lotTierAdd + accessAdd + mowNoteAdd) * freqMult + equip.surcharge + bagAdd;
+          const mowPreTax = (48 + lotTierAdd + accessAdd + tallAdd + mowNoteAdd) * freqMult + equip.surcharge + bagAdd;
           const low = Math.round(mowPreTax * 1.07);
           const high = low + 18;
           totalLow += low;
           totalHigh += high;
           estCosts += 6 + (bagClippings ? 8 : 0);
-          jobLines.push({ name: "Lawn Mowing", range: `$${low} – $${high}` });
+          jobLines.push({
+            name: "Lawn Mowing",
+            range: `$${low} – $${high}`,
+            note: mowNoteRaw || "No mowing note entered"
+          });
         }
 
         // 2. Mulch (up to 4 yds solo)
@@ -1660,7 +1718,11 @@
           totalLow += low;
           totalHigh += high;
           estCosts += 12 + yds * 8;
-          jobLines.push({ name: `Mulch (${yds} yd solo cap)`, range: `$${low} – $${high}` });
+          jobLines.push({
+            name: `Mulch (${yds} yd solo cap)`,
+            range: `$${low} – $${high}`,
+            note: mulchNoteRaw || "No mulch note entered"
+          });
         }
 
         // 3. Spring / Fall Cleanup (starts at $150)
@@ -1686,7 +1748,8 @@
           estCosts += 10 + (isHaulCleanup ? 22 : 0) + (loaderTriggered ? 350 : 0);
           jobLines.push({
             name: isMulchAndGo ? "Spring / Fall Cleanup (Mulch & Go)" : "Spring / Fall Cleanup",
-            range: `$${low} – $${high}`
+            range: `$${low} – $${high}`,
+            note: cleanupNoteRaw || "No cleanup note entered"
           });
         }
 
@@ -1702,7 +1765,11 @@
           totalLow += low;
           totalHigh += high;
           estCosts += 10 + (snowSaltCheck.checked ? 8 : 0);
-          jobLines.push({ name: `Residential Snow (~${effectiveCars}-Car Paved/Concrete)`, range: `$${low} – $${high}` });
+          jobLines.push({
+            name: `Residential Snow (~${effectiveCars}-Car Paved/Concrete)`,
+            range: `$${low} – $${high}`,
+            note: snowNoteRaw || "No snow removal note entered"
+          });
         }
 
         if (!jobLines.length) {
@@ -1720,7 +1787,12 @@
           ballparkRange.textContent = `$${totalLow} – $${totalHigh}`;
           ballparkSubline.textContent = `${hasMowing ? freqTag + " • " : ""}${lawnAcres} ac lot cover • Ballpark estimate only until verified`;
           jobBreakdown.innerHTML = jobLines
-            .map((j) => `<div class="job-line"><span>${j.name}</span><strong>${j.range}</strong></div>`)
+            .map((j) => `
+              <div class="service-quote-box">
+                <div class="service-quote-top"><span>${j.name}</span><span>${j.range}</span></div>
+                <div class="service-quote-note">Service Note: ${j.note}</div>
+              </div>
+            `)
             .join("");
         }
 
@@ -1737,6 +1809,9 @@
         ballparkSummaryField.value = equip.blocked
           ? "NO-GO FLAG: Gravel driveway excluded from snow removal"
           : `$${totalLow} – $${totalHigh} (${jobLines.map((j) => `${j.name}: ${j.range}`).join(" | ")})`;
+        perServiceDetailField.value = equip.blocked
+          ? "NO-GO FLAG: Gravel driveway excluded from snow removal"
+          : jobLines.map((j) => `[${j.name}] Estimate: ${j.range} | Note: ${j.note}`).join(" || ");
       }
 
       document.querySelectorAll("input, select, textarea").forEach((el) => {
