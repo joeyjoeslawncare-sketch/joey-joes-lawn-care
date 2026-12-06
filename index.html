@@ -27,13 +27,13 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
-      padding-bottom: 76px;
+      padding-bottom: 84px;
     }
 
     header {
       background: linear-gradient(135deg, #16181c 0%, #22252b 100%);
       border-bottom: 3px solid var(--accent);
-      padding: 20px 16px;
+      padding: 18px 16px 14px;
     }
 
     .container {
@@ -73,8 +73,27 @@
       font-size: 0.95rem;
     }
 
+    .weather-strip {
+      margin-top: 12px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: rgba(242, 183, 5, 0.1);
+      border: 1px solid rgba(242, 183, 5, 0.35);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      color: var(--text);
+    }
+
+    .weather-strip strong {
+      color: var(--accent);
+    }
+
     main {
-      padding: 24px 0;
+      padding: 22px 0;
     }
 
     .card {
@@ -87,13 +106,13 @@
 
     h2 {
       margin: 0 0 12px;
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       color: var(--accent);
     }
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 14px;
     }
 
@@ -108,7 +127,6 @@
     input[type="text"],
     input[type="email"],
     input[type="tel"],
-    input[type="number"],
     select,
     textarea {
       width: 100%;
@@ -121,7 +139,7 @@
     }
 
     textarea {
-      min-height: 84px;
+      min-height: 82px;
       resize: vertical;
     }
 
@@ -142,7 +160,7 @@
 
     .checks-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
       gap: 8px 12px;
     }
 
@@ -176,11 +194,11 @@
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-top: 12px;
+      margin-top: 14px;
     }
 
     button {
-      padding: 10px 14px;
+      padding: 10px 15px;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--surface-2);
@@ -198,7 +216,7 @@
     }
 
     #map {
-      height: 290px;
+      height: 280px;
       border-radius: 10px;
       border: 1px solid var(--border);
       margin-top: 12px;
@@ -206,7 +224,7 @@
 
     .readout {
       margin-top: 10px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: var(--muted);
     }
 
@@ -219,7 +237,7 @@
     }
 
     .estimate-label {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       text-transform: uppercase;
       letter-spacing: 0.6px;
       color: var(--accent);
@@ -286,12 +304,18 @@
 </head>
 <body>
   <header>
-    <div class="container brand">
-      <div>
-        <h1>Joey Joe's Lawn Care</h1>
-        <div class="sub">Wexford, PA &bull; 7-Mile Service Radius &bull; Cut, Trim, Edge &amp; Blow</div>
+    <div class="container">
+      <div class="brand">
+        <div>
+          <h1>Joey Joe's Lawn Care</h1>
+          <div class="sub">Wexford, PA &bull; Cut, Trim, Edge &amp; Blow &bull; Cleanups &amp; Snow</div>
+        </div>
+        <a class="phone-pill" href="tel:7243211833">Call / Text (724) 321-1833</a>
       </div>
-      <a class="phone-pill" href="tel:7243211833">Call / Text (724) 321-1833</a>
+      <div class="weather-strip" id="weatherStrip">
+        <div><strong>Wexford, PA Weather:</strong> <span id="weatherText">Loading local conditions...</span></div>
+        <div>Estimates confirmed on-site or by photo &bull; (724) 321-1833</div>
+      </div>
     </div>
   </header>
 
@@ -300,35 +324,34 @@
       <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY" />
       <input type="hidden" name="subject" id="emailSubject" value="New Estimate Request - Joey Joe's Lawn Care" />
       <input type="hidden" name="from_name" value="Joey Joe's Lawn Care Website" />
+      <input type="hidden" name="selected_services" id="selectedServicesInput" value="" />
       <input type="hidden" name="estimate_summary" id="estimateSummaryInput" value="" />
       <input type="hidden" name="lot_sqft" id="lotSqFtInput" value="10000" />
       <input type="hidden" name="snow_sqft" id="snowSqFtInput" value="0" />
-      <input type="hidden" name="distance_miles" id="distanceMilesInput" value="" />
+      <input type="hidden" name="internal_route_fit" id="internalRouteFitInput" value="" />
 
       <section class="card">
-        <h2>1. Property &amp; Service Details</h2>
-        <div class="grid">
-          <div>
-            <label for="propertyAddress">Property Street Address, City &amp; ZIP *</label>
-            <input type="text" id="propertyAddress" name="address" required placeholder="e.g., 120 Wexford Bayne Rd, Wexford, PA 15090" />
-          </div>
-          <div>
-            <label for="serviceType">Service Requested *</label>
-            <select id="serviceType" name="service">
-              <option value="mowing">Lawn Mowing, Edging &amp; Blowing</option>
-              <option value="cleanup">Fall / Spring Cleanup</option>
-              <option value="snow">Residential Snow Removal — Paved/Concrete Only (No Gravel)</option>
-              <option value="shrubs">Shrub &amp; Hedge Trimming</option>
-              <option value="hauling">Light Hauling &amp; Brush Removal</option>
-            </select>
+        <h2>1. Select Services &amp; Property Details</h2>
+        <div class="subpanel" style="margin-top: 0;">
+          <div class="subpanel-title">Choose One or More Services (Check All You Need) *</div>
+          <div class="checks-grid">
+            <label class="check-item"><input type="checkbox" class="service-check" value="mowing" checked /> Lawn Mowing, Edging &amp; Blowing</label>
+            <label class="check-item"><input type="checkbox" class="service-check" value="cleanup" /> Fall / Spring Cleanup</label>
+            <label class="check-item"><input type="checkbox" class="service-check" value="snow" /> Residential Snow Removal (Paved/Concrete Only)</label>
+            <label class="check-item"><input type="checkbox" class="service-check" value="shrubs" /> Shrub &amp; Hedge Trimming</label>
+            <label class="check-item"><input type="checkbox" class="service-check" value="hauling" /> Light Hauling &amp; Brush Removal</label>
           </div>
         </div>
 
         <div class="grid" style="margin-top: 14px;">
           <div>
+            <label for="propertyAddress">Property Street Address, City &amp; ZIP *</label>
+            <input type="text" id="propertyAddress" name="address" required placeholder="e.g., 120 Wexford Bayne Rd, Wexford, PA 15090" />
+          </div>
+          <div>
             <label for="lotSizeSelect">Estimated Lot Size</label>
             <select id="lotSizeSelect" name="lot_size_preset">
-              <option value="3000">Compact Yard (~3,000 sq ft / ~0.07 ac)</option>
+              <option value="3500">Compact Yard (~3,500 sq ft / ~0.08 ac)</option>
               <option value="10000" selected>Standard Suburban Lot (~10,000 sq ft / ~0.23 ac)</option>
               <option value="20000">Large Lot (~20,000 sq ft / ~0.46 ac)</option>
               <option value="43560">~1.00 Acre Property (~43,560 sq ft)</option>
@@ -336,40 +359,40 @@
             </select>
           </div>
           <div>
-            <label for="preferredWindow">Preferred Estimate Window</label>
-            <select id="preferredWindow" name="preferred_window">
-              <option value="Morning (7:30 AM - 11:30 AM)">Morning (7:30 AM - 11:30 AM)</option>
-              <option value="Midday (11:30 AM - 3:30 PM)">Midday (11:30 AM - 3:30 PM)</option>
-              <option value="Late Afternoon (3:30 PM - 6:30 PM)">Late Afternoon (3:30 PM - 6:30 PM)</option>
-              <option value="Flexible / Any Time">Flexible / Any Time</option>
+            <label for="timingPreference">Best Time to Reach You</label>
+            <select id="timingPreference" name="contact_timing">
+              <option value="Anytime by Text or Call">Anytime by Text or Call</option>
+              <option value="Morning (8 AM - 12 PM)">Morning (8 AM - 12 PM)</option>
+              <option value="Afternoon (12 PM - 5 PM)">Afternoon (12 PM - 5 PM)</option>
+              <option value="Early Evening (5 PM - 7 PM)">Early Evening (5 PM - 7 PM)</option>
             </select>
           </div>
         </div>
 
-        <!-- MOWING OPTIONS -->
+        <!-- MOWING PANEL -->
         <div id="mowingPanel" class="subpanel">
           <div class="subpanel-title">Lawn Mowing Options</div>
           <div class="grid">
             <div>
               <label for="mowSchedule">Mowing Frequency / Cut Type</label>
               <select id="mowSchedule" name="mow_schedule">
-                <option value="weekly">Weekly Route Cut</option>
-                <option value="biweekly">Bi-Weekly Route Cut</option>
+                <option value="weekly">Weekly Cut</option>
+                <option value="biweekly">Bi-Weekly Cut</option>
                 <option value="onetime">One-Time Mow</option>
-                <option value="overgrown">Overgrown Mow</option>
+                <option value="overgrown">Overgrown / Tall Grass Cut</option>
               </select>
             </div>
             <div>
-              <label for="mowBagging">Clippings / Bagging</label>
-              <select id="mowBagging" name="mow_bagging">
+              <label for="mowClippings">Clippings Preference</label>
+              <select id="mowClippings" name="mow_clippings">
                 <option value="standard">Standard Mulch / Discharge &amp; Blow</option>
-                <option value="bag_heavy">Bag Heavy Clippings / Turf Debris</option>
+                <option value="bag_heavy">Bag Heavy Clippings</option>
               </select>
             </div>
           </div>
         </div>
 
-        <!-- CLEANUP OPTIONS -->
+        <!-- CLEANUP PANEL -->
         <div id="cleanupPanel" class="subpanel" style="display: none;">
           <div class="subpanel-title">Fall / Spring Cleanup Options</div>
           <div class="grid">
@@ -383,9 +406,16 @@
             <div>
               <label for="cleanupMethod">Cleanup &amp; Haul Method</label>
               <select id="cleanupMethod" name="cleanup_method">
-                <option value="mulch">Mulch Up and Go</option>
+                <option value="mulch">Mulch Up and Go (Mower Chop Pass)</option>
                 <option value="blow">Blow to Curb / Woodline</option>
                 <option value="loader_haul">Heavy Leaves &amp; Brush — Loader &amp; Trailer Haul-Away</option>
+              </select>
+            </div>
+            <div>
+              <label for="leafDepth">Leaf / Debris Load</label>
+              <select id="leafDepth" name="leaf_depth">
+                <option value="light">Light / Moderate Cover</option>
+                <option value="heavy">Heavy Fill / Thick Layer</option>
               </select>
             </div>
           </div>
@@ -401,7 +431,7 @@
           </div>
 
           <div style="margin-top: 12px;">
-            <div class="subpanel-title" style="font-size: 0.85rem; margin-bottom: 6px;">Yard Sides / Borders With Leaves or Debris (Check All That Apply)</div>
+            <div class="subpanel-title" style="font-size: 0.85rem; margin-bottom: 6px;">Yard Sides / Borders With Leaves (Check All That Apply)</div>
             <div class="checks-grid">
               <label class="check-item"><input type="checkbox" class="cleanup-side" value="Front Yard" /> Front Yard</label>
               <label class="check-item"><input type="checkbox" class="cleanup-side" value="Back Yard" /> Back Yard</label>
@@ -412,7 +442,7 @@
           </div>
         </div>
 
-        <!-- SNOW REMOVAL OPTIONS -->
+        <!-- SNOW PANEL -->
         <div id="snowPanel" class="subpanel" style="display: none;">
           <div class="subpanel-title">Residential Snow Removal — Paved / Concrete Only (No Gravel)</div>
           <div class="grid">
@@ -451,30 +481,38 @@
           </div>
         </div>
 
-        <!-- SHRUB OPTIONS -->
+        <!-- SHRUB PANEL -->
         <div id="shrubPanel" class="subpanel" style="display: none;">
           <div class="subpanel-title">Shrub &amp; Hedge Trimming Options</div>
-          <div class="checks-grid">
-            <label class="check-item"><input type="checkbox" class="shrub-opt" value="Front Foundation Shrubs" /> Front Foundation Shrubs</label>
-            <label class="check-item"><input type="checkbox" class="shrub-opt" value="Side / Back Yard Hedges" /> Side / Back Yard Hedges</label>
-            <label class="check-item"><input type="checkbox" class="shrub-opt" value="Tall / Ladder-Reach Shrubs" /> Tall / Ladder-Reach Shrubs</label>
-            <label class="check-item"><input type="checkbox" class="shrub-opt" value="Heavy Cutback & Haul-Away" /> Heavy Cutback &amp; Haul-Away</label>
+          <div class="grid">
+            <div>
+              <label for="shrubScope">Trimming Scope</label>
+              <select id="shrubScope" name="shrub_scope">
+                <option value="front">Front Foundation Shrubs</option>
+                <option value="full">Front, Side &amp; Back Hedges</option>
+                <option value="tall_cutback">Tall / Heavy Cutback &amp; Haul-Away</option>
+              </select>
+            </div>
           </div>
         </div>
 
-        <!-- HAULING OPTIONS -->
+        <!-- HAULING PANEL -->
         <div id="haulingPanel" class="subpanel" style="display: none;">
           <div class="subpanel-title">Light Hauling &amp; Brush Removal Options</div>
-          <div class="checks-grid">
-            <label class="check-item"><input type="checkbox" class="haul-opt" value="Brush & Limbs" /> Brush &amp; Limbs</label>
-            <label class="check-item"><input type="checkbox" class="haul-opt" value="Bagged Yard Waste" /> Bagged Yard Waste</label>
-            <label class="check-item"><input type="checkbox" class="haul-opt" value="Heavy Debris / Dump Load" /> Heavy Debris / Dump Load</label>
+          <div class="grid">
+            <div>
+              <label for="haulLoad">Estimated Load Size</label>
+              <select id="haulLoad" name="haul_load">
+                <option value="small">Pickup / Small Trailer Load (Brush or Bagged Waste)</option>
+                <option value="full">Full Trailer Load (Heavy Limbs / Yard Debris)</option>
+              </select>
+            </div>
           </div>
         </div>
 
-        <!-- MULTI-SELECT YARD OBSTACLES & TRIMMING LOAD -->
+        <!-- YARD OBSTACLES -->
         <div id="obstaclesPanel" class="subpanel">
-          <div class="subpanel-title">Yard Features, Obstacles &amp; Trimming Load (Check All That Apply)</div>
+          <div class="subpanel-title">Yard Features &amp; Trimming Obstacles (Check All That Apply)</div>
           <div class="checks-grid">
             <label class="check-item"><input type="checkbox" class="yard-obstacle" value="Swing Set / Play Area" /> Swing Set / Play Area</label>
             <label class="check-item"><input type="checkbox" class="yard-obstacle" value="Pool / Pool Deck" /> Pool / Pool Deck</label>
@@ -487,87 +525,130 @@
         </div>
 
         <div class="btn-row">
-          <button type="button" id="lookupBtn">Check Lot Size &amp; Distance</button>
-          <button type="button" id="drawToggleBtn">Outline Yard / Snow Area on Map</button>
-          <button type="button" id="clearOutlineBtn">Clear / Change</button>
+          <button type="button" id="lookupBtn">Locate Address on Map</button>
+          <button type="button" id="drawLotBtn">Outline Lawn / Yard Area</button>
+          <button type="button" id="drawSnowBtn">Outline Paved Snow Area</button>
+          <button type="button" id="clearOutlineBtn">Clear Map Outline</button>
         </div>
 
         <div id="mapReadout" class="readout">
-          Lot readout: ~10,000 sq ft (0.23 ac) &bull; Snow outline: 0 sq ft &bull; Route check: Enter address or outline on map.
+          Lawn area: ~10,000 sq ft (0.23 ac) &bull; Paved snow area: 0 sq ft
         </div>
         <div id="map"></div>
 
-        <div class="estimate-box">
+        <div class="btn-row" style="margin-top: 16px;">
+          <button type="button" id="calcEstimateBtn" class="primary" style="font-size: 1rem; padding: 12px 20px;">
+            Get Rough Estimate
+          </button>
+        </div>
+
+        <div class="estimate-box" id="estimateBox">
           <div class="estimate-label" id="estimateTitle">Rough Estimate</div>
-          <div class="estimate-range" id="estimateRange">$50 – $65</div>
+          <div class="estimate-range" id="estimateRange">Click "Get Rough Estimate"</div>
           <div class="estimate-notes" id="estimateNotes">
-            Includes cut, trim, edge &amp; blow on a standard lot. Final quote confirmed on site.
+            Pick your services and property details above, then click <strong>Get Rough Estimate</strong>. Final quote is confirmed on-site or by photo.
           </div>
         </div>
         <div id="statusBanner" class="status-banner" role="status"></div>
       </section>
 
       <section class="card">
-        <h2>2. Your Contact Info &amp; Photos</h2>
+        <h2>2. Your Contact Info &amp; Send Request</h2>
         <div class="grid">
           <div>
-            <label for="customerName">Name *</label>
-            <input type="text" id="customerName" name="name" required placeholder="Your name" />
+            <label for="firstName">First Name *</label>
+            <input type="text" id="firstName" name="first_name" required placeholder="First name" />
+          </div>
+          <div>
+            <label for="lastName">Last Name *</label>
+            <input type="text" id="lastName" name="last_name" required placeholder="Last name" />
+          </div>
+          <div>
+            <label for="customerEmail">Email *</label>
+            <input type="email" id="customerEmail" name="email" required placeholder="you@example.com" />
           </div>
           <div>
             <label for="customerPhone">Phone *</label>
             <input type="tel" id="customerPhone" name="phone" required placeholder="(724) 555-0199" />
           </div>
-          <div>
-            <label for="customerEmail">Email (for Estimate Confirmation) *</label>
-            <input type="email" id="customerEmail" name="email" required placeholder="e.g., you@example.com" />
+        </div>
+
+        <div class="subpanel" style="margin-top: 14px;">
+          <label class="check-item">
+            <input type="checkbox" id="togglePhotoUpload" />
+            Attach yard, tree, or snow photos (or text photos anytime to (724) 321-1833)
+          </label>
+          <div id="photoUploadWrap" style="display: none; margin-top: 10px;">
+            <input type="file" id="photoUpload" name="attachment" accept="image/*" multiple />
           </div>
         </div>
 
         <div style="margin-top: 14px;">
-          <label for="photoUpload">Upload Yard / Tree / Snow Photos (Optional — or text photos to (724) 321-1833)</label>
-          <input type="file" id="photoUpload" name="attachment" accept="image/*" multiple />
-        </div>
-
-        <div style="margin-top: 14px;">
-          <label for="customerNotes">Notes (Gates, Swing Set/Pool Details, Trees, Slope)</label>
-          <textarea id="customerNotes" name="notes" placeholder="Any helpful details about your yard, trees, gates, or timing..."></textarea>
+          <label for="customerNotes">Notes (Gates, Swing Set/Pool, Trees, or Best Day)</label>
+          <textarea id="customerNotes" name="notes" placeholder="Any details that help Joe review your property..."></textarea>
         </div>
 
         <div class="btn-row">
-          <button type="submit" class="primary">Request Estimate</button>
+          <button type="submit" class="primary">Send Estimate Request</button>
         </div>
       </section>
     </form>
   </main>
 
   <div class="sticky-bar">
-    <div class="sticky-est">Rough Estimate: <span id="stickyRange">$50 – $65</span></div>
+    <div class="sticky-est">Rough Estimate: <span id="stickyRange">Tap "Get Rough Estimate"</span></div>
     <button type="button" class="primary" onclick="document.getElementById('estimateForm').requestSubmit()">Send Request</button>
   </div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
-    const HOME_COORDS = [40.6317, -80.0564]; // Wexford, PA area
-    const map = L.map("map").setView(HOME_COORDS, 15);
+    // Home base: 260 Limerick Road, Wexford, PA 15090 (background route/schedule reference only)
+    const HOME_BASE_COORDS = [40.6358, -80.0686];
+    const map = L.map("map").setView(HOME_BASE_COORDS, 15);
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 19,
       attribution: "&copy; OpenStreetMap"
     }).addTo(map);
 
     let addressMarker = null;
-    let drawingMode = false;
+    let drawTarget = null; // "lot" | "snow" | null
     let drawPoints = [];
     let drawLayer = L.layerGroup().addTo(map);
 
     let measuredLotSqFt = 10000;
     let measuredSnowSqFt = 0;
-    let calculatedDistanceMiles = null;
+    let internalDistanceMiles = null;
+    let estimateCalculated = false;
 
-    const serviceTypeEl = document.getElementById("serviceType");
     const lotSizeSelectEl = document.getElementById("lotSizeSelect");
     const addressInputEl = document.getElementById("propertyAddress");
     const statusBannerEl = document.getElementById("statusBanner");
+
+    // Quiet weather strip across the top (fails silently if offline)
+    (async function loadWexfordWeather() {
+      const weatherTextEl = document.getElementById("weatherText");
+      try {
+        const res = await fetch(
+          "https://api.open-meteo.com/v1/forecast?latitude=40.6358&longitude=-80.0686&current=temperature_2m,precipitation,wind_speed_10m,weather_code&temperature_unit=fahrenheit&wind_speed_unit=mph"
+        );
+        const data = await res.json();
+        if (data && data.current) {
+          const temp = Math.round(data.current.temperature_2m);
+          const wind = Math.round(data.current.wind_speed_10m);
+          const code = data.current.weather_code;
+          let sky = "Clear / Partly Cloudy";
+          if (code >= 71 && code <= 77) sky = "Snow Showers";
+          else if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) sky = "Rain / Wet Turf";
+          else if (code >= 95) sky = "Storms";
+          else if (code >= 1 && code <= 3) sky = "Partly Cloudy / Overcast";
+          weatherTextEl.textContent = `${temp}°F • ${sky} • Wind ${wind} mph`;
+        } else {
+          weatherTextEl.textContent = "Wexford / North Hills Service Area";
+        }
+      } catch (e) {
+        weatherTextEl.textContent = "Wexford / North Hills Service Area";
+      }
+    })();
 
     function clearStatusBanner() {
       statusBannerEl.className = "status-banner";
@@ -577,6 +658,12 @@
     function showStatus(type, msg) {
       statusBannerEl.className = `status-banner ${type}`;
       statusBannerEl.textContent = msg;
+    }
+
+    function markEstimateStale() {
+      if (!estimateCalculated) return;
+      document.getElementById("estimateNotes").textContent =
+        "Options updated — click Get Rough Estimate to refresh your ballpark range.";
     }
 
     function computePolygonAreaSqFt(latlngs) {
@@ -593,8 +680,7 @@
         const y2 = toRad(p2.lat) * earthRadius;
         area += x1 * y2 - x2 * y1;
       }
-      const sqMeters = Math.abs(area) / 2;
-      return Math.round(sqMeters * 10.7639);
+      return Math.round((Math.abs(area) / 2) * 10.7639);
     }
 
     function haversineMiles(lat1, lon1, lat2, lon2) {
@@ -610,103 +696,107 @@
 
     function renderDrawLayer() {
       drawLayer.clearLayers();
+      const color = drawTarget === "snow" ? "#6ecbff" : "#f2b705";
       drawPoints.forEach((pt) => {
-        L.circleMarker(pt, { radius: 5, color: "#f2b705", fillColor: "#f2b705", fillOpacity: 1 }).addTo(drawLayer);
+        L.circleMarker(pt, { radius: 5, color, fillColor: color, fillOpacity: 1 }).addTo(drawLayer);
       });
       if (drawPoints.length >= 2) {
-        L.polyline(drawPoints, { color: "#f2b705", weight: 2.5 }).addTo(drawLayer);
+        L.polyline(drawPoints, { color, weight: 2.5 }).addTo(drawLayer);
       }
       if (drawPoints.length >= 3) {
-        L.polygon(drawPoints, { color: "#f2b705", fillColor: "#f2b705", fillOpacity: 0.22 }).addTo(drawLayer);
+        L.polygon(drawPoints, { color, fillColor: color, fillOpacity: 0.22 }).addTo(drawLayer);
       }
     }
 
     map.on("click", (e) => {
-      if (!drawingMode) return;
+      if (!drawTarget) return;
       drawPoints.push(e.latlng);
       renderDrawLayer();
       const sqFt = computePolygonAreaSqFt(drawPoints);
       if (sqFt > 0) {
-        if (serviceTypeEl.value === "snow") {
+        if (drawTarget === "snow") {
           measuredSnowSqFt = sqFt;
         } else {
           measuredLotSqFt = sqFt;
         }
         updateReadout();
-        calculateEstimate();
+        markEstimateStale();
       }
     });
 
-    document.getElementById("drawToggleBtn").addEventListener("click", () => {
+    document.getElementById("drawLotBtn").addEventListener("click", () => {
       clearStatusBanner();
-      drawingMode = !drawingMode;
+      drawTarget = "lot";
       drawPoints = [];
       drawLayer.clearLayers();
-      document.getElementById("drawToggleBtn").textContent = drawingMode
-        ? "Finish / Click Points on Map"
-        : "Outline Yard / Snow Area on Map";
-      showStatus(
-        "ok",
-        drawingMode
-          ? "Click around the yard or paved snow area on the map (3+ points to measure square footage)."
-          : "Map drawing paused."
-      );
+      showStatus("ok", "Click 3 or more corners around the lawn area on the map to measure square footage.");
+    });
+
+    document.getElementById("drawSnowBtn").addEventListener("click", () => {
+      clearStatusBanner();
+      drawTarget = "snow";
+      drawPoints = [];
+      drawLayer.clearLayers();
+      showStatus("ok", "Click 3 or more corners around your paved/concrete driveway or walkway on the map.");
     });
 
     document.getElementById("clearOutlineBtn").addEventListener("click", () => {
       clearStatusBanner();
-      drawingMode = false;
+      drawTarget = null;
       drawPoints = [];
       drawLayer.clearLayers();
       measuredSnowSqFt = 0;
-      calculatedDistanceMiles = null;
       measuredLotSqFt = Number(lotSizeSelectEl.value) || 10000;
-      document.getElementById("drawToggleBtn").textContent = "Outline Yard / Snow Area on Map";
       updateReadout();
-      calculateEstimate();
+      markEstimateStale();
     });
 
     document.getElementById("lookupBtn").addEventListener("click", async () => {
       clearStatusBanner();
-      const query = addressInputEl.value.trim();
-      if (!query) {
-        showStatus("err", "Enter a street address first to check distance and map location.");
+      const raw = addressInputEl.value.trim();
+      if (!raw) {
+        showStatus("err", "Enter your street address first to center the map.");
         return;
       }
+      const query = /pa|pennsylvania|\d{5}/i.test(raw) ? raw : `${raw}, Wexford, PA`;
       try {
         const res = await fetch(
-          `https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(query)}`
+          `https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=us&q=${encodeURIComponent(query)}`
         );
         const data = await res.json();
         if (!data || !data.length) {
-          showStatus("err", "Address not found on map lookup—you can still outline the yard/snow area directly on the map.");
+          showStatus("err", "Address pin not found—you can still outline your yard or snow area directly on the map.");
           return;
         }
         const lat = parseFloat(data[0].lat);
         const lon = parseFloat(data[0].lon);
-        calculatedDistanceMiles = Number(haversineMiles(HOME_COORDS[0], HOME_COORDS[1], lat, lon).toFixed(1));
-        map.setView([lat, lon], 17);
+        const miles = Number(haversineMiles(HOME_BASE_COORDS[0], HOME_BASE_COORDS[1], lat, lon).toFixed(1));
+        internalDistanceMiles = miles <= 35 ? miles : null;
+        map.setView([lat, lon], 18);
         if (addressMarker) map.removeLayer(addressMarker);
-        addressMarker = L.marker([lat, lon]).addTo(map).bindPopup(query).openPopup();
+        addressMarker = L.marker([lat, lon]).addTo(map).bindPopup(raw).openPopup();
         updateReadout();
-        calculateEstimate();
-        showStatus(
-          "ok",
-          `Located on map (~${calculatedDistanceMiles} mi from Wexford home base). Use the map drawer if you want to outline exact lot or snow square footage.`
-        );
+        showStatus("ok", "Address located on map. Use the outline buttons if you want to trace your lawn or paved driveway.");
       } catch (err) {
-        showStatus("err", "Could not look up that address right now. You can still select lot size or outline on the map.");
+        showStatus("err", "Map lookup unavailable right now—you can still choose your lot size and get your rough estimate.");
       }
     });
 
+    function getSelectedServices() {
+      return Array.from(document.querySelectorAll(".service-check"))
+        .filter((el) => el.checked)
+        .map((el) => el.value);
+    }
+
     function syncServicePanels() {
-      const s = serviceTypeEl.value;
-      document.getElementById("mowingPanel").style.display = s === "mowing" ? "block" : "none";
-      document.getElementById("cleanupPanel").style.display = s === "cleanup" ? "block" : "none";
-      document.getElementById("snowPanel").style.display = s === "snow" ? "block" : "none";
-      document.getElementById("shrubPanel").style.display = s === "shrubs" ? "block" : "none";
-      document.getElementById("haulingPanel").style.display = s === "hauling" ? "block" : "none";
-      document.getElementById("obstaclesPanel").style.display = s === "snow" ? "none" : "block";
+      const selected = getSelectedServices();
+      document.getElementById("mowingPanel").style.display = selected.includes("mowing") ? "block" : "none";
+      document.getElementById("cleanupPanel").style.display = selected.includes("cleanup") ? "block" : "none";
+      document.getElementById("snowPanel").style.display = selected.includes("snow") ? "block" : "none";
+      document.getElementById("shrubPanel").style.display = selected.includes("shrubs") ? "block" : "none";
+      document.getElementById("haulingPanel").style.display = selected.includes("hauling") ? "block" : "none";
+      const nonSnowSelected = selected.some((s) => s !== "snow");
+      document.getElementById("obstaclesPanel").style.display = nonSnowSelected || selected.length === 0 ? "block" : "none";
     }
 
     function getCheckedValues(selector) {
@@ -717,222 +807,274 @@
 
     function updateReadout() {
       const acres = (measuredLotSqFt / 43560).toFixed(2);
-      const distText =
-        calculatedDistanceMiles !== null
-          ? `~${calculatedDistanceMiles} mi (${calculatedDistanceMiles > 7 ? "Outside 7-mi core" : "Within 7-mi radius"})`
-          : "Distance unchecked";
       document.getElementById("mapReadout").textContent =
-        `Lot readout: ~${measuredLotSqFt.toLocaleString()} sq ft (${acres} ac) • Snow outline: ${measuredSnowSqFt.toLocaleString()} sq ft • ${distText}`;
+        `Lawn area: ~${measuredLotSqFt.toLocaleString()} sq ft (${acres} ac) • Paved snow area: ${measuredSnowSqFt.toLocaleString()} sq ft`;
       document.getElementById("lotSqFtInput").value = measuredLotSqFt;
       document.getElementById("snowSqFtInput").value = measuredSnowSqFt;
-      document.getElementById("distanceMilesInput").value = calculatedDistanceMiles ?? "";
+
+      // Internal route-fit note for Joe only (not displayed as a public fee)
+      const addrLower = addressInputEl.value.trim().toLowerCase();
+      let routeNote = "Distance unverified";
+      if (addrLower.includes("limerick")) {
+        routeNote = "Home-street / Limerick Rd neighbor stop (0 transit friction)";
+      } else if (internalDistanceMiles !== null) {
+        routeNote = internalDistanceMiles <= 3.5
+          ? `~${internalDistanceMiles} mi from 260 Limerick Rd (Tight local route fit)`
+          : `~${internalDistanceMiles} mi from 260 Limerick Rd (Check route & cul-de-sac/turnaround fit)`;
+      }
+      document.getElementById("internalRouteFitInput").value = routeNote;
+    }
+
+    function drivewayIsGravel() {
+      return getSelectedServices().includes("snow") && document.getElementById("snowDriveway").value === "gravel";
     }
 
     function calculateEstimate() {
-      const service = serviceTypeEl.value;
+      const services = getSelectedServices();
+      if (!services.length) {
+        showStatus("err", "Please check at least one service above before calculating your rough estimate.");
+        return false;
+      }
+
+      const gravelWarn = document.getElementById("gravelWarning");
+      if (drivewayIsGravel()) {
+        gravelWarn.style.display = "block";
+        showStatus("err", "Gravel driveways are not serviced for snow removal—please choose a paved/concrete driveway option.");
+        return false;
+      } else {
+        gravelWarn.style.display = "none";
+      }
+
       const obstacles = getCheckedValues(".yard-obstacle");
-      const hasHillObstacle = obstacles.includes("Steep Hill / Slope");
-      const trimLoadWeight = obstacles.length * 12 + (obstacles.includes("Pool / Pool Deck") ? 15 : 0) + (obstacles.includes("Swing Set / Play Area") ? 10 : 0);
-      const distExtra = calculatedDistanceMiles && calculatedDistanceMiles > 7 ? (calculatedDistanceMiles - 7) * 6 : 0;
+      const hasHill = obstacles.includes("Steep Hill / Slope");
+      const trimLoad =
+        obstacles.length * 8 +
+        (obstacles.includes("Pool / Pool Deck") ? 10 : 0) +
+        (obstacles.includes("Swing Set / Play Area") ? 8 : 0);
 
-      let low = 50;
-      let high = 65;
-      let title = "Rough Estimate";
-      let notes = "";
-      const summaryParts = [`Service: ${serviceTypeEl.options[serviceTypeEl.selectedIndex].text}`];
+      // Subtle home-street vs. 5+ mile run adjustment in background (no public surcharge label)
+      const addrLower = addressInputEl.value.trim().toLowerCase();
+      let routeFactor = 1.0;
+      if (addrLower.includes("limerick")) {
+        routeFactor = 0.94;
+      } else if (internalDistanceMiles !== null && internalDistanceMiles >= 5) {
+        routeFactor = 1.08;
+      }
 
-      if (service === "mowing") {
-        title = "Lawn Mowing Rough Estimate";
+      const acres = measuredLotSqFt / 43560;
+      let totalLow = 0;
+      let totalHigh = 0;
+      const serviceLabels = [];
+      const detailParts = [];
+
+      // 1. LAWN MOWING
+      if (services.includes("mowing")) {
+        serviceLabels.push("Lawn Mowing");
         const schedule = document.getElementById("mowSchedule").value;
-        const bagging = document.getElementById("mowBagging").value;
+        const clippings = document.getElementById("mowClippings").value;
 
-        const sizeRatio = measuredLotSqFt / 10000;
-        let base = 42 * Math.pow(sizeRatio, 0.58);
+        let base = 42 * Math.pow(measuredLotSqFt / 10000, 0.56);
         if (schedule === "biweekly") base *= 1.15;
-        if (schedule === "onetime") base *= 1.38;
-        if (schedule === "overgrown") base = Math.max(base * 2.1, 145);
+        if (schedule === "onetime") base *= 1.35;
+        if (schedule === "overgrown") base = Math.max(base * 2.0, 140);
+        if (clippings === "bag_heavy") base += 30;
+        if (hasHill) base += 15;
+        base = (base + trimLoad) * routeFactor;
 
-        if (bagging === "bag_heavy") base += 35;
-        if (hasHillObstacle) base += 18;
-        base += trimLoadWeight + distExtra;
+        totalLow += base * 0.92;
+        totalHigh += base * 1.15;
+        detailParts.push(`Mowing (${schedule})`);
+      }
 
-        low = Math.round((base * 0.92) / 5) * 5;
-        high = Math.round((base * 1.15) / 5) * 5;
-
-        const equipmentHint = hasHillObstacle
-          ? "Hill/terrain factors in walk-behind hill work."
-          : measuredLotSqFt >= 25000
-          ? "Larger turf scales up for bigger acreage."
-          : "Standard cut, trim, edge & blow.";
-
-        notes = `${equipmentHint}${obstacles.length ? " Checked obstacles: " + obstacles.join(", ") + "." : ""}`;
-        summaryParts.push(`Cut: ${schedule}`, `Lot: ${measuredLotSqFt} sq ft`);
-        if (obstacles.length) summaryParts.push(`Obstacles: ${obstacles.join("; ")}`);
-      } else if (service === "cleanup") {
-        title = "Fall / Spring Cleanup Rough Estimate";
+      // 2. FALL / SPRING CLEANUP (Realistic Mulch Up and Go vs. Heavy 1+ Ac Loader & 4-Man Crew)
+      if (services.includes("cleanup")) {
+        serviceLabels.push("Fall / Spring Cleanup");
         const plan = document.getElementById("cleanupPlan").value;
         const method = document.getElementById("cleanupMethod").value;
+        const leafDepth = document.getElementById("leafDepth").value;
         const trees = getCheckedValues(".cleanup-tree");
         const sides = getCheckedValues(".cleanup-side");
 
-        const acres = measuredLotSqFt / 43560;
-        let base = 95 + acres * 165;
-
-        if (method === "blow") {
-          base = Math.max(base * 1.25, 130);
+        let base = 0;
+        if (method === "mulch") {
+          // Mower mulching pass: realistic ~$65-$95 on standard 0.23 ac lot, scaling with acreage & leaf cover
+          base = 55 + acres * 110 + trees.length * 10 + sides.length * 8 + trimLoad * 0.6;
+          if (leafDepth === "heavy") base *= 1.35;
+        } else if (method === "blow") {
+          // Blow to curb / woodline: ~$125-$175 on standard lot
+          base = 95 + acres * 185 + trees.length * 16 + sides.length * 12 + trimLoad * 0.8;
+          if (leafDepth === "heavy") base *= 1.4;
         } else if (method === "loader_haul") {
-          base = Math.max(base * 2.15 + acres * 260, 320);
+          // Heavy Leaves & Brush — Loader & Trailer Haul-Away (scales into $1,000+ on 1+ ac heavy fill)
+          base = 240 + acres * 720 + trees.length * 35 + sides.length * 25 + trimLoad;
+          if (leafDepth === "heavy") base *= 1.45;
         }
 
-        base += trees.length * 28 + sides.length * 22 + trimLoadWeight + distExtra;
         if (plan === "bundle") {
-          base = base * 1.85;
+          base *= 1.85;
         }
 
-        low = Math.round((base * 0.92) / 10) * 10;
-        high = Math.round((base * 1.18) / 10) * 10;
+        base *= routeFactor;
+        totalLow += base * 0.92;
+        totalHigh += base * 1.16;
+        detailParts.push(`Cleanup (${method}, ${plan})`);
+      }
 
-        notes = `Plan: ${document.getElementById("cleanupPlan").selectedOptions[0].text} • Method: ${document.getElementById("cleanupMethod").selectedOptions[0].text}.` +
-          (trees.length ? ` Trees: ${trees.join(", ")}.` : "") +
-          (sides.length ? ` Sides: ${sides.join(", ")}.` : "");
-
-        summaryParts.push(`Plan: ${plan}`, `Method: ${method}`);
-        if (trees.length) summaryParts.push(`Trees: ${trees.join("; ")}`);
-        if (sides.length) summaryParts.push(`Sides: ${sides.join("; ")}`);
-        if (obstacles.length) summaryParts.push(`Yard Features: ${obstacles.join("; ")}`);
-      } else if (service === "snow") {
-        title = "Residential Snow Removal Rough Estimate";
+      // 3. RESIDENTIAL SNOW REMOVAL (Paved/Concrete Only)
+      if (services.includes("snow")) {
+        serviceLabels.push("Snow Removal");
         const driveway = document.getElementById("snowDriveway").value;
         const slope = document.getElementById("snowSlope").value;
         const salt = document.getElementById("snowSalt").value;
         const hasWalkway = document.getElementById("snowWalkway").checked;
         const hasSidewalk = document.getElementById("snowSidewalk").checked;
-        const gravelWarn = document.getElementById("gravelWarning");
 
-        if (driveway === "gravel") {
-          gravelWarn.style.display = "block";
-          low = 0;
-          high = 0;
-          notes = "Gravel driveways are not serviced for snow removal. Please select a paved/concrete driveway option.";
-        } else {
-          gravelWarn.style.display = "none";
-          const effectiveSqFt = measuredSnowSqFt > 0 ? measuredSnowSqFt : (driveway === "large_paved" ? 2600 : 1100);
-          let base = 45 + (effectiveSqFt / 1000) * 28;
-          if (slope === "hill") base += 25;
-          if (hasWalkway) base += 15;
-          if (hasSidewalk) base += 15;
-          if (salt === "standard") base += 20;
-          if (salt === "pet_friendly") base += 35;
-          base += distExtra;
+        const effectiveSnowSqFt =
+          measuredSnowSqFt > 0 ? measuredSnowSqFt : driveway === "large_paved" ? 2500 : 1100;
+        let base = 45 + (effectiveSnowSqFt / 1000) * 26;
+        if (slope === "hill") base += 20;
+        if (hasWalkway) base += 15;
+        if (hasSidewalk) base += 15;
+        if (salt === "standard") base += 20;
+        if (salt === "pet_friendly") base += 35;
 
-          low = Math.round((base * 0.92) / 5) * 5;
-          high = Math.round((base * 1.15) / 5) * 5;
-          notes = `Paved/concrete area (~${effectiveSqFt.toLocaleString()} sq ft), slope: ${slope}, salt: ${salt}.` +
-            `${hasWalkway ? " + Front Walkway/Steps." : ""}${hasSidewalk ? " + Front Sidewalk." : ""}`;
-        }
-
-        summaryParts.push(`Snow SqFt: ${measuredSnowSqFt}`, `Driveway: ${driveway}`, `Slope: ${slope}`, `Salt: ${salt}`);
-      } else if (service === "shrubs") {
-        title = "Shrub & Hedge Trimming Rough Estimate";
-        const shrubOpts = getCheckedValues(".shrub-opt");
-        let base = 85 + shrubOpts.length * 45 + (measuredLotSqFt / 10000) * 20 + trimLoadWeight + distExtra;
-        if (shrubOpts.includes("Heavy Cutback & Haul-Away")) base += 95;
-        low = Math.round((base * 0.92) / 5) * 5;
-        high = Math.round((base * 1.15) / 5) * 5;
-        notes = shrubOpts.length ? `Selected work: ${shrubOpts.join(", ")}.` : "Includes trimming & tidy-up; select areas for a tighter range.";
-        summaryParts.push(`Shrubs: ${shrubOpts.join("; ") || "Standard"}`);
-      } else if (service === "hauling") {
-        title = "Light Hauling & Brush Removal Rough Estimate";
-        const haulOpts = getCheckedValues(".haul-opt");
-        let base = 110 + haulOpts.length * 55 + distExtra * 1.4;
-        if (haulOpts.includes("Heavy Debris / Dump Load")) base += 120;
-        low = Math.round((base * 0.92) / 10) * 10;
-        high = Math.round((base * 1.2) / 10) * 10;
-        notes = haulOpts.length ? `Hauling items: ${haulOpts.join(", ")}.` : "Select what needs hauling for a closer rough range.";
-        summaryParts.push(`Hauling: ${haulOpts.join("; ") || "General"}`);
+        base *= routeFactor;
+        totalLow += base * 0.92;
+        totalHigh += base * 1.15;
+        detailParts.push(`Snow (~${effectiveSnowSqFt.toLocaleString()} sq ft)`);
       }
 
-      const rangeText = drivewayIsGravel() ? "Not Serviced (Gravel)" : `$${low.toLocaleString()} – $${high.toLocaleString()}`;
-      document.getElementById("estimateTitle").textContent = title;
+      // 4. SHRUB & HEDGE TRIMMING
+      if (services.includes("shrubs")) {
+        serviceLabels.push("Shrub Trimming");
+        const scope = document.getElementById("shrubScope").value;
+        let base = scope === "front" ? 95 : scope === "full" ? 175 : 295;
+        base = (base + trimLoad * 0.5) * routeFactor;
+        totalLow += base * 0.92;
+        totalHigh += base * 1.15;
+        detailParts.push(`Shrubs (${scope})`);
+      }
+
+      // 5. LIGHT HAULING & BRUSH REMOVAL
+      if (services.includes("hauling")) {
+        serviceLabels.push("Light Hauling");
+        const load = document.getElementById("haulLoad").value;
+        let base = load === "small" ? 125 : 245;
+        base *= routeFactor;
+        totalLow += base * 0.92;
+        totalHigh += base * 1.18;
+        detailParts.push(`Hauling (${load})`);
+      }
+
+      // Multi-service same-visit efficiency credit (avoids stacking duplicate trip minimums)
+      if (services.length >= 2) {
+        const multiCredit = (services.length - 1) * 15;
+        totalLow = Math.max(totalLow - multiCredit, 45);
+        totalHigh = Math.max(totalHigh - multiCredit, totalLow + 15);
+      }
+
+      const roundStep = totalHigh >= 400 ? 10 : 5;
+      const low = Math.round(totalLow / roundStep) * roundStep;
+      const high = Math.max(Math.round(totalHigh / roundStep) * roundStep, low + roundStep);
+      const rangeText = `$${low.toLocaleString()} – $${high.toLocaleString()}`;
+
+      document.getElementById("estimateTitle").textContent =
+        services.length > 1 ? "Multi-Service Rough Estimate" : `${serviceLabels[0]} Rough Estimate`;
       document.getElementById("estimateRange").textContent = rangeText;
       document.getElementById("stickyRange").textContent = rangeText;
-      document.getElementById("estimateNotes").textContent = notes;
+      document.getElementById("estimateNotes").textContent =
+        `Includes ${detailParts.join(" + ")}. Rough ballpark only — Joe confirms final price on-site or from photos.`;
 
-      summaryParts.push(`Rough Estimate: ${rangeText}`);
-      document.getElementById("estimateSummaryInput").value = summaryParts.join(" | ");
+      document.getElementById("selectedServicesInput").value = serviceLabels.join(", ");
+      document.getElementById("estimateSummaryInput").value =
+        `Services: ${detailParts.join(" + ")} | Rough Estimate: ${rangeText}` +
+        (obstacles.length ? ` | Features: ${obstacles.join(", ")}` : "");
+
+      estimateCalculated = true;
+      updateReadout();
+      return true;
     }
 
-    function drivewayIsGravel() {
-      return serviceTypeEl.value === "snow" && document.getElementById("snowDriveway").value === "gravel";
-    }
+    document.querySelectorAll(".service-check").forEach((cb) => {
+      cb.addEventListener("change", () => {
+        clearStatusBanner();
+        syncServicePanels();
+        markEstimateStale();
+      });
+    });
 
     lotSizeSelectEl.addEventListener("change", () => {
       clearStatusBanner();
+      drawTarget = null;
       drawPoints = [];
       drawLayer.clearLayers();
       measuredLotSqFt = Number(lotSizeSelectEl.value) || 10000;
       updateReadout();
-      calculateEstimate();
+      markEstimateStale();
     });
 
-    serviceTypeEl.addEventListener("change", () => {
-      clearStatusBanner();
-      syncServicePanels();
-      calculateEstimate();
+    document.getElementById("togglePhotoUpload").addEventListener("change", (e) => {
+      document.getElementById("photoUploadWrap").style.display = e.target.checked ? "block" : "none";
     });
 
-    document.getElementById("estimateForm").addEventListener("change", () => {
+    document.getElementById("calcEstimateBtn").addEventListener("click", () => {
       clearStatusBanner();
-      calculateEstimate();
+      if (calculateEstimate()) {
+        document.getElementById("estimateBox").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
     });
 
     document.getElementById("estimateForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       clearStatusBanner();
-      calculateEstimate();
 
-      if (drivewayIsGravel()) {
-        showStatus("err", "Snow removal is for paved or concrete driveways only—please choose a paved driveway option.");
+      if (!calculateEstimate()) return;
+
+      const first = document.getElementById("firstName").value.trim();
+      const last = document.getElementById("lastName").value.trim();
+      const email = document.getElementById("customerEmail").value.trim();
+      if (!first || !last || !email) {
+        showStatus("err", "Please enter your first name, last name, and email address.");
         return;
       }
 
-      const emailVal = document.getElementById("customerEmail").value.trim();
-      if (!emailVal) {
-        showStatus("err", "Please enter an email address so we can send your estimate confirmation.");
-        return;
-      }
+      document.getElementById("emailSubject").value =
+        `New Estimate Request: ${first} ${last} (${document.getElementById("selectedServicesInput").value})`;
 
       const form = e.target;
       const formData = new FormData(form);
 
       try {
-        const res = await fetch(form.action, {
-          method: "POST",
-          body: formData
-        });
+        const res = await fetch(form.action, { method: "POST", body: formData });
         const result = await res.json();
         if (result.success) {
-          showStatus("ok", "Estimate request sent! Joe will follow up shortly.");
+          showStatus("ok", `Thanks, ${first}! Your request was sent to Joey Joe's Lawn Care. Joe will review your property and reach out shortly.`);
           form.reset();
           measuredLotSqFt = Number(lotSizeSelectEl.value) || 10000;
           measuredSnowSqFt = 0;
-          calculatedDistanceMiles = null;
+          internalDistanceMiles = null;
+          estimateCalculated = false;
+          drawTarget = null;
           drawPoints = [];
           drawLayer.clearLayers();
+          document.getElementById("photoUploadWrap").style.display = "none";
+          document.getElementById("estimateTitle").textContent = "Rough Estimate";
+          document.getElementById("estimateRange").textContent = 'Click "Get Rough Estimate"';
+          document.getElementById("stickyRange").textContent = 'Tap "Get Rough Estimate"';
+          document.getElementById("estimateNotes").textContent =
+            "Pick your services and property details above, then click Get Rough Estimate. Final quote is confirmed on-site or by photo.";
           syncServicePanels();
           updateReadout();
-          calculateEstimate();
         } else {
-          showStatus("err", result.message || "Could not submit request. You can also call or text (724) 321-1833.");
+          showStatus("err", result.message || "Could not send right now—please call or text Joe at (724) 321-1833.");
         }
       } catch (err) {
-        showStatus("err", "Network issue sending request. Please call or text Joe at (724) 321-1833.");
+        showStatus("err", "Network issue sending request—please call or text Joe at (724) 321-1833.");
       }
     });
 
     syncServicePanels();
     updateReadout();
-    calculateEstimate();
   </script>
 </body>
 </html>
