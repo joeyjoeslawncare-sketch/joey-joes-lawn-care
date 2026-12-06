@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>Joey Joe's Lawn Care — Truck &amp; 7x14 Trailer Hauls</title>
-  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   <style>
     :root {
       --bg: #111111;
@@ -158,7 +157,7 @@
       border-color: var(--cub-gold);
       box-shadow: 0 0 0 2px rgba(247, 181, 0, 0.25);
     }
-    textarea { min-height: 82px; resize: vertical; }
+    textarea { min-height: 76px; resize: vertical; }
     .smart-scan-box {
       display: none;
       margin-top: 8px;
@@ -231,7 +230,6 @@
       flex-wrap: wrap;
       align-items: center;
     }
-    .turnstile-wrap { margin: 12px 0; }
     .status-msg {
       margin-top: 10px;
       padding: 10px 12px;
@@ -360,6 +358,11 @@
           <div id="smartScanBanner" class="smart-scan-box" role="status"></div>
         </div>
 
+        <div class="field">
+          <label for="delExtraComments">Comments / Access &amp; Gate Notes (Optional)</label>
+          <textarea id="delExtraComments" name="comments" placeholder="Anything else Joe should know—driveway gate code, parking spot, call/text first..."></textarea>
+        </div>
+
         <div id="senecaNoticeBox" class="seneca-notice-box">
           <strong>Landfill / Transfer Scale Policy:</strong> Actual landfill scale weight and tipping fees (such as Seneca Landfill) are billed at actual cost based on load weight and material—never capped at a flat guess—so heavy 7x14 trailer or truck + trailer loads are priced fairly.
         </div>
@@ -370,10 +373,6 @@
           <div id="delAutoEstimateSub" class="inline-readout-sub">
             Enter your info, pickup/drop-off addresses, and item details to calculate your starting job total.
           </div>
-        </div>
-
-        <div class="turnstile-wrap">
-          <div class="cf-turnstile" data-sitekey="0x4AAAAAAGhl2wflhKCGnqOU" data-theme="dark"></div>
         </div>
 
         <div class="row-inline">
@@ -401,6 +400,7 @@
       const delDropoffAddr = document.getElementById("delDropoffAddr");
       const delPreferredTime = document.getElementById("delPreferredTime");
       const delItemNotes = document.getElementById("delItemNotes");
+      const delExtraComments = document.getElementById("delExtraComments");
       const calcRouteMilesBtn = document.getElementById("calcRouteMilesBtn");
       const routeCalcStatus = document.getElementById("routeCalcStatus");
       const smartScanBanner = document.getElementById("smartScanBanner");
@@ -419,10 +419,8 @@
       const deliveryStatus = document.getElementById("deliveryStatus");
 
       let measuredMiles = 0;
-      let routeChecked = false;
       let autoGeoTimer = null;
 
-      // Hidden labor & per-mile rates (0 free base miles)
       function getHiddenPricingConfig(selectedValue) {
         if (selectedValue === "7x14 Trailer + Landfill / Transfer Drop") {
           return { name: "7x14 Trailer + Landfill / Transfer Drop", hiddenLabor: 115, hiddenPerMile: 3.0, isLandfill: true };
@@ -436,7 +434,6 @@
         return { name: "Truck-Bed Run", hiddenLabor: 65, hiddenPerMile: 2.75, isLandfill: false };
       }
 
-      // Built-in Smart Item & Hazard Analyzer
       function analyzeLoadNotes(rawText) {
         const text = (rawText || "").toLowerCase();
         const greenMatches = [];
@@ -479,7 +476,8 @@
 
       function getHaulSummaryData() {
         const cfg = getHiddenPricingConfig(delWhatGetting.value);
-        const scan = analyzeLoadNotes(delItemNotes.value);
+        const combinedText = `${delItemNotes.value || ""} ${delExtraComments.value || ""}`.trim();
+        const scan = analyzeLoadNotes(combinedText);
         const ready = hasMinimumInfoReady();
         const effectiveMiles = measuredMiles > 0 ? measuredMiles : 5;
         const hiddenMileageCost = Math.round(effectiveMiles * cfg.hiddenPerMile);
@@ -499,7 +497,8 @@
           pickupStr: (delPickupAddr.value || "").trim() || "TBD",
           dropoffStr: (delDropoffAddr.value || "").trim() || "TBD",
           timeStr: (delPreferredTime.value || "").trim() || "Flexible",
-          itemStr: (delItemNotes.value || "").trim() || "Not specified"
+          itemStr: (delItemNotes.value || "").trim() || "Not specified",
+          commentsStr: (delExtraComments.value || "").trim() || "None"
         };
       }
 
@@ -520,7 +519,8 @@
           `Drop-Off: ${d.dropoffStr}`,
           `Background Route Miles: ${d.measuredMiles > 0 ? d.measuredMiles + " mi measured" : "~" + d.effectiveMiles + " mi est."}`,
           `Starting Job Total: $${d.totalEstimate.toLocaleString()} (plus actual landfill scale fees if applicable)`,
-          `Items / Notes: ${d.itemStr}`,
+          `Items / Load Details: ${d.itemStr}`,
+          `Comments: ${d.commentsStr}`,
           `Smart Item Scan: ${scanSummary}`,
           `Terms: Due at completion via Clover Go, cash, check, or debit. Solo operator; ground/curb/garage access only.`
         ].join("\n");
@@ -553,6 +553,7 @@
           "Drop-Off: " + d.dropoffStr,
           "Preferred Time: " + d.timeStr,
           "Items / Load Details: " + d.itemStr,
+          "Comments: " + d.commentsStr,
           scanLines.length ? scanLines.join("\n") : "Item Scan: Standard load",
           "Starting Job Total: $" + d.totalEstimate.toLocaleString() + " (Starting estimate subject to load size/weight & solo access; actual landfill scale fees billed at cost if applicable)",
           "Internal Route Note: " + (d.measuredMiles > 0 ? d.measuredMiles + " driving mi" : "~" + d.effectiveMiles + " est. mi") + " | Hidden labor $" + d.cfg.hiddenLabor + " + mileage $" + d.hiddenMileageCost,
@@ -566,7 +567,6 @@
         const emailStr = (delCustomerEmail.value || "").trim();
         deliveryReplyTo.value = emailStr;
 
-        // Smart Item Scanner UI
         if (d.scan.hazardMatches.length > 0 && d.scan.greenMatches.length > 0) {
           smartScanBanner.className = "smart-scan-box smart-scan-mixed";
           smartScanBanner.innerHTML =
@@ -585,11 +585,9 @@
           smartScanBanner.innerHTML = "";
         }
 
-        // Seneca Landfill / Scale Notice
         const showSenecaNotice = d.cfg.isLandfill || d.scan.mentionsDump;
         senecaNoticeBox.style.display = showSenecaNotice ? "block" : "none";
 
-        // Display $0 until info & addresses are entered, then show clean Starting Job Total
         if (!d.ready) {
           delAutoEstimateMain.textContent = "$0";
           delAutoEstimateSub.textContent = "Enter your name, contact info, and pickup/drop-off addresses above to reveal your starting job total.";
@@ -646,7 +644,6 @@
             if (routeData && routeData.routes && routeData.routes[0]) {
               const meters = routeData.routes[0].distance;
               measuredMiles = Math.max(1, Math.ceil(meters / 1609.344));
-              routeChecked = true;
               routeCalcStatus.textContent = "Route checked and starting job total updated below.";
               recalc();
               calcRouteMilesBtn.disabled = false;
@@ -682,7 +679,8 @@
         delPickupAddr,
         delDropoffAddr,
         delPreferredTime,
-        delItemNotes
+        delItemNotes,
+        delExtraComments
       ].forEach(function (el) {
         el.addEventListener("input", recalc);
         el.addEventListener("change", recalc);
@@ -730,7 +728,6 @@
                 `<pre style="white-space:pre-wrap;margin:8px 0 0;font-size:0.8rem;color:var(--muted);">${receiptText}</pre>`;
               deliveryForm.reset();
               measuredMiles = 0;
-              routeChecked = false;
               recalc();
             } else {
               deliveryStatus.className = "status-msg status-err";
