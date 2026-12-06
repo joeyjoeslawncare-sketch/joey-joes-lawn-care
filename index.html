@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Joey Joe's Lawn Care &amp; Snow Removal — Estimate, Map, Candice Check &amp; Reviews</title>
+  <title>Joey Joe's Lawn Care &amp; Snow Removal — Estimate, Map &amp; Quick Check</title>
   <link
     rel="stylesheet"
     href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
@@ -45,7 +45,6 @@
       line-height: 1.48;
     }
 
-    /* FULL-WIDTH TOP HEADER + 3-DAY WEATHER STRIP */
     header.site-header {
       background: linear-gradient(180deg, #070809 0%, #121418 100%);
       border-bottom: 4px solid var(--gold);
@@ -174,10 +173,9 @@
       cursor: not-allowed;
     }
 
-    /* TWO-COLUMN WORKSPACE */
     .container {
       max-width: 1180px;
-      margin: 20px auto 52px;
+      margin: 20px auto 28px;
       padding: 0 16px;
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
@@ -262,12 +260,6 @@
       border-color: var(--gold);
     }
 
-    textarea {
-      min-height: 82px;
-      resize: vertical;
-    }
-
-    /* ADDRESS TYPEAHEAD + INTEGRATED MAP + LITTLE LOT BOX */
     .autocomplete-wrap {
       position: relative;
     }
@@ -334,7 +326,7 @@
 
     .mini-lot-strip {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: 1fr 1fr;
       gap: 8px;
       margin-top: 9px;
     }
@@ -373,7 +365,6 @@
       color: var(--muted);
     }
 
-    /* SERVICE & OBSTACLE PILLS */
     .service-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
@@ -435,21 +426,6 @@
       color: var(--muted);
     }
 
-    /* RIGHT COLUMN: ESTIMATE, CANDICE & REVIEWS */
-    .radius-pill {
-      display: inline-block;
-      background: var(--gold-soft);
-      border: 1px solid var(--gold);
-      color: var(--gold-bright);
-      font-weight: 800;
-      font-size: 0.76rem;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-
     .summary-banner {
       background: #0d0e11;
       border: 1px solid var(--line);
@@ -485,44 +461,6 @@
       border-bottom: none;
     }
 
-    .candice-box {
-      background: #11161f;
-      border: 1px solid #2b3b52;
-      border-left: 4px solid #58a6ff;
-      border-radius: 8px;
-      padding: 12px 14px;
-      margin-top: 12px;
-      font-size: 0.87rem;
-    }
-
-    .candice-title {
-      font-weight: 800;
-      color: #79c0ff;
-      margin-bottom: 6px;
-      font-size: 0.92rem;
-    }
-
-    .candice-row {
-      margin-bottom: 5px;
-      color: var(--ink);
-    }
-
-    .candice-row:last-child {
-      margin-bottom: 0;
-      color: var(--muted);
-      font-size: 0.82rem;
-    }
-
-    .equipment-box {
-      background: var(--gold-soft);
-      border: 1px solid rgba(247, 181, 0, 0.45);
-      border-left: 4px solid var(--gold);
-      border-radius: 7px;
-      padding: 11px 13px;
-      margin-top: 12px;
-      font-size: 0.88rem;
-    }
-
     .gravel-flag {
       display: none;
       background: var(--danger-bg);
@@ -534,14 +472,6 @@
       margin-bottom: 12px;
       font-size: 0.86rem;
       font-weight: 700;
-    }
-
-    .terms-note {
-      font-size: 0.81rem;
-      color: var(--muted);
-      border-top: 1px solid var(--line);
-      padding-top: 11px;
-      margin-top: 13px;
     }
 
     .status-msg {
@@ -565,21 +495,32 @@
       border: 1px solid var(--danger-line);
       color: var(--danger-ink);
     }
+
+    footer.site-footer {
+      max-width: 1180px;
+      margin: 0 auto 44px;
+      padding: 14px 20px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--gold);
+      border-radius: 10px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
   </style>
 </head>
 <body>
-  <!-- FULL-WIDTH TOP HEADER + 3-DAY CLOUD / WEATHER BAR -->
   <header class="site-header">
     <div class="header-inner">
       <div class="header-top">
         <div>
           <h1 class="brand-title">JOEY JOE'S LAWN CARE &amp; SNOW REMOVAL</h1>
-          <p class="brand-sub">Wexford, PA (15090) • 7-Mile Route Radius • Solo Operator • Ballpark Lot &amp; Snow Estimator</p>
+          <p class="brand-sub">Wexford, PA (15090) • Solo Operator • Ballpark Lot &amp; Snow Estimator</p>
         </div>
         <div class="header-actions">
           <a class="btn btn-gold" href="sms:+17243211833">Text Joe: (724) 321-1833</a>
           <a class="btn btn-outline" href="tel:+17243211833">Call (724) 321-1833</a>
-          <a class="btn btn-subtle" href="#reviewSection">★ Leave a Review</a>
+          <a class="btn btn-subtle" href="https://www.google.com/search?q=Joey+Joe%27s+Lawn+Care+Wexford+PA+reviews" target="_blank" rel="noopener">★ Leave a Review</a>
         </div>
       </div>
 
@@ -593,7 +534,6 @@
   </header>
 
   <main class="container">
-    <!-- LEFT COLUMN: UNIFIED ADDRESS + MAP + LOT BOX, SERVICES & CONTACT -->
     <div>
       <form id="estimateForm" action="https://api.web3forms.com/submit" method="POST">
         <input type="hidden" name="access_key" value="0e458b0d-e463-4d04-b140-12e613e7ea4a" />
@@ -601,17 +541,17 @@
         <input type="hidden" name="from_name" value="Joey Joe's Lawn Care Website" />
         <input type="checkbox" name="botcheck" style="display:none;" />
 
+        <input type="hidden" id="home_base_address" name="home_base" value="260 Limerick Rd, Wexford, PA 15090" />
         <input type="hidden" id="ai_lot_summary" name="ai_lot_measurement" value="" />
         <input type="hidden" id="ai_mower_match" name="ai_auto_mower_match" value="" />
-        <input type="hidden" id="candice_route_notes" name="candice_route_check" value="" />
+        <input type="hidden" id="candice_background_check" name="candice_background_notes" value="" />
         <input type="hidden" id="ballpark_estimate_summary" name="ballpark_estimate" value="" />
         <input type="hidden" id="uploaded_photos_summary" name="uploaded_photos" value="None selected on form" />
 
-        <!-- BOX 1: UNIFIED AUTO-CONTROLLED ADDRESS LOOKUP, MAP & LITTLE LOT BOX -->
         <section class="card">
           <h2>1. Property Address, Auto Map &amp; Lot Measurement</h2>
           <p class="hint">
-            Type your street address for instant Wexford/PA autofill—the map centers automatically, outlines the starter lot, and shows your lot size in the box below (drag pin or adjust corners anytime).
+            Type your street address for instant Wexford/PA autofill—the map centers automatically, outlines the starter lot, and shows your lot size below (drag pin or adjust corners anytime).
           </p>
 
           <div class="field-row-2">
@@ -623,7 +563,7 @@
                 type="text"
                 required
                 autocomplete="off"
-                placeholder="Start typing address, e.g., 142 Perry Hwy, Wexford, PA"
+                placeholder="Start typing address, e.g., 260 Limerick Rd, Wexford, PA"
               />
               <div class="suggestions-dropdown" id="addressSuggestions" role="listbox"></div>
             </div>
@@ -649,28 +589,22 @@
               <button type="button" class="btn btn-subtle" id="editSnowBtn">Edit Snow Outline</button>
               <button type="button" class="btn btn-subtle" id="resetOutlineBtn">Reset Starter Outline</button>
               <span id="lookupStatus" style="font-size: 0.78rem; color: var(--muted); align-self: center; margin-left: auto;">
-                Auto-sync active • Wexford, PA (15090)
+                Home base: 260 Limerick Rd, Wexford, PA 15090
               </span>
             </div>
 
             <div id="integratedMap" role="region" aria-label="Integrated property address and lot outline map"></div>
 
-            <!-- LITTLE LOT MEASUREMENT BOX RIGHT ON SCREEN -->
             <div class="mini-lot-strip">
               <div class="mini-lot-card">
                 <div class="mini-lot-lbl">Lawn / Lot Measurement</div>
-                <div class="mini-lot-val" id="miniLawnVal">0.38 ac (16,553 sq ft)</div>
+                <div class="mini-lot-val" id="miniLawnVal">0.62 ac (26,878 sq ft)</div>
                 <div class="mini-lot-sub" id="miniLawnSub">Starter outline • editable</div>
               </div>
               <div class="mini-lot-card">
                 <div class="mini-lot-lbl">Paved Snow Area</div>
                 <div class="mini-lot-val" id="miniSnowVal">850 sq ft (~2-Car)</div>
                 <div class="mini-lot-sub" id="miniSnowSub">Starter outline or 1–4 car pick</div>
-              </div>
-              <div class="mini-lot-card">
-                <div class="mini-lot-lbl">Wexford 7-Mi Radius</div>
-                <div class="mini-lot-val" id="miniRadiusVal">~2.5 mi (Core Route)</div>
-                <div class="mini-lot-sub" id="miniSourceSub">Auto parcel &amp; route check</div>
               </div>
             </div>
           </div>
@@ -688,7 +622,6 @@
           </div>
         </section>
 
-        <!-- BOX 2: SERVICES, OPTIONS & CONTACT -->
         <section class="card">
           <h2>2. Select One or Multiple Services &amp; Contact Details</h2>
           <p class="hint">
@@ -718,14 +651,13 @@
             </label>
           </div>
 
-          <!-- LAWN & YARD OPTIONS (ISOLATED FROM SNOW) -->
           <div id="lawnOptionsPanel" class="sub-panel">
             <div class="field-row-2" style="margin-bottom: 10px;">
               <div>
                 <label class="field-lbl" for="serviceFrequency">Schedule / Cut Frequency</label>
                 <select id="serviceFrequency" name="schedule_frequency">
-                  <option value="Weekly Service (Best Rate — ~10% Off)" selected>Weekly Service (Best Rate — ~10% Off)</option>
-                  <option value="Bi-Weekly Service (Every 2 Weeks)">Bi-Weekly Service (Every 2 Weeks)</option>
+                  <option value="Weekly Service (Standard Rate)" selected>Weekly Service (Standard Rate)</option>
+                  <option value="Bi-Weekly Service (Every 2 Weeks — Avg. Increase)">Bi-Weekly Service (Every 2 Weeks — Avg. Increase)</option>
                   <option value="One-Time / Overgrown Cut">One-Time / Overgrown Cut</option>
                 </select>
               </div>
@@ -767,7 +699,6 @@
             </div>
           </div>
 
-          <!-- SNOW REMOVAL OPTIONS (ISOLATED FROM YARD OBSTACLES) -->
           <div id="snowOptionsPanel" class="sub-panel" style="display: none;">
             <div class="field-row-2" style="margin-bottom: 8px;">
               <div>
@@ -809,7 +740,6 @@
             </div>
           </div>
 
-          <!-- LIGHT HAULING OPTIONS -->
           <div id="haulingOptionsPanel" class="sub-panel" style="display: none;">
             <div class="field-row-2" style="margin-bottom: 0;">
               <div>
@@ -862,15 +792,12 @@
       </form>
     </div>
 
-    <!-- RIGHT COLUMN: LIVE BALLPARK QUOTE, CANDICE ROUTE & PROFIT CHECK & REVIEWS -->
     <div>
       <section class="card">
-        <h2>Ballpark Rough Quote &amp; Route Check</h2>
+        <h2>Ballpark Rough Quote</h2>
         <p class="hint">
           Rough ballpark estimate only — final pricing is confirmed once property size, conditions, and access are verified.
         </p>
-
-        <div class="radius-pill" id="radiusBadge">INSIDE 7-MILE WEXFORD RADIUS</div>
 
         <div id="gravelFlagBox" class="gravel-flag">
           NO-GO FLAG: Gravel driveways are excluded from residential snow removal.
@@ -880,94 +807,19 @@
           <div style="font-size: 0.78rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted);" id="quoteHeading">
             LIVE ROUGH QUOTE (UPDATES AUTOMATICALLY)
           </div>
-          <div id="ballparkRange" class="ballpark-price">$66 – $88</div>
+          <div id="ballparkRange" class="ballpark-price">$86 – $106</div>
           <div id="ballparkSubline" style="font-size: 0.84rem; color: var(--muted);">
-            Lawn Mowing • Weekly (~10% savings) • Incl. 7% PA/Allegheny tax
+            Lawn Mowing • Weekly (Standard Rate) • Incl. 7% PA/Allegheny tax
           </div>
           <div id="jobBreakdown" class="job-breakdown"></div>
         </div>
-
-        <!-- CANDICE • OFFICE ASSISTANT RUNNING LIVE IN THE BACKGROUND -->
-        <div class="candice-box">
-          <div class="candice-title">Candice • Office Assistant Route &amp; Profitability Check</div>
-          <div class="candice-row" id="candiceRouteFit">
-            <strong>Route Fit:</strong> Yes — property is within your <strong>7-mile Wexford radius</strong> (~2.5 mi), keeping deadhead drive time low.
-          </div>
-          <div class="candice-row" id="candiceProfitCheck">
-            <strong>Profitability Check:</strong> Strong — Est. revenue <strong>$66</strong> minus ~$9 est. fuel/wear = <strong>~$57</strong> before labor.
-          </div>
-          <div class="candice-row" id="candiceEquipNote">
-            Equipment note: Auto-matched to <strong>Boomer (Cub Cadet Pro X 660 EFI)</strong>; verify gate access and slope on site.
-          </div>
-        </div>
-
-        <div class="equipment-box">
-          <div><strong>AI Auto-Equipment Match:</strong></div>
-          <div id="autoMowerText" style="margin-top: 3px;">
-            <strong>Boomer (Cub Cadet Pro X 660 EFI Stand-On)</strong> — matched for open residential turf.
-          </div>
-        </div>
-
-        <div class="terms-note">
-          <strong>Payment &amp; Terms:</strong> Payment due upon completion via Clover Go, cash, check, or debit. Approved exception invoices require a card on file with a 3-day payment window. Gravel driveways excluded from snow removal.
-        </div>
-      </section>
-
-      <!-- LEAVE A REVIEW -->
-      <section class="card" id="reviewSection">
-        <h2>★ Leave a Review for Joey Joe's Lawn Care</h2>
-        <p class="hint">
-          Happy with your lawn cut, cleanup, hauling, or snow clearing? Drop a quick review for Joe below.
-        </p>
-
-        <form id="reviewForm" action="https://api.web3forms.com/submit" method="POST">
-          <input type="hidden" name="access_key" value="0e458b0d-e463-4d04-b140-12e613e7ea4a" />
-          <input type="hidden" name="from_name" value="Joey Joe's Lawn Care Reviews" />
-          <input type="hidden" id="reviewSubjectField" name="subject" value="New Customer Review — Joey Joe's Lawn Care" />
-
-          <div class="field-row-2">
-            <div>
-              <label class="field-lbl" for="reviewerName">Your Name *</label>
-              <input id="reviewerName" name="reviewer_name" type="text" required placeholder="e.g., Jordan K." />
-            </div>
-            <div>
-              <label class="field-lbl" for="reviewRating">Rating *</label>
-              <select id="reviewRating" name="rating">
-                <option value="★★★★★ (5/5 — Excellent)" selected>★★★★★ (5/5 — Excellent)</option>
-                <option value="★★★★☆ (4/5 — Great)">★★★★☆ (4/5 — Great)</option>
-                <option value="★★★☆☆ (3/5 — Good)">★★★☆☆ (3/5 — Good)</option>
-                <option value="★★☆☆☆ (2/5 — Fair)">★★☆☆☆ (2/5 — Fair)</option>
-                <option value="★☆☆☆☆ (1/5 — Needs Attention)">★☆☆☆☆ (1/5 — Needs Attention)</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="field">
-            <label class="field-lbl" for="reviewComment">Your Review *</label>
-            <textarea
-              id="reviewComment"
-              name="review_text"
-              required
-              style="min-height: 72px;"
-              placeholder="Tell neighbors in Wexford & surrounding areas how Joe did..."
-            ></textarea>
-          </div>
-
-          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-            <button type="submit" id="reviewSubmitBtn" class="btn btn-gold">Submit Review</button>
-            <a
-              class="btn btn-outline"
-              href="https://www.google.com/search?q=Joey+Joe%27s+Lawn+Care+Wexford+PA+reviews"
-              target="_blank"
-              rel="noopener"
-            >Review on Google ↗</a>
-          </div>
-
-          <div id="reviewStatus" class="status-msg" role="status"></div>
-        </form>
       </section>
     </div>
   </main>
+
+  <footer class="site-footer">
+    <strong>Payment &amp; Terms:</strong> Payment due upon completion via Clover Go, cash, check, or debit. Approved exception invoices require a card on file with a 3-day payment window. Gravel driveways excluded from snow removal.
+  </footer>
 
   <script
     src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
@@ -976,8 +828,9 @@
   ></script>
   <script>
     (function () {
-      const WEXFORD_LAT = 40.6317;
-      const WEXFORD_LON = -80.0562;
+      const HOME_LAT = 40.6317;
+      const HOME_LON = -80.0562;
+      const HOME_ADDRESS = "260 Limerick Rd, Wexford, PA 15090";
       const SQFT_PER_ACRE = 43560;
 
       const weatherDaysContainer = document.getElementById("weatherDaysContainer");
@@ -994,8 +847,6 @@
       const miniLawnSub = document.getElementById("miniLawnSub");
       const miniSnowVal = document.getElementById("miniSnowVal");
       const miniSnowSub = document.getElementById("miniSnowSub");
-      const miniRadiusVal = document.getElementById("miniRadiusVal");
-      const miniSourceSub = document.getElementById("miniSourceSub");
 
       const serviceCheckboxes = Array.from(document.querySelectorAll('input[name="service_option"]'));
       const yardObstacleCheckboxes = Array.from(document.querySelectorAll('input[name="yard_obstacle"]'));
@@ -1020,34 +871,25 @@
       const submitBtn = document.getElementById("submitBtn");
       const formStatus = document.getElementById("formStatus");
 
-      const radiusBadge = document.getElementById("radiusBadge");
       const gravelFlagBox = document.getElementById("gravelFlagBox");
       const quoteHeading = document.getElementById("quoteHeading");
       const ballparkRange = document.getElementById("ballparkRange");
       const ballparkSubline = document.getElementById("ballparkSubline");
       const jobBreakdown = document.getElementById("jobBreakdown");
 
-      const candiceRouteFit = document.getElementById("candiceRouteFit");
-      const candiceProfitCheck = document.getElementById("candiceProfitCheck");
-      const candiceEquipNote = document.getElementById("candiceEquipNote");
-      const autoMowerText = document.getElementById("autoMowerText");
-
+      const homeBaseField = document.getElementById("home_base_address");
       const emailSubjectField = document.getElementById("emailSubject");
       const aiLotSummaryField = document.getElementById("ai_lot_summary");
       const aiMowerMatchField = document.getElementById("ai_mower_match");
-      const candiceRouteField = document.getElementById("candice_route_notes");
+      const candiceBgField = document.getElementById("candice_background_check");
       const ballparkSummaryField = document.getElementById("ballpark_estimate_summary");
       const photosSummaryField = document.getElementById("uploaded_photos_summary");
 
-      const reviewForm = document.getElementById("reviewForm");
-      const reviewSubmitBtn = document.getElementById("reviewSubmitBtn");
-      const reviewStatus = document.getElementById("reviewStatus");
-      const reviewSubjectField = document.getElementById("reviewSubjectField");
+      homeBaseField.value = HOME_ADDRESS;
 
-      // LIVE 3-DAY WEXFORD WEATHER STRIP
       async function loadWexfordWeather() {
         try {
-          const url = `https://api.open-meteo.com/v1/forecast?latitude=${WEXFORD_LAT}&longitude=${WEXFORD_LON}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&temperature_unit=fahrenheit&timezone=America%2FNew_York&forecast_days=3`;
+          const url = `https://api.open-meteo.com/v1/forecast?latitude=${HOME_LAT}&longitude=${HOME_LON}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&temperature_unit=fahrenheit&timezone=America%2FNew_York&forecast_days=3`;
           const res = await fetch(url);
           const data = await res.json();
           if (!data || !data.daily || !Array.isArray(data.daily.time)) throw new Error("No weather");
@@ -1079,38 +921,25 @@
         }
       }
 
-      // INTEGRATED LEAFLET MAP IN BOX 1
-      const map = L.map("integratedMap").setView([WEXFORD_LAT, WEXFORD_LON], 17);
+      const map = L.map("integratedMap").setView([HOME_LAT, HOME_LON], 17);
       L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
         maxZoom: 20,
         attribution: "&copy; OpenStreetMap"
       }).addTo(map);
 
-      let pinLatLng = L.latLng(WEXFORD_LAT, WEXFORD_LON);
+      let pinLatLng = L.latLng(HOME_LAT, HOME_LON);
       const pinMarker = L.marker(pinLatLng, { draggable: true }).addTo(map);
       const lawnLayer = L.layerGroup().addTo(map);
       const snowLayer = L.layerGroup().addTo(map);
 
       let parcelSqFt = 16553;
-      let parcelSource = "Starter Wexford baseline";
-      let distanceMiles = 2.5;
+      let parcelSource = "Map starter baseline";
       let lawnPoints = [];
       let snowPoints = [];
       let customLawnMode = false;
       let customSnowMode = false;
       let activeEditMode = null;
       let suggestTimer = null;
-
-      function haversineMiles(lat1, lon1, lat2, lon2) {
-        const toRad = (d) => (d * Math.PI) / 180;
-        const R = 3958.8;
-        const dLat = toRad(lat2 - lat1);
-        const dLon = toRad(lon2 - lon1);
-        const a =
-          Math.sin(dLat / 2) ** 2 +
-          Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
-        return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-      }
 
       function computeLatLngPolygonSqFt(latLngs) {
         if (!Array.isArray(latLngs) || latLngs.length < 3) return 0;
@@ -1131,8 +960,7 @@
 
       function ringToSqFt(ring) {
         if (!Array.isArray(ring) || ring.length < 3) return 0;
-        const latLngs = ring.map((pt) => L.latLng(pt[1], pt[0]));
-        return computeLatLngPolygonSqFt(latLngs);
+        return computeLatLngPolygonSqFt(ring.map((pt) => L.latLng(pt[1], pt[0])));
       }
 
       function makeStarterBox(center, sqFt, aspectRatio) {
@@ -1232,19 +1060,13 @@
         const approxCars = Math.max(1, Math.round(sSq / 425));
         miniSnowVal.textContent = `${sSq.toLocaleString()} sq ft (~${approxCars}-Car)`;
         miniSnowSub.textContent = customSnowMode ? "Custom snow outline" : "Starter outline or 1–4 car pick";
-
-        miniRadiusVal.textContent =
-          distanceMiles <= 7 ? `~${distanceMiles} mi (Core Route)` : `~${distanceMiles} mi (Edge Check)`;
-        miniSourceSub.textContent =
-          distanceMiles <= 7 ? "Inside 7-mi Wexford zone" : "Outside 7-mi Wexford zone";
       }
 
       async function checkAlleghenyParcelAndMove(lat, lon, label) {
         pinLatLng = L.latLng(lat, lon);
         pinMarker.setLatLng(pinLatLng);
         map.setView(pinLatLng, 18);
-        distanceMiles = +haversineMiles(WEXFORD_LAT, WEXFORD_LON, lat, lon).toFixed(1);
-        lookupStatus.textContent = `Pinned: ${label} (~${distanceMiles} mi from Wexford)`;
+        lookupStatus.textContent = `Pinned: ${label}`;
 
         try {
           const parcelBase = "https://gisdata.alleghenycounty.us/arcgis/rest/services/OPENDATA/Parcels/MapServer";
@@ -1325,10 +1147,9 @@
         rebuildStarterOutlines();
         renderMapAndMiniBox();
         recalculate();
-        lookupStatus.textContent = "Reset to starter outlines around pin.";
+        lookupStatus.textContent = `Home base: ${HOME_ADDRESS}`;
       });
 
-      // TYPE-AHEAD ADDRESS AUTOCOMPLETE (WEXFORD / PA BIASED)
       async function fetchAddressSuggestions(rawQuery, autoPickFirst) {
         const q = (rawQuery || "").trim();
         if (q.length < 4) {
@@ -1400,7 +1221,6 @@
         fetchAddressSuggestions(addressInput.value, true);
       });
 
-      // PRICING, EQUIPMENT & CANDICE BACKGROUND CHECK
       function getSelectedServices() {
         return serviceCheckboxes.filter((cb) => cb.checked).map((cb) => cb.value);
       }
@@ -1496,25 +1316,19 @@
         gravelFlagBox.style.display = equip.blocked ? "block" : "none";
         submitBtn.disabled = equip.blocked || selected.length === 0;
 
-        if (distanceMiles <= 7) {
-          radiusBadge.textContent = `INSIDE 7-MILE WEXFORD RADIUS (~${distanceMiles} MI)`;
-        } else {
-          radiusBadge.textContent = `EDGE CHECK — ~${distanceMiles} MI FROM WEXFORD (7-MI TARGET)`;
-        }
-
+        // Weekly is baseline (1.0); Bi-Weekly applies an average increase (1.15)
         const freq = serviceFrequency.value;
-        let freqMult = 1;
-        let freqTag = "Bi-Weekly";
-        if (freq.startsWith("Weekly")) {
-          freqMult = 0.9;
-          freqTag = "Weekly (~10% savings)";
+        let freqMult = 1.0;
+        let freqTag = "Weekly (Standard Rate)";
+        if (freq.startsWith("Bi-Weekly")) {
+          freqMult = 1.15;
+          freqTag = "Bi-Weekly (Avg. Increase)";
         } else if (freq.startsWith("One-Time")) {
-          freqMult = 1.22;
+          freqMult = 1.25;
           freqTag = "One-Time / Overgrown";
         }
 
         const bagClippings = clippingsSelect.value === "bag_clippings";
-        const travelAdd = distanceMiles > 7 ? 15 : 0;
         const lotAdd = (lawnSq / 1000) * 1.15;
         const obstacleAdd = obstacles.length * 4;
 
@@ -1525,17 +1339,17 @@
 
         if (selected.includes("mowing")) {
           const bagAdd = bagClippings ? 18 + lawnAcres * 12 : 0;
-          const low = Math.round(((50 + lotAdd + obstacleAdd) * freqMult + equip.surcharge + bagAdd + travelAdd) * 1.07);
+          const low = Math.round(((50 + lotAdd + obstacleAdd) * freqMult + equip.surcharge + bagAdd) * 1.07);
           const high = low + 20;
           totalLow += low;
           totalHigh += high;
-          estSupplyFuel += 5;
+          estSupplyFuel += 5 + (bagClippings ? 6 : 0);
           const note = bagClippings ? "Bag Clippings upcharge + 7% tax" : "Standard Mulch & Blow + 7% tax";
           jobLines.push({ name: `Lawn Mowing (${note})`, range: `$${low} – $${high}` });
         }
 
         if (selected.includes("cleanup")) {
-          const low = Math.round((110 + lotAdd * 1.35 + obstacleAdd + travelAdd) * 1.07);
+          const low = Math.round((110 + lotAdd * 1.35 + obstacleAdd) * 1.07);
           const high = low + 30;
           totalLow += low;
           totalHigh += high;
@@ -1544,7 +1358,7 @@
         }
 
         if (selected.includes("shrub")) {
-          const low = Math.round((78 + travelAdd) * 1.07);
+          const low = Math.round(78 * 1.07);
           const high = low + 22;
           totalLow += low;
           totalHigh += high;
@@ -1563,7 +1377,7 @@
             haulLbl = "Full 7x14 Load";
           }
           const dumpAdd = dumpFeeCheck.checked ? 35 : 0;
-          const low = Math.round(haulBase + dumpAdd + travelAdd);
+          const low = Math.round(haulBase + dumpAdd);
           const high = low + 30;
           totalLow += low;
           totalHigh += high;
@@ -1575,7 +1389,6 @@
         }
 
         if (selected.includes("snow")) {
-          // Yard obstacles are strictly excluded from Snow Removal
           let snowBase = 65;
           if (drivewayPreset.value === "450") snowBase = 55;
           else if (drivewayPreset.value === "850") snowBase = 65;
@@ -1585,7 +1398,7 @@
 
           const walksAdd = Number(snowWalksSelect.value) || 0;
           const saltAdd = Number(snowSaltSelect.value) || 0;
-          const low = Math.round(snowBase + walksAdd + saltAdd + travelAdd);
+          const low = Math.round(snowBase + walksAdd + saltAdd);
           const high = low + 20;
           totalLow += low;
           totalHigh += high;
@@ -1614,35 +1427,24 @@
               ? `COMBINED ROUGH ESTIMATE (${jobLines.length} SERVICES)`
               : "LIVE ROUGH QUOTE (UPDATES AUTOMATICALLY)";
           ballparkRange.textContent = `$${totalLow} – $${totalHigh}`;
-          ballparkSubline.textContent = `${freqTag} • ${lawnAcres} ac lot check • ~${distanceMiles} mi from Wexford.`;
+          ballparkSubline.textContent = `${freqTag} • ${lawnAcres} ac lot check`;
           jobBreakdown.innerHTML = jobLines
             .map((j) => `<div class="job-line"><span>${j.name}</span><strong>${j.range}</strong></div>`)
             .join("");
         }
 
-        // CANDICE BACKGROUND ROUTE & PROFITABILITY UPDATE
-        const displayAddr = addressInput.value.trim() || "Wexford, PA (15090)";
+        // Background Candice & Auto-Equipment fields sent in form submission
         const netBeforeLabor = Math.max(0, totalLow - estSupplyFuel);
-        candiceRouteFit.innerHTML =
-          distanceMiles <= 7
-            ? `<strong>Route Fit:</strong> Yes — <em>${displayAddr}</em> is within your <strong>7-mile Wexford radius</strong> (~${distanceMiles} mi), keeping deadhead drive time low.`
-            : `<strong>Route Fit:</strong> Edge Check — <em>${displayAddr}</em> is ~${distanceMiles} mi from Wexford (outside 7-mi target; +$15 travel check included).`;
-
-        candiceProfitCheck.innerHTML = equip.blocked
-          ? `<strong>Profitability Check:</strong> Blocked — Gravel surface flagged as No-Go for residential snow removal.`
-          : `<strong>Profitability Check:</strong> ${netBeforeLabor >= 45 ? "Strong" : "Tight"} — Est. revenue <strong>$${totalLow}</strong> minus ~$${estSupplyFuel} est. fuel/salt/dump = <strong>~$${netBeforeLabor}</strong> before labor.`;
-
-        candiceEquipNote.innerHTML = `Equipment note: Auto-matched to <strong>${equip.name}</strong>; verify gate access and surface conditions on site.`;
-        autoMowerText.innerHTML = `<strong>${equip.name}</strong> — ${equip.reason}.`;
-
         const custName = document.getElementById("customerName").value.trim() || "Customer";
         emailSubjectField.value = equip.blocked
           ? `No-Go Gravel Snow Inquiry — ${custName}`
           : `New Estimate ($${totalLow} – $${totalHigh}) — ${custName}`;
 
-        aiLotSummaryField.value = `Lawn: ${lawnAcres} ac (${lawnSq} sq ft, ${parcelSource}) | Snow: ${snowSq} sq ft | ~${distanceMiles} mi from Wexford`;
+        aiLotSummaryField.value = `Lawn: ${lawnAcres} ac (${lawnSq} sq ft, ${parcelSource}) | Snow: ${snowSq} sq ft`;
         aiMowerMatchField.value = `${equip.name} (${equip.reason})`;
-        candiceRouteField.value = `${distanceMiles <= 7 ? "Inside 7-mi Wexford radius" : "Outside 7-mi radius"} (~${distanceMiles} mi) | Est. net before labor: ~$${netBeforeLabor}`;
+        candiceBgField.value = equip.blocked
+          ? "Background check: Gravel driveway flagged No-Go for snow"
+          : `Background check: Est. revenue $${totalLow} minus ~$${estSupplyFuel} est. fuel/supplies/dump = ~$${netBeforeLabor} before labor`;
         ballparkSummaryField.value = equip.blocked
           ? "NO-GO FLAG: Gravel driveway excluded from snow removal"
           : `$${totalLow} – $${totalHigh} (${jobLines.map((j) => `${j.name}: ${j.range}`).join(" | ")})`;
@@ -1705,7 +1507,7 @@
         submitBtn.disabled = true;
         submitBtn.textContent = "Sending...";
         formStatus.className = "status-msg status-ok";
-        formStatus.textContent = "Sending your estimate, map lot check & Candice route summary to Joe...";
+        formStatus.textContent = "Sending your estimate & lot check to Joe...";
 
         try {
           const resp = await fetch(form.action, { method: "POST", body: new FormData(form) });
@@ -1725,38 +1527,6 @@
         } finally {
           recalculate();
           submitBtn.textContent = "Send Request to Joe";
-        }
-      });
-
-      reviewForm.addEventListener("submit", async function (e) {
-        e.preventDefault();
-        const rName = document.getElementById("reviewerName").value.trim();
-        const rRating = document.getElementById("reviewRating").value;
-        if (!rName) return;
-
-        reviewSubjectField.value = `New Customer Review (${rRating.split(" ")[0]}) — ${rName}`;
-        reviewSubmitBtn.disabled = true;
-        reviewSubmitBtn.textContent = "Sending Review...";
-        reviewStatus.className = "status-msg status-ok";
-        reviewStatus.textContent = "Sending your review to Joe...";
-
-        try {
-          const resp = await fetch(reviewForm.action, { method: "POST", body: new FormData(reviewForm) });
-          const data = await resp.json();
-          if (data.success) {
-            reviewStatus.className = "status-msg status-ok";
-            reviewStatus.textContent = "Thank you! Your review was sent directly to Joe.";
-            reviewForm.reset();
-          } else {
-            reviewStatus.className = "status-msg status-err";
-            reviewStatus.textContent = "Could not send review right now—feel free to text Joe at (724) 321-1833.";
-          }
-        } catch (err) {
-          reviewStatus.className = "status-msg status-err";
-          reviewStatus.textContent = "Network error sending review—please try again in a moment.";
-        } finally {
-          reviewSubmitBtn.disabled = false;
-          reviewSubmitBtn.textContent = "Submit Review";
         }
       });
 
