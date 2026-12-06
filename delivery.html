@@ -1,749 +1,229 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>Joey Joe's Lawn Care — Truck &amp; 7x14 Trailer Hauls</title>
-  <style>
-    :root {
-      --bg: #111111;
-      --card: #1a1a1a;
-      --ink: #e8e8e3;
-      --muted: #a6a69e;
-      --line: #333330;
-      --cub-gold: #f7b500;
-      --cub-gold-dark: #d99e00;
-      --cub-gold-soft: #26200d;
-    }
-    * { box-sizing: border-box; }
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      max-width: 100%;
-      overflow-x: hidden;
-      font-family: Arial, Helvetica, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.45;
-      -webkit-text-size-adjust: 100%;
-    }
-    header {
-      background: #0a0a0a;
-      color: var(--ink);
-      border-bottom: 5px solid var(--cub-gold);
-      padding: 14px 16px;
-    }
-    .header-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-    .brand-title {
-      margin: 0;
-      font-size: 1.4rem;
-      font-weight: 800;
-      color: var(--cub-gold);
-    }
-    .brand-sub {
-      margin: 3px 0 0;
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-    .header-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 10px 14px;
-      border-radius: 6px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      text-decoration: none;
-      border: none;
-      cursor: pointer;
-      min-height: 42px;
-    }
-    .btn-gold { background: var(--cub-gold); color: #111111; }
-    .btn-gold:hover { background: var(--cub-gold-dark); }
-    .btn-black {
-      background: #262626;
-      color: var(--cub-gold);
-      border: 1.5px solid var(--cub-gold);
-    }
-    .btn-black:hover { background: #333333; }
-    .btn-outline {
-      background: transparent;
-      color: var(--cub-gold);
-      border: 1.5px solid var(--cub-gold);
-    }
-    .btn-outline:hover { background: var(--cub-gold-soft); }
-    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-    .page-shell {
-      max-width: 960px;
-      margin: 18px auto 36px;
-      padding: 0 14px;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-top: 5px solid var(--cub-gold);
-      border-radius: 8px;
-      padding: 18px;
-      margin-bottom: 14px;
-    }
-    .card h2 {
-      margin: 0 0 4px;
-      font-size: 1.18rem;
-      color: var(--cub-gold);
-    }
-    .hint {
-      margin: 0 0 12px;
-      color: var(--muted);
-      font-size: 0.87rem;
-    }
-    .repeat-banner {
-      background: var(--cub-gold-soft);
-      border: 1px solid #7d600a;
-      border-left: 5px solid var(--cub-gold);
-      border-radius: 6px;
-      padding: 11px 13px;
-      margin-bottom: 14px;
-      font-size: 0.87rem;
-      color: var(--ink);
-    }
-    .repeat-banner strong { color: var(--cub-gold); }
-    .field { margin-bottom: 13px; }
-    .field-row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 13px;
-    }
-    label {
-      display: block;
-      font-weight: 700;
-      font-size: 0.88rem;
-      margin-bottom: 5px;
-      color: var(--ink);
-    }
-    input[type="text"],
-    input[type="tel"],
-    input[type="email"],
-    input[type="number"],
-    select,
-    textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1.5px solid #444440;
-      border-radius: 6px;
-      font-size: 16px;
-      font-family: inherit;
-      background: #121212;
-      color: var(--ink);
-    }
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--cub-gold);
-      box-shadow: 0 0 0 2px rgba(247, 181, 0, 0.25);
-    }
-    textarea { min-height: 76px; resize: vertical; }
-    .smart-scan-box {
-      display: none;
-      margin-top: 8px;
-      padding: 10px 12px;
-      border-radius: 6px;
-      font-size: 0.85rem;
-      line-height: 1.4;
-    }
-    .smart-scan-ok {
-      display: block;
-      background: #112416;
-      border: 1px solid #2e7d43;
-      border-left: 5px solid #34d399;
-      color: #d1fae5;
-    }
-    .smart-scan-warn {
-      display: block;
-      background: #2b1212;
-      border: 1px solid #8a2c2c;
-      border-left: 5px solid #ef4444;
-      color: #fca5a5;
-    }
-    .smart-scan-mixed {
-      display: block;
-      background: #261b0c;
-      border: 1px solid #9a6715;
-      border-left: 5px solid #f59e0b;
-      color: #fde68a;
-    }
-    .seneca-notice-box {
-      display: none;
-      margin-bottom: 13px;
-      padding: 10px 12px;
-      border-radius: 6px;
-      background: #1f1a0d;
-      border: 1px solid #7d600a;
-      border-left: 5px solid var(--cub-gold);
-      font-size: 0.85rem;
-      color: #fde68a;
-    }
-    .total-summary-card {
-      background: #0d0d0d;
-      border: 1.5px solid #3a3a35;
-      border-left: 5px solid var(--cub-gold);
-      border-radius: 6px;
-      padding: 14px 16px;
-      margin: 14px 0;
-    }
-    .inline-readout-label {
-      font-size: 0.78rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: var(--cub-gold);
-      margin-bottom: 4px;
-    }
-    .inline-readout-value {
-      font-size: 1.65rem;
-      font-weight: 800;
-      color: var(--cub-gold);
-      margin-bottom: 4px;
-    }
-    .inline-readout-sub {
-      font-size: 0.83rem;
-      color: var(--muted);
-    }
-    .row-inline {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-    .status-msg {
-      margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: 6px;
-      font-size: 0.88rem;
-      display: none;
-    }
-    .status-ok {
-      display: block;
-      background: #111111;
-      border: 1px solid var(--cub-gold);
-      border-left: 5px solid var(--cub-gold);
-      color: var(--ink);
-    }
-    .status-err {
-      display: block;
-      background: #2b1212;
-      border: 1px solid #ef4444;
-      color: #fca5a5;
-    }
-    .footer-terms-box {
-      background: #151515;
-      border: 1px solid var(--line);
-      border-left: 4px solid var(--cub-gold);
-      border-radius: 8px;
-      padding: 12px 15px;
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-    .footer-terms-box strong { color: var(--cub-gold); }
-    @media (max-width: 760px) {
-      .field-row-2 { grid-template-columns: 1fr; }
-      .row-inline { flex-direction: column; align-items: stretch; }
-      .row-inline .btn { width: 100%; }
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+<title>BETA — Joey Joe's Lawn Care Haul &amp; Delivery Guard</title>
+<style>
+  :root {
+    --bg: #111111;
+    --card: #1a1a1a;
+    --ink: #e8e8e3;
+    --muted: #b0b0a8;
+    --line: #333330;
+    --cub-gold: #f7b500;
+    --cub-gold-dark: #d99e00;
+    --danger-bg: #2b1111;
+    --danger-line: #b91c1c;
+    --ok-bg: #122417;
+    --ok-line: #15803d;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 20px 14px;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.45;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  header {
+    background: #0a0a0a;
+    border-bottom: 5px solid var(--cub-gold);
+    padding: 16px;
+    border-radius: 8px 8px 0 0;
+  }
+  .beta-badge {
+    display: inline-block;
+    background: var(--cub-gold);
+    color: #111111;
+    font-weight: bold;
+    font-size: 12px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+  h1 { margin: 0; font-size: 22px; }
+  .sub { color: var(--muted); margin-top: 4px; font-size: 14px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-top: none;
+    padding: 18px;
+    border-radius: 0 0 8px 8px;
+  }
+  .field { margin-bottom: 14px; }
+  label { display: block; font-weight: bold; margin-bottom: 6px; font-size: 14px; }
+  input, select, textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 6px;
+    border: 1px solid #444440;
+    background: #121212;
+    color: var(--ink);
+    font-size: 15px;
+  }
+  textarea { min-height: 84px; resize: vertical; }
+  .check-row {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin-bottom: 10px;
+    padding: 10px;
+    background: #151515;
+    border: 1px solid #2d2d2a;
+    border-radius: 6px;
+  }
+  .check-row input { width: auto; margin-top: 3px; }
+  .check-row label { margin: 0; font-weight: normal; font-size: 14px; }
+  .status-box {
+    padding: 12px 14px;
+    border-radius: 6px;
+    margin: 14px 0;
+    font-size: 14px;
+    border: 1px solid var(--line);
+    background: #161616;
+  }
+  .status-box.blocked {
+    background: var(--danger-bg);
+    border-color: var(--danger-line);
+    color: #fecaca;
+  }
+  .status-box.ready {
+    background: var(--ok-bg);
+    border-color: var(--ok-line);
+    color: #bbf7d0;
+  }
+  button {
+    width: 100%;
+    padding: 13px 16px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    background: var(--cub-gold);
+    color: #111111;
+  }
+  button:disabled {
+    background: #4b4b46;
+    color: #9c9c94;
+    cursor: not-allowed;
+  }
+</style>
 </head>
 <body>
+<div class="wrap">
   <header>
-    <div class="header-inner">
-      <div>
-        <h1 class="brand-title">JOEY JOE'S LAWN CARE</h1>
-        <p class="brand-sub">Downtime Truck-Bed Runs &amp; 7x14 Trailer Hauls • Wexford, PA</p>
-      </div>
-      <div class="header-actions">
-        <a class="btn btn-outline" href="index.html">← Lawn &amp; Snow Estimates</a>
-        <a class="btn btn-gold" href="sms:+17243211833">Text Joe</a>
-        <a class="btn btn-black" href="tel:+17243211833">Call (724) 321-1833</a>
-      </div>
-    </div>
+    <span class="beta-badge">BETA TEST VERSION</span>
+    <h1>Joey Joe's Lawn Care — Haul Protection Check</h1>
+    <div class="sub">Tests blocking risky/unapproved requests before wiring into your live site.</div>
   </header>
 
-  <main class="page-shell">
-    <section class="card">
-      <h2>Book a Truck-Bed Run or 7x14 Trailer Haul</h2>
-      <p class="hint">
-        Select your haul type, enter pickup and drop-off addresses, and describe what you're moving to see your starting job total.
-      </p>
+  <form class="card" id="betaHaulForm">
+    <div class="field">
+      <label for="customerName">Customer Name</label>
+      <input id="customerName" type="text" required placeholder="Full name" />
+    </div>
 
-      <div class="repeat-banner">
-        <strong>How It Works (Solo Operator):</strong> Available during open route windows &amp; downtime. Ground, driveway, garage, or curb access only—customer assists with heavy/bulky items over ~75 lbs. Payment due at completion via Clover Go, cash, check, or debit.
-      </div>
+    <div class="field">
+      <label for="customerPhone">Phone Number</label>
+      <input id="customerPhone" type="tel" required placeholder="(724) 555-0199" />
+    </div>
 
-      <form id="deliveryForm" action="https://api.web3forms.com/submit" method="POST">
-        <input type="hidden" name="access_key" value="0e458b0d-e463-4d04-b140-12e613e7ea4a" />
-        <input type="hidden" name="subject" id="deliveryEmailSubject" value="New Truck / Trailer Haul Booking — Joey Joe's Lawn Care" />
-        <input type="hidden" name="from_name" value="Joey Joe's Lawn Care Booking Receipt" />
-        <input type="hidden" name="replyto" id="deliveryReplyTo" value="" />
-        <input type="hidden" id="deliveryAutoEstimateField" name="delivery_auto_estimate" value="" />
-        <input type="hidden" id="deliveryReceiptTextField" name="booking_receipt_summary" value="" />
-        <input type="hidden" id="delHiddenMiles" name="calculated_trip_miles" value="0" />
-        <input type="hidden" id="delHazardScanField" name="smart_item_scan" value="Standard items" />
-        <input type="checkbox" name="botcheck" style="display:none;" />
+    <div class="field">
+      <label for="haulType">Haul Type</label>
+      <select id="haulType">
+        <option value="Truck-Bed Run">Truck-Bed Run</option>
+        <option value="7x14 Trailer + Landfill / Transfer Drop">7x14 Trailer + Landfill / Transfer Drop</option>
+      </select>
+    </div>
 
-        <div class="field-row-2">
-          <div>
-            <label for="delCustomerName">Your Name *</label>
-            <input id="delCustomerName" name="customer_name" type="text" required placeholder="e.g., Sam Rivera" />
-          </div>
-          <div>
-            <label for="delCustomerEmail">Your Email (Required for Booking Receipt) *</label>
-            <input id="delCustomerEmail" name="email" type="email" required placeholder="e.g., sam@example.com" />
-          </div>
-        </div>
+    <div class="field">
+      <label for="loadDetails">Items / Load Details &amp; Access Notes</label>
+      <textarea id="loadDetails" required placeholder="Describe items, weight, ground/curb/garage access, and gate/driveway info..."></textarea>
+    </div>
 
-        <div class="field-row-2">
-          <div>
-            <label for="delCustomerPhone">Best Phone (Call or Text) *</label>
-            <input id="delCustomerPhone" name="phone" type="tel" required placeholder="e.g., (724) 555-0199" />
-          </div>
-          <div>
-            <label for="delWhatGetting">What Are You Getting? *</label>
-            <select id="delWhatGetting" name="what_are_you_getting">
-              <option value="Truck-Bed Run" selected>Truck-Bed Run</option>
-              <option value="7x14 Trailer Haul">7x14 Trailer Haul</option>
-              <option value="7x14 Trailer + Landfill / Transfer Drop">7x14 Trailer + Landfill / Transfer Drop</option>
-              <option value="Multi-Stop / Appliance or Lumber Run">Multi-Stop / Appliance or Lumber Run</option>
-            </select>
-          </div>
-        </div>
+    <div class="check-row">
+      <input id="chkAccess" type="checkbox" />
+      <label for="chkAccess">I confirm solo ground, curb, or garage-level access (no stairs/upper-floor carry or gravel-only access hazards).</label>
+    </div>
 
-        <div class="field-row-2">
-          <div>
-            <label for="delPickupAddr">Pickup Location (Store / Seller / Yard) *</label>
-            <input id="delPickupAddr" name="pickup_location" type="text" required placeholder="e.g., 105 Brandt Dr, Wexford, PA" />
-          </div>
-          <div>
-            <label for="delDropoffAddr">Drop-Off Location *</label>
-            <input id="delDropoffAddr" name="dropoff_location" type="text" required placeholder="e.g., 186 Pine Meadow Rd, Wexford, PA" />
-          </div>
-        </div>
+    <div class="check-row">
+      <input id="chkPayment" type="checkbox" />
+      <label for="chkPayment">I agree to pay at completion via Clover, cash, check, or debit, plus actual landfill/transfer scale fees (e.g., Seneca Landfill) if applicable.</label>
+    </div>
 
-        <div class="row-inline" style="margin-bottom: 13px;">
-          <button type="button" id="calcRouteMilesBtn" class="btn btn-black">Check Route &amp; Update Total</button>
-          <span id="routeCalcStatus" class="hint" style="margin: 0;">Enter pickup &amp; drop-off addresses above to calculate your starting job total.</span>
-        </div>
+    <div id="guardStatus" class="status-box">
+      Fill out details and check both boxes above to enable booking.
+    </div>
 
-        <div class="field">
-          <label for="delPreferredTime">Preferred Date &amp; Time *</label>
-          <input id="delPreferredTime" name="preferred_time" type="text" required placeholder="e.g., Today afternoon or Tomorrow morning" />
-        </div>
+    <button type="submit" id="submitBtn" disabled>Submit Beta Haul Request</button>
+  </form>
+</div>
 
-        <div class="field">
-          <label for="delItemNotes">Item / Load Details (Tell Joe What You're Moving) *</label>
-          <textarea id="delItemNotes" name="item_details" required placeholder="e.g., Old riding mower, patio furniture, brush, dresser, or lumber..."></textarea>
-          <div id="smartScanBanner" class="smart-scan-box" role="status"></div>
-        </div>
+<script>
+(function () {
+  const form = document.getElementById("betaHaulForm");
+  const nameEl = document.getElementById("customerName");
+  const phoneEl = document.getElementById("customerPhone");
+  const detailsEl = document.getElementById("loadDetails");
+  const chkAccess = document.getElementById("chkAccess");
+  const chkPayment = document.getElementById("chkPayment");
+  const statusBox = document.getElementById("guardStatus");
+  const submitBtn = document.getElementById("submitBtn");
 
-        <div class="field">
-          <label for="delExtraComments">Comments / Access &amp; Gate Notes (Optional)</label>
-          <textarea id="delExtraComments" name="comments" placeholder="Anything else Joe should know—driveway gate code, parking spot, call/text first..."></textarea>
-        </div>
+  // Keywords/phrases that automatically block a request in this beta guard
+  const blockedRules = [
+    { match: /\b(asbestos|chemical|chemicals|gasoline|fuel|propane|paint|solvent|pesticide|hazardous)\b/i, reason: "Hazardous or prohibited materials are blocked." },
+    { match: /\b(tire|tires|refrigerator|fridge|freezer|ac unit|air conditioner)\b/i, reason: "Restricted/heavy appliance or tire items require prior approval." },
+    { match: /\b(free|pay later|invoice me|net 30|credit)\b/i, reason: "Unapproved credit/invoice/free requests are blocked." }
+  ];
 
-        <div id="senecaNoticeBox" class="seneca-notice-box">
-          <strong>Landfill / Transfer Scale Policy:</strong> Actual landfill scale weight and tipping fees (such as Seneca Landfill) are billed at actual cost based on load weight and material—never capped at a flat guess—so heavy 7x14 trailer or truck + trailer loads are priced fairly.
-        </div>
+  function evaluateGuard() {
+    const text = (detailsEl.value || "").trim();
+    const hasName = nameEl.value.trim().length > 1;
+    const hasPhone = phoneEl.value.trim().length >= 7;
+    const hasDetails = text.length >= 4;
+    const checksOk = chkAccess.checked && chkPayment.checked;
 
-        <div class="total-summary-card">
-          <div class="inline-readout-label">Starting Job Total</div>
-          <div id="delAutoEstimateMain" class="inline-readout-value">$0</div>
-          <div id="delAutoEstimateSub" class="inline-readout-sub">
-            Enter your info, pickup/drop-off addresses, and item details to calculate your starting job total.
-          </div>
-        </div>
-
-        <div class="row-inline">
-          <button type="submit" id="deliverySubmitBtn" class="btn btn-gold">Book Haul &amp; Send Email Receipt</button>
-          <a class="btn btn-outline" href="sms:+17243211833">Text Joe About Haul</a>
-          <button type="button" id="copyDeliveryBtn" class="btn btn-outline">Copy Booking Receipt</button>
-        </div>
-
-        <div id="deliveryStatus" class="status-msg" role="status"></div>
-      </form>
-    </section>
-
-    <footer class="footer-terms-box">
-      <strong>Payment &amp; Haul Terms:</strong> Payment due upon completion via Clover Go, cash, check, or debit. Approved exception invoices require a card on file with a 3-day payment window. Solo operator—ground, curb, driveway, or garage access only. Hazardous or refrigerant appliances (junk fridges, AC units, propane, liquid paint, tires) require specialty/pro disposal.
-    </footer>
-  </main>
-
-  <script>
-    (function () {
-      const delCustomerName = document.getElementById("delCustomerName");
-      const delCustomerEmail = document.getElementById("delCustomerEmail");
-      const delCustomerPhone = document.getElementById("delCustomerPhone");
-      const delWhatGetting = document.getElementById("delWhatGetting");
-      const delPickupAddr = document.getElementById("delPickupAddr");
-      const delDropoffAddr = document.getElementById("delDropoffAddr");
-      const delPreferredTime = document.getElementById("delPreferredTime");
-      const delItemNotes = document.getElementById("delItemNotes");
-      const delExtraComments = document.getElementById("delExtraComments");
-      const calcRouteMilesBtn = document.getElementById("calcRouteMilesBtn");
-      const routeCalcStatus = document.getElementById("routeCalcStatus");
-      const smartScanBanner = document.getElementById("smartScanBanner");
-      const senecaNoticeBox = document.getElementById("senecaNoticeBox");
-      const delAutoEstimateMain = document.getElementById("delAutoEstimateMain");
-      const delAutoEstimateSub = document.getElementById("delAutoEstimateSub");
-      const deliveryAutoEstimateField = document.getElementById("deliveryAutoEstimateField");
-      const deliveryReceiptTextField = document.getElementById("deliveryReceiptTextField");
-      const delHiddenMiles = document.getElementById("delHiddenMiles");
-      const delHazardScanField = document.getElementById("delHazardScanField");
-      const deliveryReplyTo = document.getElementById("deliveryReplyTo");
-      const deliveryEmailSubject = document.getElementById("deliveryEmailSubject");
-      const deliveryForm = document.getElementById("deliveryForm");
-      const deliverySubmitBtn = document.getElementById("deliverySubmitBtn");
-      const copyDeliveryBtn = document.getElementById("copyDeliveryBtn");
-      const deliveryStatus = document.getElementById("deliveryStatus");
-
-      let measuredMiles = 0;
-      let autoGeoTimer = null;
-
-      function getHiddenPricingConfig(selectedValue) {
-        if (selectedValue === "7x14 Trailer + Landfill / Transfer Drop") {
-          return { name: "7x14 Trailer + Landfill / Transfer Drop", hiddenLabor: 115, hiddenPerMile: 3.0, isLandfill: true };
-        }
-        if (selectedValue === "7x14 Trailer Haul") {
-          return { name: "7x14 Trailer Haul", hiddenLabor: 110, hiddenPerMile: 3.0, isLandfill: false };
-        }
-        if (selectedValue === "Multi-Stop / Appliance or Lumber Run") {
-          return { name: "Multi-Stop / Appliance or Lumber Run", hiddenLabor: 95, hiddenPerMile: 3.0, isLandfill: false };
-        }
-        return { name: "Truck-Bed Run", hiddenLabor: 65, hiddenPerMile: 2.75, isLandfill: false };
+    for (const rule of blockedRules) {
+      if (rule.match.test(text)) {
+        statusBox.className = "status-box blocked";
+        statusBox.textContent = "BLOCKED: " + rule.reason + " Call or text Joe directly to review.";
+        submitBtn.disabled = true;
+        return false;
       }
+    }
 
-      function analyzeLoadNotes(rawText) {
-        const text = (rawText || "").toLowerCase();
-        const greenMatches = [];
-        const hazardMatches = [];
+    if (!hasName || !hasPhone || !hasDetails || !checksOk) {
+      statusBox.className = "status-box";
+      statusBox.textContent = "Complete all fields and check both confirmation boxes to unlock submission.";
+      submitBtn.disabled = true;
+      return false;
+    }
 
-        const greenRules = [
-          { regex: /\b(riding\s+mower|push\s+mower|lawn\s*mower|mowers?)\b/i, label: "Old mower(s)" },
-          { regex: /\b(snow\s*blower|trimmer|weed\s*whacker|chainsaw|leaf\s*blower|small\s+engine)\b/i, label: "Yard power equipment" },
-          { regex: /\b(car\s+batter(y|ies)|equipment\s+batter(y|ies)|batter(y|ies))\b/i, label: "Car/equipment battery" },
-          { regex: /\b(gas|gasoline|fuel|gas\s+can)\b/i, label: "Fuel/gas equipment" },
-          { regex: /\b(scrap\s+metal|steel|iron|grill)\b/i, label: "Scrap/metal item" }
-        ];
+    statusBox.className = "status-box ready";
+    statusBox.textContent = "READY FOR BETA TEST: All guard checks passed.";
+    submitBtn.disabled = false;
+    return true;
+  }
 
-        const hazardRules = [
-          { regex: /\b(fridge|refrigerator|freezer|deep\s+freeze)\b/i, label: "Junk fridge/freezer (Freon/refrigerant — pro disposal required)" },
-          { regex: /\b(ac\s+unit|air\s+conditioner|window\s+ac|dehumidifier|freon|refrigerant)\b/i, label: "AC/dehumidifier (refrigerant — pro disposal required)" },
-          { regex: /\b(propane|propane\s+tank|lp\s+tank)\b/i, label: "Propane tank (pressurized hazard)" },
-          { regex: /\b(liquid\s+paint|paint\s+cans?|oil\s+drum|chemical|solvents?|asbestos|hazardous)\b/i, label: "Paint/chemicals/hazardous material" },
-          { regex: /\b(tires?|rubber\s+tires?)\b/i, label: "Tires (restricted landfill item)" },
-          { regex: /\b(crt\s+tv|old\s+tv|television|monitor)\b/i, label: "TV/electronics (e-waste restricted)" }
-        ];
+  [nameEl, phoneEl, detailsEl, chkAccess, chkPayment].forEach((el) => {
+    el.addEventListener("input", evaluateGuard);
+    el.addEventListener("change", evaluateGuard);
+  });
 
-        greenRules.forEach(function (r) {
-          if (r.regex.test(text)) greenMatches.push(r.label);
-        });
-        hazardRules.forEach(function (r) {
-          if (r.regex.test(text)) hazardMatches.push(r.label);
-        });
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!evaluateGuard()) return;
+    statusBox.className = "status-box ready";
+    statusBox.textContent = "Beta test passed locally (no live order sent yet).";
+  });
 
-        const mentionsDump = /\b(dump|landfill|seneca|transfer\s+station|trash\s+run|junk\s+haul)\b/i.test(text);
-        return { greenMatches, hazardMatches, mentionsDump };
-      }
-
-      function hasMinimumInfoReady() {
-        const hasNameOrContact = Boolean((delCustomerName.value || "").trim()) &&
-          (Boolean((delCustomerEmail.value || "").trim()) || Boolean((delCustomerPhone.value || "").trim()));
-        const hasAddresses = Boolean((delPickupAddr.value || "").trim()) && Boolean((delDropoffAddr.value || "").trim());
-        return hasNameOrContact && hasAddresses;
-      }
-
-      function getHaulSummaryData() {
-        const cfg = getHiddenPricingConfig(delWhatGetting.value);
-        const combinedText = `${delItemNotes.value || ""} ${delExtraComments.value || ""}`.trim();
-        const scan = analyzeLoadNotes(combinedText);
-        const ready = hasMinimumInfoReady();
-        const effectiveMiles = measuredMiles > 0 ? measuredMiles : 5;
-        const hiddenMileageCost = Math.round(effectiveMiles * cfg.hiddenPerMile);
-        const totalEstimate = ready ? (cfg.hiddenLabor + hiddenMileageCost) : 0;
-
-        return {
-          ready,
-          cfg,
-          scan,
-          effectiveMiles,
-          measuredMiles,
-          hiddenMileageCost,
-          totalEstimate,
-          custName: (delCustomerName.value || "").trim() || "Customer",
-          custEmail: (delCustomerEmail.value || "").trim() || "Not provided",
-          custPhone: (delCustomerPhone.value || "").trim() || "Not provided",
-          pickupStr: (delPickupAddr.value || "").trim() || "TBD",
-          dropoffStr: (delDropoffAddr.value || "").trim() || "TBD",
-          timeStr: (delPreferredTime.value || "").trim() || "Flexible",
-          itemStr: (delItemNotes.value || "").trim() || "Not specified",
-          commentsStr: (delExtraComments.value || "").trim() || "None"
-        };
-      }
-
-      function buildGoogleCalendarUrl() {
-        const d = getHaulSummaryData();
-        const title = `${d.cfg.name} — ${d.custName} ($${d.totalEstimate.toLocaleString()})`;
-        const location = `${d.pickupStr} -> ${d.dropoffStr}`;
-        const scanSummary = [
-          d.scan.greenMatches.length ? "Approved equipment/recycling: " + d.scan.greenMatches.join(", ") : "",
-          d.scan.hazardMatches.length ? "FLAGGED HAZARDS: " + d.scan.hazardMatches.join("; ") : ""
-        ].filter(Boolean).join(" | ") || "Standard load";
-
-        const details = [
-          `Customer: ${d.custName} (${d.custPhone} | ${d.custEmail})`,
-          `Preferred Time: ${d.timeStr}`,
-          `Haul Type: ${d.cfg.name}`,
-          `Pickup: ${d.pickupStr}`,
-          `Drop-Off: ${d.dropoffStr}`,
-          `Background Route Miles: ${d.measuredMiles > 0 ? d.measuredMiles + " mi measured" : "~" + d.effectiveMiles + " mi est."}`,
-          `Starting Job Total: $${d.totalEstimate.toLocaleString()} (plus actual landfill scale fees if applicable)`,
-          `Items / Load Details: ${d.itemStr}`,
-          `Comments: ${d.commentsStr}`,
-          `Smart Item Scan: ${scanSummary}`,
-          `Terms: Due at completion via Clover Go, cash, check, or debit. Solo operator; ground/curb/garage access only.`
-        ].join("\n");
-
-        const params = new URLSearchParams({
-          action: "TEMPLATE",
-          text: title,
-          location: location,
-          details: details
-        });
-        return `https://calendar.google.com/calendar/render?${params.toString()}`;
-      }
-
-      function buildBookingReceiptText() {
-        const d = getHaulSummaryData();
-        const calendarUrl = buildGoogleCalendarUrl();
-        const scanLines = [];
-        if (d.scan.greenMatches.length) {
-          scanLines.push("Approved Recycling / Equipment: " + d.scan.greenMatches.join(", "));
-        }
-        if (d.scan.hazardMatches.length) {
-          scanLines.push("FLAGGED ITEM (Pro / Specialty Handling Required): " + d.scan.hazardMatches.join("; "));
-        }
-
-        return [
-          "JOEY JOE'S LAWN CARE — HAUL BOOKING RECEIPT",
-          "Customer: " + d.custName + " (" + d.custPhone + " | " + d.custEmail + ")",
-          "Service: " + d.cfg.name,
-          "Pickup: " + d.pickupStr,
-          "Drop-Off: " + d.dropoffStr,
-          "Preferred Time: " + d.timeStr,
-          "Items / Load Details: " + d.itemStr,
-          "Comments: " + d.commentsStr,
-          scanLines.length ? scanLines.join("\n") : "Item Scan: Standard load",
-          "Starting Job Total: $" + d.totalEstimate.toLocaleString() + " (Starting estimate subject to load size/weight & solo access; actual landfill scale fees billed at cost if applicable)",
-          "Internal Route Note: " + (d.measuredMiles > 0 ? d.measuredMiles + " driving mi" : "~" + d.effectiveMiles + " est. mi") + " | Hidden labor $" + d.cfg.hiddenLabor + " + mileage $" + d.hiddenMileageCost,
-          "Payment & Solo Terms: Due at completion via Clover Go, cash, check, or debit. Solo operator; ground/curb/garage access only.",
-          "Add to Google Calendar: " + calendarUrl
-        ].join("\n");
-      }
-
-      function recalc() {
-        const d = getHaulSummaryData();
-        const emailStr = (delCustomerEmail.value || "").trim();
-        deliveryReplyTo.value = emailStr;
-
-        if (d.scan.hazardMatches.length > 0 && d.scan.greenMatches.length > 0) {
-          smartScanBanner.className = "smart-scan-box smart-scan-mixed";
-          smartScanBanner.innerHTML =
-            `<strong>Approved Equipment Noted:</strong> ${d.scan.greenMatches.join(", ")} (Joe can take these).<br>` +
-            `<strong>Flagged Item Alert:</strong> ${d.scan.hazardMatches.join("; ")} — cannot go in regular landfill loads and requires specialty/pro removal.`;
-        } else if (d.scan.hazardMatches.length > 0) {
-          smartScanBanner.className = "smart-scan-box smart-scan-warn";
-          smartScanBanner.innerHTML =
-            `<strong>Flagged Item — Pro / Specialty Disposal Required:</strong> ${d.scan.hazardMatches.join("; ")}. Junk fridges, AC units, propane tanks, liquid paint, and tires cannot be dumped as regular trash.`;
-        } else if (d.scan.greenMatches.length > 0) {
-          smartScanBanner.className = "smart-scan-box smart-scan-ok";
-          smartScanBanner.innerHTML =
-            `<strong>Approved Equipment / Recycling Item:</strong> ${d.scan.greenMatches.join(", ")} detected — good to haul!`;
-        } else {
-          smartScanBanner.className = "smart-scan-box";
-          smartScanBanner.innerHTML = "";
-        }
-
-        const showSenecaNotice = d.cfg.isLandfill || d.scan.mentionsDump;
-        senecaNoticeBox.style.display = showSenecaNotice ? "block" : "none";
-
-        if (!d.ready) {
-          delAutoEstimateMain.textContent = "$0";
-          delAutoEstimateSub.textContent = "Enter your name, contact info, and pickup/drop-off addresses above to reveal your starting job total.";
-        } else {
-          delAutoEstimateMain.textContent = `$${d.totalEstimate.toLocaleString()}`;
-          delAutoEstimateSub.textContent =
-            `Starting job total for ${d.cfg.name} (subject to load size/weight & solo ground/curb/garage access` +
-            (showSenecaNotice ? "; actual landfill scale fees billed at cost" : "") +
-            `).` + (emailStr ? ` Receipt will send to ${emailStr}.` : "");
-        }
-
-        delHiddenMiles.value = d.measuredMiles > 0 ? `${d.measuredMiles} measured mi` : `~${d.effectiveMiles} est. mi`;
-        delHazardScanField.value = [
-          d.scan.greenMatches.length ? "Approved: " + d.scan.greenMatches.join(", ") : "",
-          d.scan.hazardMatches.length ? "FLAGGED: " + d.scan.hazardMatches.join("; ") : ""
-        ].filter(Boolean).join(" | ") || "Standard load";
-
-        deliveryAutoEstimateField.value = `$${d.totalEstimate.toLocaleString()} (${d.cfg.name} | ${delHiddenMiles.value})`;
-        deliveryReceiptTextField.value = buildBookingReceiptText();
-        deliveryEmailSubject.value = `Haul Booking ($${d.totalEstimate.toLocaleString()}) — ${d.custName}`;
-      }
-
-      async function geocodeFree(addressQuery) {
-        const res = await fetch(
-          "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=" + encodeURIComponent(addressQuery),
-          { headers: { Accept: "application/json" } }
-        );
-        const data = await res.json();
-        if (Array.isArray(data) && data.length > 0) {
-          return { lat: parseFloat(data[0].lat), lon: parseFloat(data[0].lon) };
-        }
-        return null;
-      }
-
-      async function calculateRouteSilently(isManualClick) {
-        const pAddr = (delPickupAddr.value || "").trim();
-        const dAddr = (delDropoffAddr.value || "").trim();
-        if (!pAddr || !dAddr) {
-          if (isManualClick) {
-            routeCalcStatus.textContent = "Please enter both Pickup and Drop-Off addresses first.";
-          }
-          return;
-        }
-        calcRouteMilesBtn.disabled = true;
-        routeCalcStatus.textContent = "Checking route and updating your starting total...";
-        try {
-          const [pCoords, dCoords] = await Promise.all([geocodeFree(pAddr), geocodeFree(dAddr)]);
-          if (pCoords && dCoords) {
-            const osrmUrl =
-              `https://router.project-osrm.org/route/v1/driving/` +
-              `${pCoords.lon},${pCoords.lat};${dCoords.lon},${dCoords.lat}?overview=false`;
-            const routeRes = await fetch(osrmUrl);
-            const routeData = await routeRes.json();
-            if (routeData && routeData.routes && routeData.routes[0]) {
-              const meters = routeData.routes[0].distance;
-              measuredMiles = Math.max(1, Math.ceil(meters / 1609.344));
-              routeCalcStatus.textContent = "Route checked and starting job total updated below.";
-              recalc();
-              calcRouteMilesBtn.disabled = false;
-              return;
-            }
-          }
-          routeCalcStatus.textContent = "Route addresses noted — starting job total updated below.";
-        } catch (err) {
-          routeCalcStatus.textContent = "Addresses noted — starting job total updated below.";
-        }
-        calcRouteMilesBtn.disabled = false;
-        recalc();
-      }
-
-      calcRouteMilesBtn.addEventListener("click", function () {
-        calculateRouteSilently(true);
-      });
-
-      [delPickupAddr, delDropoffAddr].forEach(function (el) {
-        el.addEventListener("change", function () {
-          clearTimeout(autoGeoTimer);
-          autoGeoTimer = setTimeout(function () {
-            calculateRouteSilently(false);
-          }, 400);
-        });
-      });
-
-      [
-        delCustomerName,
-        delCustomerEmail,
-        delCustomerPhone,
-        delWhatGetting,
-        delPickupAddr,
-        delDropoffAddr,
-        delPreferredTime,
-        delItemNotes,
-        delExtraComments
-      ].forEach(function (el) {
-        el.addEventListener("input", recalc);
-        el.addEventListener("change", recalc);
-      });
-
-      copyDeliveryBtn.addEventListener("click", function () {
-        recalc();
-        const text = buildBookingReceiptText();
-        const calendarUrl = buildGoogleCalendarUrl();
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(function () {
-            deliveryStatus.className = "status-msg status-ok";
-            deliveryStatus.innerHTML =
-              `Booking receipt copied to clipboard (including Google Calendar link).` +
-              `<div style="margin-top:8px;"><a class="btn btn-gold" href="${calendarUrl}" target="_blank" rel="noopener noreferrer">Add to Google Calendar</a></div>`;
-          });
-        }
-      });
-
-      deliveryForm.addEventListener("submit", function (e) {
-        e.preventDefault();
-        recalc();
-        const custEmail = (delCustomerEmail.value || "").trim();
-        const receiptText = buildBookingReceiptText();
-        const calendarUrl = buildGoogleCalendarUrl();
-
-        deliverySubmitBtn.disabled = true;
-        deliverySubmitBtn.textContent = "Booking & Sending Receipt...";
-
-        const formData = new FormData(deliveryForm);
-        fetch(deliveryForm.action, {
-          method: "POST",
-          body: formData,
-          headers: { Accept: "application/json" }
-        })
-          .then(function (r) { return r.json(); })
-          .then(function (data) {
-            deliverySubmitBtn.disabled = false;
-            deliverySubmitBtn.textContent = "Book Haul & Send Email Receipt";
-            if (data && data.success) {
-              deliveryStatus.className = "status-msg status-ok";
-              deliveryStatus.innerHTML =
-                `<strong>Haul Booked &amp; Receipt Sent to ${custEmail}!</strong><br>` +
-                `<div style="margin-top:8px;"><a class="btn btn-gold" href="${calendarUrl}" target="_blank" rel="noopener noreferrer">Add to Google Calendar</a></div>` +
-                `<pre style="white-space:pre-wrap;margin:8px 0 0;font-size:0.8rem;color:var(--muted);">${receiptText}</pre>`;
-              deliveryForm.reset();
-              measuredMiles = 0;
-              recalc();
-            } else {
-              deliveryStatus.className = "status-msg status-err";
-              deliveryStatus.textContent = (data && data.message) || "Could not send booking—please call or text Joe at (724) 321-1833.";
-            }
-          })
-          .catch(function () {
-            deliverySubmitBtn.disabled = false;
-            deliverySubmitBtn.textContent = "Book Haul & Send Email Receipt";
-            deliveryStatus.className = "status-msg status-err";
-            deliveryStatus.textContent = "Network issue sending booking—please call or text Joe directly at (724) 321-1833.";
-          });
-      });
-
-      recalc();
-    })();
-  </script>
+  evaluateGuard();
+})();
+</script>
 </body>
 </html>
