@@ -13,11 +13,6 @@
     src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
     crossorigin=""
   ></script>
-  <script
-    src="https://challenges.cloudflare.com/turnstile/v0/api.js"
-    async
-    defer
-  ></script>
   <style>
     :root {
       --bg: #111111;
@@ -633,10 +628,6 @@
       display: block;
     }
 
-    .turnstile-wrap {
-      margin: 12px 0;
-    }
-
     .status-msg {
       margin-top: 10px;
       padding: 10px 12px;
@@ -1136,10 +1127,6 @@
           TRAVEL CHECK: Address is beyond the 7-mile Wexford core zone (+$20 travel allowance included).
         </div>
 
-        <div class="turnstile-wrap">
-          <div class="cf-turnstile" data-sitekey="0x4AAAAAAGhl2wflhKCGnqOU" data-theme="dark"></div>
-        </div>
-
         <div class="row-inline">
           <button type="button" id="calculateEstimateBtn" class="btn btn-gold">See Ballpark Estimate</button>
           <button type="submit" id="submitBtn" class="btn btn-black">Send Request to Joe</button>
@@ -1187,6 +1174,7 @@
         <input type="hidden" name="access_key" value="0e458b0d-e463-4d04-b140-12e613e7ea4a" />
         <input type="hidden" name="from_name" value="Joey Joe's Lawn Care Reviews" />
         <input type="hidden" id="reviewSubjectField" name="subject" value="New Customer Review — Joey Joe's Lawn Care" />
+        <input type="checkbox" name="botcheck" style="display:none;" />
 
         <div class="field-row-2">
           <div>
@@ -1214,10 +1202,6 @@
             style="min-height: 70px;"
             placeholder="Tell neighbors in Wexford & surrounding areas how Joe did..."
           ></textarea>
-        </div>
-
-        <div class="turnstile-wrap">
-          <div class="cf-turnstile" data-sitekey="0x4AAAAAAGhl2wflhKCGnqOU" data-theme="dark"></div>
         </div>
 
         <div class="row-inline">
