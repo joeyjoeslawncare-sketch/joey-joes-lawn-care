@@ -289,7 +289,7 @@
       <div class="header-top">
         <div>
           <h1 class="brand-title">JOEY JOE'S LAWN CARE &amp; SNOW REMOVAL</h1>
-          <p class="brand-sub">Wexford &amp; Cranberry, PA (15090) • Solo Operator • Local Area Estimator</p>
+          <p class="brand-sub">Wexford &amp; Cranberry, PA • Solo Operator • Local Area Estimator</p>
         </div>
         <div class="header-actions">
           <a class="btn btn-gold" href="sms:+17243211833">Text Joe: (724) 321-1833</a>
@@ -298,9 +298,9 @@
         </div>
       </div>
       <div class="weather-strip" id="weatherStrip">
-        <div class="weather-title">&#9729;&#65039; Wexford / Cranberry 3-Day Forecast (Turf &amp; Snow Watch)</div>
+        <div class="weather-title">&#9729;&#65039; Wexford / Cranberry Local Forecast</div>
         <div class="weather-days" id="weatherDaysContainer">
-          <span class="weather-pill">Loading 3-day local outlook...</span>
+          <span class="weather-pill">Loading local outlook...</span>
         </div>
       </div>
     </div>
@@ -322,32 +322,35 @@
         <input type="hidden" id="uploaded_photos_summary" name="uploaded_photos" value="None selected on form" />
         <textarea id="formatted_email_summary" name="message" style="display:none;"></textarea>
 
-        <h2>Estimate Builder — Satellite Pin Map, Services &amp; Ballpark Quote</h2>
+        <h2>Estimate Builder — Satellite Pin Map, Services &amp; Quote</h2>
         <p class="hint">
-          Type your address (or drop/drag the single pin and click Save Pin), pick your lot size and services in fixed top-to-bottom order, and add notes right inside each service box.
+          Type your address, drop and drag the single pin and click Save Pin, or trace your yard corners with Draw Yard Outline, then pick your services and add notes inside each service box.
         </p>
 
-        <div class="sub-heading">1. Property Pin &amp; Address</div>
+        <div class="sub-heading">Property Pin, Yard Outline &amp; Address</div>
         <div class="unified-map-shell">
           <div class="map-controls">
             <button type="button" class="btn btn-subtle" id="dropPinModeBtn">Drop New Pin</button>
             <button type="button" class="btn btn-gold" id="savePinBtn">Save Pin</button>
+            <button type="button" class="btn btn-subtle" id="drawOutlineBtn">Draw Yard Outline</button>
+            <button type="button" class="btn btn-gold" id="finishOutlineBtn" style="display:none;">Finish Outline</button>
+            <button type="button" class="btn btn-subtle" id="clearOutlineBtn" style="display:none;">Clear Outline</button>
             <button type="button" class="btn btn-subtle" id="findAddressOnMapBtn">Find Address on Map</button>
             <span id="lookupStatus" style="font-size: 0.78rem; color: var(--muted); align-self: center; margin-left: auto;">
-              Satellite View • Type address or drop pin &amp; click Save Pin
+              Satellite View • Single pin or Draw Yard Outline
             </span>
           </div>
-          <div id="integratedMap" role="region" aria-label="Satellite property single pin map"></div>
+          <div id="integratedMap" role="region" aria-label="Satellite property pin and yard outline map"></div>
           <div class="mini-lot-strip">
             <div class="mini-lot-card">
               <div class="mini-lot-lbl">Lawn / Lot Size</div>
-              <div class="mini-lot-val" id="miniLawnVal">0.25 ac (10,890 sq ft)</div>
-              <div class="mini-lot-sub" id="miniLawnSub">Default lot estimate • pick lot size or save pin</div>
+              <div class="mini-lot-val" id="miniLawnVal">Quarter-Acre Lot</div>
+              <div class="mini-lot-sub" id="miniLawnSub">Default lot estimate • save pin or draw yard outline</div>
             </div>
             <div class="mini-lot-card snow-card">
               <div class="mini-lot-lbl">Snow Driveway Size</div>
-              <div class="mini-lot-val" id="miniSnowVal">850 sq ft (~2-Car)</div>
-              <div class="mini-lot-sub" id="miniSnowSub">Up to 6&quot; standard (6&quot;+ price may vary)</div>
+              <div class="mini-lot-val" id="miniSnowVal">Standard Driveway</div>
+              <div class="mini-lot-sub" id="miniSnowSub">Standard snowfall • deeper snow may vary</div>
             </div>
           </div>
         </div>
@@ -355,29 +358,29 @@
         <div class="field-row-2">
           <div class="autocomplete-wrap">
             <label class="field-lbl" for="propertyAddress">Street Address, City &amp; ZIP *</label>
-            <input id="propertyAddress" name="address" type="text" required autocomplete="off" placeholder="Start typing address, e.g., 260 Limerick Rd, Wexford, PA" />
+            <input id="propertyAddress" name="address" type="text" required autocomplete="off" placeholder="Start typing address, e.g., Limerick Rd, Wexford, PA" />
             <div class="suggestions-dropdown" id="addressSuggestions" role="listbox"></div>
           </div>
           <div>
             <label class="field-lbl" for="lotSizeSelect">Select Lot Size (Starts Unselected)</label>
             <select id="lotSizeSelect" name="selected_lot_size">
-              <option value="" selected>-- Unselected (Uses saved pin parcel / default lot) --</option>
-              <option value="5000">Compact Lot (~5,000 sq ft / 0.11 ac)</option>
-              <option value="10890">Quarter-Acre Lot (~10,890 sq ft / 0.25 ac)</option>
-              <option value="16553">Medium Lot (~16,553 sq ft / 0.38 ac)</option>
-              <option value="21780">Half-Acre Lot (21,780 sq ft / 0.50 ac)</option>
-              <option value="43560">1-Acre Property (43,560 sq ft / 1.00 ac)</option>
-              <option value="75000">~1.75 Acre Property (75,000 sq ft)</option>
-              <option value="108900">~2.50 Acre Property (108,900 sq ft)</option>
+              <option value="" selected>-- Unselected (Uses drawn outline, saved pin parcel, or default lot) --</option>
+              <option value="5000">Compact Lot</option>
+              <option value="10890">Quarter-Acre Lot</option>
+              <option value="16553">Medium Lot</option>
+              <option value="21780">Half-Acre Lot</option>
+              <option value="43560">One-Acre Property</option>
+              <option value="75000">Large Acreage Property</option>
+              <option value="108900">Extended Acreage Property</option>
             </select>
           </div>
         </div>
 
         <hr class="section-divider" />
 
-        <div class="sub-heading">2. Select Services (4 Core Services • Fixed Order)</div>
+        <div class="sub-heading">Select Services</div>
         <p class="hint">
-          Checking a second service keeps panels in fixed order from top to bottom. Each service box has its own estimate line and note box so extra details and cost triggers apply to that service only.
+          Checking additional services keeps panels in order from top to bottom. Each service box has its own estimate and note box.
         </p>
 
         <div class="service-grid" id="serviceGrid">
@@ -387,15 +390,15 @@
           </label>
           <label class="pill-check">
             <input type="checkbox" name="service_option" value="mulch" />
-            <span><strong>Mulch</strong><br /><small>Mainly Spring (light fall) • Up to 3 yds solo</small></span>
+            <span><strong>Mulch</strong><br /><small>Mainly Spring (light fall) • Solo mulch option</small></span>
           </label>
           <label class="pill-check">
             <input type="checkbox" name="service_option" value="cleanup" />
-            <span><strong>Spring / Fall Cleanup</strong><br /><small>Seasonal turnovers • $150 minimum</small></span>
+            <span><strong>Spring / Fall Cleanup</strong><br /><small>Seasonal turnovers • Blow to woods or haul away</small></span>
           </label>
           <label class="pill-check">
             <input type="checkbox" name="service_option" value="snow" />
-            <span><strong>Residential Snow Removal</strong><br /><small>Winter • Up to 6&quot; standard (6&quot;+ varies)</small></span>
+            <span><strong>Residential Snow Removal</strong><br /><small>Winter • Standard snowfall or deeper snow varies</small></span>
           </label>
         </div>
 
@@ -404,7 +407,7 @@
           <div id="mowingOptionsPanel" class="sub-panel">
             <div class="sub-panel-title">Lawn Mowing</div>
             <p class="panel-season-note">
-              <strong>Season:</strong> Spring through Late Fall (roughly April–November for PA cool-season grass at 3.5&quot;–4&quot;). Includes cut, trim, edge &amp; blow. Standard gate width is <strong>36&quot;</strong>.
+              <strong>Season:</strong> Spring through Late Fall for cool-season grass at proper mowing height. Includes cut, trim, edge &amp; blow. Standard gate clearance is required.
             </p>
             <div class="row-group-label">Mowing Schedule</div>
             <div class="grid-3">
@@ -414,33 +417,37 @@
               </label>
               <label class="pill-check">
                 <input type="checkbox" class="mow-freq-check" data-freq="biweekly" id="mowBiweeklyCheck" name="mow_biweekly" value="Bi-Weekly" />
-                <span><strong>Bi-Weekly</strong><br /><small>Every 2 weeks</small></span>
+                <span><strong>Bi-Weekly</strong><br /><small>Every two weeks</small></span>
               </label>
               <label class="pill-check">
                 <input type="checkbox" class="mow-freq-check" data-freq="onetime" id="mowOnetimeCheck" name="mow_onetime" value="One-Time / Overgrown" />
                 <span><strong>One-Time / Overgrown</strong><br /><small>Single or taller cut</small></span>
               </label>
             </div>
-            <div class="row-group-label">Clippings &amp; Terrain</div>
+            <div class="row-group-label">Clippings &amp; Leaf Mulching</div>
             <div class="grid-3">
               <label class="pill-check">
                 <input type="checkbox" class="mow-clip-check" data-clip="mulch" id="mowMulchBlowCheck" name="mow_mulch_blow" value="Mulch & Blow" />
-                <span><strong>Mulch &amp; Blow</strong><br /><small>Standard mulch &amp; blow</small></span>
+                <span><strong>Mulch &amp; Blow</strong><br /><small>Standard grass mulch &amp; blow</small></span>
               </label>
               <label class="pill-check">
                 <input type="checkbox" class="mow-clip-check" data-clip="bag" id="mowBagCheck" name="mow_bag_clippings" value="Bag Clippings" />
-                <span><strong>Bag Clippings</strong><br /><small>Bag &amp; haul clippings</small></span>
+                <span><strong>Bag Clippings</strong><br /><small>Bag &amp; haul grass clippings</small></span>
               </label>
+              <label class="pill-check">
+                <input type="checkbox" class="mow-clip-check" data-clip="mulchgo" id="mowMulchGoCheck" name="mow_mulch_and_go" value="Mulch and Go" />
+                <span><strong>Mulch and Go</strong><br /><small>Standard mow + leaf mulching upcharge (for heavy leaves or full bed turnovers, check Spring / Fall Cleanup)</small></span>
+              </label>
+            </div>
+            <div class="row-group-label">Terrain, Gate &amp; Yard Access</div>
+            <div class="grid-4">
               <label class="pill-check">
                 <input type="checkbox" name="yard_obstacle" value="hill_slope" />
                 <span><strong>Hill / Slope</strong><br /><small>Sloped yard or bank</small></span>
               </label>
-            </div>
-            <div class="row-group-label">Gate &amp; Yard Access (Standard Gate = 36&quot;)</div>
-            <div class="grid-3">
               <label class="pill-check">
                 <input type="checkbox" name="yard_obstacle" value="small_gate" />
-                <span><strong>Narrow Gate (&lt; 36&quot;)</strong><br /><small>Tighter than standard 36&quot; gate</small></span>
+                <span><strong>Narrow Gate</strong><br /><small>Tighter than standard gate</small></span>
               </label>
               <label class="pill-check">
                 <input type="checkbox" name="yard_obstacle" value="fence_pets" />
@@ -452,8 +459,8 @@
               </label>
             </div>
             <div class="panel-note-box">
-              <label class="field-lbl" for="mowingNoteInput">Lawn Mowing Note (Applies to Lawn Mowing Only)</label>
-              <textarea id="mowingNoteInput" name="mowing_note" placeholder="Gate codes, steep bank details, pet info, or mowing-specific notes..."></textarea>
+              <label class="field-lbl" for="mowingNoteInput">Lawn Mowing Note</label>
+              <textarea id="mowingNoteInput" name="mowing_note" placeholder="Gate codes, steep bank details, light leaf mulch notes, pet info, or mowing notes..."></textarea>
             </div>
           </div>
 
@@ -461,21 +468,21 @@
           <div id="mulchOptionsPanel" class="sub-panel">
             <div class="sub-panel-title">Mulch</div>
             <p class="panel-season-note">
-              <strong>Season:</strong> Primarily Spring (after yard/bed cleanup), with occasional light Fall bed refresh. <strong>Solo jobs cover up to 3 cubic yards</strong>; <strong>more than 3 cubic yards requires an in-person estimate</strong> (larger jobs can also be quoted/referred).
+              <strong>Season:</strong> Primarily Spring after yard and bed cleanup, with occasional light Fall bed refresh. Solo jobs cover small to moderate solo loads; larger volume requires an in-person estimate.
             </p>
-            <div class="row-group-label">Solo Mulch Volume (Up to 3 Yards)</div>
+            <div class="row-group-label">Solo Mulch Load Size</div>
             <div class="grid-3">
               <label class="pill-check">
-                <input type="checkbox" class="mulch-yd-check" data-yd="1" name="mulch_1yd" value="1 Yard" />
-                <span><strong>1 Yard</strong><br /><small>Small bed refresh</small></span>
+                <input type="checkbox" class="mulch-yd-check" data-yd="1" name="mulch_1yd" value="Small Load" />
+                <span><strong>Small Load</strong><br /><small>Small bed refresh</small></span>
               </label>
               <label class="pill-check">
-                <input type="checkbox" class="mulch-yd-check" data-yd="2" name="mulch_2yd" value="2 Yards" />
-                <span><strong>2 Yards</strong><br /><small>Light solo spread</small></span>
+                <input type="checkbox" class="mulch-yd-check" data-yd="2" name="mulch_2yd" value="Medium Load" />
+                <span><strong>Medium Load</strong><br /><small>Light solo spread</small></span>
               </label>
               <label class="pill-check">
-                <input type="checkbox" class="mulch-yd-check" data-yd="3" name="mulch_3yd" value="3 Yards" />
-                <span><strong>3 Yards (Max Solo)</strong><br /><small>Max single-operator load</small></span>
+                <input type="checkbox" class="mulch-yd-check" data-yd="3" name="mulch_3yd" value="Max Solo Load" />
+                <span><strong>Max Solo Load</strong><br /><small>Single-operator load</small></span>
               </label>
             </div>
             <div class="row-group-label">Bed Work &amp; Volume Check</div>
@@ -485,16 +492,16 @@
                 <span><strong>Bed Edging &amp; Weeding</strong><br /><small>Prep beds before spreading</small></span>
               </label>
               <label class="pill-check">
-                <input type="checkbox" id="mulchOver3Check" name="mulch_over_3_yds" value="More than 3 yards (In-person estimate required)" />
-                <span><strong>More Than 3 Yards</strong><br /><small>In-person estimate required</small></span>
+                <input type="checkbox" id="mulchOver3Check" name="mulch_over_3_yds" value="Larger volume (In-person estimate required)" />
+                <span><strong>Larger Volume</strong><br /><small>In-person estimate required</small></span>
               </label>
             </div>
             <div id="mulchOver3Alert" class="loader-alert">
-              Notice: Anything over 3 cubic yards requires an in-person estimate before finalizing (larger multi-yard jobs may also be quoted or referred).
+              Notice: Larger mulch volume requires an in-person estimate before finalizing.
             </div>
             <div class="panel-note-box">
-              <label class="field-lbl" for="mulchNoteInput">Mulch Note (Applies to Mulch Only)</label>
-              <textarea id="mulchNoteInput" name="mulch_note" placeholder="Mulch color/style, estimated yardage, specific beds, or yard access details..."></textarea>
+              <label class="field-lbl" for="mulchNoteInput">Mulch Note</label>
+              <textarea id="mulchNoteInput" name="mulch_note" placeholder="Mulch color or style, specific beds, or yard access details..."></textarea>
             </div>
           </div>
 
@@ -502,13 +509,13 @@
           <div id="cleanupOptionsPanel" class="sub-panel">
             <div class="sub-panel-title">Spring / Fall Cleanup</div>
             <p class="panel-season-note">
-              <strong>Season:</strong> Spring &amp; Fall turnovers (and late-season leaf/debris cleanups). <strong>$150 minimum charge</strong>—includes blowing out beds, blowing out everything, and normal downed branches/twigs. <strong>Mulch and Go</strong> stays at the $150 minimum (no hauling/removal charges), while Haul Away, larger lots, and heavy debris scale fairly. Standard gate is <strong>36&quot;</strong>.
+              <strong>Season:</strong> Spring and Fall turnovers and seasonal leaf or debris cleanups. Includes blowing out beds, blowing out property areas, and normal downed branches or twigs. Blowing to a woods edge or curb keeps costs down, while Haul Away and loader-truck removal scale for off-site dumping.
             </p>
             <div class="row-group-label">Cleanup Level</div>
             <div class="grid-3">
               <label class="pill-check">
                 <input type="checkbox" class="cleanup-level-check" data-level="light" id="cleanupLightCheck" name="cleanup_level_light" value="Light" />
-                <span><strong>Light</strong><br /><small>Light leaves &amp; tidy ($150 min)</small></span>
+                <span><strong>Light</strong><br /><small>Light leaves, bed blow-out &amp; twigs</small></span>
               </label>
               <label class="pill-check">
                 <input type="checkbox" class="cleanup-level-check" data-level="moderate" id="cleanupModerateCheck" name="cleanup_level_moderate" value="Moderate" />
@@ -520,21 +527,17 @@
               </label>
             </div>
             <div class="row-group-label">Debris Handling</div>
-            <div class="grid-3">
+            <div class="check-grid-2">
               <label class="pill-check">
                 <input type="checkbox" class="cleanup-disp-check" data-disp="blow" id="cleanupBlowCheck" name="cleanup_blow_woods_curb" value="Blow to Woods / Curb" />
-                <span><strong>Blow to Woods / Curb</strong><br /><small>Move to woods edge or curb</small></span>
+                <span><strong>Blow to Woods / Curb</strong><br /><small>Move to woods edge or curb (no dumping fee)</small></span>
               </label>
               <label class="pill-check">
                 <input type="checkbox" class="cleanup-disp-check" data-disp="haul" id="cleanupHaulCheck" name="cleanup_haul_away" value="Haul Away" />
-                <span><strong>Haul Away</strong><br /><small>Load &amp; haul debris off-site</small></span>
-              </label>
-              <label class="pill-check">
-                <input type="checkbox" class="cleanup-disp-check" data-disp="mulchgo" id="cleanupMulchGoCheck" name="cleanup_mulch_and_go" value="Mulch and Go" />
-                <span><strong>Mulch and Go</strong><br /><small>$150 min • Chop &amp; finish on site</small></span>
+                <span><strong>Haul Away</strong><br /><small>Load, tarp &amp; haul debris off-site</small></span>
               </label>
             </div>
-            <div class="row-group-label">Add-On &amp; Yard / Tree Details (Standard Gate = 36&quot;)</div>
+            <div class="row-group-label">Add-On &amp; Yard / Tree Details</div>
             <div class="grid-4">
               <label class="pill-check">
                 <input type="checkbox" id="cleanupShrubAddonCheck" name="cleanup_shrub_addon" value="Shrub / Hedge Tidy-Up Add-On" />
@@ -542,11 +545,11 @@
               </label>
               <label class="pill-check">
                 <input type="checkbox" id="cleanupTreesCheck" name="yard_obstacle" value="heavy_trees" />
-                <span><strong>Heavy Trees / Pin Oaks</strong><br /><small>Heavy leaf/acorn drop</small></span>
+                <span><strong>Heavy Trees / Pin Oaks</strong><br /><small>Heavy leaf or acorn drop</small></span>
               </label>
               <label class="pill-check">
                 <input type="checkbox" id="cleanupGateCheck" name="yard_obstacle" value="small_gate" />
-                <span><strong>Narrow Gate (&lt; 36&quot;)</strong><br /><small>Tighter than standard 36&quot; gate</small></span>
+                <span><strong>Narrow Gate</strong><br /><small>Tighter than standard gate</small></span>
               </label>
               <label class="pill-check">
                 <input type="checkbox" id="cleanupHillCheck" name="yard_obstacle" value="hill_slope" />
@@ -556,15 +559,15 @@
             <div class="check-grid-2" style="margin-top: 8px;">
               <label class="pill-check" style="grid-column: 1 / -1;">
                 <input type="checkbox" id="cleanupLoaderCheck" name="cleanup_loader_truck_requested" value="Loader-truck removal requested" />
-                <span><strong>Request Loader-Truck Removal (Heavy / Oversized Piles)</strong><br /><small>For heavy or oversized debris piles needing a loader truck</small></span>
+                <span><strong>Request Loader-Truck Removal</strong><br /><small>For heavy or oversized debris piles needing a loader truck</small></span>
               </label>
             </div>
             <div id="cleanupLoaderAlert" class="loader-alert">
-              Alert: Heavy cleanup with Haul Away or loader-truck removal for oversized piles typically runs around $300–$500 depending on volume and disposal. Mulch and Go or blowing to a woods edge/curb avoids removal charges.
+              Alert: Haul Away or loader-truck removal includes off-site loading and disposal fees. Blowing to a woods edge or curb avoids off-site disposal charges.
             </div>
             <div class="panel-note-box">
-              <label class="field-lbl" for="cleanupNoteInput">Spring / Fall Cleanup Note (Applies to Cleanup Only)</label>
-              <textarea id="cleanupNoteInput" name="cleanup_note" placeholder="Tree types, shrub/hedge tidy-up notes, brush piles, gate width, or cleanup details..."></textarea>
+              <label class="field-lbl" for="cleanupNoteInput">Spring / Fall Cleanup Note</label>
+              <textarea id="cleanupNoteInput" name="cleanup_note" placeholder="Tree types, shrub or hedge notes, brush piles, gate access, or cleanup details..."></textarea>
             </div>
           </div>
 
@@ -572,18 +575,18 @@
           <div id="snowOptionsPanel" class="sub-panel">
             <div class="sub-panel-title">Residential Snow Removal</div>
             <p class="panel-season-note">
-              <strong>Season &amp; Depth Rule:</strong> Covers snowfalls <strong>up to 6&quot;</strong> under standard rates; if snowfall is <strong>more than 6&quot;, price may vary</strong>. Paved/concrete uses <strong>Snowzilla</strong>; <strong>Gravel Driveway</strong> is cleared by <strong>backpack blower or shovel</strong> (no snow blower on gravel) with an <strong>upcharge</strong>.
+              <strong>Season &amp; Depth Rule:</strong> Covers standard snowfalls under standard rates; if snowfall is deeper, price may vary. Paved and concrete use <strong>Snowzilla</strong>; <strong>Gravel Driveway</strong> is cleared by <strong>backpack blower or shovel</strong> with an upcharge.
             </p>
-            <div class="row-group-label">Driveway Size (1-Car to 8-Car)</div>
+            <div class="row-group-label">Driveway Size</div>
             <div class="grid-4">
-              <label class="pill-check"><input type="checkbox" class="snow-car-check" data-cars="1" name="snow_1_car" value="1-Car" /><span><strong>1-Car</strong></span></label>
-              <label class="pill-check"><input type="checkbox" class="snow-car-check" data-cars="2" name="snow_2_car" value="2-Car" /><span><strong>2-Car</strong></span></label>
-              <label class="pill-check"><input type="checkbox" class="snow-car-check" data-cars="3" name="snow_3_car" value="3-Car" /><span><strong>3-Car</strong></span></label>
-              <label class="pill-check"><input type="checkbox" class="snow-car-check" data-cars="4" name="snow_4_car" value="4-Car" /><span><strong>4-Car</strong></span></label>
-              <label class="pill-check"><input type="checkbox" class="snow-car-check" data-cars="5" name="snow_5_car" value="5-Car" /><span><strong>5-Car</strong></span></label>
-              <label class="pill-check"><input type="checkbox" class="snow-car-check" data-cars="6" name="snow_6_car" value="6-Car" /><span><strong>6-Car</strong></span></label>
-              <label class="pill-check"><input type="checkbox" class="snow-car-check" data-cars="7" name="snow_7_car" value="7-Car" /><span><strong>7-Car</strong></span></label>
-              <label class="pill-check"><input type="checkbox" class="snow-car-check" data-cars="8" name="snow_8_car" value="8-Car" /><span><strong>8-Car</strong></span></label>
+              <label class="pill-check"><input type="checkbox" class="snow-car-check" data-cars="1" name="snow_1_car" value="Single Lane" /><span><strong>Single Lane</strong></span></label>
+              <label class="pill-check"><input type="checkbox" class="snow-car-check" data-cars="2" name="snow_2_car" value="Two-Car" /><span><strong>Two-Car</strong></span></label>
+              <label class="pill-check"><input type="checkbox" class="snow-car-check" data-cars="3" name="snow_3_car" value="Three-Car" /><span><strong>Three-Car</strong></span></label>
+              <label class="pill-check"><input type="checkbox" class="snow-car-check" data-cars="4" name="snow_4_car" value="Four-Car" /><span><strong>Four-Car</strong></span></label>
+              <label class="pill-check"><input type="checkbox" class="snow-car-check" data-cars="5" name="snow_5_car" value="Five-Car" /><span><strong>Five-Car</strong></span></label>
+              <label class="pill-check"><input type="checkbox" class="snow-car-check" data-cars="6" name="snow_6_car" value="Six-Car" /><span><strong>Six-Car</strong></span></label>
+              <label class="pill-check"><input type="checkbox" class="snow-car-check" data-cars="7" name="snow_7_car" value="Seven-Car" /><span><strong>Seven-Car</strong></span></label>
+              <label class="pill-check"><input type="checkbox" class="snow-car-check" data-cars="8" name="snow_8_car" value="Eight-Car" /><span><strong>Eight-Car</strong></span></label>
             </div>
             <div class="row-group-label">Walkways, Salt &amp; Surface</div>
             <div class="grid-3">
@@ -600,28 +603,28 @@
                 <span><strong>Gravel Driveway</strong><br /><small>Backpack blower or shovel • Upcharge</small></span>
               </label>
             </div>
-            <div class="row-group-label">Snow Depth Rule (Up to 6&quot; Standard • Over 6&quot; Varies)</div>
+            <div class="row-group-label">Snow Depth Rule</div>
             <div class="check-grid-2">
               <label class="pill-check">
-                <input type="checkbox" id="snowOver6Check" name="snow_over_6_inches" value="More than 6 inches (Price may vary)" />
-                <span><strong>More Than 6&quot; Snowfall</strong><br /><small>Standard covers up to 6&quot; • price may vary</small></span>
+                <input type="checkbox" id="snowOver6Check" name="snow_over_6_inches" value="Deeper snowfall (Price may vary)" />
+                <span><strong>Deeper Snowfall</strong><br /><small>Standard covers normal depth • price may vary</small></span>
               </label>
             </div>
             <div class="panel-note-box">
-              <label class="field-lbl" for="snowNoteInput">Snow Removal Note (Applies to Snow Removal Only)</label>
-              <textarea id="snowNoteInput" name="snow_note" placeholder="Driveway slope, gravel blower/shovel notes, snowfall depth, walkway/step details, or salt notes..."></textarea>
+              <label class="field-lbl" for="snowNoteInput">Snow Removal Note</label>
+              <textarea id="snowNoteInput" name="snow_note" placeholder="Driveway slope, gravel blower or shovel notes, snowfall depth, walkway or step details, or salt notes..."></textarea>
             </div>
           </div>
         </div>
 
         <!-- MULTI-PHOTO UPLOAD WITH ACCUMULATOR & THUMBNAIL PREVIEWS -->
         <div class="field">
-          <label class="field-lbl" for="photoFiles">Add Multiple Yard, Tree, Slope, Driveway or Debris Photos (Optional)</label>
+          <label class="field-lbl" for="photoFiles">Add Yard, Tree, Slope, Driveway or Debris Photos (Optional)</label>
           <input id="photoFiles" type="file" accept="image/*" multiple style="display: none;" />
           <div class="photo-box">
             <div class="photo-toolbar">
               <button type="button" class="btn btn-outline" id="addPhotosBtn" style="padding: 7px 12px; font-size: 0.84rem;">
-                + Add Multiple Photos
+                + Add Photos
               </button>
               <button type="button" class="btn btn-subtle" id="clearPhotosBtn" style="padding: 7px 11px; font-size: 0.8rem; display: none;">
                 Clear All
@@ -631,23 +634,23 @@
               </span>
             </div>
             <div class="photo-count-note" id="photoCountNote">
-              No photos added yet — tap &quot;+ Add Multiple Photos&quot; to select one or several shots at once.
+              No photos added yet — tap &quot;+ Add Photos&quot; to select yard or property shots.
             </div>
             <div class="photo-thumbs" id="photoThumbs"></div>
           </div>
         </div>
 
         <div id="gravelNoticeBox" class="gravel-notice-box">
-          GRAVEL DRIVEWAY NOTE: Snow blower stays off gravel—cleared with backpack blower or shovel, and an upcharge applies for extra labor (up to 6&quot; standard; over 6&quot; price may vary).
+          GRAVEL DRIVEWAY NOTE: Snow blower stays off gravel—cleared with backpack blower or shovel, and an upcharge applies for extra labor.
         </div>
 
         <div class="summary-banner" id="ballparkBox">
           <div style="font-size: 0.78rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted);" id="quoteHeading">
-            BALLPARK ROUGH QUOTE (WEXFORD &amp; CRANBERRY AREA)
+            ESTIMATE SUMMARY (WEXFORD &amp; CRANBERRY AREA)
           </div>
-          <div id="ballparkRange" class="ballpark-price">$0</div>
+          <div id="ballparkRange" class="ballpark-price">Ready for Selection</div>
           <div id="ballparkSubline" style="font-size: 0.84rem; color: var(--muted);">
-            Select at least one service above to see your ballpark quote.
+            Select a service above to build your estimate summary.
           </div>
           <div id="jobBreakdown" class="job-breakdown"></div>
         </div>
@@ -655,18 +658,18 @@
         <div class="field-row-2">
           <div>
             <label class="field-lbl" for="customerName">Your Name *</label>
-            <input id="customerName" name="name" type="text" required placeholder="e.g., Alex Morgan" />
+            <input id="customerName" name="name" type="text" required placeholder="Your name" />
           </div>
           <div>
             <label class="field-lbl" for="customerPhone">Best Phone Number (Call or Text) *</label>
-            <input id="customerPhone" name="phone" type="tel" required placeholder="e.g., (724) 555-0148" />
+            <input id="customerPhone" name="phone" type="tel" required placeholder="Your phone number" />
           </div>
         </div>
 
         <div class="field-row-2">
           <div>
             <label class="field-lbl" for="customerEmail">Email Address (Optional)</label>
-            <input id="customerEmail" name="email" type="email" placeholder="e.g., you@example.com" />
+            <input id="customerEmail" name="email" type="email" placeholder="Your email address" />
           </div>
           <div>
             <label class="field-lbl" for="customerNotes">General Property Notes (Optional)</label>
@@ -675,7 +678,7 @@
         </div>
 
         <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
-          <button type="button" class="btn btn-outline" id="getRoughEstimateBtn">Get Rough Estimate</button>
+          <button type="button" class="btn btn-outline" id="getRoughEstimateBtn">Update Estimate</button>
           <button type="submit" id="submitBtn" class="btn btn-gold">Send Request to Joe</button>
           <button type="button" class="btn btn-subtle" id="clearStartOverBtn">Clear / Start Over</button>
           <a class="btn btn-subtle" href="sms:+17243211833">Text Joe Directly</a>
@@ -687,94 +690,94 @@
     <section class="card">
       <h2>Meet the Equipment Crew &amp; Why</h2>
       <p class="hint">
-        Joey Joe runs solo so there's zero crew drama—just Cub Cadet firepower, a trusty 4WD Tundra, a bouncy trailer that owns every pothole, and a wheeled IntelliPOWER snow blower that eats snow like nothing.
+        Joey Joe runs solo so there is zero crew drama—just Cub Cadet equipment, a four-wheel-drive Tundra, a trailer built for rough roads, and a wheeled snow blower built for winter driveways.
       </p>
       <div class="crew-grid">
         <div class="crew-item">
           <span class="crew-tag">Open Yards &amp; Stripes</span>
-          <div class="crew-name">Boomer — Cub Cadet Pro X 660 EFI Stand-On</div>
+          <div class="crew-name">Boomer — Cub Cadet Pro X Stand-On</div>
           <p class="crew-desc">
-            The 60&quot; EFI big dog built for open turf and acreage—lays down stripes straighter than Joe's Sunday morning coffee order without breaking a sweat.
+            Commercial stand-on built for open turf and acreage with clean stripes and steady speed.
           </p>
         </div>
         <div class="crew-item">
           <span class="crew-tag">Tight Gates &amp; Obstacles</span>
-          <div class="crew-name">Claptrap — Cub Cadet Pro X 434 Stand-On</div>
+          <div class="crew-name">Claptrap — Cub Cadet Pro X Stand-On</div>
           <p class="crew-desc">
-            Compact 34&quot; deck ninja that slips right through narrow gates and weaves around fences, pools, and swing sets with crisp stand-on agility.
+            Compact stand-on mower that fits through tight gates and weaves cleanly around fences, pools, and play sets.
           </p>
         </div>
         <div class="crew-item">
-          <span class="crew-tag">Rare Steep-Hill Legend</span>
-          <div class="crew-name">Mr. Meow — Cub Cadet Pro HW 348 Walk-Behind</div>
+          <span class="crew-tag">Steep-Hill Equipment</span>
+          <div class="crew-name">Mr. Meow — Cub Cadet Pro HW Walk-Behind</div>
           <p class="crew-desc">
-            A rare commercial walk-behind beast built for steep slopes where a stand-on says &quot;no thanks, I'd rather stay upright.&quot; Tough hills meet their match.
+            Commercial walk-behind mower built for steep slopes and banks where stand-on traction is limited.
           </p>
         </div>
         <div class="crew-item">
-          <span class="crew-tag">4WD Tow Rig</span>
-          <div class="crew-name">Tank — 2026 Toyota Tundra SR</div>
+          <span class="crew-tag">Tow Rig</span>
+          <div class="crew-name">Tank — Toyota Tundra</div>
           <p class="crew-desc">
-            Four-wheel-drive muscle that hauls the whole operation through Wexford and Cranberry hills and winter slush with zero drama and all-day reliability.
+            Four-wheel-drive truck that hauls equipment across Wexford and Cranberry hills and winter slush.
           </p>
         </div>
         <div class="crew-item">
-          <span class="crew-tag">Pothole-Bouncing Hauler</span>
-          <div class="crew-name">Pothole Pogo — 7x14 Trailer</div>
+          <span class="crew-tag">Equipment Hauler</span>
+          <div class="crew-name">Pothole Pogo — Utility Trailer</div>
           <p class="crew-desc">
-            Hits every bump and pothole along the route like it's got springs in its hitch while hauling mowers, brush piles, and yard cleanup loads.
+            Handles bumpy roads and rough driveways while transporting mowers and yard cleanup loads.
           </p>
         </div>
         <div class="crew-item">
-          <span class="crew-tag">Rollin' Traction • IntelliPOWER</span>
-          <div class="crew-name">Snowzilla — Cub Cadet 26&quot; Two-Stage Wheeled Snow Blower</div>
+          <span class="crew-tag">Wheeled Snow Blower</span>
+          <div class="crew-name">Snowzilla — Cub Cadet Two-Stage Snow Blower</div>
           <p class="crew-desc">
-            Rollin' on wheels with IntelliPOWER smarts to sense heavy Western PA snow and keep power steady across paved and concrete driveways—while gravel uses a backpack blower or shovel with an upcharge.
+            Wheeled two-stage snow blower for paved and concrete driveways—while gravel driveways use a backpack blower or shovel with an upcharge.
           </p>
         </div>
       </div>
     </section>
 
     <section class="card">
-      <h2>Real-World Homeowner Questions &amp; Lawn Facts</h2>
+      <h2>Homeowner Questions &amp; Lawn Facts</h2>
       <p class="hint">
-        Straight answers on how Joe cares for Western PA yards—and why certain turf, slope, snow-depth, and weather rules keep your property looking sharp.
+        Straight answers on how Joe cares for local yards and why turf, slope, snow depth, and weather rules protect your property.
       </p>
       <div class="qa-grid">
         <div class="qa-item">
-          <div class="qa-q">1. Why do steep hills cost more to cut than flat yards?</div>
+          <div class="qa-q">Why do steep hills require special handling?</div>
           <p class="qa-a">
-            You can't safely run a wide stand-on mower at full speed on a steep bank. Slopes require slower controlled passes, switching to a commercial walk-behind mower (<strong>Mr. Meow</strong>), and extra string-trimming by hand where wheels shouldn't go.
+            Slopes call for controlled passes, walk-behind equipment like <strong>Mr. Meow</strong>, and extra string-trimming where ride-on or stand-on wheels should not go.
           </p>
         </div>
         <div class="qa-item">
-          <div class="qa-q">2. Why won't you mow my lawn in the rain?</div>
+          <div class="qa-q">Why wait to mow when grass or soil is wet?</div>
           <p class="qa-a">
-            Wet grass bends and tears instead of slicing cleanly, clumps under the deck, spreads lawn fungus, and heavy commercial tires can leave ruts in soft Wexford and Cranberry soil.
+            Wet grass tears rather than cutting cleanly, clumps under decks, spreads turf disease, and can leave ruts in soft soil.
           </p>
         </div>
         <div class="qa-item">
-          <div class="qa-q">3. What is the right height to cut grass in Western PA?</div>
+          <div class="qa-q">How tall should grass be kept?</div>
           <p class="qa-a">
-            Around <strong>3.5&quot;–4&quot;</strong> for Pennsylvania cool-season turf (Kentucky Bluegrass, Tall Fescue, and Ryegrass). Taller grass shades out crabgrass naturally, protects roots in summer heat, and avoids scalping.
+            Keeping cool-season grass taller helps shade out weeds, protects roots during warm spells, and prevents scalping.
           </p>
         </div>
         <div class="qa-item">
-          <div class="qa-q">4. Why does bi-weekly (every 2 weeks) cutting cost more per visit?</div>
+          <div class="qa-q">Why does mowing interval affect the job?</div>
           <p class="qa-a">
-            Healthy lawns follow the <strong>one-third rule</strong>—never taking off more than a third of the blade at once. Waiting two weeks means taller, thicker grass that takes extra passes, fuel, and time to cut cleanly.
+            Following the one-third rule keeps turf healthy; longer gaps between cuts mean thicker grass that takes more time and care to cut cleanly.
           </p>
         </div>
         <div class="qa-item">
-          <div class="qa-q">5. Should I mulch my clippings or have them bagged?</div>
+          <div class="qa-q">Mulch and Blow, Mulch and Go, or Bagging?</div>
           <p class="qa-a">
-            <strong>Standard Mulch &amp; Blow</strong> chops clippings fine so they break down and return free nitrogen to your soil. Prefer zero clippings on the turf? Pick <strong>Bag &amp; Haul Clippings</strong> for a clean removal.
+            <strong>Mulch &amp; Blow</strong> chops standard grass clippings fine, <strong>Mulch and Go</strong> adds light leaf mulching to a mow, and <strong>Bag Clippings</strong> removes clippings cleanly.
           </p>
         </div>
         <div class="qa-item">
-          <div class="qa-q">6. How do snow depth and gravel driveways work?</div>
+          <div class="qa-q">How do snow depth and gravel driveways work?</div>
           <p class="qa-a">
-            Snow removal covers snowfalls <strong>up to 6&quot;</strong> under standard rates (<strong>over 6&quot;, price may vary</strong>). Paved and concrete driveways use <strong>Snowzilla</strong>, while <strong>gravel driveways</strong> can be cleared using a <strong>backpack blower or shovel</strong> (no snow blower on gravel) with an <strong>upcharge</strong> for extra labor.
+            Standard snow removal covers normal snowfalls; deeper snowfalls may vary in price. Paved and concrete use <strong>Snowzilla</strong>, while gravel driveways use a <strong>backpack blower or shovel</strong> with an upcharge.
           </p>
         </div>
       </div>
@@ -782,10 +785,10 @@
   </main>
 
   <footer class="site-footer">
-    <strong>Payment &amp; Terms:</strong> Payment due upon completion via Clover Go, cash, check, or debit. Approved exception invoices require a card on file with a 3-day payment window. Spring / Fall Cleanup has a $150 minimum charge; Mulch and Go starts at the $150 minimum without hauling/removal charges, while Haul Away and loader-truck removal scale by volume. Standard gate width is 36&quot;. Mulch solo jobs cover up to 3 cubic yards (over 3 yards requires an in-person estimate; larger jobs may be quoted or referred). Snow removal covers up to 6&quot; standard (over 6&quot; price may vary); gravel driveways use a backpack blower or shovel with an upcharge.
+    <strong>Payment &amp; Terms:</strong> Payment due upon completion via Clover Go, cash, check, or debit. Approved exception invoices require a card on file with a payment window. Spring / Fall Cleanup scales by cleanup level, lot size, and whether debris is blown to a woods edge or hauled off-site. Solo mulch jobs cover standard loads, and larger volume requires an in-person estimate. Snow removal covers normal snowfalls with deeper snow varying in price, and gravel driveways use a backpack blower or shovel with an upcharge.
     <div class="footer-copyrights">
-      <span>&copy; 2026 Joey Joe's Lawn Care. All rights reserved.</span>
-      <span>&copy; 2026 Joey Joe's Lawn Care LLC. All rights reserved.</span>
+      <span>&copy; Joey Joe's Lawn Care. All rights reserved.</span>
+      <span>&copy; Joey Joe's Lawn Care LLC. All rights reserved.</span>
     </div>
   </footer>
 
@@ -804,6 +807,9 @@
       const lookupStatus = document.getElementById("lookupStatus");
       const dropPinModeBtn = document.getElementById("dropPinModeBtn");
       const savePinBtn = document.getElementById("savePinBtn");
+      const drawOutlineBtn = document.getElementById("drawOutlineBtn");
+      const finishOutlineBtn = document.getElementById("finishOutlineBtn");
+      const clearOutlineBtn = document.getElementById("clearOutlineBtn");
       const findAddressOnMapBtn = document.getElementById("findAddressOnMapBtn");
       const miniLawnVal = document.getElementById("miniLawnVal");
       const miniLawnSub = document.getElementById("miniLawnSub");
@@ -817,6 +823,7 @@
       const cleanupOptionsPanel = document.getElementById("cleanupOptionsPanel");
       const snowOptionsPanel = document.getElementById("snowOptionsPanel");
 
+      const mowMulchGoCheck = document.getElementById("mowMulchGoCheck");
       const mowTallCheck = document.getElementById("mowTallCheck");
       const mowingNoteInput = document.getElementById("mowingNoteInput");
 
@@ -829,7 +836,6 @@
       const cleanupModerateCheck = document.getElementById("cleanupModerateCheck");
       const cleanupHeavyCheck = document.getElementById("cleanupHeavyCheck");
       const cleanupHaulCheck = document.getElementById("cleanupHaulCheck");
-      const cleanupMulchGoCheck = document.getElementById("cleanupMulchGoCheck");
       const cleanupShrubAddonCheck = document.getElementById("cleanupShrubAddonCheck");
       const cleanupLoaderCheck = document.getElementById("cleanupLoaderCheck");
       const cleanupLoaderAlert = document.getElementById("cleanupLoaderAlert");
@@ -877,6 +883,16 @@
       homeBaseField.value = HOME_ADDRESS;
       let isResetting = false;
 
+      function formatLotLabel(sqFt) {
+        const ac = sqFt / SQFT_PER_ACRE;
+        if (ac < 0.18) return "Compact Lot";
+        if (ac < 0.31) return "Quarter-Acre Lot";
+        if (ac < 0.44) return "Medium Lot";
+        if (ac < 0.75) return "Half-Acre Lot";
+        if (ac < 1.35) return "One-Acre Property";
+        return "Acreage Property";
+      }
+
       async function loadWexfordWeather() {
         try {
           const url = `https://api.open-meteo.com/v1/forecast?latitude=${HOME_LAT}&longitude=${HOME_LON}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&temperature_unit=fahrenheit&timezone=America%2FNew_York&forecast_days=3`;
@@ -896,15 +912,12 @@
             .map((dateStr, idx) => {
               const d = new Date(dateStr + "T12:00:00");
               const dayName = idx === 0 ? "Today" : d.toLocaleDateString("en-US", { weekday: "short" });
-              const hi = Math.round(data.daily.temperature_2m_max[idx]);
-              const lo = Math.round(data.daily.temperature_2m_min[idx]);
-              const pop = data.daily.precipitation_probability_max[idx] ?? 0;
               const cond = codeLabel(data.daily.weather_code[idx]);
-              return `<span class="weather-pill"><strong>${dayName}:</strong> ${cond} ${hi}°/${lo}°F (${pop}% precip)</span>`;
+              return `<span class="weather-pill"><strong>${dayName}:</strong> ${cond}</span>`;
             })
             .join("");
         } catch (err) {
-          weatherDaysContainer.innerHTML = '<span class="weather-pill">Wexford &amp; Cranberry, PA • Check local radar for turf dryness &amp; snowfall</span>';
+          weatherDaysContainer.innerHTML = '<span class="weather-pill">Wexford &amp; Cranberry • Check local radar for turf &amp; snow</span>';
         }
       }
 
@@ -916,6 +929,11 @@
 
       let pinLatLng = L.latLng(HOME_LAT, HOME_LON);
       let dropPinMode = false;
+      let drawOutlineMode = false;
+      let outlinePoints = [];
+      let outlineDots = [];
+      let outlineLayer = null;
+      let drawnYardSqFt = 0;
       let parcelSqFt = 10890;
       let parcelSource = "Default lot estimate";
       let suggestTimer = null;
@@ -939,6 +957,68 @@
         return Math.abs(twice) * 0.5 * 10.7639104;
       }
 
+      function clearYardOutline(resetStatus) {
+        drawOutlineMode = false;
+        drawOutlineBtn.classList.remove("active-mode");
+        finishOutlineBtn.style.display = "none";
+        outlinePoints = [];
+        outlineDots.forEach((dot) => map.removeLayer(dot));
+        outlineDots = [];
+        if (outlineLayer) {
+          map.removeLayer(outlineLayer);
+          outlineLayer = null;
+        }
+        drawnYardSqFt = 0;
+        clearOutlineBtn.style.display = "none";
+        if (resetStatus) {
+          lookupStatus.textContent = "Satellite View • Single pin or Draw Yard Outline";
+        }
+      }
+
+      function redrawOutlineShape(closePolygon) {
+        if (outlineLayer) {
+          map.removeLayer(outlineLayer);
+          outlineLayer = null;
+        }
+        if (outlinePoints.length < 2) return;
+        if (closePolygon && outlinePoints.length >= 3) {
+          outlineLayer = L.polygon(outlinePoints, {
+            color: "#f7b500",
+            weight: 3,
+            fillColor: "#f7b500",
+            fillOpacity: 0.22
+          }).addTo(map);
+        } else {
+          outlineLayer = L.polyline(outlinePoints, {
+            color: "#f7b500",
+            weight: 3,
+            dashArray: "6, 4"
+          }).addTo(map);
+        }
+      }
+
+      function finishYardOutline() {
+        if (outlinePoints.length < 3) {
+          lookupStatus.textContent = "Tap at least three corners around your yard before clicking Finish Outline.";
+          return;
+        }
+        drawOutlineMode = false;
+        drawOutlineBtn.classList.remove("active-mode");
+        finishOutlineBtn.style.display = "none";
+        clearOutlineBtn.style.display = "inline-flex";
+        redrawOutlineShape(true);
+
+        const ring = outlinePoints.map((ll) => [ll.lng, ll.lat]);
+        const measured = Math.round(ringToSqFt(ring));
+        if (measured > 400) {
+          drawnYardSqFt = measured;
+          lotSizeSelect.value = "";
+        }
+        lookupStatus.textContent = "Yard outline saved — estimate updated to traced turf area.";
+        renderMapAndMiniBox();
+        recalculate();
+      }
+
       function getSelectedSnowCars() {
         const vals = snowCarChecks.filter((cb) => cb.checked).map((cb) => parseInt(cb.dataset.cars, 10));
         return vals.length ? Math.max(...vals) : 0;
@@ -946,6 +1026,7 @@
 
       function getEffectiveLawnSqFt() {
         if (lotSizeSelect.value) return Number(lotSizeSelect.value);
+        if (drawnYardSqFt > 400) return drawnYardSqFt;
         return parcelSqFt || 10890;
       }
 
@@ -957,15 +1038,18 @@
 
       function renderMapAndMiniBox() {
         const lSq = getEffectiveLawnSqFt();
-        const lAc = (lSq / SQFT_PER_ACRE).toFixed(2);
-        miniLawnVal.textContent = `${lAc} ac (${lSq.toLocaleString()} sq ft)`;
-        miniLawnSub.textContent = lotSizeSelect.value ? "From selected lot size" : `${parcelSource} • single pin`;
+        miniLawnVal.textContent = formatLotLabel(lSq);
+        if (lotSizeSelect.value) {
+          miniLawnSub.textContent = "From selected lot size";
+        } else if (drawnYardSqFt > 400) {
+          miniLawnSub.textContent = "From traced yard outline on map";
+        } else {
+          miniLawnSub.textContent = `${parcelSource} • single pin`;
+        }
 
-        const sSq = getEffectiveSnowSqFt();
         const cars = getSelectedSnowCars();
-        const approxCars = cars > 0 ? cars : Math.max(1, Math.round(sSq / 425));
-        miniSnowVal.textContent = `${sSq.toLocaleString()} sq ft (~${approxCars}-Car)`;
-        miniSnowSub.textContent = "Up to 6\" standard (6\"+ price may vary)";
+        miniSnowVal.textContent = cars > 0 ? "Selected Driveway Size" : "Standard Driveway";
+        miniSnowSub.textContent = "Standard snowfall • deeper snow may vary";
       }
 
       async function reverseGeocodePin(lat, lng) {
@@ -994,7 +1078,7 @@
           }
         }
 
-        lookupStatus.textContent = `Saved pin: ${resolvedLabel || `${pinLatLng.lat.toFixed(5)}, ${pinLatLng.lng.toFixed(5)}`}`;
+        lookupStatus.textContent = resolvedLabel ? `Saved pin: ${resolvedLabel}` : "Saved pin location";
 
         try {
           const parcelBase = "https://gisdata.alleghenycounty.us/arcgis/rest/services/OPENDATA/Parcels/MapServer";
@@ -1022,23 +1106,64 @@
       }
 
       dropPinModeBtn.addEventListener("click", function () {
+        if (drawOutlineMode) {
+          drawOutlineMode = false;
+          drawOutlineBtn.classList.remove("active-mode");
+          finishOutlineBtn.style.display = "none";
+        }
         dropPinMode = !dropPinMode;
         dropPinModeBtn.classList.toggle("active-mode", dropPinMode);
         lookupStatus.textContent = dropPinMode
-          ? "Click anywhere on the satellite map to place the new pin, then click Save Pin."
-          : "Satellite View • Type address or drop pin & click Save Pin";
+          ? "Click on the satellite map to place the single pin, then click Save Pin."
+          : "Satellite View • Single pin or Draw Yard Outline";
+      });
+
+      drawOutlineBtn.addEventListener("click", function () {
+        dropPinMode = false;
+        dropPinModeBtn.classList.remove("active-mode");
+        clearYardOutline(false);
+        drawOutlineMode = true;
+        drawOutlineBtn.classList.add("active-mode");
+        finishOutlineBtn.style.display = "inline-flex";
+        clearOutlineBtn.style.display = "inline-flex";
+        lookupStatus.textContent = "Tap the corners of your lawn on the map, then click Finish Outline.";
+      });
+
+      finishOutlineBtn.addEventListener("click", finishYardOutline);
+
+      clearOutlineBtn.addEventListener("click", function () {
+        clearYardOutline(true);
+        renderMapAndMiniBox();
+        recalculate();
       });
 
       map.on("click", function (e) {
+        if (drawOutlineMode) {
+          outlinePoints.push(e.latlng);
+          const dot = L.circleMarker(e.latlng, {
+            radius: 5,
+            color: "#111111",
+            weight: 2,
+            fillColor: "#ffd24c",
+            fillOpacity: 1
+          }).addTo(map);
+          outlineDots.push(dot);
+          redrawOutlineShape(false);
+          lookupStatus.textContent =
+            outlinePoints.length < 3
+              ? "Keep tapping corners around your lawn..."
+              : "Corner added — keep tapping or click Finish Outline.";
+          return;
+        }
         if (!dropPinMode) return;
         pinMarker.setLatLng(e.latlng);
         dropPinMode = false;
         dropPinModeBtn.classList.remove("active-mode");
-        lookupStatus.textContent = "New pin placed — click Save Pin to confirm & match address.";
+        lookupStatus.textContent = "New pin placed — click Save Pin to confirm and match address.";
       });
 
       pinMarker.on("dragend", function () {
-        lookupStatus.textContent = "Pin moved — click Save Pin to confirm & match address.";
+        lookupStatus.textContent = "Pin moved — click Save Pin to confirm and match address.";
       });
 
       savePinBtn.addEventListener("click", function () {
@@ -1092,7 +1217,7 @@
         const candidates = await queryGeocodeCandidates(rawQuery);
         if (!candidates.length) {
           addressSuggestions.style.display = "none";
-          if (autoPickFirst) lookupStatus.textContent = "Address not found — try adding city/ZIP or drop pin on map.";
+          if (autoPickFirst) lookupStatus.textContent = "Address not found — try adding city or drop pin on map.";
           return;
         }
         if (autoPickFirst) {
@@ -1156,7 +1281,7 @@
       function renderPhotoThumbs() {
         photoThumbs.innerHTML = "";
         if (!selectedPhotoFiles.length) {
-          photoCountNote.textContent = 'No photos added yet — tap "+ Add Multiple Photos" to select one or several shots at once.';
+          photoCountNote.textContent = 'No photos added yet — tap "+ Add Photos" to select yard or property shots.';
           clearPhotosBtn.style.display = "none";
           photosSummaryField.value = "None selected on form";
           return;
@@ -1217,6 +1342,7 @@
 
       function getMowingClippingsMode() {
         if (document.getElementById("mowBagCheck").checked) return "bag";
+        if (mowMulchGoCheck.checked) return "mulchgo";
         return "mulch";
       }
 
@@ -1238,27 +1364,27 @@
         }
         if (selected.length === 1 && selected[0] === "snow") {
           return {
-            name: "Snowzilla (Cub Cadet 26\" Two-Stage Wheeled IntelliPOWER Snow Blower)",
+            name: "Snowzilla (Cub Cadet Two-Stage Wheeled Snow Blower)",
             reason: "matched for paved / concrete snow removal",
             surcharge: 0
           };
         }
         if (obstacles.includes("hill_slope") || text.includes("steep") || text.includes("hill")) {
           return {
-            name: "Mr. Meow (Cub Cadet Pro HW 348 Walk-Behind)",
+            name: "Mr. Meow (Cub Cadet Pro HW Walk-Behind)",
             reason: "assigned for hills / slopes",
             surcharge: 12
           };
         }
         if (obstacles.includes("small_gate") || obstacles.includes("fence_pets")) {
           return {
-            name: "Claptrap (Cub Cadet Pro X 434 Stand-On)",
-            reason: "matched for narrow gates (< 36\"), fences, or yard obstacles",
+            name: "Claptrap (Cub Cadet Pro X Stand-On)",
+            reason: "matched for narrow gates, fences, or yard obstacles",
             surcharge: 6
           };
         }
         return {
-          name: "Boomer (Cub Cadet Pro X 660 EFI Stand-On)",
+          name: "Boomer (Cub Cadet Pro X Stand-On)",
           reason: acres >= 0.5 ? "matched for larger Wexford / Cranberry acreage" : "matched for standard residential turf",
           surcharge: acres >= 0.5 ? 8 : 0
         };
@@ -1282,12 +1408,18 @@
         ].filter(Boolean);
         if (headerLines.length) blocks.push(headerLines.join("\n"));
 
+        const areaSource = lotSizeSelect.value
+          ? "Selected Lot Size"
+          : drawnYardSqFt > 400
+          ? "Traced Yard Outline"
+          : parcelSource;
+
         const propertyLines = [
           `Pin Location: ${pinLatLng.lat.toFixed(5)}, ${pinLatLng.lng.toFixed(5)}`,
-          `Lawn Area: ${lawnAcres} ac (${lawnSq.toLocaleString()} sq ft)`,
+          `Lawn Area: ${lawnAcres} ac (${lawnSq.toLocaleString()} sq ft — ${areaSource})`,
           `Snow Area: ${snowSq.toLocaleString()} sq ft`,
           `Equipment Note: ${equip.name}`,
-          totalLow > 0 ? `Estimated Ballpark: $${totalLow} - $${totalHigh}` : null
+          totalLow > 0 ? `Calculated Estimate: $${totalLow} - $${totalHigh}` : null
         ].filter(Boolean);
         if (propertyLines.length) blocks.push(propertyLines.join("\n"));
 
@@ -1305,8 +1437,8 @@
         }
 
         const ruleFlags = [
-          mulchOver3 ? "Mulch: More than 3 yards (in-person estimate required)" : null,
-          snowOver6 ? "Snow Depth: More than 6 inches (price may vary)" : null,
+          mulchOver3 ? "Mulch: Larger volume (in-person estimate required)" : null,
+          snowOver6 ? "Snow Depth: Deeper snowfall (price may vary)" : null,
           isGravelSnow ? "Snow Surface: Gravel driveway (backpack blower or shovel upcharge)" : null,
           generalNoteRaw ? `General Notes: ${generalNoteRaw}` : null,
           selectedPhotoFiles.length ? `Photos Selected: ${selectedPhotoFiles.map((f) => f.name).join(", ")}` : null
@@ -1361,7 +1493,7 @@
         const allNotes = `${mowNoteText} ${mulchNoteText} ${cleanupNoteText} ${snowNoteText} ${generalNoteText}`;
 
         const isGravelSnow = hasSnow && (snowGravelCheck.checked || snowNoteText.includes("gravel"));
-        const snowOver6 = hasSnow && (snowOver6Check.checked || snowNoteText.includes("over 6") || snowNoteText.includes("more than 6") || snowNoteText.includes("6+"));
+        const snowOver6 = hasSnow && (snowOver6Check.checked || snowNoteText.includes("deep") || snowNoteText.includes("heavy snow"));
         gravelNoticeBox.style.display = isGravelSnow ? "block" : "none";
         submitBtn.disabled = selected.length === 0;
 
@@ -1369,7 +1501,7 @@
 
         const freqMode = getMowingFrequencyMode();
         let freqMult = 1.0;
-        let freqTag = "Weekly (Standard Rate)";
+        let freqTag = "Weekly";
         if (freqMode === "biweekly") {
           freqMult = 1.15;
           freqTag = "Bi-Weekly";
@@ -1377,7 +1509,10 @@
           freqMult = 1.25;
           freqTag = "One-Time / Overgrown";
         }
-        const bagClippings = getMowingClippingsMode() === "bag";
+        const clipMode = getMowingClippingsMode();
+        const bagClippings = clipMode === "bag";
+        const isMulchAndGo = clipMode === "mulchgo";
+
         const treeFactorCount =
           (obstacles.includes("heavy_trees") ? 1 : 0) +
           (cleanupNoteText.includes("pin oak") || cleanupNoteText.includes("oak") ? 1 : 0);
@@ -1387,27 +1522,38 @@
         let totalHigh = 0;
         let estCosts = 8;
 
-        // 1. Lawn Mowing
+        // 1. Lawn Mowing (with Mulch and Go leaf-mulching upcharge option)
         if (hasMowing) {
           const lotTierAdd = Math.max(0, (lawnSq / 1000 - 10) * 1.15);
           const accessAdd = obstacles.length * 3;
           const bagAdd = bagClippings ? 16 + lawnAcres * 10 : 0;
+          const mulchGoUpcharge = isMulchAndGo
+            ? lawnAcres <= 0.3
+              ? 25
+              : lawnAcres <= 0.6
+              ? 35
+              : 50
+            : 0;
           const tallAdd = mowTallCheck.checked ? 12 : 0;
           const mowNoteAdd = mowNoteText.includes("steep") || mowNoteText.includes("overgrown") || mowNoteText.includes("tall") ? 10 : 0;
-          const mowPreTax = (48 + lotTierAdd + accessAdd + tallAdd + mowNoteAdd) * freqMult + equip.surcharge + bagAdd;
+          const mowPreTax =
+            (48 + lotTierAdd + accessAdd + tallAdd + mowNoteAdd) * freqMult +
+            equip.surcharge +
+            bagAdd +
+            mulchGoUpcharge;
           const low = Math.round(mowPreTax * 1.07);
-          const high = low + 18;
+          const high = low + (isMulchAndGo ? 22 : 18);
           totalLow += low;
           totalHigh += high;
-          estCosts += 6 + (bagClippings ? 8 : 0);
+          estCosts += 6 + (bagClippings ? 8 : 0) + (isMulchAndGo ? 4 : 0);
           jobLines.push({
-            name: "Lawn Mowing",
+            name: isMulchAndGo ? "Lawn Mowing + Mulch and Go Upcharge" : "Lawn Mowing",
             range: `$${low} – $${high}`,
             note: mowNoteRaw || "None"
           });
         }
 
-        // 2. Mulch (up to 3 yds solo; > 3 yds requires in-person estimate)
+        // 2. Mulch
         if (hasMulch) {
           const checkedYds = mulchYdChecks.filter((cb) => cb.checked).map((cb) => parseInt(cb.dataset.yd, 10));
           const yds = checkedYds.length ? Math.min(3, Math.max(...checkedYds)) : 2;
@@ -1420,9 +1566,7 @@
           totalLow += low;
           totalHigh += high;
           estCosts += 12 + yds * 8 + (mulchOver3 ? 20 : 0);
-          const mulchLabel = mulchOver3
-            ? "Mulch (> 3 yds — In-Person Estimate Required)"
-            : `Mulch (${yds} yd solo)`;
+          const mulchLabel = mulchOver3 ? "Mulch (Larger Volume — In-Person Estimate)" : "Mulch";
           jobLines.push({
             name: mulchLabel,
             range: mulchOver3 ? `$${low} – $${high} (In-person estimate)` : `$${low} – $${high}`,
@@ -1430,57 +1574,67 @@
           });
         }
 
-        // 3. Spring / Fall Cleanup ($150 minimum; Mulch & Go stays at $150 min on standard jobs without hauling charges)
+        // 3. Spring / Fall Cleanup ($150 Light / $225 Moderate / $325 Heavy + Acreage + Wexford/North Hills Haul-Away Background Fees)
         if (hasCleanup) {
-          const isMulchAndGo = cleanupMulchGoCheck.checked;
-          let low = 150;
-          let high = 175;
-
-          if (isMulchAndGo && !loaderTriggered && !isHeavyCleanup) {
-            low = 150;
-            high = 175;
-          } else {
-            let volBase = 150;
-            if (cleanupModerateCheck.checked) volBase = 185;
-            if (isHeavyCleanup) volBase = 245;
-
-            const acreAdd =
-              lawnAcres <= 0.25
-                ? 0
-                : lawnAcres <= 0.5
-                ? 25
-                : lawnAcres <= 1.0
-                ? 60
-                : Math.round((lawnAcres - 1.0) * 95 + 60);
-
-            const haulAdd = isHaulCleanup ? 65 : 0;
-            const shrubAdd = cleanupShrubAddonCheck.checked ? 35 : 0;
-            const treeAdd =
-              treeFactorCount * 20 +
-              (obstacles.includes("hill_slope") ? 18 : 0) +
-              (obstacles.includes("small_gate") ? 15 : 0);
-            const cleanupNoteAdd =
-              cleanupNoteText.includes("limb") || cleanupNoteText.includes("branch") || cleanupNoteText.includes("brush")
-                ? 20
-                : 0;
-            const loaderAdd = loaderTriggered ? 325 : 0;
-
-            low = Math.max(150, Math.round(volBase + acreAdd + haulAdd + shrubAdd + treeAdd + cleanupNoteAdd + loaderAdd));
-            high = low + (loaderTriggered ? 175 : 35);
+          let tier = "light";
+          let volBase = 150;
+          if (isHeavyCleanup) {
+            tier = "heavy";
+            volBase = 325;
+          } else if (cleanupModerateCheck.checked) {
+            tier = "moderate";
+            volBase = 225;
           }
+
+          const acreAdd =
+            lawnAcres <= 0.25
+              ? 0
+              : lawnAcres <= 0.4
+              ? 30
+              : lawnAcres <= 0.65
+              ? 60
+              : lawnAcres <= 1.1
+              ? 125
+              : Math.round((lawnAcres - 1.0) * 110 + 125);
+
+          let haulBgFee = 0;
+          let dumpAllowance = 0;
+          if (isHaulCleanup) {
+            const tierHaulFee = tier === "heavy" ? 165 : tier === "moderate" ? 110 : 65;
+            const bigLotMultiTrip = lawnAcres >= 0.85 ? 50 : 0;
+            haulBgFee = tierHaulFee + bigLotMultiTrip;
+            dumpAllowance = tier === "heavy" ? 85 : tier === "moderate" ? 55 : 35;
+            if (bigLotMultiTrip) dumpAllowance += 30;
+          }
+
+          const shrubAdd = cleanupShrubAddonCheck.checked ? 40 : 0;
+          const treeAdd =
+            treeFactorCount * 25 +
+            (obstacles.includes("hill_slope") ? 20 : 0) +
+            (obstacles.includes("small_gate") ? 15 : 0);
+          const cleanupNoteAdd =
+            cleanupNoteText.includes("limb") || cleanupNoteText.includes("branch") || cleanupNoteText.includes("brush")
+              ? 25
+              : 0;
+          const loaderAdd = loaderTriggered ? 350 : 0;
+
+          const low = Math.round(volBase + acreAdd + haulBgFee + shrubAdd + treeAdd + cleanupNoteAdd + loaderAdd);
+          const high = low + (loaderTriggered ? 175 : 25);
 
           totalLow += low;
           totalHigh += high;
-          estCosts += 10 + (isHaulCleanup ? 22 : 0) + (loaderTriggered ? 350 : 0);
+          estCosts += 10 + dumpAllowance + (loaderTriggered ? 350 : 0);
 
+          const dispTag = isHaulCleanup ? "Haul Away" : "Blow to Woods / Curb";
+          const levelTag = tier === "heavy" ? "Heavy" : tier === "moderate" ? "Moderate" : "Light";
           jobLines.push({
-            name: isMulchAndGo ? "Spring / Fall Cleanup (Mulch & Go)" : "Spring / Fall Cleanup",
+            name: `Spring / Fall Cleanup (${levelTag} • ${dispTag})`,
             range: `$${low} – $${high}`,
             note: cleanupNoteRaw || "None"
           });
         }
 
-        // 4. Residential Snow Removal (up to 6" standard; over 6" price may vary; gravel blower/shovel upcharge)
+        // 4. Residential Snow Removal
         if (hasSnow) {
           const effectiveCars = snowCars > 0 ? snowCars : Math.max(1, Math.round(snowSq / 425));
           let snowBase = 50 + Math.max(0, effectiveCars - 1) * 12;
@@ -1496,28 +1650,26 @@
           estCosts += 10 + (snowSaltCheck.checked ? 8 : 0) + (isGravelSnow ? 10 : 0);
 
           const surfaceLabel = isGravelSnow ? "Gravel Blower/Shovel Upcharge" : "Paved/Concrete";
-          const depthLabel = snowOver6 ? " • >6\" Price May Vary" : " • Up to 6\"";
+          const depthLabel = snowOver6 ? " • Deeper Snow Varies" : " • Standard Snow";
           jobLines.push({
-            name: `Residential Snow (~${effectiveCars}-Car ${surfaceLabel}${depthLabel})`,
-            range: snowOver6 ? `$${low} – $${high} (Price may vary >6")` : `$${low} – $${high}`,
+            name: `Residential Snow (${surfaceLabel}${depthLabel})`,
+            range: snowOver6 ? `$${low} – $${high} (Price may vary)` : `$${low} – $${high}`,
             note: snowNoteRaw || "None"
           });
         }
 
         if (!jobLines.length) {
-          quoteHeading.textContent = "BALLPARK ROUGH QUOTE (WEXFORD & CRANBERRY AREA)";
-          ballparkRange.textContent = "$0";
-          ballparkSubline.textContent = "Select at least one service above to see your ballpark quote.";
+          quoteHeading.textContent = "ESTIMATE SUMMARY (WEXFORD & CRANBERRY AREA)";
+          ballparkRange.textContent = "Ready for Selection";
+          ballparkSubline.textContent = "Select a service above to build your estimate summary.";
           jobBreakdown.innerHTML = "";
         } else {
           quoteHeading.textContent =
             jobLines.length > 1
-              ? `COMBINED BALLPARK ESTIMATE (${jobLines.length} SERVICES)`
-              : "BALLPARK ROUGH QUOTE (WEXFORD & CRANBERRY AREA)";
+              ? "COMBINED ESTIMATE SUMMARY"
+              : "ESTIMATE SUMMARY (WEXFORD & CRANBERRY AREA)";
           ballparkRange.textContent = `$${totalLow} – $${totalHigh}`;
-          const depthNote = hasSnow ? (snowOver6 ? " • Snow >6\" price may vary" : " • Snow up to 6\"") : "";
-          const mulchNote = hasMulch && mulchOver3 ? " • Mulch >3 yds needs in-person estimate" : "";
-          ballparkSubline.textContent = `${hasMowing ? freqTag + " • " : ""}${lawnAcres} ac lot${depthNote}${mulchNote} • Ballpark estimate only until verified`;
+          ballparkSubline.textContent = `${hasMowing ? freqTag + " • " : ""}${formatLotLabel(lawnSq)} • Estimate summary until verified`;
           jobBreakdown.innerHTML = jobLines
             .map(
               (j) => `
@@ -1535,12 +1687,17 @@
         const custPhone = customerPhone.value.trim();
         const custEmail = customerEmail.value.trim();
         const custAddress = addressInput.value.trim();
+        const areaSourceLabel = lotSizeSelect.value
+          ? "Selected Lot Size"
+          : drawnYardSqFt > 400
+          ? "Traced Yard Outline"
+          : parcelSource;
 
         emailSubjectField.value =
           totalLow > 0 ? `New Estimate ($${totalLow} - $${totalHigh}) - ${custName}` : `New Estimate Inquiry - ${custName}`;
-        aiLotSummaryField.value = `Lawn: ${lawnAcres} ac (${lawnSq} sq ft, ${parcelSource}) | Snow: ${snowSq} sq ft`;
+        aiLotSummaryField.value = `Lawn: ${formatLotLabel(lawnSq)} (${lawnAcres} ac, ${areaSourceLabel}) | Snow: ${snowSq} sq ft`;
         aiMowerMatchField.value = `${equip.name} (${equip.reason})`;
-        candiceBgField.value = `Background check: Est. low $${totalLow} minus ~$${estCosts} est. fuel/disposal/loader allowance = ~$${netBeforeLabor} before labor`;
+        candiceBgField.value = `Background check: Est. low $${totalLow} minus ~$${estCosts} est. fuel/dump/loader allowance = ~$${netBeforeLabor} before labor`;
         ballparkSummaryField.value =
           totalLow > 0
             ? `$${totalLow} - $${totalHigh} (${jobLines.map((j) => `${j.name}: ${j.range}`).join(" | ")})`
@@ -1590,6 +1747,7 @@
         photoInput.value = "";
         renderPhotoThumbs();
 
+        clearYardOutline(false);
         pinLatLng = L.latLng(HOME_LAT, HOME_LON);
         pinMarker.setLatLng(pinLatLng);
         map.setView(pinLatLng, 18);
@@ -1597,7 +1755,7 @@
         parcelSource = "Default lot estimate";
         dropPinMode = false;
         dropPinModeBtn.classList.remove("active-mode");
-        lookupStatus.textContent = "Satellite View • Type address or drop pin & click Save Pin";
+        lookupStatus.textContent = "Satellite View • Single pin or Draw Yard Outline";
 
         formStatus.className = "status-msg";
         formStatus.textContent = "";
@@ -1636,7 +1794,7 @@
         submitBtn.disabled = true;
         submitBtn.textContent = "Sending...";
         formStatus.className = "status-msg status-ok";
-        formStatus.textContent = "Sending your estimate & map check to Joe...";
+        formStatus.textContent = "Sending your estimate and map check to Joe...";
         try {
           const fd = new FormData(form);
           selectedPhotoFiles.forEach((file) => fd.append("attachments", file, file.name));
@@ -1644,7 +1802,7 @@
           const data = await resp.json();
           if (data.success) {
             formStatus.className = "status-msg status-ok";
-            formStatus.textContent = "Sent to Joey Joe's Lawn Care! For camera-roll photos, you can also text them to (724) 321-1833.";
+            formStatus.textContent = "Sent to Joey Joe's Lawn Care. For camera-roll photos, you can also text them to (724) 321-1833.";
           } else {
             formStatus.className = "status-msg status-err";
             formStatus.textContent = data.message || "Could not send automatically—text Joe at (724) 321-1833 with your address and photos.";
