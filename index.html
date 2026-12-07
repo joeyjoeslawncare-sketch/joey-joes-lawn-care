@@ -112,8 +112,6 @@
     .map-controls { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 8px; align-items: center; }
     .map-controls .btn { padding: 6px 10px; font-size: 0.8rem; }
     #integratedMap { width: 100%; height: 340px; border-radius: 6px; border: 1px solid var(--line); z-index: 1; }
-    .drag-handle-dot { width: 16px; height: 16px; border-radius: 50%; border: 2.5px solid #0c0d0f; box-shadow: 0 0 8px rgba(0, 0, 0, 0.9); cursor: grab; }
-    .drag-handle-dot:active { cursor: grabbing; }
     .mini-lot-strip { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 9px; }
     @media (max-width: 600px) { .mini-lot-strip { grid-template-columns: 1fr; } }
     .mini-lot-card { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--gold); border-radius: 6px; padding: 7px 10px; }
@@ -322,37 +320,33 @@
         <input type="hidden" id="ballpark_estimate_summary" name="ballpark_estimate" value="" />
         <input type="hidden" id="per_service_estimates_detail" name="per_service_estimates_and_notes" value="" />
         <input type="hidden" id="uploaded_photos_summary" name="uploaded_photos" value="None selected on form" />
-        <input type="hidden" id="formatted_email_summary" name="formatted_estimate_details" value="" />
+        <textarea id="formatted_email_summary" name="message" style="display:none;"></textarea>
 
-        <h2>Estimate Builder — Satellite / Street Map, Services &amp; Ballpark Quote</h2>
+        <h2>Estimate Builder — Satellite Pin Map, Services &amp; Ballpark Quote</h2>
         <p class="hint">
-          Switch between Satellite + Streets and Street Map views, drag the corner handles over your yard and snow area, pick your services in fixed top-to-bottom order, and add notes right inside each service box.
+          Drop or drag a single pin on your property, click Save Pin, pick your lot size and services in fixed top-to-bottom order, and add notes right inside each service box.
         </p>
 
-        <div class="sub-heading">1. Map Area Cover &amp; Property Address</div>
+        <div class="sub-heading">1. Property Pin &amp; Address</div>
         <div class="unified-map-shell">
           <div class="map-controls">
-            <button type="button" class="btn btn-subtle active-mode" id="viewHybridBtn">Satellite + Streets</button>
-            <button type="button" class="btn btn-subtle" id="viewStreetBtn">Street Map</button>
-            <button type="button" class="btn btn-subtle" id="editLawnBtn">Redraw Lawn Cover</button>
-            <button type="button" class="btn btn-subtle" id="editSnowBtn">Redraw Snow Cover</button>
-            <button type="button" class="btn btn-subtle" id="doneBlockadeBtn" style="display: none;">Done Redrawing</button>
-            <button type="button" class="btn btn-subtle" id="resetOutlineBtn">Reset Wide Cover</button>
+            <button type="button" class="btn btn-subtle" id="dropPinModeBtn">Drop New Pin</button>
+            <button type="button" class="btn btn-gold" id="savePinBtn">Save Pin</button>
             <span id="lookupStatus" style="font-size: 0.78rem; color: var(--muted); align-self: center; margin-left: auto;">
-              Drag yellow or blue corner dots to resize • Satellite + Streets • Wexford &amp; Cranberry, PA
+              Satellite View • Drag pin or click &quot;Drop New Pin&quot; then click map • Wexford &amp; Cranberry, PA
             </span>
           </div>
-          <div id="integratedMap" role="region" aria-label="Satellite and street property lot and snow cover map"></div>
+          <div id="integratedMap" role="region" aria-label="Satellite property single pin map"></div>
           <div class="mini-lot-strip">
             <div class="mini-lot-card">
-              <div class="mini-lot-lbl">Lawn / Lot Area Cover</div>
-              <div class="mini-lot-val" id="miniLawnVal">0.62 ac (26,878 sq ft)</div>
-              <div class="mini-lot-sub" id="miniLawnSub">Drag yellow corner dots or pick lot size</div>
+              <div class="mini-lot-lbl">Lawn / Lot Size</div>
+              <div class="mini-lot-val" id="miniLawnVal">0.25 ac (10,890 sq ft)</div>
+              <div class="mini-lot-sub" id="miniLawnSub">Default lot estimate • pick lot size or save pin</div>
             </div>
             <div class="mini-lot-card snow-card">
-              <div class="mini-lot-lbl">Snow Area Cover</div>
+              <div class="mini-lot-lbl">Snow Driveway Size</div>
               <div class="mini-lot-val" id="miniSnowVal">850 sq ft (~2-Car)</div>
-              <div class="mini-lot-sub" id="miniSnowSub">Drag blue corner dots • up to 6&quot; standard</div>
+              <div class="mini-lot-sub" id="miniSnowSub">Up to 6&quot; standard (6&quot;+ price may vary)</div>
             </div>
           </div>
         </div>
@@ -366,7 +360,7 @@
           <div>
             <label class="field-lbl" for="lotSizeSelect">Select Lot Size (Starts Unselected)</label>
             <select id="lotSizeSelect" name="selected_lot_size">
-              <option value="" selected>-- Unselected (Uses map cover / parcel size) --</option>
+              <option value="" selected>-- Unselected (Uses saved pin parcel / default lot) --</option>
               <option value="5000">Compact Lot (~5,000 sq ft / 0.11 ac)</option>
               <option value="10890">Quarter-Acre Lot (~10,890 sq ft / 0.25 ac)</option>
               <option value="16553">Medium Lot (~16,553 sq ft / 0.38 ac)</option>
@@ -396,7 +390,7 @@
           </label>
           <label class="pill-check">
             <input type="checkbox" name="service_option" value="cleanup" />
-            <span><strong>Spring / Fall Cleanup</strong><br /><small>Seasonal turnovers • Starts at $150</small></span>
+            <span><strong>Spring / Fall Cleanup</strong><br /><small>Seasonal turnovers • $150 minimum</small></span>
           </label>
           <label class="pill-check">
             <input type="checkbox" name="service_option" value="snow" />
@@ -507,13 +501,13 @@
           <div id="cleanupOptionsPanel" class="sub-panel">
             <div class="sub-panel-title">Spring / Fall Cleanup</div>
             <p class="panel-season-note">
-              <strong>Season:</strong> Spring &amp; Fall turnovers (and late-season leaf/debris cleanups). Starts at <strong>$150</strong> and includes blowing out beds, blowing out everything, and normal downed branches/twigs. Standard gate is <strong>36&quot;</strong>.
+              <strong>Season:</strong> Spring &amp; Fall turnovers (and late-season leaf/debris cleanups). <strong>$150 minimum charge</strong>—includes blowing out beds, blowing out everything, and normal downed branches/twigs. <strong>Mulch and Go</strong> stays lower at the $150 minimum (no hauling/removal charges), while hauling, larger lots, and heavy debris scale fairly. Standard gate is <strong>36&quot;</strong>.
             </p>
             <div class="row-group-label">Cleanup Level</div>
             <div class="grid-3">
               <label class="pill-check">
                 <input type="checkbox" class="cleanup-level-check" data-level="light" id="cleanupLightCheck" name="cleanup_level_light" value="Light" />
-                <span><strong>Light</strong><br /><small>Light leaves &amp; tidy</small></span>
+                <span><strong>Light</strong><br /><small>Light leaves &amp; tidy ($150 min)</small></span>
               </label>
               <label class="pill-check">
                 <input type="checkbox" class="cleanup-level-check" data-level="moderate" id="cleanupModerateCheck" name="cleanup_level_moderate" value="Moderate" />
@@ -536,7 +530,7 @@
               </label>
               <label class="pill-check">
                 <input type="checkbox" class="cleanup-disp-check" data-disp="mulchgo" id="cleanupMulchGoCheck" name="cleanup_mulch_and_go" value="Mulch and Go" />
-                <span><strong>Mulch and Go</strong><br /><small>Chop &amp; finish on site</small></span>
+                <span><strong>Mulch and Go</strong><br /><small>Lower rate • Chop &amp; finish on site ($150 min)</small></span>
               </label>
             </div>
             <div class="row-group-label">Add-On &amp; Yard / Tree Details (Standard Gate = 36&quot;)</div>
@@ -565,7 +559,7 @@
               </label>
             </div>
             <div id="cleanupLoaderAlert" class="loader-alert">
-              Alert: Heavy cleanup with Haul Away or loader-truck removal for oversized piles typically runs around $300–$500 depending on volume and disposal. Blowing to a woods edge or curb avoids loader-truck charges.
+              Alert: Heavy cleanup with Haul Away or loader-truck removal for oversized piles typically runs around $300–$500 depending on volume and disposal. Mulch and Go or blowing to a woods edge/curb avoids removal charges.
             </div>
             <div class="panel-note-box">
               <label class="field-lbl" for="cleanupNoteInput">Spring / Fall Cleanup Note (Applies to Cleanup Only)</label>
@@ -787,7 +781,7 @@
   </main>
 
   <footer class="site-footer">
-    <strong>Payment &amp; Terms:</strong> Payment due upon completion via Clover Go, cash, check, or debit. Approved exception invoices require a card on file with a 3-day payment window. Standard fall/spring leaf cleanup is non-taxable unless Mulch-and-Go is selected. Standard gate width is 36&quot;. Mulch solo jobs cover up to 3 cubic yards (over 3 yards requires an in-person estimate; larger jobs may be quoted or referred). Snow removal covers up to 6&quot; standard (over 6&quot; price may vary); gravel driveways use a backpack blower or shovel with an upcharge.
+    <strong>Payment &amp; Terms:</strong> Payment due upon completion via Clover Go, cash, check, or debit. Approved exception invoices require a card on file with a 3-day payment window. Spring / Fall Cleanup has a $150 minimum charge; Mulch and Go avoids hauling/removal charges, while Haul Away and loader-truck removal scale by volume. Standard gate width is 36&quot;. Mulch solo jobs cover up to 3 cubic yards (over 3 yards requires an in-person estimate; larger jobs may be quoted or referred). Snow removal covers up to 6&quot; standard (over 6&quot; price may vary); gravel driveways use a backpack blower or shovel with an upcharge.
     <div class="footer-copyrights">
       <span>&copy; 2026 Joey Joe's Lawn Care. All rights reserved.</span>
       <span>&copy; 2026 Joey Joe's Lawn Care LLC. All rights reserved.</span>
@@ -807,12 +801,8 @@
       const addressSuggestions = document.getElementById("addressSuggestions");
       const lotSizeSelect = document.getElementById("lotSizeSelect");
       const lookupStatus = document.getElementById("lookupStatus");
-      const viewHybridBtn = document.getElementById("viewHybridBtn");
-      const viewStreetBtn = document.getElementById("viewStreetBtn");
-      const editLawnBtn = document.getElementById("editLawnBtn");
-      const editSnowBtn = document.getElementById("editSnowBtn");
-      const doneBlockadeBtn = document.getElementById("doneBlockadeBtn");
-      const resetOutlineBtn = document.getElementById("resetOutlineBtn");
+      const dropPinModeBtn = document.getElementById("dropPinModeBtn");
+      const savePinBtn = document.getElementById("savePinBtn");
       const miniLawnVal = document.getElementById("miniLawnVal");
       const miniLawnSub = document.getElementById("miniLawnSub");
       const miniSnowVal = document.getElementById("miniSnowVal");
@@ -825,8 +815,6 @@
       const cleanupOptionsPanel = document.getElementById("cleanupOptionsPanel");
       const snowOptionsPanel = document.getElementById("snowOptionsPanel");
 
-      const mowFreqChecks = Array.from(document.querySelectorAll(".mow-freq-check"));
-      const mowClipChecks = Array.from(document.querySelectorAll(".mow-clip-check"));
       const mowTallCheck = document.getElementById("mowTallCheck");
       const mowingNoteInput = document.getElementById("mowingNoteInput");
 
@@ -836,10 +824,8 @@
       const mulchOver3Alert = document.getElementById("mulchOver3Alert");
       const mulchNoteInput = document.getElementById("mulchNoteInput");
 
-      const cleanupLightCheck = document.getElementById("cleanupLightCheck");
       const cleanupModerateCheck = document.getElementById("cleanupModerateCheck");
       const cleanupHeavyCheck = document.getElementById("cleanupHeavyCheck");
-      const cleanupBlowCheck = document.getElementById("cleanupBlowCheck");
       const cleanupHaulCheck = document.getElementById("cleanupHaulCheck");
       const cleanupMulchGoCheck = document.getElementById("cleanupMulchGoCheck");
       const cleanupShrubAddonCheck = document.getElementById("cleanupShrubAddonCheck");
@@ -920,61 +906,22 @@
       }
 
       const map = L.map("integratedMap").setView([HOME_LAT, HOME_LON], 18);
-      const satBaseLayer = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
+      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
         maxZoom: 20,
         attribution: "Tiles &copy; Esri"
-      });
-      const streetLabelsOverlay = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}", {
-        maxZoom: 20,
-        opacity: 0.85
-      });
-      const streetMapLayer = L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
-        maxZoom: 20,
-        attribution: "&copy; OpenStreetMap &copy; CARTO"
-      });
-
-      let mapStyle = "hybrid";
-      satBaseLayer.addTo(map);
-      streetLabelsOverlay.addTo(map);
-
-      function applyMapStyle(style) {
-        mapStyle = style;
-        if (style === "street") {
-          if (map.hasLayer(satBaseLayer)) map.removeLayer(satBaseLayer);
-          if (map.hasLayer(streetLabelsOverlay)) map.removeLayer(streetLabelsOverlay);
-          if (!map.hasLayer(streetMapLayer)) streetMapLayer.addTo(map);
-          viewStreetBtn.classList.add("active-mode");
-          viewHybridBtn.classList.remove("active-mode");
-          lookupStatus.textContent = "Drag yellow or blue corner dots to resize • Street Map • Wexford & Cranberry, PA";
-        } else {
-          if (map.hasLayer(streetMapLayer)) map.removeLayer(streetMapLayer);
-          if (!map.hasLayer(satBaseLayer)) satBaseLayer.addTo(map);
-          if (!map.hasLayer(streetLabelsOverlay)) streetLabelsOverlay.addTo(map);
-          viewHybridBtn.classList.add("active-mode");
-          viewStreetBtn.classList.remove("active-mode");
-          lookupStatus.textContent = "Drag yellow or blue corner dots to resize • Satellite + Streets • Wexford & Cranberry, PA";
-        }
-      }
-
-      viewHybridBtn.addEventListener("click", () => applyMapStyle("hybrid"));
-      viewStreetBtn.addEventListener("click", () => applyMapStyle("street"));
+      }).addTo(map);
 
       let pinLatLng = L.latLng(HOME_LAT, HOME_LON);
-      const pinMarker = L.marker(pinLatLng, { draggable: true }).addTo(map);
-      const lawnLayer = L.layerGroup().addTo(map);
-      const snowLayer = L.layerGroup().addTo(map);
-
-      let parcelSqFt = 26878;
-      let parcelSource = "Wide lot cover";
-      let lawnPoints = [];
-      let snowPoints = [];
-      let customLawnMode = false;
-      let customSnowMode = false;
-      let redrawMode = null;
+      let dropPinMode = false;
+      let parcelSqFt = 10890;
+      let parcelSource = "Default lot estimate";
       let suggestTimer = null;
 
-      function computeLatLngPolygonSqFt(latLngs) {
-        if (!Array.isArray(latLngs) || latLngs.length < 3) return 0;
+      const pinMarker = L.marker(pinLatLng, { draggable: true }).addTo(map);
+
+      function ringToSqFt(ring) {
+        if (!Array.isArray(ring) || ring.length < 3) return 0;
+        const latLngs = ring.map((pt) => L.latLng(pt[1], pt[0]));
         const avgLatRad = (latLngs.reduce((sum, p) => sum + p.lat, 0) / latLngs.length) * (Math.PI / 180);
         const mPerLat = 111132.92 - 559.82 * Math.cos(2 * avgLatRad) + 1.175 * Math.cos(4 * avgLatRad);
         const mPerLng = 111412.84 * Math.cos(avgLatRad) - 93.5 * Math.cos(3 * avgLatRad);
@@ -989,124 +936,47 @@
         return Math.abs(twice) * 0.5 * 10.7639104;
       }
 
-      function ringToSqFt(ring) {
-        if (!Array.isArray(ring) || ring.length < 3) return 0;
-        return computeLatLngPolygonSqFt(ring.map((pt) => L.latLng(pt[1], pt[0])));
-      }
-
-      function makeWideCoverBox(center, sqFt, aspectRatio) {
-        const sqM = Math.max(400, sqFt) / 10.7639104;
-        const widthM = Math.sqrt(sqM * aspectRatio);
-        const depthM = sqM / widthM;
-        const rad = center.lat * (Math.PI / 180);
-        const dLat = depthM / 2 / 111132.92;
-        const dLng = widthM / 2 / (111412.84 * Math.cos(rad));
-        return [
-          L.latLng(center.lat + dLat, center.lng - dLng),
-          L.latLng(center.lat + dLat, center.lng + dLng),
-          L.latLng(center.lat - dLat, center.lng + dLng),
-          L.latLng(center.lat - dLat, center.lng - dLng)
-        ];
-      }
-
       function getSelectedSnowCars() {
         const vals = snowCarChecks.filter((cb) => cb.checked).map((cb) => parseInt(cb.dataset.cars, 10));
         return vals.length ? Math.max(...vals) : 0;
       }
 
-      function rebuildWideCovers() {
-        const lawnTarget = Math.max(10890, Number(lotSizeSelect.value) || parcelSqFt || 26878);
-        if (!customLawnMode) {
-          lawnPoints = makeWideCoverBox(pinLatLng, lawnTarget, 1.35);
-        }
-        if (!customSnowMode) {
-          const cars = getSelectedSnowCars();
-          const snowTarget = Math.max(1200, (cars ? cars * 425 : 850) + 550);
-          snowPoints = makeWideCoverBox(L.latLng(pinLatLng.lat - 0.00004, pinLatLng.lng + 0.00004), snowTarget, 1.75);
-        }
-      }
-
       function getEffectiveLawnSqFt() {
-        if (customLawnMode && lawnPoints.length >= 3) return Math.round(computeLatLngPolygonSqFt(lawnPoints));
         if (lotSizeSelect.value) return Number(lotSizeSelect.value);
-        if (lawnPoints.length >= 3) return Math.round(computeLatLngPolygonSqFt(lawnPoints));
-        return parcelSqFt || 26878;
+        return parcelSqFt || 10890;
       }
 
       function getEffectiveSnowSqFt() {
-        if (customSnowMode && snowPoints.length >= 3) return Math.round(computeLatLngPolygonSqFt(snowPoints));
         const cars = getSelectedSnowCars();
         if (cars > 0) return cars * 425;
-        if (snowPoints.length >= 3) return Math.round(computeLatLngPolygonSqFt(snowPoints));
         return 850;
       }
 
-      function drawDraggableAreaCover(layerGroup, pts, targetKind, strokeColor, fillColor, isCustom) {
-        if (!Array.isArray(pts) || !pts.length) return;
-        if (pts.length >= 3) {
-          L.polygon(pts, {
-            color: strokeColor,
-            weight: 3,
-            fillColor: fillColor,
-            fillOpacity: targetKind === "lawn" ? 0.24 : 0.30,
-            dashArray: isCustom ? null : "6,4"
-          }).addTo(layerGroup);
-        } else if (pts.length === 2) {
-          L.polyline(pts, { color: strokeColor, weight: 3 }).addTo(layerGroup);
-        }
-        pts.forEach((pt, idx) => {
-          const handle = L.marker(pt, {
-            draggable: true,
-            icon: L.divIcon({
-              className: "",
-              html: `<div class="drag-handle-dot" style="background:${strokeColor};"></div>`,
-              iconSize: [16, 16],
-              iconAnchor: [8, 8]
-            })
-          }).addTo(layerGroup);
-          handle.on("drag", function (e) {
-            pts[idx] = e.target.getLatLng();
-            if (targetKind === "lawn") customLawnMode = true;
-            if (targetKind === "snow") customSnowMode = true;
-            renderMapAndMiniBox();
-            recalculate();
-          });
-        });
-      }
-
       function renderMapAndMiniBox() {
-        lawnLayer.clearLayers();
-        snowLayer.clearLayers();
-        drawDraggableAreaCover(lawnLayer, lawnPoints, "lawn", "#ffd24c", "#f7b500", customLawnMode);
-        drawDraggableAreaCover(snowLayer, snowPoints, "snow", "#58a6ff", "#3b82f6", customSnowMode);
         const lSq = getEffectiveLawnSqFt();
         const lAc = (lSq / SQFT_PER_ACRE).toFixed(2);
         miniLawnVal.textContent = `${lAc} ac (${lSq.toLocaleString()} sq ft)`;
-        miniLawnSub.textContent = customLawnMode
-          ? `Custom dragged cover (${lawnPoints.length} points)`
-          : lotSizeSelect.value
-          ? "Selected lot size • drag yellow dots to adjust"
-          : `${parcelSource} • drag yellow dots to adjust`;
+        miniLawnSub.textContent = lotSizeSelect.value ? "From selected lot size" : `${parcelSource} • single pin`;
+
         const sSq = getEffectiveSnowSqFt();
         const cars = getSelectedSnowCars();
         const approxCars = cars > 0 ? cars : Math.max(1, Math.round(sSq / 425));
         miniSnowVal.textContent = `${sSq.toLocaleString()} sq ft (~${approxCars}-Car)`;
-        miniSnowSub.textContent = customSnowMode
-          ? `Custom dragged snow cover (${snowPoints.length} points)`
-          : "Drag blue corner dots • up to 6\" standard (6\"+ varies)";
+        miniSnowSub.textContent = "Up to 6\" standard (6\"+ price may vary)";
       }
 
-      async function checkAlleghenyParcelAndMove(lat, lon, label) {
-        pinLatLng = L.latLng(lat, lon);
+      async function saveCurrentPin(latLng, label) {
+        pinLatLng = L.latLng(latLng.lat, latLng.lng);
         pinMarker.setLatLng(pinLatLng);
-        map.setView(pinLatLng, 18);
-        lookupStatus.textContent = `Pinned: ${label}`;
+        map.panTo(pinLatLng);
+        lookupStatus.textContent = `Saved pin: ${label || `${pinLatLng.lat.toFixed(5)}, ${pinLatLng.lng.toFixed(5)}`}`;
+
         try {
           const parcelBase = "https://gisdata.alleghenycounty.us/arcgis/rest/services/OPENDATA/Parcels/MapServer";
           const metaRes = await fetch(`${parcelBase}?f=json`);
           const meta = await metaRes.json();
           const layerId = meta.layers && meta.layers.length ? meta.layers[0].id : 0;
-          const qUrl = `${parcelBase}/${layerId}/query?f=geojson&outSR=4326&returnGeometry=true&spatialRel=esriSpatialRelIntersects&geometryType=esriGeometryPoint&geometry=${encodeURIComponent(`${lon},${lat}`)}&inSR=4326`;
+          const qUrl = `${parcelBase}/${layerId}/query?f=geojson&outSR=4326&returnGeometry=true&spatialRel=esriSpatialRelIntersects&geometryType=esriGeometryPoint&geometry=${encodeURIComponent(`${pinLatLng.lng},${pinLatLng.lat}`)}&inSR=4326`;
           const pRes = await fetch(qUrl);
           const pGeo = await pRes.json();
           if (pGeo && Array.isArray(pGeo.features) && pGeo.features.length) {
@@ -1119,66 +989,35 @@
             }
           }
         } catch (err) {
-          parcelSource = "Wide lot cover";
+          parcelSource = "Saved pin location";
         }
-        rebuildWideCovers();
+
         renderMapAndMiniBox();
         recalculate();
       }
 
-      pinMarker.on("dragend", function (e) {
-        const pos = e.target.getLatLng();
-        checkAlleghenyParcelAndMove(pos.lat, pos.lng, "Adjusted pin");
+      dropPinModeBtn.addEventListener("click", function () {
+        dropPinMode = !dropPinMode;
+        dropPinModeBtn.classList.toggle("active-mode", dropPinMode);
+        lookupStatus.textContent = dropPinMode
+          ? "Click anywhere on the satellite map to place the new pin, then click Save Pin."
+          : "Satellite View • Drag pin or click \"Drop New Pin\" then click map";
       });
 
       map.on("click", function (e) {
-        if (!redrawMode) return;
-        if (redrawMode === "lawn") {
-          lawnPoints.push(e.latlng);
-          customLawnMode = true;
-          lookupStatus.textContent = `Lawn cover: ${lawnPoints.length} point${lawnPoints.length === 1 ? "" : "s"} — drag corners or click "Done Redrawing"`;
-        } else if (redrawMode === "snow") {
-          snowPoints.push(e.latlng);
-          customSnowMode = true;
-          lookupStatus.textContent = `Snow cover: ${snowPoints.length} point${snowPoints.length === 1 ? "" : "s"} — drag corners or click "Done Redrawing"`;
-        }
-        renderMapAndMiniBox();
-        recalculate();
+        if (!dropPinMode) return;
+        pinMarker.setLatLng(e.latlng);
+        dropPinMode = false;
+        dropPinModeBtn.classList.remove("active-mode");
+        lookupStatus.textContent = "New pin placed — click Save Pin to confirm.";
       });
 
-      function setRedrawMode(mode) {
-        redrawMode = mode;
-        editLawnBtn.classList.toggle("active-mode", redrawMode === "lawn");
-        editSnowBtn.classList.toggle("active-mode", redrawMode === "snow");
-        doneBlockadeBtn.style.display = redrawMode ? "inline-flex" : "none";
-        if (redrawMode === "lawn") {
-          lawnPoints = [];
-          customLawnMode = true;
-          lookupStatus.textContent = "Click points to redraw lawn cover, then drag corner dots as needed.";
-        } else if (redrawMode === "snow") {
-          snowPoints = [];
-          customSnowMode = true;
-          lookupStatus.textContent = "Click points to redraw snow cover, then drag corner dots as needed.";
-        } else {
-          applyMapStyle(mapStyle);
-        }
-        renderMapAndMiniBox();
-      }
+      pinMarker.on("dragend", function () {
+        lookupStatus.textContent = "Pin moved — click Save Pin to confirm.";
+      });
 
-      editLawnBtn.addEventListener("click", () => setRedrawMode(redrawMode === "lawn" ? null : "lawn"));
-      editSnowBtn.addEventListener("click", () => setRedrawMode(redrawMode === "snow" ? null : "snow"));
-      doneBlockadeBtn.addEventListener("click", () => setRedrawMode(null));
-      resetOutlineBtn.addEventListener("click", function () {
-        customLawnMode = false;
-        customSnowMode = false;
-        redrawMode = null;
-        editLawnBtn.classList.remove("active-mode");
-        editSnowBtn.classList.remove("active-mode");
-        doneBlockadeBtn.style.display = "none";
-        rebuildWideCovers();
-        renderMapAndMiniBox();
-        recalculate();
-        applyMapStyle(mapStyle);
+      savePinBtn.addEventListener("click", function () {
+        saveCurrentPin(pinMarker.getLatLng(), addressInput.value.trim() || "Saved property pin");
       });
 
       async function fetchAddressSuggestions(rawQuery, autoPickFirst) {
@@ -1201,7 +1040,8 @@
             const first = rows[0];
             addressInput.value = first.display_name;
             addressSuggestions.style.display = "none";
-            checkAlleghenyParcelAndMove(parseFloat(first.lat), parseFloat(first.lon), first.display_name);
+            map.setView([parseFloat(first.lat), parseFloat(first.lon)], 18);
+            saveCurrentPin(L.latLng(parseFloat(first.lat), parseFloat(first.lon)), first.display_name);
             return;
           }
           addressSuggestions.innerHTML = rows
@@ -1227,7 +1067,8 @@
         const lon = parseFloat(row.getAttribute("data-lon"));
         addressInput.value = name;
         addressSuggestions.style.display = "none";
-        checkAlleghenyParcelAndMove(lat, lon, name);
+        map.setView([lat, lon], 18);
+        saveCurrentPin(L.latLng(lat, lon), name);
       });
 
       document.addEventListener("click", function (e) {
@@ -1379,6 +1220,7 @@
         if (headerLines.length) blocks.push(headerLines.join("\n"));
 
         const propertyLines = [
+          `Pin Location: ${pinLatLng.lat.toFixed(5)}, ${pinLatLng.lng.toFixed(5)}`,
           `Lawn Area: ${lawnAcres} ac (${lawnSq.toLocaleString()} sq ft)`,
           `Snow Area: ${snowSq.toLocaleString()} sq ft`,
           `Equipment Note: ${equip.name}`,
@@ -1524,25 +1366,44 @@
           });
         }
 
-        // 3. Spring / Fall Cleanup (starts at $150)
+        // 3. Spring / Fall Cleanup ($150 minimum; Mulch & Go stays lower without hauling cost, while larger/heavier jobs scale fairly)
         if (hasCleanup) {
           let volBase = 150;
           if (cleanupModerateCheck.checked) volBase = 185;
           if (isHeavyCleanup) volBase = 245;
-          const acreAdd = lawnAcres <= 0.25 ? 0 : lawnAcres <= 0.5 ? 25 : lawnAcres <= 1.0 ? 60 : Math.round((lawnAcres - 1.0) * 95 + 60);
+
           const isMulchAndGo = cleanupMulchGoCheck.checked;
+          const acreAdd =
+            lawnAcres <= 0.25
+              ? 0
+              : lawnAcres <= 0.5
+              ? 25
+              : lawnAcres <= 1.0
+              ? 60
+              : Math.round((lawnAcres - 1.0) * 95 + 60);
+
+          const mulchGoDiscount = isMulchAndGo ? -15 : 0;
           const haulAdd = isHaulCleanup ? 65 : 0;
           const shrubAdd = cleanupShrubAddonCheck.checked ? 35 : 0;
-          const treeAdd = treeFactorCount * 20 + (obstacles.includes("hill_slope") ? 18 : 0) + (obstacles.includes("small_gate") ? 15 : 0);
-          const cleanupNoteAdd = cleanupNoteText.includes("limb") || cleanupNoteText.includes("branch") || cleanupNoteText.includes("brush") ? 20 : 0;
+          const treeAdd =
+            treeFactorCount * 20 +
+            (obstacles.includes("hill_slope") ? 18 : 0) +
+            (obstacles.includes("small_gate") ? 15 : 0);
+          const cleanupNoteAdd =
+            cleanupNoteText.includes("limb") || cleanupNoteText.includes("branch") || cleanupNoteText.includes("brush")
+              ? 20
+              : 0;
           const loaderAdd = loaderTriggered ? 325 : 0;
-          const rawCleanup = volBase + acreAdd + haulAdd + shrubAdd + treeAdd + cleanupNoteAdd + loaderAdd;
-          const taxMult = isMulchAndGo ? 1.07 : 1.0;
-          const low = Math.round(rawCleanup * taxMult);
-          const high = low + (loaderTriggered ? 175 : 35);
+
+          const rawCleanup =
+            volBase + acreAdd + mulchGoDiscount + haulAdd + shrubAdd + treeAdd + cleanupNoteAdd + loaderAdd;
+          const low = Math.max(150, Math.round(rawCleanup));
+          const high = low + (loaderTriggered ? 175 : isMulchAndGo ? 25 : 35);
+
           totalLow += low;
           totalHigh += high;
           estCosts += 10 + (isHaulCleanup ? 22 : 0) + (loaderTriggered ? 350 : 0);
+
           jobLines.push({
             name: isMulchAndGo ? "Spring / Fall Cleanup (Mulch & Go)" : "Spring / Fall Cleanup",
             range: `$${low} – $${high}`,
@@ -1586,7 +1447,7 @@
           ballparkRange.textContent = `$${totalLow} – $${totalHigh}`;
           const depthNote = hasSnow ? (snowOver6 ? " • Snow >6\" price may vary" : " • Snow up to 6\"") : "";
           const mulchNote = hasMulch && mulchOver3 ? " • Mulch >3 yds needs in-person estimate" : "";
-          ballparkSubline.textContent = `${hasMowing ? freqTag + " • " : ""}${lawnAcres} ac lot cover${depthNote}${mulchNote} • Ballpark estimate only until verified`;
+          ballparkSubline.textContent = `${hasMowing ? freqTag + " • " : ""}${lawnAcres} ac lot${depthNote}${mulchNote} • Ballpark estimate only until verified`;
           jobBreakdown.innerHTML = jobLines
             .map(
               (j) => `
@@ -1668,27 +1529,22 @@
         pinLatLng = L.latLng(HOME_LAT, HOME_LON);
         pinMarker.setLatLng(pinLatLng);
         map.setView(pinLatLng, 18);
-        parcelSqFt = 26878;
-        parcelSource = "Wide lot cover";
-        customLawnMode = false;
-        customSnowMode = false;
-        redrawMode = null;
-        editLawnBtn.classList.remove("active-mode");
-        editSnowBtn.classList.remove("active-mode");
-        doneBlockadeBtn.style.display = "none";
+        parcelSqFt = 10890;
+        parcelSource = "Default lot estimate";
+        dropPinMode = false;
+        dropPinModeBtn.classList.remove("active-mode");
+        lookupStatus.textContent = "Satellite View • Drag pin or click \"Drop New Pin\" then click map • Wexford & Cranberry, PA";
 
         formStatus.className = "status-msg";
         formStatus.textContent = "";
 
-        rebuildWideCovers();
         renderMapAndMiniBox();
         recalculate();
       }
 
       document.querySelectorAll("input, select, textarea").forEach((el) => {
         el.addEventListener("change", () => {
-          if (el.classList.contains("snow-car-check") && !customSnowMode) {
-            rebuildWideCovers();
+          if (el.classList.contains("snow-car-check")) {
             renderMapAndMiniBox();
           }
           recalculate();
@@ -1697,11 +1553,7 @@
       });
 
       lotSizeSelect.addEventListener("change", function () {
-        if (lotSizeSelect.value) {
-          customLawnMode = false;
-          rebuildWideCovers();
-          renderMapAndMiniBox();
-        }
+        renderMapAndMiniBox();
         recalculate();
       });
 
@@ -1742,7 +1594,6 @@
       });
 
       loadWexfordWeather();
-      rebuildWideCovers();
       renderMapAndMiniBox();
       recalculate();
     })();
