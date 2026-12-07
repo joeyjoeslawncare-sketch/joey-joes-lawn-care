@@ -324,7 +324,7 @@
 
         <h2>Estimate Builder — Satellite Pin Map, Services &amp; Ballpark Quote</h2>
         <p class="hint">
-          Drop or drag a single pin on your property, click Save Pin, pick your lot size and services in fixed top-to-bottom order, and add notes right inside each service box.
+          Type your address (or drop/drag the single pin and click Save Pin), pick your lot size and services in fixed top-to-bottom order, and add notes right inside each service box.
         </p>
 
         <div class="sub-heading">1. Property Pin &amp; Address</div>
@@ -332,8 +332,9 @@
           <div class="map-controls">
             <button type="button" class="btn btn-subtle" id="dropPinModeBtn">Drop New Pin</button>
             <button type="button" class="btn btn-gold" id="savePinBtn">Save Pin</button>
+            <button type="button" class="btn btn-subtle" id="findAddressOnMapBtn">Find Address on Map</button>
             <span id="lookupStatus" style="font-size: 0.78rem; color: var(--muted); align-self: center; margin-left: auto;">
-              Satellite View • Drag pin or click &quot;Drop New Pin&quot; then click map • Wexford &amp; Cranberry, PA
+              Satellite View • Type address or drop pin &amp; click Save Pin
             </span>
           </div>
           <div id="integratedMap" role="region" aria-label="Satellite property single pin map"></div>
@@ -380,8 +381,8 @@
         </p>
 
         <div class="service-grid" id="serviceGrid">
-          <label class="pill-check active">
-            <input type="checkbox" name="service_option" value="mowing" checked />
+          <label class="pill-check">
+            <input type="checkbox" name="service_option" value="mowing" />
             <span><strong>Lawn Mowing</strong><br /><small>Spring–Late Fall • Cut, trim, edge &amp; blow</small></span>
           </label>
           <label class="pill-check">
@@ -400,7 +401,7 @@
 
         <div class="active-options-stage" id="activeOptionsStage">
           <!-- 1. LAWN MOWING -->
-          <div id="mowingOptionsPanel" class="sub-panel visible">
+          <div id="mowingOptionsPanel" class="sub-panel">
             <div class="sub-panel-title">Lawn Mowing</div>
             <p class="panel-season-note">
               <strong>Season:</strong> Spring through Late Fall (roughly April–November for PA cool-season grass at 3.5&quot;–4&quot;). Includes cut, trim, edge &amp; blow. Standard gate width is <strong>36&quot;</strong>.
@@ -408,7 +409,7 @@
             <div class="row-group-label">Mowing Schedule</div>
             <div class="grid-3">
               <label class="pill-check">
-                <input type="checkbox" class="mow-freq-check" data-freq="weekly" id="mowWeeklyCheck" name="mow_weekly" value="Weekly" checked />
+                <input type="checkbox" class="mow-freq-check" data-freq="weekly" id="mowWeeklyCheck" name="mow_weekly" value="Weekly" />
                 <span><strong>Weekly</strong><br /><small>Standard weekly cut</small></span>
               </label>
               <label class="pill-check">
@@ -423,7 +424,7 @@
             <div class="row-group-label">Clippings &amp; Terrain</div>
             <div class="grid-3">
               <label class="pill-check">
-                <input type="checkbox" class="mow-clip-check" data-clip="mulch" id="mowMulchBlowCheck" name="mow_mulch_blow" value="Mulch & Blow" checked />
+                <input type="checkbox" class="mow-clip-check" data-clip="mulch" id="mowMulchBlowCheck" name="mow_mulch_blow" value="Mulch & Blow" />
                 <span><strong>Mulch &amp; Blow</strong><br /><small>Standard mulch &amp; blow</small></span>
               </label>
               <label class="pill-check">
@@ -501,7 +502,7 @@
           <div id="cleanupOptionsPanel" class="sub-panel">
             <div class="sub-panel-title">Spring / Fall Cleanup</div>
             <p class="panel-season-note">
-              <strong>Season:</strong> Spring &amp; Fall turnovers (and late-season leaf/debris cleanups). <strong>$150 minimum charge</strong>—includes blowing out beds, blowing out everything, and normal downed branches/twigs. <strong>Mulch and Go</strong> stays lower at the $150 minimum (no hauling/removal charges), while hauling, larger lots, and heavy debris scale fairly. Standard gate is <strong>36&quot;</strong>.
+              <strong>Season:</strong> Spring &amp; Fall turnovers (and late-season leaf/debris cleanups). <strong>$150 minimum charge</strong>—includes blowing out beds, blowing out everything, and normal downed branches/twigs. <strong>Mulch and Go</strong> stays at the $150 minimum (no hauling/removal charges), while Haul Away, larger lots, and heavy debris scale fairly. Standard gate is <strong>36&quot;</strong>.
             </p>
             <div class="row-group-label">Cleanup Level</div>
             <div class="grid-3">
@@ -530,7 +531,7 @@
               </label>
               <label class="pill-check">
                 <input type="checkbox" class="cleanup-disp-check" data-disp="mulchgo" id="cleanupMulchGoCheck" name="cleanup_mulch_and_go" value="Mulch and Go" />
-                <span><strong>Mulch and Go</strong><br /><small>Lower rate • Chop &amp; finish on site ($150 min)</small></span>
+                <span><strong>Mulch and Go</strong><br /><small>$150 min • Chop &amp; finish on site</small></span>
               </label>
             </div>
             <div class="row-group-label">Add-On &amp; Yard / Tree Details (Standard Gate = 36&quot;)</div>
@@ -644,9 +645,9 @@
           <div style="font-size: 0.78rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted);" id="quoteHeading">
             BALLPARK ROUGH QUOTE (WEXFORD &amp; CRANBERRY AREA)
           </div>
-          <div id="ballparkRange" class="ballpark-price">$50 – $70</div>
+          <div id="ballparkRange" class="ballpark-price">$0</div>
           <div id="ballparkSubline" style="font-size: 0.84rem; color: var(--muted);">
-            Weekly (Standard Rate) • Rough ballpark only until property conditions are verified
+            Select at least one service above to see your ballpark quote.
           </div>
           <div id="jobBreakdown" class="job-breakdown"></div>
         </div>
@@ -781,7 +782,7 @@
   </main>
 
   <footer class="site-footer">
-    <strong>Payment &amp; Terms:</strong> Payment due upon completion via Clover Go, cash, check, or debit. Approved exception invoices require a card on file with a 3-day payment window. Spring / Fall Cleanup has a $150 minimum charge; Mulch and Go avoids hauling/removal charges, while Haul Away and loader-truck removal scale by volume. Standard gate width is 36&quot;. Mulch solo jobs cover up to 3 cubic yards (over 3 yards requires an in-person estimate; larger jobs may be quoted or referred). Snow removal covers up to 6&quot; standard (over 6&quot; price may vary); gravel driveways use a backpack blower or shovel with an upcharge.
+    <strong>Payment &amp; Terms:</strong> Payment due upon completion via Clover Go, cash, check, or debit. Approved exception invoices require a card on file with a 3-day payment window. Spring / Fall Cleanup has a $150 minimum charge; Mulch and Go starts at the $150 minimum without hauling/removal charges, while Haul Away and loader-truck removal scale by volume. Standard gate width is 36&quot;. Mulch solo jobs cover up to 3 cubic yards (over 3 yards requires an in-person estimate; larger jobs may be quoted or referred). Snow removal covers up to 6&quot; standard (over 6&quot; price may vary); gravel driveways use a backpack blower or shovel with an upcharge.
     <div class="footer-copyrights">
       <span>&copy; 2026 Joey Joe's Lawn Care. All rights reserved.</span>
       <span>&copy; 2026 Joey Joe's Lawn Care LLC. All rights reserved.</span>
@@ -803,6 +804,7 @@
       const lookupStatus = document.getElementById("lookupStatus");
       const dropPinModeBtn = document.getElementById("dropPinModeBtn");
       const savePinBtn = document.getElementById("savePinBtn");
+      const findAddressOnMapBtn = document.getElementById("findAddressOnMapBtn");
       const miniLawnVal = document.getElementById("miniLawnVal");
       const miniLawnSub = document.getElementById("miniLawnSub");
       const miniSnowVal = document.getElementById("miniSnowVal");
@@ -868,11 +870,12 @@
       const aiMowerMatchField = document.getElementById("ai_mower_match");
       const candiceBgField = document.getElementById("candice_background_check");
       const ballparkSummaryField = document.getElementById("ballpark_estimate_summary");
-      const perServiceDetailField = document.getElementById("per_service_estimates_detail");
+      const perServiceDetailField = document.getElementById("per_service_estimates_and_notes");
       const photosSummaryField = document.getElementById("uploaded_photos_summary");
       const formattedEmailField = document.getElementById("formatted_email_summary");
 
       homeBaseField.value = HOME_ADDRESS;
+      let isResetting = false;
 
       async function loadWexfordWeather() {
         try {
@@ -965,11 +968,33 @@
         miniSnowSub.textContent = "Up to 6\" standard (6\"+ price may vary)";
       }
 
-      async function saveCurrentPin(latLng, label) {
+      async function reverseGeocodePin(lat, lng) {
+        try {
+          const url = `https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/reverseGeocode?f=pjson&location=${encodeURIComponent(`${lng},${lat}`)}`;
+          const res = await fetch(url);
+          const data = await res.json();
+          if (data && data.address && data.address.Match_addr) {
+            return data.address.Match_addr;
+          }
+        } catch (err) {}
+        return "";
+      }
+
+      async function saveCurrentPin(latLng, label, syncAddressBox) {
         pinLatLng = L.latLng(latLng.lat, latLng.lng);
         pinMarker.setLatLng(pinLatLng);
         map.panTo(pinLatLng);
-        lookupStatus.textContent = `Saved pin: ${label || `${pinLatLng.lat.toFixed(5)}, ${pinLatLng.lng.toFixed(5)}`}`;
+
+        let resolvedLabel = label || "";
+        if (syncAddressBox || !resolvedLabel) {
+          const rev = await reverseGeocodePin(pinLatLng.lat, pinLatLng.lng);
+          if (rev) {
+            resolvedLabel = rev;
+            if (syncAddressBox) addressInput.value = rev;
+          }
+        }
+
+        lookupStatus.textContent = `Saved pin: ${resolvedLabel || `${pinLatLng.lat.toFixed(5)}, ${pinLatLng.lng.toFixed(5)}`}`;
 
         try {
           const parcelBase = "https://gisdata.alleghenycounty.us/arcgis/rest/services/OPENDATA/Parcels/MapServer";
@@ -1001,7 +1026,7 @@
         dropPinModeBtn.classList.toggle("active-mode", dropPinMode);
         lookupStatus.textContent = dropPinMode
           ? "Click anywhere on the satellite map to place the new pin, then click Save Pin."
-          : "Satellite View • Drag pin or click \"Drop New Pin\" then click map";
+          : "Satellite View • Type address or drop pin & click Save Pin";
       });
 
       map.on("click", function (e) {
@@ -1009,54 +1034,85 @@
         pinMarker.setLatLng(e.latlng);
         dropPinMode = false;
         dropPinModeBtn.classList.remove("active-mode");
-        lookupStatus.textContent = "New pin placed — click Save Pin to confirm.";
+        lookupStatus.textContent = "New pin placed — click Save Pin to confirm & match address.";
       });
 
       pinMarker.on("dragend", function () {
-        lookupStatus.textContent = "Pin moved — click Save Pin to confirm.";
+        lookupStatus.textContent = "Pin moved — click Save Pin to confirm & match address.";
       });
 
       savePinBtn.addEventListener("click", function () {
-        saveCurrentPin(pinMarker.getLatLng(), addressInput.value.trim() || "Saved property pin");
+        saveCurrentPin(pinMarker.getLatLng(), "", true);
       });
 
-      async function fetchAddressSuggestions(rawQuery, autoPickFirst) {
+      async function queryGeocodeCandidates(rawQuery) {
         const q = (rawQuery || "").trim();
-        if (q.length < 4) {
+        if (q.length < 3) return [];
+        const biased = /pa\b|pennsylvania|wexford|pittsburgh|cranberry|warrendale|gibsonia|allison/i.test(q) ? q : `${q}, Wexford, PA`;
+
+        try {
+          const arcUrl = `https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates?f=pjson&SingleLine=${encodeURIComponent(biased)}&countryCode=USA&location=-80.0562,40.6317&maxLocations=5`;
+          const res = await fetch(arcUrl);
+          const data = await res.json();
+          if (data && Array.isArray(data.candidates) && data.candidates.length) {
+            return data.candidates.map((c) => ({
+              label: c.address,
+              lat: c.location.y,
+              lon: c.location.x
+            }));
+          }
+        } catch (err) {}
+
+        try {
+          const phUrl = `https://photon.komoot.io/api/?q=${encodeURIComponent(biased)}&lat=40.6317&lon=-80.0562&limit=5`;
+          const res = await fetch(phUrl);
+          const data = await res.json();
+          if (data && Array.isArray(data.features) && data.features.length) {
+            return data.features.map((f) => {
+              const p = f.properties || {};
+              const parts = [
+                [p.housenumber, p.street].filter(Boolean).join(" ") || p.name,
+                p.city || p.locality,
+                p.state,
+                p.postcode
+              ].filter(Boolean);
+              return {
+                label: parts.join(", "),
+                lat: f.geometry.coordinates[1],
+                lon: f.geometry.coordinates[0]
+              };
+            });
+          }
+        } catch (err) {}
+
+        return [];
+      }
+
+      async function fetchAddressSuggestions(rawQuery, autoPickFirst) {
+        const candidates = await queryGeocodeCandidates(rawQuery);
+        if (!candidates.length) {
           addressSuggestions.style.display = "none";
+          if (autoPickFirst) lookupStatus.textContent = "Address not found — try adding city/ZIP or drop pin on map.";
           return;
         }
-        const biased = /pa\b|pennsylvania|wexford|pittsburgh|cranberry|warrendale|gibsonia|allison/i.test(q) ? q : `${q}, Wexford, PA`;
-        const viewbox = "-80.25,40.48,-79.85,40.82";
-        const url = `https://nominatim.openstreetmap.org/search?format=json&limit=5&countrycodes=us&viewbox=${encodeURIComponent(viewbox)}&bounded=0&q=${encodeURIComponent(biased)}`;
-        try {
-          const res = await fetch(url, { headers: { Accept: "application/json" } });
-          const rows = await res.json();
-          if (!Array.isArray(rows) || !rows.length) {
-            addressSuggestions.style.display = "none";
-            return;
-          }
-          if (autoPickFirst) {
-            const first = rows[0];
-            addressInput.value = first.display_name;
-            addressSuggestions.style.display = "none";
-            map.setView([parseFloat(first.lat), parseFloat(first.lon)], 18);
-            saveCurrentPin(L.latLng(parseFloat(first.lat), parseFloat(first.lon)), first.display_name);
-            return;
-          }
-          addressSuggestions.innerHTML = rows
-            .map(
-              (r) => `
-              <div class="suggestion-row" data-lat="${r.lat}" data-lon="${r.lon}" data-name="${r.display_name.replace(/"/g, "&quot;")}">
-                ${r.display_name}
-              </div>
-            `
-            )
-            .join("");
-          addressSuggestions.style.display = "block";
-        } catch (err) {
+        if (autoPickFirst) {
+          const first = candidates[0];
+          addressInput.value = first.label;
           addressSuggestions.style.display = "none";
+          map.setView([first.lat, first.lon], 18);
+          saveCurrentPin(L.latLng(first.lat, first.lon), first.label, false);
+          return;
         }
+        addressSuggestions.innerHTML = candidates
+          .map(
+            (r) => `
+            <div class="suggestion-row" data-lat="${r.lat}" data-lon="${r.lon}" data-name="${r.label.replace(/"/g, "&quot;")}">
+              ${r.label}
+            </div>
+          `
+          )
+          .join("");
+        addressSuggestions.style.display = "block";
       }
 
       addressSuggestions.addEventListener("click", function (e) {
@@ -1068,7 +1124,7 @@
         addressInput.value = name;
         addressSuggestions.style.display = "none";
         map.setView([lat, lon], 18);
-        saveCurrentPin(L.latLng(lat, lon), name);
+        saveCurrentPin(L.latLng(lat, lon), name, false);
       });
 
       document.addEventListener("click", function (e) {
@@ -1079,12 +1135,19 @@
 
       addressInput.addEventListener("input", function () {
         clearTimeout(suggestTimer);
-        suggestTimer = setTimeout(() => fetchAddressSuggestions(addressInput.value, false), 420);
+        suggestTimer = setTimeout(() => fetchAddressSuggestions(addressInput.value, false), 300);
       });
 
-      addressInput.addEventListener("change", function () {
+      addressInput.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          clearTimeout(suggestTimer);
+          fetchAddressSuggestions(addressInput.value, true);
+        }
+      });
+
+      findAddressOnMapBtn.addEventListener("click", function () {
         clearTimeout(suggestTimer);
-        if (addressSuggestions.style.display === "block") return;
         fetchAddressSuggestions(addressInput.value, true);
       });
 
@@ -1254,6 +1317,7 @@
       }
 
       function recalculate() {
+        if (isResetting) return;
         syncPillUI();
         const selected = getSelectedServices();
         const obstacles = getSelectedYardObstacles();
@@ -1366,39 +1430,44 @@
           });
         }
 
-        // 3. Spring / Fall Cleanup ($150 minimum; Mulch & Go stays lower without hauling cost, while larger/heavier jobs scale fairly)
+        // 3. Spring / Fall Cleanup ($150 minimum; Mulch & Go stays at $150 min on standard jobs without hauling charges)
         if (hasCleanup) {
-          let volBase = 150;
-          if (cleanupModerateCheck.checked) volBase = 185;
-          if (isHeavyCleanup) volBase = 245;
-
           const isMulchAndGo = cleanupMulchGoCheck.checked;
-          const acreAdd =
-            lawnAcres <= 0.25
-              ? 0
-              : lawnAcres <= 0.5
-              ? 25
-              : lawnAcres <= 1.0
-              ? 60
-              : Math.round((lawnAcres - 1.0) * 95 + 60);
+          let low = 150;
+          let high = 175;
 
-          const mulchGoDiscount = isMulchAndGo ? -15 : 0;
-          const haulAdd = isHaulCleanup ? 65 : 0;
-          const shrubAdd = cleanupShrubAddonCheck.checked ? 35 : 0;
-          const treeAdd =
-            treeFactorCount * 20 +
-            (obstacles.includes("hill_slope") ? 18 : 0) +
-            (obstacles.includes("small_gate") ? 15 : 0);
-          const cleanupNoteAdd =
-            cleanupNoteText.includes("limb") || cleanupNoteText.includes("branch") || cleanupNoteText.includes("brush")
-              ? 20
-              : 0;
-          const loaderAdd = loaderTriggered ? 325 : 0;
+          if (isMulchAndGo && !loaderTriggered && !isHeavyCleanup) {
+            low = 150;
+            high = 175;
+          } else {
+            let volBase = 150;
+            if (cleanupModerateCheck.checked) volBase = 185;
+            if (isHeavyCleanup) volBase = 245;
 
-          const rawCleanup =
-            volBase + acreAdd + mulchGoDiscount + haulAdd + shrubAdd + treeAdd + cleanupNoteAdd + loaderAdd;
-          const low = Math.max(150, Math.round(rawCleanup));
-          const high = low + (loaderTriggered ? 175 : isMulchAndGo ? 25 : 35);
+            const acreAdd =
+              lawnAcres <= 0.25
+                ? 0
+                : lawnAcres <= 0.5
+                ? 25
+                : lawnAcres <= 1.0
+                ? 60
+                : Math.round((lawnAcres - 1.0) * 95 + 60);
+
+            const haulAdd = isHaulCleanup ? 65 : 0;
+            const shrubAdd = cleanupShrubAddonCheck.checked ? 35 : 0;
+            const treeAdd =
+              treeFactorCount * 20 +
+              (obstacles.includes("hill_slope") ? 18 : 0) +
+              (obstacles.includes("small_gate") ? 15 : 0);
+            const cleanupNoteAdd =
+              cleanupNoteText.includes("limb") || cleanupNoteText.includes("branch") || cleanupNoteText.includes("brush")
+                ? 20
+                : 0;
+            const loaderAdd = loaderTriggered ? 325 : 0;
+
+            low = Math.max(150, Math.round(volBase + acreAdd + haulAdd + shrubAdd + treeAdd + cleanupNoteAdd + loaderAdd));
+            high = low + (loaderTriggered ? 175 : 35);
+          }
 
           totalLow += low;
           totalHigh += high;
@@ -1436,6 +1505,7 @@
         }
 
         if (!jobLines.length) {
+          quoteHeading.textContent = "BALLPARK ROUGH QUOTE (WEXFORD & CRANBERRY AREA)";
           ballparkRange.textContent = "$0";
           ballparkSubline.textContent = "Select at least one service above to see your ballpark quote.";
           jobBreakdown.innerHTML = "";
@@ -1499,15 +1569,9 @@
       }
 
       function clearAndStartOver() {
+        isResetting = true;
         document.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
-          if (cb.name === "botcheck") return;
-          if (cb.name === "service_option") {
-            cb.checked = cb.value === "mowing";
-          } else if (cb.id === "mowWeeklyCheck" || cb.id === "mowMulchBlowCheck") {
-            cb.checked = true;
-          } else {
-            cb.checked = false;
-          }
+          cb.checked = false;
         });
 
         addressInput.value = "";
@@ -1533,11 +1597,12 @@
         parcelSource = "Default lot estimate";
         dropPinMode = false;
         dropPinModeBtn.classList.remove("active-mode");
-        lookupStatus.textContent = "Satellite View • Drag pin or click \"Drop New Pin\" then click map • Wexford & Cranberry, PA";
+        lookupStatus.textContent = "Satellite View • Type address or drop pin & click Save Pin";
 
         formStatus.className = "status-msg";
         formStatus.textContent = "";
 
+        isResetting = false;
         renderMapAndMiniBox();
         recalculate();
       }
