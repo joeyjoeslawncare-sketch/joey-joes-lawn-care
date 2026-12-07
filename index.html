@@ -118,8 +118,8 @@
     .mini-lot-card.snow-card { border-left-color: #58a6ff; }
     .mini-lot-lbl { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--gold); font-weight: 800; }
     .mini-lot-card.snow-card .mini-lot-lbl { color: #58a6ff; }
-    .mini-lot-val { font-size: 0.88rem; font-weight: 800; color: var(--ink); margin-top: 1px; }
-    .mini-lot-sub { font-size: 0.74rem; color: var(--muted); }
+    .mini-lot-val { font-size: 0.9rem; font-weight: 800; color: var(--ink); margin-top: 1px; }
+    .mini-lot-sub { font-size: 0.75rem; color: var(--muted); }
     .autocomplete-wrap { position: relative; }
     .suggestions-dropdown {
       position: absolute;
@@ -324,32 +324,32 @@
 
         <h2>Estimate Builder — Satellite Pin Map, Services &amp; Quote</h2>
         <p class="hint">
-          Type your address, drop and drag the single pin and click Save Pin, or trace your yard corners with Draw Yard Outline, then pick your services and add notes inside each service box.
+          Type your address, move the single pin and click Save Pin, or trace your yard corners with Draw Yard Outline — the map updates your address and exact acreage/sq ft live as you edit.
         </p>
 
         <div class="sub-heading">Property Pin, Yard Outline &amp; Address</div>
         <div class="unified-map-shell">
           <div class="map-controls">
-            <button type="button" class="btn btn-subtle" id="dropPinModeBtn">Drop New Pin</button>
+            <button type="button" class="btn btn-subtle" id="dropPinModeBtn">Move Single Pin</button>
             <button type="button" class="btn btn-gold" id="savePinBtn">Save Pin</button>
             <button type="button" class="btn btn-subtle" id="drawOutlineBtn">Draw Yard Outline</button>
             <button type="button" class="btn btn-gold" id="finishOutlineBtn" style="display:none;">Finish Outline</button>
             <button type="button" class="btn btn-subtle" id="clearOutlineBtn" style="display:none;">Clear Outline</button>
             <button type="button" class="btn btn-subtle" id="findAddressOnMapBtn">Find Address on Map</button>
             <span id="lookupStatus" style="font-size: 0.78rem; color: var(--muted); align-self: center; margin-left: auto;">
-              Satellite View • Single pin or Draw Yard Outline
+              Satellite View • Single pin only or Draw Yard Outline
             </span>
           </div>
           <div id="integratedMap" role="region" aria-label="Satellite property pin and yard outline map"></div>
           <div class="mini-lot-strip">
             <div class="mini-lot-card">
               <div class="mini-lot-lbl">Lawn / Lot Size</div>
-              <div class="mini-lot-val" id="miniLawnVal">Quarter-Acre Lot</div>
+              <div class="mini-lot-val" id="miniLawnVal">Quarter-Acre Lot • 0.25 ac (10,890 sq ft)</div>
               <div class="mini-lot-sub" id="miniLawnSub">Default lot estimate • save pin or draw yard outline</div>
             </div>
             <div class="mini-lot-card snow-card">
               <div class="mini-lot-lbl">Snow Driveway Size</div>
-              <div class="mini-lot-val" id="miniSnowVal">Standard Driveway</div>
+              <div class="mini-lot-val" id="miniSnowVal">2-Car Driveway (~850 sq ft)</div>
               <div class="mini-lot-sub" id="miniSnowSub">Standard snowfall • deeper snow may vary</div>
             </div>
           </div>
@@ -364,14 +364,14 @@
           <div>
             <label class="field-lbl" for="lotSizeSelect">Select Lot Size (Starts Unselected)</label>
             <select id="lotSizeSelect" name="selected_lot_size">
-              <option value="" selected>-- Unselected (Uses drawn outline, saved pin parcel, or default lot) --</option>
-              <option value="5000">Compact Lot</option>
-              <option value="10890">Quarter-Acre Lot</option>
-              <option value="16553">Medium Lot</option>
-              <option value="21780">Half-Acre Lot</option>
-              <option value="43560">One-Acre Property</option>
-              <option value="75000">Large Acreage Property</option>
-              <option value="108900">Extended Acreage Property</option>
+              <option value="" selected>-- Unselected (Uses drawn outline, saved pin parcel, or default 0.25 ac) --</option>
+              <option value="5000">Compact Lot (0.11 ac • 5,000 sq ft)</option>
+              <option value="10890">Quarter-Acre Lot (0.25 ac • 10,890 sq ft)</option>
+              <option value="16553">Medium Lot (0.38 ac • 16,553 sq ft)</option>
+              <option value="21780">Half-Acre Lot (0.50 ac • 21,780 sq ft)</option>
+              <option value="43560">One-Acre Property (1.00 ac • 43,560 sq ft)</option>
+              <option value="75000">Large Acreage Property (1.72 ac • 75,000 sq ft)</option>
+              <option value="108900">Extended Acreage Property (2.50 ac • 108,900 sq ft)</option>
             </select>
           </div>
         </div>
@@ -473,16 +473,16 @@
             <div class="row-group-label">Solo Mulch Load Size</div>
             <div class="grid-3">
               <label class="pill-check">
-                <input type="checkbox" class="mulch-yd-check" data-yd="1" name="mulch_1yd" value="Small Load" />
-                <span><strong>Small Load</strong><br /><small>Small bed refresh</small></span>
+                <input type="checkbox" class="mulch-yd-check" data-yd="1" name="mulch_1yd" value="1 Yard" />
+                <span><strong>1 Yard</strong><br /><small>Small bed refresh</small></span>
               </label>
               <label class="pill-check">
-                <input type="checkbox" class="mulch-yd-check" data-yd="2" name="mulch_2yd" value="Medium Load" />
-                <span><strong>Medium Load</strong><br /><small>Light solo spread</small></span>
+                <input type="checkbox" class="mulch-yd-check" data-yd="2" name="mulch_2yd" value="2 Yards" />
+                <span><strong>2 Yards</strong><br /><small>Light solo spread</small></span>
               </label>
               <label class="pill-check">
-                <input type="checkbox" class="mulch-yd-check" data-yd="3" name="mulch_3yd" value="Max Solo Load" />
-                <span><strong>Max Solo Load</strong><br /><small>Single-operator load</small></span>
+                <input type="checkbox" class="mulch-yd-check" data-yd="3" name="mulch_3yd" value="3 Yards" />
+                <span><strong>3 Yards</strong><br /><small>Max single-operator load</small></span>
               </label>
             </div>
             <div class="row-group-label">Bed Work &amp; Volume Check</div>
@@ -492,12 +492,12 @@
                 <span><strong>Bed Edging &amp; Weeding</strong><br /><small>Prep beds before spreading</small></span>
               </label>
               <label class="pill-check">
-                <input type="checkbox" id="mulchOver3Check" name="mulch_over_3_yds" value="Larger volume (In-person estimate required)" />
-                <span><strong>Larger Volume</strong><br /><small>In-person estimate required</small></span>
+                <input type="checkbox" id="mulchOver3Check" name="mulch_over_3_yds" value="Over 3 Yards (In-person estimate required)" />
+                <span><strong>Over 3 Yards</strong><br /><small>In-person estimate required</small></span>
               </label>
             </div>
             <div id="mulchOver3Alert" class="loader-alert">
-              Notice: Larger mulch volume requires an in-person estimate before finalizing.
+              Notice: Larger mulch volume (over 3 yards) requires an in-person estimate before finalizing.
             </div>
             <div class="panel-note-box">
               <label class="field-lbl" for="mulchNoteInput">Mulch Note</label>
@@ -579,14 +579,14 @@
             </p>
             <div class="row-group-label">Driveway Size</div>
             <div class="grid-4">
-              <label class="pill-check"><input type="checkbox" class="snow-car-check" data-cars="1" name="snow_1_car" value="Single Lane" /><span><strong>Single Lane</strong></span></label>
-              <label class="pill-check"><input type="checkbox" class="snow-car-check" data-cars="2" name="snow_2_car" value="Two-Car" /><span><strong>Two-Car</strong></span></label>
-              <label class="pill-check"><input type="checkbox" class="snow-car-check" data-cars="3" name="snow_3_car" value="Three-Car" /><span><strong>Three-Car</strong></span></label>
-              <label class="pill-check"><input type="checkbox" class="snow-car-check" data-cars="4" name="snow_4_car" value="Four-Car" /><span><strong>Four-Car</strong></span></label>
-              <label class="pill-check"><input type="checkbox" class="snow-car-check" data-cars="5" name="snow_5_car" value="Five-Car" /><span><strong>Five-Car</strong></span></label>
-              <label class="pill-check"><input type="checkbox" class="snow-car-check" data-cars="6" name="snow_6_car" value="Six-Car" /><span><strong>Six-Car</strong></span></label>
-              <label class="pill-check"><input type="checkbox" class="snow-car-check" data-cars="7" name="snow_7_car" value="Seven-Car" /><span><strong>Seven-Car</strong></span></label>
-              <label class="pill-check"><input type="checkbox" class="snow-car-check" data-cars="8" name="snow_8_car" value="Eight-Car" /><span><strong>Eight-Car</strong></span></label>
+              <label class="pill-check"><input type="checkbox" class="snow-car-check" data-cars="1" name="snow_1_car" value="1-Car Driveway" /><span><strong>1-Car Driveway</strong></span></label>
+              <label class="pill-check"><input type="checkbox" class="snow-car-check" data-cars="2" name="snow_2_car" value="2-Car Driveway" /><span><strong>2-Car Driveway</strong></span></label>
+              <label class="pill-check"><input type="checkbox" class="snow-car-check" data-cars="3" name="snow_3_car" value="3-Car Driveway" /><span><strong>3-Car Driveway</strong></span></label>
+              <label class="pill-check"><input type="checkbox" class="snow-car-check" data-cars="4" name="snow_4_car" value="4-Car Driveway" /><span><strong>4-Car Driveway</strong></span></label>
+              <label class="pill-check"><input type="checkbox" class="snow-car-check" data-cars="5" name="snow_5_car" value="5-Car Driveway" /><span><strong>5-Car Driveway</strong></span></label>
+              <label class="pill-check"><input type="checkbox" class="snow-car-check" data-cars="6" name="snow_6_car" value="6-Car Driveway" /><span><strong>6-Car Driveway</strong></span></label>
+              <label class="pill-check"><input type="checkbox" class="snow-car-check" data-cars="7" name="snow_7_car" value="7-Car Driveway" /><span><strong>7-Car Driveway</strong></span></label>
+              <label class="pill-check"><input type="checkbox" class="snow-car-check" data-cars="8" name="snow_8_car" value="8-Car Driveway" /><span><strong>8-Car Driveway</strong></span></label>
             </div>
             <div class="row-group-label">Walkways, Salt &amp; Surface</div>
             <div class="grid-3">
@@ -893,6 +893,11 @@
         return "Acreage Property";
       }
 
+      function formatLotFull(sqFt) {
+        const ac = (sqFt / SQFT_PER_ACRE).toFixed(2);
+        return `${formatLotLabel(sqFt)} • ${ac} ac (${Math.round(sqFt).toLocaleString()} sq ft)`;
+      }
+
       async function loadWexfordWeather() {
         try {
           const url = `https://api.open-meteo.com/v1/forecast?latitude=${HOME_LAT}&longitude=${HOME_LON}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&temperature_unit=fahrenheit&timezone=America%2FNew_York&forecast_days=3`;
@@ -912,8 +917,11 @@
             .map((dateStr, idx) => {
               const d = new Date(dateStr + "T12:00:00");
               const dayName = idx === 0 ? "Today" : d.toLocaleDateString("en-US", { weekday: "short" });
+              const hi = Math.round(data.daily.temperature_2m_max[idx]);
+              const lo = Math.round(data.daily.temperature_2m_min[idx]);
+              const pop = data.daily.precipitation_probability_max[idx] || 0;
               const cond = codeLabel(data.daily.weather_code[idx]);
-              return `<span class="weather-pill"><strong>${dayName}:</strong> ${cond}</span>`;
+              return `<span class="weather-pill"><strong>${dayName}:</strong> ${cond} ${hi}°/${lo}° (${pop}%)</span>`;
             })
             .join("");
         } catch (err) {
@@ -935,10 +943,16 @@
       let outlineLayer = null;
       let drawnYardSqFt = 0;
       let parcelSqFt = 10890;
-      let parcelSource = "Default lot estimate";
+      let parcelSource = "Default 0.25 ac";
       let suggestTimer = null;
 
+      // Single persistent pin — never creates a second marker
       const pinMarker = L.marker(pinLatLng, { draggable: true }).addTo(map);
+
+      function moveSinglePin(latLng) {
+        pinLatLng = L.latLng(latLng.lat, latLng.lng);
+        pinMarker.setLatLng(pinLatLng);
+      }
 
       function ringToSqFt(ring) {
         if (!Array.isArray(ring) || ring.length < 3) return 0;
@@ -971,7 +985,7 @@
         drawnYardSqFt = 0;
         clearOutlineBtn.style.display = "none";
         if (resetStatus) {
-          lookupStatus.textContent = "Satellite View • Single pin or Draw Yard Outline";
+          lookupStatus.textContent = "Satellite View • Single pin only or Draw Yard Outline";
         }
       }
 
@@ -997,9 +1011,22 @@
         }
       }
 
-      function finishYardOutline() {
+      function updateLiveOutlineMeasurement() {
+        if (outlinePoints.length >= 3) {
+          const ring = outlinePoints.map((ll) => [ll.lng, ll.lat]);
+          const measured = Math.round(ringToSqFt(ring));
+          if (measured > 200) {
+            drawnYardSqFt = measured;
+            lotSizeSelect.value = "";
+            renderMapAndMiniBox();
+            recalculate();
+          }
+        }
+      }
+
+      async function finishYardOutline() {
         if (outlinePoints.length < 3) {
-          lookupStatus.textContent = "Tap at least three corners around your yard before clicking Finish Outline.";
+          lookupStatus.textContent = "Tap at least 3 corners around your yard before clicking Finish Outline.";
           return;
         }
         drawOutlineMode = false;
@@ -1007,14 +1034,20 @@
         finishOutlineBtn.style.display = "none";
         clearOutlineBtn.style.display = "inline-flex";
         redrawOutlineShape(true);
+        updateLiveOutlineMeasurement();
 
-        const ring = outlinePoints.map((ll) => [ll.lng, ll.lat]);
-        const measured = Math.round(ringToSqFt(ring));
-        if (measured > 400) {
-          drawnYardSqFt = measured;
-          lotSizeSelect.value = "";
+        // Snap the single pin to the center of the traced yard and override address box
+        const boundsCenter = outlineLayer ? outlineLayer.getBounds().getCenter() : outlinePoints[0];
+        moveSinglePin(boundsCenter);
+
+        const rev = await reverseGeocodePin(pinLatLng.lat, pinLatLng.lng);
+        if (rev) {
+          addressInput.value = rev;
+          lookupStatus.textContent = `Outline saved: ${(drawnYardSqFt / SQFT_PER_ACRE).toFixed(2)} ac (${drawnYardSqFt.toLocaleString()} sq ft) • ${rev}`;
+        } else {
+          lookupStatus.textContent = `Outline saved: ${(drawnYardSqFt / SQFT_PER_ACRE).toFixed(2)} ac (${drawnYardSqFt.toLocaleString()} sq ft)`;
         }
-        lookupStatus.textContent = "Yard outline saved — estimate updated to traced turf area.";
+
         renderMapAndMiniBox();
         recalculate();
       }
@@ -1026,7 +1059,7 @@
 
       function getEffectiveLawnSqFt() {
         if (lotSizeSelect.value) return Number(lotSizeSelect.value);
-        if (drawnYardSqFt > 400) return drawnYardSqFt;
+        if (drawnYardSqFt > 200) return drawnYardSqFt;
         return parcelSqFt || 10890;
       }
 
@@ -1038,17 +1071,18 @@
 
       function renderMapAndMiniBox() {
         const lSq = getEffectiveLawnSqFt();
-        miniLawnVal.textContent = formatLotLabel(lSq);
+        miniLawnVal.textContent = formatLotFull(lSq);
         if (lotSizeSelect.value) {
-          miniLawnSub.textContent = "From selected lot size";
-        } else if (drawnYardSqFt > 400) {
-          miniLawnSub.textContent = "From traced yard outline on map";
+          miniLawnSub.textContent = "From selected lot size dropdown";
+        } else if (drawnYardSqFt > 200) {
+          miniLawnSub.textContent = "Live traced yard outline on satellite map";
         } else {
           miniLawnSub.textContent = `${parcelSource} • single pin`;
         }
 
         const cars = getSelectedSnowCars();
-        miniSnowVal.textContent = cars > 0 ? "Selected Driveway Size" : "Standard Driveway";
+        const sSq = getEffectiveSnowSqFt();
+        miniSnowVal.textContent = cars > 0 ? `${cars}-Car Driveway (~${sSq.toLocaleString()} sq ft)` : `2-Car Default (~${sSq.toLocaleString()} sq ft)`;
         miniSnowSub.textContent = "Standard snowfall • deeper snow may vary";
       }
 
@@ -1065,8 +1099,7 @@
       }
 
       async function saveCurrentPin(latLng, label, syncAddressBox) {
-        pinLatLng = L.latLng(latLng.lat, latLng.lng);
-        pinMarker.setLatLng(pinLatLng);
+        moveSinglePin(latLng);
         map.panTo(pinLatLng);
 
         let resolvedLabel = label || "";
@@ -1074,11 +1107,17 @@
           const rev = await reverseGeocodePin(pinLatLng.lat, pinLatLng.lng);
           if (rev) {
             resolvedLabel = rev;
-            if (syncAddressBox) addressInput.value = rev;
+            addressInput.value = rev;
           }
+        } else if (resolvedLabel) {
+          addressInput.value = resolvedLabel;
         }
 
-        lookupStatus.textContent = resolvedLabel ? `Saved pin: ${resolvedLabel}` : "Saved pin location";
+        // Clear any manual dropdown override so saved pin parcel size takes effect
+        lotSizeSelect.value = "";
+        lookupStatus.textContent = resolvedLabel
+          ? `Saved pin: ${resolvedLabel}`
+          : `Saved pin: ${pinLatLng.lat.toFixed(5)}, ${pinLatLng.lng.toFixed(5)}`;
 
         try {
           const parcelBase = "https://gisdata.alleghenycounty.us/arcgis/rest/services/OPENDATA/Parcels/MapServer";
@@ -1114,8 +1153,8 @@
         dropPinMode = !dropPinMode;
         dropPinModeBtn.classList.toggle("active-mode", dropPinMode);
         lookupStatus.textContent = dropPinMode
-          ? "Click on the satellite map to place the single pin, then click Save Pin."
-          : "Satellite View • Single pin or Draw Yard Outline";
+          ? "Click on the satellite map to move the single pin, then click Save Pin."
+          : "Satellite View • Single pin only or Draw Yard Outline";
       });
 
       drawOutlineBtn.addEventListener("click", function () {
@@ -1126,7 +1165,7 @@
         drawOutlineBtn.classList.add("active-mode");
         finishOutlineBtn.style.display = "inline-flex";
         clearOutlineBtn.style.display = "inline-flex";
-        lookupStatus.textContent = "Tap the corners of your lawn on the map, then click Finish Outline.";
+        lookupStatus.textContent = "Tap corners of your lawn on the map (numbers update live), then click Finish Outline.";
       });
 
       finishOutlineBtn.addEventListener("click", finishYardOutline);
@@ -1149,21 +1188,24 @@
           }).addTo(map);
           outlineDots.push(dot);
           redrawOutlineShape(false);
+          updateLiveOutlineMeasurement();
           lookupStatus.textContent =
             outlinePoints.length < 3
-              ? "Keep tapping corners around your lawn..."
-              : "Corner added — keep tapping or click Finish Outline.";
+              ? `Corner ${outlinePoints.length} placed — tap at least 3 corners...`
+              : `${outlinePoints.length} corners • ${(drawnYardSqFt / SQFT_PER_ACRE).toFixed(2)} ac (${drawnYardSqFt.toLocaleString()} sq ft) — tap more or click Finish Outline.`;
           return;
         }
         if (!dropPinMode) return;
-        pinMarker.setLatLng(e.latlng);
+        moveSinglePin(e.latlng);
         dropPinMode = false;
         dropPinModeBtn.classList.remove("active-mode");
-        lookupStatus.textContent = "New pin placed — click Save Pin to confirm and match address.";
+        lookupStatus.textContent = `Single pin moved (${e.latlng.lat.toFixed(5)}, ${e.latlng.lng.toFixed(5)}) — click Save Pin to update address.`;
       });
 
       pinMarker.on("dragend", function () {
-        lookupStatus.textContent = "Pin moved — click Save Pin to confirm and match address.";
+        const pos = pinMarker.getLatLng();
+        pinLatLng = pos;
+        lookupStatus.textContent = `Single pin moved (${pos.lat.toFixed(5)}, ${pos.lng.toFixed(5)}) — click Save Pin to update address.`;
       });
 
       savePinBtn.addEventListener("click", function () {
@@ -1217,7 +1259,7 @@
         const candidates = await queryGeocodeCandidates(rawQuery);
         if (!candidates.length) {
           addressSuggestions.style.display = "none";
-          if (autoPickFirst) lookupStatus.textContent = "Address not found — try adding city or drop pin on map.";
+          if (autoPickFirst) lookupStatus.textContent = "Address not found — try adding city or move single pin on map.";
           return;
         }
         if (autoPickFirst) {
@@ -1410,13 +1452,13 @@
 
         const areaSource = lotSizeSelect.value
           ? "Selected Lot Size"
-          : drawnYardSqFt > 400
+          : drawnYardSqFt > 200
           ? "Traced Yard Outline"
           : parcelSource;
 
         const propertyLines = [
           `Pin Location: ${pinLatLng.lat.toFixed(5)}, ${pinLatLng.lng.toFixed(5)}`,
-          `Lawn Area: ${lawnAcres} ac (${lawnSq.toLocaleString()} sq ft — ${areaSource})`,
+          `Lawn Area: ${formatLotLabel(lawnSq)} — ${lawnAcres} ac (${lawnSq.toLocaleString()} sq ft • ${areaSource})`,
           `Snow Area: ${snowSq.toLocaleString()} sq ft`,
           `Equipment Note: ${equip.name}`,
           totalLow > 0 ? `Calculated Estimate: $${totalLow} - $${totalHigh}` : null
@@ -1437,7 +1479,7 @@
         }
 
         const ruleFlags = [
-          mulchOver3 ? "Mulch: Larger volume (in-person estimate required)" : null,
+          mulchOver3 ? "Mulch: Over 3 yards (in-person estimate required)" : null,
           snowOver6 ? "Snow Depth: Deeper snowfall (price may vary)" : null,
           isGravelSnow ? "Snow Surface: Gravel driveway (backpack blower or shovel upcharge)" : null,
           generalNoteRaw ? `General Notes: ${generalNoteRaw}` : null,
@@ -1566,7 +1608,7 @@
           totalLow += low;
           totalHigh += high;
           estCosts += 12 + yds * 8 + (mulchOver3 ? 20 : 0);
-          const mulchLabel = mulchOver3 ? "Mulch (Larger Volume — In-Person Estimate)" : "Mulch";
+          const mulchLabel = mulchOver3 ? "Mulch (Over 3 Yards — In-Person Estimate)" : `Mulch (${yds} Yard${yds > 1 ? "s" : ""})`;
           jobLines.push({
             name: mulchLabel,
             range: mulchOver3 ? `$${low} – $${high} (In-person estimate)` : `$${low} – $${high}`,
@@ -1652,7 +1694,7 @@
           const surfaceLabel = isGravelSnow ? "Gravel Blower/Shovel Upcharge" : "Paved/Concrete";
           const depthLabel = snowOver6 ? " • Deeper Snow Varies" : " • Standard Snow";
           jobLines.push({
-            name: `Residential Snow (${surfaceLabel}${depthLabel})`,
+            name: `Residential Snow (${effectiveCars}-Car • ${surfaceLabel}${depthLabel})`,
             range: snowOver6 ? `$${low} – $${high} (Price may vary)` : `$${low} – $${high}`,
             note: snowNoteRaw || "None"
           });
@@ -1669,7 +1711,7 @@
               ? "COMBINED ESTIMATE SUMMARY"
               : "ESTIMATE SUMMARY (WEXFORD & CRANBERRY AREA)";
           ballparkRange.textContent = `$${totalLow} – $${totalHigh}`;
-          ballparkSubline.textContent = `${hasMowing ? freqTag + " • " : ""}${formatLotLabel(lawnSq)} • Estimate summary until verified`;
+          ballparkSubline.textContent = `${hasMowing ? freqTag + " • " : ""}${formatLotFull(lawnSq)} • Estimate summary until verified`;
           jobBreakdown.innerHTML = jobLines
             .map(
               (j) => `
@@ -1689,13 +1731,13 @@
         const custAddress = addressInput.value.trim();
         const areaSourceLabel = lotSizeSelect.value
           ? "Selected Lot Size"
-          : drawnYardSqFt > 400
+          : drawnYardSqFt > 200
           ? "Traced Yard Outline"
           : parcelSource;
 
         emailSubjectField.value =
           totalLow > 0 ? `New Estimate ($${totalLow} - $${totalHigh}) - ${custName}` : `New Estimate Inquiry - ${custName}`;
-        aiLotSummaryField.value = `Lawn: ${formatLotLabel(lawnSq)} (${lawnAcres} ac, ${areaSourceLabel}) | Snow: ${snowSq} sq ft`;
+        aiLotSummaryField.value = `Lawn: ${formatLotFull(lawnSq)} (${areaSourceLabel}) | Snow: ${snowSq.toLocaleString()} sq ft`;
         aiMowerMatchField.value = `${equip.name} (${equip.reason})`;
         candiceBgField.value = `Background check: Est. low $${totalLow} minus ~$${estCosts} est. fuel/dump/loader allowance = ~$${netBeforeLabor} before labor`;
         ballparkSummaryField.value =
@@ -1748,14 +1790,13 @@
         renderPhotoThumbs();
 
         clearYardOutline(false);
-        pinLatLng = L.latLng(HOME_LAT, HOME_LON);
-        pinMarker.setLatLng(pinLatLng);
+        moveSinglePin(L.latLng(HOME_LAT, HOME_LON));
         map.setView(pinLatLng, 18);
         parcelSqFt = 10890;
-        parcelSource = "Default lot estimate";
+        parcelSource = "Default 0.25 ac";
         dropPinMode = false;
         dropPinModeBtn.classList.remove("active-mode");
-        lookupStatus.textContent = "Satellite View • Single pin or Draw Yard Outline";
+        lookupStatus.textContent = "Satellite View • Single pin only or Draw Yard Outline";
 
         formStatus.className = "status-msg";
         formStatus.textContent = "";
