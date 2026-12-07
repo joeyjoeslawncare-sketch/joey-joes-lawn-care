@@ -946,7 +946,6 @@
       let parcelSource = "Default 0.25 ac";
       let suggestTimer = null;
 
-      // Single persistent pin — never creates a second marker
       const pinMarker = L.marker(pinLatLng, { draggable: true }).addTo(map);
 
       function moveSinglePin(latLng) {
@@ -1562,7 +1561,6 @@
         let totalHigh = 0;
         let estCosts = 8;
 
-        // 1. Lawn Mowing (with Mulch and Go leaf-mulching upcharge option)
         if (hasMowing) {
           const lotTierAdd = Math.max(0, (lawnSq / 1000 - 10) * 1.15);
           const accessAdd = obstacles.length * 3;
@@ -1593,7 +1591,6 @@
           });
         }
 
-        // 2. Mulch
         if (hasMulch) {
           const checkedYds = mulchYdChecks.filter((cb) => cb.checked).map((cb) => parseInt(cb.dataset.yd, 10));
           const yds = checkedYds.length ? Math.min(3, Math.max(...checkedYds)) : 2;
@@ -1614,7 +1611,6 @@
           });
         }
 
-        // 3. Spring / Fall Cleanup ($150 Light / $225 Moderate / $325 Heavy + Acreage + Wexford/North Hills Haul-Away Background Fees)
         if (hasCleanup) {
           let tier = "light";
           let volBase = 150;
@@ -1674,7 +1670,6 @@
           });
         }
 
-        // 4. Residential Snow Removal
         if (hasSnow) {
           const effectiveCars = snowCars > 0 ? snowCars : Math.max(1, Math.round(snowSq / 425));
           let snowBase = 50 + Math.max(0, effectiveCars - 1) * 12;
@@ -1864,7 +1859,7 @@
           const data = await resp.json();
           if (data.success) {
             formStatus.className = "status-msg status-ok";
-            formStatus.textContent = "Sent to Joey Joe's Lawn Care! Check your Gmail inbox (and Spam folder on the first test).";
+            formStatus.textContent = "Sent to Joey Joe's Lawn Care! Check your Gmail inbox (Updates or Primary tab).";
           } else {
             formStatus.className = "status-msg status-err";
             formStatus.textContent = data.message || "Could not send automatically—text Joe at (724) 321-1833.";
