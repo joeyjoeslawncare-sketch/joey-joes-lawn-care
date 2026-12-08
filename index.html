@@ -333,7 +333,15 @@
     }
     .panel-season-note { font-size: 0.84rem; color: var(--muted); margin: 0 0 12px; line-height: 1.48; }
     .row-group-label { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--gold); margin: 14px 0 7px; }
-    .panel-note-box { margin-top: 14px; padding-top: 12px; border-top: 1px solid #262b35; }
+    .panel-note-box {
+      margin-top: 14px;
+      padding: 12px;
+      border-top: 1px solid #262b35;
+      border: 1px solid #262b35;
+      border-radius: 7px;
+      background: #161920;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
     .panel-footer-bar {
       margin-top: 14px;
       padding-top: 12px;
@@ -566,7 +574,7 @@
     <section class="card">
       <form id="estimateForm" novalidate>
         <input type="hidden" name="access_key" value="0e458b0d-e463-4d04-b140-12e613e7ea4a" />
-        <input type="hidden" name="subject" id="emailSubject" value="New Bid Request — Joey Joe's Lawn Care" />
+        <input type="hidden" name="subject" id="emailSubject" value="New Estimate Request — Joey Joe's Lawn Care" />
         <input type="hidden" name="from_name" value="Joey Joe's Lawn Care Website" />
         <input type="checkbox" name="botcheck" style="display:none;" />
         <input type="hidden" id="ai_lot_summary" name="ai_lot_measurement" value="" />
@@ -576,9 +584,9 @@
         <input type="hidden" id="per_service_estimates_detail" name="per_service_estimates_and_notes" value="" />
         <textarea id="formatted_email_summary" name="message" style="display:none;"></textarea>
 
-        <h2>Bid &amp; Lot Check — One Service at a Time</h2>
+        <h2>Estimate Request &amp; Lot Check — One Service at a Time</h2>
         <p class="hint">
-          Enter your address, use the map to measure your yard or driveway if needed, flip through one service tab at a time, and hit <strong>Done</strong> when finished. Joe provides your bid.
+          Enter your address, use the map to measure your yard or driveway if needed, flip through one service tab at a time, and hit <strong>Done</strong> when finished. Joe reviews your estimate request.
         </p>
 
         <div class="field-row-2">
@@ -629,7 +637,7 @@
             <div class="mini-lot-card snow-card">
               <div class="mini-lot-lbl">Driveway Measurement</div>
               <div class="mini-lot-val" id="miniSnowVal">2-Car Driveway (~850 sq ft)</div>
-              <div class="mini-lot-sub" id="miniSnowSub">Select driveway size or trace on map for Joe's bid</div>
+              <div class="mini-lot-sub" id="miniSnowSub">Select driveway size or trace on map for your estimate request</div>
             </div>
           </div>
         </div>
@@ -655,7 +663,7 @@
               <span>Mulch</span>
               <span class="flip-tab-badge" id="badge-mulch">Flip</span>
             </span>
-            <span class="flip-tab-sub">Yards or measure &amp; bed work</span>
+            <span class="flip-tab-sub">Yards, delivery &amp; bed work</span>
           </button>
           <button type="button" class="flip-tab" data-service="cleanup" role="tab" aria-selected="false">
             <span class="flip-tab-top">
@@ -669,7 +677,7 @@
               <span>Residential Snow</span>
               <span class="flip-tab-badge" id="badge-snow">Flip</span>
             </span>
-            <span class="flip-tab-sub">Driveway, gravel, steps &amp; salt</span>
+            <span class="flip-tab-sub">Driveway, salt, steps &amp; access</span>
           </button>
         </div>
 
@@ -687,7 +695,7 @@
           <div id="mowingOptionsPanel" class="sub-panel">
             <div class="sub-panel-header">
               <div class="sub-panel-title">Lawn Mowing</div>
-              <div class="sub-panel-tag">Joe Provides Bid</div>
+              <div class="sub-panel-tag">Estimate Request</div>
             </div>
             <p class="panel-season-note">
               <strong>Includes:</strong> Cut, trim, edge &amp; blow within our 7-mile service area.
@@ -709,15 +717,15 @@
               </label>
             </div>
 
-            <div class="row-group-label">Clippings &amp; Leaf Mulching</div>
+            <div class="row-group-label">Clippings</div>
             <div class="grid-3">
+              <label class="pill-check">
+                <input type="checkbox" class="mow-clip-check single-group" data-group="mow-clip" data-clip="sidedischarge" id="mowSideDischargeCheck" name="mow_side_discharge" value="Side Discharge" />
+                <span><strong>Side Discharge</strong><br /><small>Standard side discharge</small></span>
+              </label>
               <label class="pill-check active">
                 <input type="checkbox" class="mow-clip-check single-group" data-group="mow-clip" data-clip="mulch" id="mowMulchDefaultCheck" name="mow_mulch_blow" value="Mulch" checked />
-                <span><strong>Mulch</strong><br /><small>Standard discharge mulch</small></span>
-              </label>
-              <label class="pill-check">
-                <input type="checkbox" class="mow-clip-check single-group" data-group="mow-clip" data-clip="mulchgo" id="mowMulchGoCheck" name="mow_mulch_and_go" value="Mulch and Go" />
-                <span><strong>Mulch and Go</strong><br /><small>Standard mow + light leaf mulching</small></span>
+                <span><strong>Mulch</strong><br /><small>Fine-chopped grass clippings into the turf</small></span>
               </label>
               <label class="pill-check">
                 <input type="checkbox" class="mow-clip-check single-group" data-group="mow-clip" data-clip="bag" id="mowBagCheck" name="mow_bag_clippings" value="Bag" />
@@ -740,12 +748,12 @@
                 <span><strong>Narrow Gate</strong><br /><small>Tighter than standard gate</small></span>
               </label>
               <label class="pill-check">
-                <input type="checkbox" name="mow_obstacle" value="fence_pets" />
-                <span><strong>Fence / Pets / Obstacles</strong><br /><small>Gate latch, pool, play set or pets</small></span>
+                <input type="checkbox" id="mowObstaclesPetsCheck" name="mow_obstacle" value="fence_pets" />
+                <span><strong>Fence / Pets / Obstacles</strong><br /><small>Gate latch, fence, pool, play set or pets</small></span>
               </label>
             </div>
 
-            <div class="panel-note-box">
+            <div class="panel-note-box" id="mowingNoteBox">
               <label class="field-lbl" for="mowingNoteInput">Lawn Mowing Note</label>
               <textarea id="mowingNoteInput" name="mowing_note" placeholder="Gate codes, slope details, turf condition, or pet info..."></textarea>
             </div>
@@ -759,7 +767,7 @@
           <div id="mulchOptionsPanel" class="sub-panel">
             <div class="sub-panel-header">
               <div class="sub-panel-title">Mulch</div>
-              <div class="sub-panel-tag">Joe Provides Bid</div>
+              <div class="sub-panel-tag">Estimate Request</div>
             </div>
             <p class="panel-season-note">
               <strong>Mulch &amp; Bed Work:</strong> Enter how many yards you want—or check <em>I Don't Know — Measure for Me</em>. Larger loads can be subcontracted.
@@ -774,7 +782,32 @@
               </div>
               <label class="pill-check">
                 <input type="checkbox" id="mulchDontKnowCheck" name="mulch_measure_for_me" value="I Don't Know — Measure for Me" />
-                <span><strong>I Don't Know — Measure for Me</strong><br /><small>Use map or measure beds for your bid</small></span>
+                <span><strong>I Don't Know — Measure for Me</strong><br /><small>Use map or measure beds for your estimate request</small></span>
+              </label>
+            </div>
+
+            <div class="row-group-label">Delivery &amp; Mulch Extras</div>
+            <div class="grid-4">
+              <div class="yard-input-card">
+                <label class="field-lbl" for="mulchDeliverySelect">Pick Up or Deliver</label>
+                <select id="mulchDeliverySelect" name="mulch_delivery_mode">
+                  <option value="Pick Up" selected>Pick Up</option>
+                  <option value="Deliver">Deliver</option>
+                  <option value="Not Sure">Not Sure</option>
+                </select>
+                <small>Pick Up, Deliver, or Not Sure</small>
+              </div>
+              <label class="pill-check">
+                <input type="checkbox" name="mulch_extra" value="Weed Barrier" />
+                <span><strong>Weed Barrier</strong><br /><small>Landscape fabric / weed suppression in beds</small></span>
+              </label>
+              <label class="pill-check">
+                <input type="checkbox" name="mulch_extra" value="Pruning" />
+                <span><strong>Pruning</strong><br /><small>Trimming back shrubs, perennials &amp; bed plants</small></span>
+              </label>
+              <label class="pill-check">
+                <input type="checkbox" name="mulch_extra" value="Debris Haul Off" />
+                <span><strong>Debris Haul Off</strong><br /><small>Hauling away pulled weeds, clippings &amp; yard debris</small></span>
               </label>
             </div>
 
@@ -832,10 +865,10 @@
           <div id="cleanupOptionsPanel" class="sub-panel">
             <div class="sub-panel-header">
               <div class="sub-panel-title">Spring / Fall Cleanup</div>
-              <div class="sub-panel-tag">Joe Provides Bid</div>
+              <div class="sub-panel-tag">Estimate Request</div>
             </div>
             <p class="panel-season-note">
-              <strong>Simple Yard Cleanup:</strong> Pick the season, leaf/debris level, and yard details—Joe sets the bid from your map and photos.
+              <strong>Simple Yard Cleanup:</strong> Pick the season, leaf/debris level, and yard details—Joe reviews your estimate request from your map and photos.
             </p>
 
             <div class="row-group-label">Season</div>
@@ -878,11 +911,11 @@
               </label>
               <label class="pill-check">
                 <input type="checkbox" name="cleanup_detail" value="Bag / Haul Away" />
-                <span><strong>Bag / Haul Away</strong><br /><small>Bagged or truck haul-off</small></span>
+                <span><strong>Bag / Haul Away</strong><br /><small>May require loader/truck ($300–$500+ by load &amp; access)</small></span>
               </label>
               <label class="pill-check">
-                <input type="checkbox" name="cleanup_detail" value="Landscape Beds" />
-                <span><strong>Landscape Beds</strong><br /><small>Clear leaves out of beds</small></span>
+                <input type="checkbox" name="cleanup_detail" value="Mulch Up the Leaves" />
+                <span><strong>Mulch Up the Leaves</strong><br /><small>Chop/mulch leaves into the turf</small></span>
               </label>
               <label class="pill-check">
                 <input type="checkbox" name="cleanup_obstacle" value="hill_slope_gate" />
@@ -904,10 +937,10 @@
           <div id="snowOptionsPanel" class="sub-panel">
             <div class="sub-panel-header">
               <div class="sub-panel-title">Residential Snow Removal</div>
-              <div class="sub-panel-tag">Joe Provides Bid</div>
+              <div class="sub-panel-tag">Estimate Request</div>
             </div>
             <p class="panel-season-note">
-              <strong>Snow Removal:</strong> Walks are included; check <em>Steps</em> if you have steps (often a noticeable set). Joe sets the bid from your driveway and conditions.
+              <strong>Snow Removal:</strong> Walks are included; check <em>Steps</em> if you have steps (often a full set). Joe reviews your estimate request from your driveway and conditions.
             </p>
 
             <div class="row-group-label">Driveway Size &amp; Gravel Check</div>
@@ -930,29 +963,30 @@
               </label>
             </div>
 
-            <div class="row-group-label">Steps, Salt &amp; Slope</div>
-            <div class="grid-4">
+            <div class="row-group-label">Salt, Steps &amp; Extra Access</div>
+            <div class="grid-3">
+              <div class="yard-input-card">
+                <label class="field-lbl" for="snowSaltSelect">Salt</label>
+                <select id="snowSaltSelect" name="snow_salt_option">
+                  <option value="No" selected>No</option>
+                  <option value="Ice Melt">Ice Melt</option>
+                  <option value="Pet-Friendly">Pet-Friendly</option>
+                </select>
+                <small>Defaults to No; choose Ice Melt or Pet-Friendly</small>
+              </div>
               <label class="pill-check">
                 <input type="checkbox" id="snowStepsCheck" name="snow_steps_checkbox" value="Steps" />
                 <span><strong>Steps</strong><br /><small>Walks included; check for steps (often a full set)</small></span>
               </label>
               <label class="pill-check">
-                <input type="checkbox" id="snowSaltCheck" name="snow_salt_checkbox" value="Ice Melt / Salt" />
-                <span><strong>Ice Melt / Salt</strong><br /><small>Standard ice melt treatment</small></span>
-              </label>
-              <label class="pill-check">
-                <input type="checkbox" id="snowPetSaltCheck" name="snow_pet_safe_salt_checkbox" value="Pet-Safe Salt" />
-                <span><strong>Pet-Safe Salt</strong><br /><small>Pet-friendly ice melt</small></span>
-              </label>
-              <label class="pill-check">
-                <input type="checkbox" id="snowSlopedCheck" name="snow_sloped_checkbox" value="Sloped" />
-                <span><strong>Sloped</strong><br /><small>Sloped driveway or grade</small></span>
+                <input type="checkbox" id="snowExtraAccessCheck" name="snow_extra_access" value="Extra Walkways / Deck / Rear Garage" />
+                <span><strong>Extra Walkways / Deck / Rear Garage</strong><br /><small>Back deck, side paths, or rear garage walk</small></span>
               </label>
             </div>
 
             <div class="panel-note-box">
               <label class="field-lbl" for="snowNoteInput">Snow Removal Note</label>
-              <textarea id="snowNoteInput" name="snow_note" placeholder="Steps details, sloped driveway, gravel notes, or access info..."></textarea>
+              <textarea id="snowNoteInput" name="snow_note" placeholder="Steps details, extra walkways/deck/garage, gravel notes, or access info..."></textarea>
             </div>
             <div class="panel-footer-bar">
               <button type="button" class="btn btn-subtle remove-service-btn" data-service="snow">Remove Service</button>
@@ -963,13 +997,13 @@
 
         <!-- FOLDED / DONE SERVICE STRIP -->
         <div class="done-services-box" id="doneServicesBox">
-          <div class="done-services-heading">Completed Services in Your Request</div>
+          <div class="done-services-heading">Completed Services in Your Estimate Request</div>
           <div class="done-chip-list" id="doneChipsList"></div>
         </div>
 
         <!-- "WOULD YOU LIKE TO ADD ANOTHER SERVICE TO YOUR ESTIMATE?" PROMPT -->
         <div class="add-more-prompt" id="addMorePrompt">
-          <div class="add-more-title">Would you like to add another service to your request?</div>
+          <div class="add-more-title">Would you like to add another service to your estimate request?</div>
           <p class="add-more-sub">Pick another service below or head straight to your contact info and send.</p>
           <div class="add-more-btns" id="addMoreButtons"></div>
         </div>
@@ -998,14 +1032,14 @@
         </div>
 
         <div id="gravelNoticeBox" class="gravel-notice-box">
-          GRAVEL DRIVEWAY NOTE: Backpack blower or shovel is used on gravel—Joe will provide your bid based on driveway size and conditions.
+          GRAVEL DRIVEWAY NOTE: Backpack blower or shovel is used on gravel—Joe will review your estimate request based on driveway size and conditions.
         </div>
 
         <div class="summary-banner" id="ballparkBox">
           <div style="font-size: 0.78rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted);" id="quoteHeading">
-            BID REQUEST SUMMARY (JOE SETS YOUR BID)
+            ESTIMATE REQUEST SUMMARY
           </div>
-          <div id="ballparkRange" class="ballpark-price">Bid Provided by Joe</div>
+          <div id="ballparkRange" class="ballpark-price">Estimate Request</div>
           <div id="ballparkSubline" style="font-size: 0.84rem; color: var(--muted);">
             Flip open a service tab above and use the map to measure your yard or driveway.
           </div>
@@ -1036,7 +1070,7 @@
 
         <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
           <button type="button" class="btn btn-outline" id="getRoughEstimateBtn">Refresh Summary</button>
-          <button type="submit" id="submitBtn" class="btn btn-gold">Send Request to Joe</button>
+          <button type="submit" id="submitBtn" class="btn btn-gold">Send Estimate Request</button>
           <button type="button" class="btn btn-subtle" id="clearStartOverBtn">Clear / Start Over</button>
           <a class="btn btn-subtle" href="sms:+17243211833">Text Joe Directly</a>
         </div>
@@ -1092,12 +1126,12 @@
             <p class="qa-a">Wet grass tears instead of cutting cleanly, clumps under decks, spreads turf disease, and risks ruts.</p>
           </div>
           <div class="qa-item">
-            <div class="qa-q">Mulch, Mulch and Go, or Bag?</div>
-            <p class="qa-a"><strong>Mulch</strong> is standard discharge mulch, <strong>Mulch and Go</strong> adds light leaf mulching, and <strong>Bag</strong> bags and hauls grass clippings.</p>
+            <div class="qa-q">Side Discharge, Mulch, or Bag?</div>
+            <p class="qa-a"><strong>Side Discharge</strong> is standard side discharge, <strong>Mulch</strong> chops clippings into the turf, and <strong>Bag</strong> bags and hauls grass clippings.</p>
           </div>
           <div class="qa-item">
-            <div class="qa-q">How do snow, steps, and gravel driveways work?</div>
-            <p class="qa-a">Walks are included; check <em>Steps</em> if you have steps. Paved/concrete uses a snow blower; gravel uses a backpack blower or shovel, and Joe gives your bid.</p>
+            <div class="qa-q">How do snow, salt, steps, and gravel driveways work?</div>
+            <p class="qa-a">Walks are included; check <em>Steps</em> if you have steps. Salt defaults to <em>No</em> unless you choose <em>Ice Melt</em> or <em>Pet-Friendly</em>, and extra walkways/deck/rear garage can be checked in one block.</p>
           </div>
         </div>
       </div>
@@ -1121,6 +1155,8 @@
       const HOME_LAT = 40.6317;
       const HOME_LON = -80.0562;
       const SQFT_PER_ACRE = 43560;
+      const WEB3FORMS_ACCESS_KEY = "0e458b0d-e463-4d04-b140-12e613e7ea4a";
+      const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
 
       const SERVICE_ORDER = ["mowing", "mulch", "cleanup", "snow"];
       const SERVICE_TITLES = {
@@ -1154,6 +1190,7 @@
       const cleanupObstacleCheckboxes = Array.from(document.querySelectorAll('input[name="cleanup_obstacle"]'));
       const cleanupDetailCheckboxes = Array.from(document.querySelectorAll('input[name="cleanup_detail"]'));
       const mulchAccessCheckboxes = Array.from(document.querySelectorAll('input[name="mulch_access"]'));
+      const mulchExtraCheckboxes = Array.from(document.querySelectorAll('input[name="mulch_extra"]'));
 
       const panels = {
         mowing: document.getElementById("mowingOptionsPanel"),
@@ -1174,13 +1211,17 @@
       const addMorePrompt = document.getElementById("addMorePrompt");
       const addMoreButtons = document.getElementById("addMoreButtons");
 
+      const mowSideDischargeCheck = document.getElementById("mowSideDischargeCheck");
       const mowMulchDefaultCheck = document.getElementById("mowMulchDefaultCheck");
-      const mowMulchGoCheck = document.getElementById("mowMulchGoCheck");
+      const mowBagCheck = document.getElementById("mowBagCheck");
       const mowTallCheck = document.getElementById("mowTallCheck");
+      const mowObstaclesPetsCheck = document.getElementById("mowObstaclesPetsCheck");
+      const mowingNoteBox = document.getElementById("mowingNoteBox");
       const mowingNoteInput = document.getElementById("mowingNoteInput");
 
       const mulchYardsNumber = document.getElementById("mulchYardsNumber");
       const mulchDontKnowCheck = document.getElementById("mulchDontKnowCheck");
+      const mulchDeliverySelect = document.getElementById("mulchDeliverySelect");
       const mulchBedChecks = Array.from(document.querySelectorAll(".mulch-bed-check"));
       const mulchNoteInput = document.getElementById("mulchNoteInput");
 
@@ -1190,10 +1231,9 @@
 
       const snowDrivewaySelect = document.getElementById("snowDrivewaySelect");
       const snowGravelCheck = document.getElementById("snowGravelCheck");
+      const snowSaltSelect = document.getElementById("snowSaltSelect");
       const snowStepsCheck = document.getElementById("snowStepsCheck");
-      const snowSaltCheck = document.getElementById("snowSaltCheck");
-      const snowPetSaltCheck = document.getElementById("snowPetSaltCheck");
-      const snowSlopedCheck = document.getElementById("snowSlopedCheck");
+      const snowExtraAccessCheck = document.getElementById("snowExtraAccessCheck");
       const snowNoteInput = document.getElementById("snowNoteInput");
 
       const customerName = document.getElementById("customerName");
@@ -1239,6 +1279,7 @@
       let addMoreDismissed = false;
       let isResetting = false;
       let isSubmitting = false;
+      let lastPetsTriggerState = false;
 
       function setupDrawer(btn, body, icon, openLabel, closedLabel) {
         if (!btn || !body || !icon) return;
@@ -1465,7 +1506,7 @@
 
         const snowSummary = getEffectiveSnowSummary();
         miniSnowVal.textContent = snowSummary;
-        miniSnowSub.textContent = "Joe provides bid from driveway size & conditions";
+        miniSnowSub.textContent = "Joe reviews your estimate request from driveway size & conditions";
       }
 
       async function reverseGeocodePin(lat, lng) {
@@ -1771,10 +1812,21 @@
       function serviceHasAnyInput(serviceKey) {
         const panel = panels[serviceKey];
         if (!panel) return false;
+        if (serviceKey === "mowing") {
+          const nonDefaultChecked = Array.from(panel.querySelectorAll('input[type="checkbox"]')).some(
+            (cb) => cb !== mowMulchDefaultCheck && cb.checked
+          );
+          const noteInPanel = Array.from(panel.querySelectorAll("textarea")).some((ta) => ta.value.trim().length > 0);
+          return nonDefaultChecked || noteInPanel;
+        }
         const checkedInPanel = Array.from(panel.querySelectorAll('input[type="checkbox"]')).some((cb) => cb.checked);
         const noteInPanel = Array.from(panel.querySelectorAll("textarea")).some((ta) => ta.value.trim().length > 0);
         const numInPanel = Array.from(panel.querySelectorAll('input[type="number"]')).some((num) => num.value && Number(num.value) > 0);
-        const selectInPanel = Array.from(panel.querySelectorAll("select")).some((sel) => sel.value && sel.value !== "");
+        const selectInPanel = Array.from(panel.querySelectorAll("select")).some((sel) => {
+          if (sel === snowSaltSelect) return sel.value && sel.value !== "No";
+          if (sel === mulchDeliverySelect) return sel.value && sel.value !== "Pick Up";
+          return sel.value && sel.value !== "";
+        });
         return checkedInPanel || noteInPanel || numInPanel || selectInPanel;
       }
 
@@ -1821,6 +1873,12 @@
         });
         if (serviceKey === "mowing" && mowMulchDefaultCheck) {
           mowMulchDefaultCheck.checked = true;
+        }
+        if (serviceKey === "mulch" && mulchDeliverySelect) {
+          mulchDeliverySelect.value = "Pick Up";
+        }
+        if (serviceKey === "snow" && snowSaltSelect) {
+          snowSaltSelect.value = "No";
         }
       }
 
@@ -1870,8 +1928,8 @@
       }
 
       function getMowingClippingsLabel() {
-        if (document.getElementById("mowBagCheck").checked) return "Bag";
-        if (mowMulchGoCheck.checked) return "Mulch and Go";
+        if (mowBagCheck && mowBagCheck.checked) return "Bag";
+        if (mowSideDischargeCheck && mowSideDischargeCheck.checked) return "Side Discharge";
         return "Mulch";
       }
 
@@ -1883,6 +1941,23 @@
       function getCleanupLevel() {
         const checked = cleanupLevelChecks.find((cb) => cb.checked);
         return checked ? checked.dataset.level : "Light";
+      }
+
+      function syncObstaclesPetsNoteTrigger(forceFocus) {
+        const triggered = Boolean(mowObstaclesPetsCheck && mowObstaclesPetsCheck.checked);
+        if (mowingNoteBox) {
+          mowingNoteBox.style.borderColor = triggered ? "var(--gold)" : "#262b35";
+          mowingNoteBox.style.boxShadow = triggered ? "0 0 0 1px var(--gold)" : "none";
+        }
+        if (mowingNoteInput) {
+          mowingNoteInput.placeholder = triggered
+            ? "Gate latch, fence, pet info (dogs/fenced yard), or yard obstacles to watch for..."
+            : "Gate codes, slope details, turf condition, or pet info...";
+          if (triggered && forceFocus && !lastPetsTriggerState && document.activeElement !== mowingNoteInput && !mowingNoteInput.value.trim()) {
+            mowingNoteInput.focus();
+          }
+        }
+        lastPetsTriggerState = triggered;
       }
 
       function syncPillUI() {
@@ -1949,7 +2024,7 @@
         const blocks = [];
 
         const headerLines = [
-          "JOEY JOE'S LAWN CARE - BID REQUEST",
+          "JOEY JOE'S LAWN CARE - ESTIMATE REQUEST",
           custName ? `Customer: ${custName}` : null,
           custPhone ? `Phone: ${custPhone}` : null,
           custEmail ? `Email: ${custEmail}` : null,
@@ -2025,7 +2100,7 @@
         if (foldedKeys.length > 0) {
           doneChipsList.innerHTML = foldedKeys
             .map((key) => {
-              const item = jobByService[key] || { name: SERVICE_TITLES[key], summary: "Ready for Joe's bid", note: "None" };
+              const item = jobByService[key] || { name: SERVICE_TITLES[key], summary: "Ready for estimate request", note: "None" };
               return `
                 <div class="done-chip">
                   <div class="done-chip-main">
@@ -2084,10 +2159,12 @@
         }
       }
 
-      function recalculate() {
+      function recalculate(allowPetsFocus) {
         if (isResetting) return;
         syncCommittedServices();
         syncPillUI();
+        syncObstaclesPetsNoteTrigger(Boolean(allowPetsFocus));
+
         const selected = getSelectedServices();
         const hasMowing = selected.includes("mowing");
         const hasMulch = selected.includes("mulch");
@@ -2098,6 +2175,7 @@
         const cleanupObstacles = hasCleanup ? cleanupObstacleCheckboxes.filter((cb) => cb.checked).map((cb) => cb.value) : [];
         const cleanupDetails = hasCleanup ? cleanupDetailCheckboxes.filter((cb) => cb.checked).map((cb) => cb.value) : [];
         const mulchAccess = hasMulch ? mulchAccessCheckboxes.filter((cb) => cb.checked).map((cb) => cb.value) : [];
+        const mulchExtras = hasMulch ? mulchExtraCheckboxes.filter((cb) => cb.checked).map((cb) => cb.value) : [];
 
         const cleanupSeasonVal = getCleanupSeason();
         const cleanupDebrisVal = getCleanupLevel();
@@ -2122,9 +2200,8 @@
 
         const isGravelSnow = hasSnow && (snowGravelCheck.checked || snowNoteText.includes("gravel"));
         const hasSnowSteps = hasSnow && snowStepsCheck.checked;
-        const hasSnowSalt = hasSnow && snowSaltCheck.checked;
-        const hasSnowPetSalt = hasSnow && snowPetSaltCheck.checked;
-        const hasSnowSloped = hasSnow && snowSlopedCheck.checked;
+        const snowSaltVal = hasSnow && snowSaltSelect ? snowSaltSelect.value || "No" : "No";
+        const hasSnowExtraAccess = hasSnow && snowExtraAccessCheck && snowExtraAccessCheck.checked;
         gravelNoticeBox.style.display = isGravelSnow ? "block" : "none";
         submitBtn.disabled = isSubmitting || selected.length === 0;
 
@@ -2143,7 +2220,7 @@
         if (hasMowing) {
           const lotTierAdd = Math.max(0, (lawnSq / 1000 - 10) * 1.15);
           const accessAdd = mowObstacles.length * 3 + (mowTallCheck.checked ? 12 : 0);
-          const clipAdd = clipLabel === "Bag" ? 16 + lawnAcres * 10 : clipLabel === "Mulch and Go" ? 30 : 0;
+          const clipAdd = clipLabel === "Bag" ? 16 + lawnAcres * 10 : clipLabel === "Side Discharge" ? 6 : 0;
           let mowLow;
           if (isOneTimeMow) {
             const oneTimeCalc = Math.round(150 + lotTierAdd * 1.2 + accessAdd + clipAdd + equip.surcharge);
@@ -2176,6 +2253,7 @@
         if (hasMulch) {
           const rawYards = mulchYardsNumber.value ? Math.max(1, parseInt(mulchYardsNumber.value, 10) || 1) : 0;
           const measureForMe = mulchDontKnowCheck.checked;
+          const deliveryMode = mulchDeliverySelect ? mulchDeliverySelect.value || "Pick Up" : "Pick Up";
           const selectedBed = mulchBedChecks.find((cb) => cb.checked);
           const bedLabel = selectedBed ? selectedBed.value : "Bed Work Selected";
 
@@ -2188,8 +2266,9 @@
               : bedLabel === "Light Bed Clean Out"
               ? 35
               : 0;
+          const extrasAdd = mulchExtras.length * 20 + (deliveryMode === "Deliver" ? 35 : 0);
           const accessAdd = mulchAccess.length * 15;
-          const mLow = Math.round(70 + baseYards * 55 + bedAdd + accessAdd);
+          const mLow = Math.round(70 + baseYards * 55 + bedAdd + extrasAdd + accessAdd);
           const mHigh = mLow + 35 + baseYards * 5;
           internalLow += mLow;
           internalHigh += mHigh;
@@ -2200,7 +2279,8 @@
             : rawYards > 0
             ? `${rawYards} Yard${rawYards > 1 ? "s" : ""}`
             : "Yards To Be Confirmed";
-          const mulchParts = [loadDesc];
+          const mulchParts = [loadDesc, deliveryMode];
+          if (mulchExtras.length) mulchParts.push(...mulchExtras);
           if (selectedBed) mulchParts.push(bedLabel);
           if (mulchAccess.length) mulchParts.push(...mulchAccess);
 
@@ -2242,21 +2322,19 @@
           else if (dLabel.includes("5–6")) sLow = 95;
           else if (dLabel.includes("7–8+")) sLow = 120;
           if (hasSnowSteps) sLow += 20;
-          if (hasSnowSalt) sLow += 15;
-          if (hasSnowPetSalt) sLow += 20;
-          if (hasSnowSloped) sLow += 15;
+          if (snowSaltVal === "Ice Melt") sLow += 15;
+          else if (snowSaltVal === "Pet-Friendly") sLow += 20;
+          if (hasSnowExtraAccess) sLow += 20;
           if (isGravelSnow) sLow += 25;
           const sHigh = sLow + 25;
           internalLow += sLow;
           internalHigh += sHigh;
           estCosts += 10;
 
-          const sParts = [dLabel, "Walks Included"];
+          const sParts = [dLabel, "Walks Included", `Salt: ${snowSaltVal}`];
           if (isGravelSnow) sParts.push("Gravel Driveway");
           if (hasSnowSteps) sParts.push("Steps");
-          if (hasSnowSalt) sParts.push("Ice Melt / Salt");
-          if (hasSnowPetSalt) sParts.push("Pet-Safe Salt");
-          if (hasSnowSloped) sParts.push("Sloped");
+          if (hasSnowExtraAccess) sParts.push("Extra Walkways / Deck / Rear Garage");
 
           const entry = {
             name: "Residential Snow Removal",
@@ -2270,22 +2348,22 @@
         renderFlipTabsAndPrompts(jobByService);
 
         if (!jobLines.length) {
-          quoteHeading.textContent = "BID REQUEST SUMMARY (JOE SETS YOUR BID)";
-          ballparkRange.textContent = "Bid Provided by Joe";
+          quoteHeading.textContent = "ESTIMATE REQUEST SUMMARY";
+          ballparkRange.textContent = "Estimate Request";
           ballparkSubline.textContent = "Flip open a service tab above and use the map to measure your yard or driveway.";
           jobBreakdown.innerHTML = "";
         } else {
           quoteHeading.textContent =
             jobLines.length > 1
-              ? "COMBINED BID REQUEST SUMMARY"
-              : "BID REQUEST SUMMARY (JOE SETS YOUR BID)";
-          ballparkRange.textContent = "Bid Provided by Joe";
-          ballparkSubline.textContent = `${formatLotFull(lawnSq)} • Joe reviews your selections, measurements & photos to give your bid`;
+              ? "COMBINED ESTIMATE REQUEST SUMMARY"
+              : "ESTIMATE REQUEST SUMMARY";
+          ballparkRange.textContent = "Estimate Request";
+          ballparkSubline.textContent = `${formatLotFull(lawnSq)} • Joe reviews your selections, measurements & photos for your estimate request`;
           jobBreakdown.innerHTML = jobLines
             .map(
               (j) => `
               <div class="service-quote-box">
-                <div class="service-quote-top"><span>${j.name}</span><span>Bid by Joe</span></div>
+                <div class="service-quote-top"><span>${j.name}</span><span>Estimate Request</span></div>
                 <div class="service-quote-note">${j.summary}</div>
                 <div class="service-quote-note">Note: ${j.note}</div>
               </div>
@@ -2305,13 +2383,13 @@
           ? "Measured Outline on Map"
           : parcelSource;
 
-        emailSubjectField.value = `New Bid Request - ${custName}`;
+        emailSubjectField.value = `New Estimate Request - ${custName}`;
         aiLotSummaryField.value = `Lawn: ${formatLotFull(lawnSq)} (${areaSourceLabel}) | Snow: ${snowSummary}`;
         aiMowerMatchField.value = `${equip.name} (${equip.reason})`;
         candiceBgField.value = `Private reference: ~$${internalLow}-$${internalHigh} minus ~$${estCosts} est. fuel/haul allowance = ~$${netBeforeLabor} before labor`;
         ballparkSummaryField.value =
           jobLines.length > 0
-            ? `Bid by Joe (${jobLines.map((j) => `${j.name}: ${j.summary}`).join(" | ")})`
+            ? `Estimate Request (${jobLines.map((j) => `${j.name}: ${j.summary}`).join(" | ")})`
             : "No services selected";
         perServiceDetailField.value = jobLines.length
           ? jobLines.map((j) => `[${j.name}] ${j.summary} | Note: ${j.note}`).join(" || ")
@@ -2339,6 +2417,7 @@
         doneServices.clear();
         committedServices.clear();
         addMoreDismissed = false;
+        lastPetsTriggerState = false;
 
         document.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
           cb.checked = false;
@@ -2347,7 +2426,13 @@
           mowMulchDefaultCheck.checked = true;
         }
         mulchYardsNumber.value = "";
+        if (mulchDeliverySelect) {
+          mulchDeliverySelect.value = "Pick Up";
+        }
         snowDrivewaySelect.value = "";
+        if (snowSaltSelect) {
+          snowSaltSelect.value = "No";
+        }
 
         addressInput.value = "";
         addressSuggestions.style.display = "none";
@@ -2380,7 +2465,7 @@
 
         isResetting = false;
         renderMapAndMiniBox();
-        recalculate();
+        recalculate(false);
       }
 
       document.querySelectorAll("input, select, textarea").forEach((el) => {
@@ -2394,18 +2479,18 @@
           if (el === snowDrivewaySelect) {
             renderMapAndMiniBox();
           }
-          recalculate();
+          recalculate(el === mowObstaclesPetsCheck);
         });
-        el.addEventListener("input", recalculate);
+        el.addEventListener("input", () => recalculate(false));
       });
 
       lotSizeSelect.addEventListener("change", function () {
         renderMapAndMiniBox();
-        recalculate();
+        recalculate(false);
       });
 
       getRoughEstimateBtn.addEventListener("click", function () {
-        recalculate();
+        recalculate(false);
         document.getElementById("ballparkBox").scrollIntoView({ behavior: "smooth", block: "nearest" });
       });
 
@@ -2414,26 +2499,38 @@
       form.addEventListener("submit", async function (e) {
         e.preventDefault();
         if (isSubmitting) return;
-        recalculate();
+        recalculate(false);
+
         if (getSelectedServices().length === 0) {
           formStatus.className = "status-msg status-err";
-          formStatus.textContent = "Please flip open and select at least one service above before sending.";
+          formStatus.textContent = "Please flip open and select at least one service above before sending your estimate request.";
           return;
         }
+
+        const cleanName = customerName.value.trim();
+        const cleanPhone = customerPhone.value.trim();
+        const cleanAddress = addressInput.value.trim();
+        if (!cleanAddress || !cleanName || !cleanPhone) {
+          formStatus.className = "status-msg status-err";
+          formStatus.textContent = "Please enter your address, name, and best phone number before sending.";
+          return;
+        }
+
         isSubmitting = true;
         submitBtn.disabled = true;
         submitBtn.textContent = "Sending...";
         formStatus.className = "status-msg status-ok";
-        formStatus.textContent = "Sending your bid request and map check to Joe...";
+        formStatus.textContent = "Sending your estimate request and map check to Joe...";
+
         try {
           const payload = {
-            access_key: "0e458b0d-e463-4d04-b140-12e613e7ea4a",
+            access_key: WEB3FORMS_ACCESS_KEY,
             subject: emailSubjectField.value,
             from_name: "Joey Joe's Lawn Care Website",
-            name: customerName.value.trim(),
-            phone: customerPhone.value.trim(),
+            name: cleanName,
+            phone: cleanPhone,
             email: customerEmail.value.trim() || "not-provided@joeyjoeslawncare.com",
-            address: addressInput.value.trim(),
+            address: cleanAddress,
             ballpark_estimate: ballparkSummaryField.value,
             per_service_estimates_and_notes: perServiceDetailField.value,
             ai_lot_measurement: aiLotSummaryField.value,
@@ -2441,7 +2538,8 @@
             candice_background_notes: candiceBgField.value,
             message: formattedEmailField.value
           };
-          const resp = await fetch("https://api.web3forms.com/submit", {
+
+          const resp = await fetch(WEB3FORMS_ENDPOINT, {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
@@ -2449,27 +2547,35 @@
             },
             body: JSON.stringify(payload)
           });
-          const data = await resp.json();
-          if (data.success) {
+
+          const rawText = await resp.text();
+          let data = null;
+          try {
+            data = JSON.parse(rawText);
+          } catch (parseErr) {
+            data = null;
+          }
+
+          if (resp.ok && data && data.success) {
             formStatus.className = "status-msg status-ok";
-            formStatus.textContent = "Sent to Joey Joe's Lawn Care! Check your Gmail inbox (Updates or Primary tab).";
+            formStatus.textContent = "Estimate request sent to Joey Joe's Lawn Care! Check your Gmail inbox (Updates or Primary tab).";
           } else {
             formStatus.className = "status-msg status-err";
-            formStatus.textContent = data.message || "Could not send automatically—text Joe at (724) 321-1833.";
+            formStatus.textContent = (data && data.message) || "Could not send automatically—text Joe at (724) 321-1833.";
           }
         } catch (err) {
           formStatus.className = "status-msg status-err";
-          formStatus.textContent = "Network issue submitting form—text or call Joe directly at (724) 321-1833.";
+          formStatus.textContent = "Network issue submitting estimate request—text or call Joe directly at (724) 321-1833.";
         } finally {
           isSubmitting = false;
-          submitBtn.textContent = "Send Request to Joe";
-          recalculate();
+          submitBtn.textContent = "Send Estimate Request";
+          recalculate(false);
         }
       });
 
       loadWexfordWeather();
       renderMapAndMiniBox();
-      recalculate();
+      recalculate(false);
     })();
   </script>
 </body>
