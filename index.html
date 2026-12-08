@@ -23,6 +23,7 @@
       --ok-bg: rgba(46, 160, 67, 0.15);
       --ok-line: #2ea043;
     }
+
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
@@ -32,6 +33,7 @@
       color: var(--ink);
       line-height: 1.55;
     }
+
     header.site-header {
       background: linear-gradient(180deg, #070809 0%, #121418 100%);
       border-bottom: 4px solid var(--gold);
@@ -65,6 +67,7 @@
       gap: 12px;
       align-items: center;
     }
+
     .weather-strip {
       margin-top: 16px;
       padding: 11px 16px;
@@ -89,6 +92,7 @@
       color: var(--ink);
       line-height: 1.35;
     }
+
     .btn {
       display: inline-flex;
       align-items: center;
@@ -110,6 +114,7 @@
     .btn-subtle { background: var(--panel); color: var(--ink); border-color: var(--line); }
     .btn-subtle:hover, .btn-subtle.active-mode { border-color: var(--gold); background: var(--gold-soft); color: var(--gold-bright); }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
     .page-wrap { max-width: 1180px; margin: 22px auto 32px; padding: 0 18px; }
     .card {
       background: var(--card);
@@ -124,12 +129,15 @@
     .section-divider { border: 0; border-top: 1px solid var(--line); margin: 20px 0; }
     .sub-heading { margin: 0 0 6px; font-size: 1.06rem; font-weight: 800; color: var(--gold-bright); line-height: 1.35; }
     .hint { margin: 0 0 14px; color: var(--muted); font-size: 0.89rem; line-height: 1.5; }
+
     .field { margin-bottom: 16px; }
     .field-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
     @media (max-width: 680px) { .field-row-2 { grid-template-columns: 1fr; } }
+
     .address-row { display: flex; gap: 10px; align-items: stretch; }
     .address-row input { flex: 1 1 auto; min-width: 0; }
     .address-map-btn { white-space: nowrap; padding: 8px 14px; font-size: 0.85rem; }
+
     label.field-lbl { display: block; font-weight: 700; font-size: 0.86rem; margin-bottom: 6px; color: var(--ink); line-height: 1.35; }
     input[type="text"], input[type="tel"], input[type="email"], input[type="number"], select, textarea {
       width: 100%;
@@ -144,6 +152,7 @@
     }
     input:focus, select:focus, textarea:focus { outline: 2px solid var(--gold); border-color: var(--gold); }
     textarea { min-height: 70px; resize: vertical; }
+
     .unified-map-shell {
       display: none;
       background: #121418;
@@ -164,6 +173,7 @@
     .mini-lot-card.snow-card .mini-lot-lbl { color: #58a6ff; }
     .mini-lot-val { font-size: 0.9rem; font-weight: 800; color: var(--ink); margin-top: 2px; }
     .mini-lot-sub { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+
     .autocomplete-wrap { position: relative; }
     .suggestions-dropdown {
       position: absolute;
@@ -191,12 +201,9 @@
       gap: 10px;
       margin-bottom: 16px;
     }
-    @media (max-width: 820px) {
-      .flip-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (max-width: 480px) {
-      .flip-bar { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 820px) { .flip-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 480px) { .flip-bar { grid-template-columns: 1fr; } }
+
     .flip-tab {
       display: flex;
       flex-direction: column;
@@ -214,10 +221,7 @@
       font-family: inherit;
       transition: border-color 0.15s ease, background 0.15s ease;
     }
-    .flip-tab:hover {
-      border-color: rgba(247, 181, 0, 0.65);
-      background: #232731;
-    }
+    .flip-tab:hover { border-color: rgba(247, 181, 0, 0.65); background: #232731; }
     .flip-tab.is-active {
       border-color: var(--gold);
       background: var(--gold-soft);
@@ -249,21 +253,9 @@
       border: 1px solid var(--line);
       white-space: nowrap;
     }
-    .flip-tab.is-active .flip-tab-badge {
-      background: var(--gold);
-      color: #111111;
-      border-color: var(--gold);
-    }
-    .flip-tab.is-done:not(.is-active) .flip-tab-badge {
-      background: var(--ok-bg);
-      color: #86efac;
-      border-color: var(--ok-line);
-    }
-    .flip-tab-sub {
-      font-size: 0.78rem;
-      color: var(--muted);
-      line-height: 1.35;
-    }
+    .flip-tab.is-active .flip-tab-badge { background: var(--gold); color: #111111; border-color: var(--gold); }
+    .flip-tab.is-done:not(.is-active) .flip-tab-badge { background: var(--ok-bg); color: #86efac; border-color: var(--ok-line); }
+    .flip-tab-sub { font-size: 0.78rem; color: var(--muted); line-height: 1.35; }
 
     .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
@@ -302,8 +294,16 @@
       line-height: 1.42;
       user-select: none;
     }
-    .pill-check input[type="checkbox"] { margin-top: 2px; width: 17px; height: 17px; accent-color: var(--gold); flex: 0 0 auto; cursor: pointer; }
+    .pill-check input[type="checkbox"] {
+      margin-top: 2px;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--gold);
+      flex: 0 0 auto;
+      cursor: pointer;
+    }
     .pill-check.active { border-color: var(--gold); background: var(--gold-soft); }
+
     .sub-panel {
       display: none;
       background: #121418;
@@ -332,11 +332,17 @@
       border-radius: 999px;
     }
     .panel-season-note { font-size: 0.84rem; color: var(--muted); margin: 0 0 12px; line-height: 1.48; }
-    .row-group-label { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--gold); margin: 14px 0 7px; }
+    .row-group-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--gold);
+      margin: 14px 0 7px;
+    }
     .panel-note-box {
       margin-top: 14px;
       padding: 12px;
-      border-top: 1px solid #262b35;
       border: 1px solid #262b35;
       border-radius: 7px;
       background: #161920;
@@ -400,23 +406,9 @@
       border-radius: 8px;
     }
     .add-more-prompt.visible { display: block; }
-    .add-more-title {
-      font-size: 0.95rem;
-      font-weight: 800;
-      color: var(--gold-bright);
-      margin: 0 0 4px;
-    }
-    .add-more-sub {
-      font-size: 0.84rem;
-      color: var(--muted);
-      margin: 0 0 12px;
-    }
-    .add-more-btns {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-    }
+    .add-more-title { font-size: 0.95rem; font-weight: 800; color: var(--gold-bright); margin: 0 0 4px; }
+    .add-more-sub { font-size: 0.84rem; color: var(--muted); margin: 0 0 12px; }
+    .add-more-btns { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 
     .photo-box { background: #121418; border: 1px solid var(--gold); border-radius: 7px; padding: 12px 14px; font-size: 0.86rem; }
     .photo-toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 8px; }
@@ -448,6 +440,7 @@
       cursor: pointer;
     }
     .photo-count-note { font-size: 0.82rem; color: var(--muted); }
+
     .summary-banner {
       background: #0d0e11;
       border: 1px solid var(--line);
@@ -458,9 +451,17 @@
     }
     .ballpark-price { font-size: 1.45rem; font-weight: 800; color: var(--gold-bright); margin: 4px 0; line-height: 1.25; }
     .job-breakdown { margin-top: 12px; padding-top: 12px; border-top: 1px solid #262a34; display: flex; flex-direction: column; gap: 10px; }
-    .service-quote-box { background: #15181f; border: 1px solid #2c323e; border-left: 3px solid var(--gold); border-radius: 7px; padding: 10px 12px; font-size: 0.86rem; }
+    .service-quote-box {
+      background: #15181f;
+      border: 1px solid #2c323e;
+      border-left: 3px solid var(--gold);
+      border-radius: 7px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+    }
     .service-quote-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-weight: 700; }
     .service-quote-note { margin-top: 4px; font-size: 0.8rem; color: var(--muted); }
+
     .gravel-notice-box {
       display: none;
       background: rgba(247, 181, 0, 0.12);
@@ -473,9 +474,11 @@
       font-size: 0.86rem;
       font-weight: 700;
     }
+
     .status-msg { margin-top: 12px; padding: 11px 14px; border-radius: 7px; font-size: 0.86rem; display: none; }
     .status-ok { display: block; background: var(--ok-bg); border: 1px solid var(--ok-line); color: #dcfce7; }
     .status-err { display: block; background: var(--danger-bg); border: 1px solid var(--danger-line); color: var(--danger-ink); }
+
     .drawer-toggle-btn {
       width: 100%;
       display: flex;
@@ -503,12 +506,21 @@
     }
     .drawer-body { display: none; margin-top: 14px; }
     .drawer-body.open { display: block; }
+
     .crew-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
     @media (max-width: 900px) { .crew-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 580px) { .crew-grid { grid-template-columns: 1fr; } }
+
     .qa-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     @media (max-width: 780px) { .qa-grid { grid-template-columns: 1fr; } }
-    .qa-item, .crew-item { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--gold); border-radius: 8px; padding: 13px 15px; }
+
+    .qa-item, .crew-item {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--gold);
+      border-radius: 8px;
+      padding: 13px 15px;
+    }
     .qa-q, .crew-name { font-weight: 800; font-size: 0.94rem; color: var(--gold-bright); margin-bottom: 5px; }
     .qa-a, .crew-desc { font-size: 0.86rem; color: var(--ink); margin: 0; line-height: 1.48; }
     .crew-tag {
@@ -524,6 +536,7 @@
       padding: 2px 7px;
       margin-bottom: 6px;
     }
+
     footer.site-footer {
       max-width: 1180px;
       margin: 0 auto 44px;
@@ -554,7 +567,7 @@
       <div class="header-top">
         <div>
           <h1 class="brand-title">JOEY JOE'S LAWN CARE</h1>
-          <p class="brand-sub">Wexford &amp; Cranberry, PA • Solo Operator • 7-Mile Radius</p>
+          <p class="brand-sub">Wexford &amp; Cranberry, PA &bull; Solo Operator &bull; 7-Mile Radius</p>
         </div>
         <div class="header-actions">
           <a class="btn btn-gold" href="sms:+17243211833">Text Joe: (724) 321-1833</a>
@@ -577,6 +590,7 @@
         <input type="hidden" name="subject" id="emailSubject" value="New Estimate Request — Joey Joe's Lawn Care" />
         <input type="hidden" name="from_name" value="Joey Joe's Lawn Care Website" />
         <input type="checkbox" name="botcheck" style="display:none;" />
+
         <input type="hidden" id="ai_lot_summary" name="ai_lot_measurement" value="" />
         <input type="hidden" id="ai_mower_match" name="ai_auto_mower_match" value="" />
         <input type="hidden" id="candice_background_check" name="candice_background_notes" value="" />
@@ -604,13 +618,13 @@
             <label class="field-lbl" for="lotSizeSelect">Lot Size (Optional)</label>
             <select id="lotSizeSelect" name="selected_lot_size">
               <option value="" selected>-- Auto (Pin / Outline / 0.25 ac) --</option>
-              <option value="5000">Compact Lot (0.11 ac • 5,000 sq ft)</option>
-              <option value="10890">Quarter-Acre Lot (0.25 ac • 10,890 sq ft)</option>
-              <option value="16553">Medium Lot (0.38 ac • 16,553 sq ft)</option>
-              <option value="21780">Half-Acre Lot (0.50 ac • 21,780 sq ft)</option>
-              <option value="43560">One-Acre Property (1.00 ac • 43,560 sq ft)</option>
-              <option value="75000">Large Acreage Property (1.72 ac • 75,000 sq ft)</option>
-              <option value="108900">Extended Acreage Property (2.50 ac • 108,900 sq ft)</option>
+              <option value="5000">Compact Lot (0.11 ac &bull; 5,000 sq ft)</option>
+              <option value="10890">Quarter-Acre Lot (0.25 ac &bull; 10,890 sq ft)</option>
+              <option value="16553">Medium Lot (0.38 ac &bull; 16,553 sq ft)</option>
+              <option value="21780">Half-Acre Lot (0.50 ac &bull; 21,780 sq ft)</option>
+              <option value="43560">One-Acre Property (1.00 ac &bull; 43,560 sq ft)</option>
+              <option value="75000">Large Acreage Property (1.72 ac &bull; 75,000 sq ft)</option>
+              <option value="108900">Extended Acreage Property (2.50 ac &bull; 108,900 sq ft)</option>
             </select>
           </div>
         </div>
@@ -624,14 +638,14 @@
             <button type="button" class="btn btn-subtle" id="clearOutlineBtn" style="display:none;">Clear Outline</button>
             <button type="button" class="btn btn-subtle" id="findAddressOnMapBtn">Find Address on Map</button>
             <span id="lookupStatus" style="font-size: 0.78rem; color: var(--muted); align-self: center; margin-left: auto;">
-              Satellite View • Pin location or trace yard / driveway outline to measure
+              Satellite View &bull; Pin location or trace yard / driveway outline to measure
             </span>
           </div>
           <div id="integratedMap" role="region" aria-label="Satellite property pin and yard measurement map"></div>
           <div class="mini-lot-strip">
             <div class="mini-lot-card">
               <div class="mini-lot-lbl">Lawn / Lot Measurement</div>
-              <div class="mini-lot-val" id="miniLawnVal">Quarter-Acre Lot • 0.25 ac (10,890 sq ft)</div>
+              <div class="mini-lot-val" id="miniLawnVal">Quarter-Acre Lot &bull; 0.25 ac (10,890 sq ft)</div>
               <div class="mini-lot-sub" id="miniLawnSub">Save pin or draw yard outline to measure</div>
             </div>
             <div class="mini-lot-card snow-card">
@@ -663,7 +677,7 @@
               <span>Mulch</span>
               <span class="flip-tab-badge" id="badge-mulch">Flip</span>
             </span>
-            <span class="flip-tab-sub">Yards, delivery &amp; bed work</span>
+            <span class="flip-tab-sub">Yards, delivery &amp; mulch extras</span>
           </button>
           <button type="button" class="flip-tab" data-service="cleanup" role="tab" aria-selected="false">
             <span class="flip-tab-top">
@@ -757,6 +771,7 @@
               <label class="field-lbl" for="mowingNoteInput">Lawn Mowing Note</label>
               <textarea id="mowingNoteInput" name="mowing_note" placeholder="Gate codes, slope details, turf condition, or pet info..."></textarea>
             </div>
+
             <div class="panel-footer-bar">
               <button type="button" class="btn btn-subtle remove-service-btn" data-service="mowing">Remove Service</button>
               <button type="button" class="btn btn-gold done-service-btn" data-service="mowing">Done &#10003;</button>
@@ -811,50 +826,11 @@
               </label>
             </div>
 
-            <div class="row-group-label">Bed Work / Bed Clean Out</div>
-            <div class="grid-4">
-              <label class="pill-check">
-                <input type="checkbox" class="mulch-bed-check single-group" data-group="mulch-bed" name="mulch_install_only" value="Mulch Install Only" />
-                <span><strong>Mulch Install Only</strong><br /><small>Spread mulch over beds</small></span>
-              </label>
-              <label class="pill-check">
-                <input type="checkbox" class="mulch-bed-check single-group" data-group="mulch-bed" name="mulch_light_cleanout" value="Light Bed Clean Out" />
-                <span><strong>Light Bed Clean Out</strong><br /><small>Light weeds &amp; debris pull</small></span>
-              </label>
-              <label class="pill-check">
-                <input type="checkbox" class="mulch-bed-check single-group" data-group="mulch-bed" name="mulch_moderate_cleanout" value="Moderate Bed Clean Out" />
-                <span><strong>Moderate Bed Clean Out</strong><br /><small>Steady bed clearing &amp; prep</small></span>
-              </label>
-              <label class="pill-check">
-                <input type="checkbox" class="mulch-bed-check single-group" data-group="mulch-bed" name="mulch_heavy_cleanout" value="Heavy Bed Clean Out" />
-                <span><strong>Heavy Bed Clean Out</strong><br /><small>Heavy overgrowth &amp; cleanup</small></span>
-              </label>
-            </div>
-
-            <div class="row-group-label">Yard &amp; Bed Access</div>
-            <div class="grid-4">
-              <label class="pill-check">
-                <input type="checkbox" name="mulch_access" value="Hill / Slope" />
-                <span><strong>Hill / Slope</strong><br /><small>Sloped beds or yard</small></span>
-              </label>
-              <label class="pill-check">
-                <input type="checkbox" name="mulch_access" value="Narrow Gate" />
-                <span><strong>Narrow Gate</strong><br /><small>Tighter gate clearance</small></span>
-              </label>
-              <label class="pill-check">
-                <input type="checkbox" name="mulch_access" value="Front Beds Only" />
-                <span><strong>Front Beds Only</strong><br /><small>Front yard beds</small></span>
-              </label>
-              <label class="pill-check">
-                <input type="checkbox" name="mulch_access" value="Front & Back Beds" />
-                <span><strong>Front &amp; Back Beds</strong><br /><small>Front, side &amp; back beds</small></span>
-              </label>
-            </div>
-
             <div class="panel-note-box">
               <label class="field-lbl" for="mulchNoteInput">Mulch Note</label>
               <textarea id="mulchNoteInput" name="mulch_note" placeholder="Mulch color, bed areas, or yard access details..."></textarea>
             </div>
+
             <div class="panel-footer-bar">
               <button type="button" class="btn btn-subtle remove-service-btn" data-service="mulch">Remove Service</button>
               <button type="button" class="btn btn-gold done-service-btn" data-service="mulch">Done &#10003;</button>
@@ -927,6 +903,7 @@
               <label class="field-lbl" for="cleanupNoteInput">Spring / Fall Cleanup Note</label>
               <textarea id="cleanupNoteInput" name="cleanup_note" placeholder="Any extra details about leaves, trees, beds, or yard access..."></textarea>
             </div>
+
             <div class="panel-footer-bar">
               <button type="button" class="btn btn-subtle remove-service-btn" data-service="cleanup">Remove Service</button>
               <button type="button" class="btn btn-gold done-service-btn" data-service="cleanup">Done &#10003;</button>
@@ -988,6 +965,7 @@
               <label class="field-lbl" for="snowNoteInput">Snow Removal Note</label>
               <textarea id="snowNoteInput" name="snow_note" placeholder="Steps details, extra walkways/deck/garage, gravel notes, or access info..."></textarea>
             </div>
+
             <div class="panel-footer-bar">
               <button type="button" class="btn btn-subtle remove-service-btn" data-service="snow">Remove Service</button>
               <button type="button" class="btn btn-gold done-service-btn" data-service="snow">Done &#10003;</button>
@@ -1074,6 +1052,7 @@
           <button type="button" class="btn btn-subtle" id="clearStartOverBtn">Clear / Start Over</button>
           <a class="btn btn-subtle" href="sms:+17243211833">Text Joe Directly</a>
         </div>
+
         <div id="formStatus" class="status-msg" role="status"></div>
       </form>
     </section>
@@ -1189,7 +1168,6 @@
       const mowObstacleCheckboxes = Array.from(document.querySelectorAll('input[name="mow_obstacle"]'));
       const cleanupObstacleCheckboxes = Array.from(document.querySelectorAll('input[name="cleanup_obstacle"]'));
       const cleanupDetailCheckboxes = Array.from(document.querySelectorAll('input[name="cleanup_detail"]'));
-      const mulchAccessCheckboxes = Array.from(document.querySelectorAll('input[name="mulch_access"]'));
       const mulchExtraCheckboxes = Array.from(document.querySelectorAll('input[name="mulch_extra"]'));
 
       const panels = {
@@ -1198,14 +1176,12 @@
         cleanup: document.getElementById("cleanupOptionsPanel"),
         snow: document.getElementById("snowOptionsPanel")
       };
-
       const badgeEls = {
         mowing: document.getElementById("badge-mowing"),
         mulch: document.getElementById("badge-mulch"),
         cleanup: document.getElementById("badge-cleanup"),
         snow: document.getElementById("badge-snow")
       };
-
       const doneServicesBox = document.getElementById("doneServicesBox");
       const doneChipsList = document.getElementById("doneChipsList");
       const addMorePrompt = document.getElementById("addMorePrompt");
@@ -1222,7 +1198,6 @@
       const mulchYardsNumber = document.getElementById("mulchYardsNumber");
       const mulchDontKnowCheck = document.getElementById("mulchDontKnowCheck");
       const mulchDeliverySelect = document.getElementById("mulchDeliverySelect");
-      const mulchBedChecks = Array.from(document.querySelectorAll(".mulch-bed-check"));
       const mulchNoteInput = document.getElementById("mulchNoteInput");
 
       const cleanupSeasonChecks = Array.from(document.querySelectorAll(".cleanup-season-check"));
@@ -1260,6 +1235,7 @@
       const submitBtn = document.getElementById("submitBtn");
       const formStatus = document.getElementById("formStatus");
       const gravelNoticeBox = document.getElementById("gravelNoticeBox");
+
       const quoteHeading = document.getElementById("quoteHeading");
       const ballparkRange = document.getElementById("ballparkRange");
       const ballparkSubline = document.getElementById("ballparkSubline");
@@ -1301,7 +1277,6 @@
           setTimeout(() => map.invalidateSize(), 60);
         }
       }
-
       toggleMapBtn.addEventListener("click", function () {
         setMapShellOpen(!mapShell.classList.contains("open"));
       });
@@ -1327,6 +1302,7 @@
           const res = await fetch(url);
           const data = await res.json();
           if (!data || !data.daily || !Array.isArray(data.daily.time)) throw new Error("No weather");
+
           const codeLabel = (code) => {
             if (code === 0) return "Clear";
             if (code <= 3) return "Partly Cloudy";
@@ -1336,6 +1312,7 @@
             if (code <= 86) return "Snow Showers";
             return "Storms";
           };
+
           weatherDaysContainer.innerHTML = data.daily.time
             .map((dateStr, idx) => {
               const d = new Date(dateStr + "T12:00:00");
@@ -1425,10 +1402,7 @@
             fillOpacity: 0.22
           }).addTo(map);
         } else {
-          outlineLayer = L.polyline(outlinePoints, {
-            color: "#f7b500",
-            weight: 3
-          }).addTo(map);
+          outlineLayer = L.polyline(outlinePoints, { color: "#f7b500", weight: 3 }).addTo(map);
         }
       }
 
@@ -1459,7 +1433,6 @@
 
         const boundsCenter = outlineLayer ? outlineLayer.getBounds().getCenter() : outlinePoints[0];
         moveSinglePin(boundsCenter);
-
         const rev = await reverseGeocodePin(pinLatLng.lat, pinLatLng.lng);
         if (rev) {
           addressInput.value = rev;
@@ -1467,7 +1440,6 @@
         } else {
           lookupStatus.textContent = `Measured: ${(drawnYardSqFt / SQFT_PER_ACRE).toFixed(2)} ac (${drawnYardSqFt.toLocaleString()} sq ft)`;
         }
-
         renderMapAndMiniBox();
         recalculate();
       }
@@ -1604,7 +1576,6 @@
       });
 
       finishOutlineBtn.addEventListener("click", finishYardOutline);
-
       clearOutlineBtn.addEventListener("click", function () {
         clearYardOutline(true);
         renderMapAndMiniBox();
@@ -1624,10 +1595,9 @@
           outlineDots.push(dot);
           redrawOutlineShape(false);
           updateLiveOutlineMeasurement();
-          lookupStatus.textContent =
-            outlinePoints.length < 3
-              ? `Corner ${outlinePoints.length} placed — tap at least 3 corners...`
-              : `${outlinePoints.length} corners • ${(drawnYardSqFt / SQFT_PER_ACRE).toFixed(2)} ac (${drawnYardSqFt.toLocaleString()} sq ft) — tap more or click Finish Outline.`;
+          lookupStatus.textContent = outlinePoints.length < 3
+            ? `Corner ${outlinePoints.length} placed — tap at least 3 corners...`
+            : `${outlinePoints.length} corners • ${(drawnYardSqFt / SQFT_PER_ACRE).toFixed(2)} ac (${drawnYardSqFt.toLocaleString()} sq ft) — tap more or click Finish Outline.`;
           return;
         }
         if (!dropPinMode) return;
@@ -1651,20 +1621,14 @@
         const q = (rawQuery || "").trim();
         if (q.length < 3) return [];
         const biased = /pa\b|pennsylvania|wexford|pittsburgh|cranberry|warrendale|gibsonia|allison/i.test(q) ? q : `${q}, Wexford, PA`;
-
         try {
           const arcUrl = `https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates?f=pjson&SingleLine=${encodeURIComponent(biased)}&countryCode=USA&location=-80.0562,40.6317&maxLocations=5`;
           const res = await fetch(arcUrl);
           const data = await res.json();
           if (data && Array.isArray(data.candidates) && data.candidates.length) {
-            return data.candidates.map((c) => ({
-              label: c.address,
-              lat: c.location.y,
-              lon: c.location.x
-            }));
+            return data.candidates.map((c) => ({ label: c.address, lat: c.location.y, lon: c.location.x }));
           }
         } catch (err) {}
-
         try {
           const phUrl = `https://photon.komoot.io/api/?q=${encodeURIComponent(biased)}&lat=40.6317&lon=-80.0562&limit=5`;
           const res = await fetch(phUrl);
@@ -1672,21 +1636,11 @@
           if (data && Array.isArray(data.features) && data.features.length) {
             return data.features.map((f) => {
               const p = f.properties || {};
-              const parts = [
-                [p.housenumber, p.street].filter(Boolean).join(" ") || p.name,
-                p.city || p.locality,
-                p.state,
-                p.postcode
-              ].filter(Boolean);
-              return {
-                label: parts.join(", "),
-                lat: f.geometry.coordinates[1],
-                lon: f.geometry.coordinates[0]
-              };
+              const parts = [[p.housenumber, p.street].filter(Boolean).join(" ") || p.name, p.city || p.locality, p.state, p.postcode].filter(Boolean);
+              return { label: parts.join(", "), lat: f.geometry.coordinates[1], lon: f.geometry.coordinates[0] };
             });
           }
         } catch (err) {}
-
         return [];
       }
 
@@ -1707,13 +1661,11 @@
           return;
         }
         addressSuggestions.innerHTML = candidates
-          .map(
-            (r) => `
+          .map((r) => `
             <div class="suggestion-row" data-lat="${r.lat}" data-lon="${r.lon}" data-name="${r.label.replace(/"/g, "&quot;")}">
               ${r.label}
             </div>
-          `
-          )
+          `)
           .join("");
         addressSuggestions.style.display = "block";
       }
@@ -1767,6 +1719,7 @@
         }
         clearPhotosBtn.style.display = "inline-flex";
         photoCountNote.textContent = `${selectedPhotoFiles.length} photo${selectedPhotoFiles.length > 1 ? "s" : ""} selected (${selectedPhotoFiles.map((f) => f.name).join(", ")}) — text photos to (724) 321-1833 for instant delivery`;
+
         selectedPhotoFiles.forEach((file, idx) => {
           const card = document.createElement("div");
           card.className = "photo-thumb-card";
@@ -1798,6 +1751,7 @@
         photoInput.value = "";
         renderPhotoThumbs();
       });
+
       clearPhotosBtn.addEventListener("click", function () {
         selectedPhotoFiles = [];
         photoInput.value = "";
@@ -1859,18 +1813,10 @@
       function clearServiceInputs(serviceKey) {
         const panel = panels[serviceKey];
         if (!panel) return;
-        panel.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
-          cb.checked = false;
-        });
-        panel.querySelectorAll('input[type="number"]').forEach((num) => {
-          num.value = "";
-        });
-        panel.querySelectorAll("textarea").forEach((ta) => {
-          ta.value = "";
-        });
-        panel.querySelectorAll("select").forEach((sel) => {
-          sel.value = "";
-        });
+        panel.querySelectorAll('input[type="checkbox"]').forEach((cb) => { cb.checked = false; });
+        panel.querySelectorAll('input[type="number"]').forEach((num) => { num.value = ""; });
+        panel.querySelectorAll("textarea").forEach((ta) => { ta.value = ""; });
+        panel.querySelectorAll("select").forEach((sel) => { sel.value = ""; });
         if (serviceKey === "mowing" && mowMulchDefaultCheck) {
           mowMulchDefaultCheck.checked = true;
         }
@@ -1971,19 +1917,12 @@
         const text = scopedNotes.toLowerCase();
         const hasMowing = selected.includes("mowing");
         const hasCleanup = selected.includes("cleanup");
+
         if (isGravelSnow) {
-          return {
-            name: "Backpack Blower / Shovel (Gravel)",
-            reason: "used on gravel driveways instead of snow blower",
-            surcharge: 25
-          };
+          return { name: "Backpack Blower / Shovel (Gravel)", reason: "used on gravel driveways instead of snow blower", surcharge: 25 };
         }
         if (selected.length === 1 && selected[0] === "snow") {
-          return {
-            name: "Snow Blower (Paved / Concrete)",
-            reason: "matched for paved / concrete snow removal",
-            surcharge: 0
-          };
+          return { name: "Snow Blower (Paved / Concrete)", reason: "matched for paved / concrete snow removal", surcharge: 0 };
         }
         if (
           (hasMowing && mowObstacles.includes("hill_slope")) ||
@@ -1991,21 +1930,10 @@
           text.includes("steep") ||
           text.includes("hill")
         ) {
-          return {
-            name: "Mr. Meow (Walk-Behind Slope Mower)",
-            reason: "assigned for hills / slopes",
-            surcharge: 12
-          };
+          return { name: "Mr. Meow (Walk-Behind Slope Mower)", reason: "assigned for hills / slopes", surcharge: 12 };
         }
-        if (
-          hasMowing &&
-          (mowObstacles.includes("small_gate") || mowObstacles.includes("fence_pets"))
-        ) {
-          return {
-            name: "Claptrap (Compact Stand-On Mower)",
-            reason: "matched for narrow gates, fences, or yard obstacles",
-            surcharge: 6
-          };
+        if (hasMowing && (mowObstacles.includes("small_gate") || mowObstacles.includes("fence_pets"))) {
+          return { name: "Claptrap (Compact Stand-On Mower)", reason: "matched for narrow gates, fences, or yard obstacles", surcharge: 6 };
         }
         return {
           name: "Boomer (Commercial Stand-On Mower)",
@@ -2032,12 +1960,7 @@
         ].filter(Boolean);
         if (headerLines.length) blocks.push(headerLines.join("\n"));
 
-        const areaSource = lotSizeSelect.value
-          ? "Selected Lot Size"
-          : drawnYardSqFt > 100
-          ? "Measured Outline on Map"
-          : parcelSource;
-
+        const areaSource = lotSizeSelect.value ? "Selected Lot Size" : drawnYardSqFt > 100 ? "Measured Outline on Map" : parcelSource;
         const propertyLines = [
           `Pin Location: ${pinLatLng.lat.toFixed(5)}, ${pinLatLng.lng.toFixed(5)}`,
           `Lawn Area: ${formatLotLabel(lawnSq)} — ${lawnAcres} ac (${lawnSq.toLocaleString()} sq ft • ${areaSource})`,
@@ -2052,12 +1975,10 @@
         }
 
         if (jobLines.length) {
-          blocks.push(
-            [
-              "Selections & Notes:",
-              ...jobLines.map((j) => `- ${j.name}: ${j.summary}${j.note && j.note !== "None" ? ` | Note: ${j.note}` : ""}`)
-            ].join("\n")
-          );
+          blocks.push([
+            "Selections & Notes:",
+            ...jobLines.map((j) => `- ${j.name}: ${j.summary}${j.note && j.note !== "None" ? ` | Note: ${j.note}` : ""}`)
+          ].join("\n"));
         }
 
         const extraLines = [
@@ -2076,6 +1997,7 @@
           const isOpen = activeFlipService === key;
           const isDone = doneServices.has(key);
           const isIncluded = includedList.includes(key);
+
           tab.classList.toggle("is-active", isOpen);
           tab.classList.toggle("is-done", isDone && !isOpen);
           tab.setAttribute("aria-selected", String(isOpen));
@@ -2130,22 +2052,18 @@
         if (showAddMore) {
           addMoreButtons.innerHTML =
             remainingKeys
-              .map(
-                (key) => `
+              .map((key) => `
                 <button type="button" class="btn btn-outline add-remaining-btn" data-service="${key}">
                   + ${SERVICE_TITLES[key]}
                 </button>
-              `
-              )
-              .join("") +
-            `<button type="button" class="btn btn-subtle" id="dismissAddMoreBtn">No, Ready to Send</button>`;
+              `)
+              .join("") + `<button type="button" class="btn btn-subtle" id="dismissAddMoreBtn">No, Ready to Send</button>`;
 
           addMoreButtons.querySelectorAll(".add-remaining-btn").forEach((btn) => {
             btn.addEventListener("click", function () {
               flipToService(btn.getAttribute("data-service"));
             });
           });
-
           const dismissBtn = document.getElementById("dismissAddMoreBtn");
           if (dismissBtn) {
             dismissBtn.addEventListener("click", function () {
@@ -2174,7 +2092,6 @@
         const mowObstacles = hasMowing ? mowObstacleCheckboxes.filter((cb) => cb.checked).map((cb) => cb.value) : [];
         const cleanupObstacles = hasCleanup ? cleanupObstacleCheckboxes.filter((cb) => cb.checked).map((cb) => cb.value) : [];
         const cleanupDetails = hasCleanup ? cleanupDetailCheckboxes.filter((cb) => cb.checked).map((cb) => cb.value) : [];
-        const mulchAccess = hasMulch ? mulchAccessCheckboxes.filter((cb) => cb.checked).map((cb) => cb.value) : [];
         const mulchExtras = hasMulch ? mulchExtraCheckboxes.filter((cb) => cb.checked).map((cb) => cb.value) : [];
 
         const cleanupSeasonVal = getCleanupSeason();
@@ -2202,6 +2119,7 @@
         const hasSnowSteps = hasSnow && snowStepsCheck.checked;
         const snowSaltVal = hasSnow && snowSaltSelect ? snowSaltSelect.value || "No" : "No";
         const hasSnowExtraAccess = hasSnow && snowExtraAccessCheck && snowExtraAccessCheck.checked;
+
         gravelNoticeBox.style.display = isGravelSnow ? "block" : "none";
         submitBtn.disabled = isSubmitting || selected.length === 0;
 
@@ -2221,6 +2139,7 @@
           const lotTierAdd = Math.max(0, (lawnSq / 1000 - 10) * 1.15);
           const accessAdd = mowObstacles.length * 3 + (mowTallCheck.checked ? 12 : 0);
           const clipAdd = clipLabel === "Bag" ? 16 + lawnAcres * 10 : clipLabel === "Side Discharge" ? 6 : 0;
+
           let mowLow;
           if (isOneTimeMow) {
             const oneTimeCalc = Math.round(150 + lotTierAdd * 1.2 + accessAdd + clipAdd + equip.surcharge);
@@ -2230,6 +2149,7 @@
             mowLow = Math.round((48 + lotTierAdd + accessAdd) * mult + equip.surcharge + clipAdd);
           }
           const mowHigh = mowLow + (isOneTimeMow ? 30 : 18);
+
           internalLow += mowLow;
           internalHigh += mowHigh;
           estCosts += 6 + (clipLabel === "Bag" ? 8 : 0);
@@ -2241,11 +2161,7 @@
           if (mowObstacles.includes("small_gate")) mowParts.push("Narrow Gate");
           if (mowObstacles.includes("fence_pets")) mowParts.push("Fence / Pets / Obstacles");
 
-          const entry = {
-            name: "Lawn Mowing",
-            summary: mowParts.join(" • "),
-            note: mowNoteRaw || "No extra mowing note"
-          };
+          const entry = { name: "Lawn Mowing", summary: mowParts.join(" • "), note: mowNoteRaw || "No extra mowing note" };
           jobLines.push(entry);
           jobByService.mowing = entry;
         }
@@ -2254,41 +2170,20 @@
           const rawYards = mulchYardsNumber.value ? Math.max(1, parseInt(mulchYardsNumber.value, 10) || 1) : 0;
           const measureForMe = mulchDontKnowCheck.checked;
           const deliveryMode = mulchDeliverySelect ? mulchDeliverySelect.value || "Pick Up" : "Pick Up";
-          const selectedBed = mulchBedChecks.find((cb) => cb.checked);
-          const bedLabel = selectedBed ? selectedBed.value : "Bed Work Selected";
-
           const baseYards = rawYards > 0 ? rawYards : 2;
-          const bedAdd =
-            bedLabel === "Heavy Bed Clean Out"
-              ? 125
-              : bedLabel === "Moderate Bed Clean Out"
-              ? 75
-              : bedLabel === "Light Bed Clean Out"
-              ? 35
-              : 0;
           const extrasAdd = mulchExtras.length * 20 + (deliveryMode === "Deliver" ? 35 : 0);
-          const accessAdd = mulchAccess.length * 15;
-          const mLow = Math.round(70 + baseYards * 55 + bedAdd + extrasAdd + accessAdd);
+          const mLow = Math.round(70 + baseYards * 55 + extrasAdd);
           const mHigh = mLow + 35 + baseYards * 5;
+
           internalLow += mLow;
           internalHigh += mHigh;
           estCosts += 10 + baseYards * 6;
 
-          const loadDesc = measureForMe
-            ? "I Don't Know — Measure for Me"
-            : rawYards > 0
-            ? `${rawYards} Yard${rawYards > 1 ? "s" : ""}`
-            : "Yards To Be Confirmed";
+          const loadDesc = measureForMe ? "I Don't Know — Measure for Me" : rawYards > 0 ? `${rawYards} Yard${rawYards > 1 ? "s" : ""}` : "Yards To Be Confirmed";
           const mulchParts = [loadDesc, deliveryMode];
           if (mulchExtras.length) mulchParts.push(...mulchExtras);
-          if (selectedBed) mulchParts.push(bedLabel);
-          if (mulchAccess.length) mulchParts.push(...mulchAccess);
 
-          const entry = {
-            name: "Mulch",
-            summary: mulchParts.join(" • "),
-            note: mulchNoteRaw || "No extra mulch note"
-          };
+          const entry = { name: "Mulch", summary: mulchParts.join(" • "), note: mulchNoteRaw || "No extra mulch note" };
           jobLines.push(entry);
           jobByService.mulch = entry;
         }
@@ -2299,6 +2194,7 @@
           const detailAdd = cleanupDetails.length * 25 + cleanupObstacles.length * 20;
           const cLow = Math.round(volBase + acreAdd + detailAdd);
           const cHigh = cLow + 35;
+
           internalLow += cLow;
           internalHigh += cHigh;
           estCosts += 8 + (cleanupDetails.includes("Bag / Haul Away") ? 20 : 0);
@@ -2306,11 +2202,7 @@
           const cParts = [cleanupSeasonVal, cleanupDebrisVal, ...cleanupDetails];
           if (cleanupObstacles.includes("hill_slope_gate")) cParts.push("Hill / Slope / Narrow Gate");
 
-          const entry = {
-            name: "Spring / Fall Cleanup",
-            summary: cParts.join(" • "),
-            note: cleanupNoteRaw || "No extra cleanup note"
-          };
+          const entry = { name: "Spring / Fall Cleanup", summary: cParts.join(" • "), note: cleanupNoteRaw || "No extra cleanup note" };
           jobLines.push(entry);
           jobByService.cleanup = entry;
         }
@@ -2327,6 +2219,7 @@
           if (hasSnowExtraAccess) sLow += 20;
           if (isGravelSnow) sLow += 25;
           const sHigh = sLow + 25;
+
           internalLow += sLow;
           internalHigh += sHigh;
           estCosts += 10;
@@ -2336,11 +2229,7 @@
           if (hasSnowSteps) sParts.push("Steps");
           if (hasSnowExtraAccess) sParts.push("Extra Walkways / Deck / Rear Garage");
 
-          const entry = {
-            name: "Residential Snow Removal",
-            summary: sParts.join(" • "),
-            note: snowNoteRaw || "No extra snow note"
-          };
+          const entry = { name: "Residential Snow Removal", summary: sParts.join(" • "), note: snowNoteRaw || "No extra snow note" };
           jobLines.push(entry);
           jobByService.snow = entry;
         }
@@ -2353,22 +2242,17 @@
           ballparkSubline.textContent = "Flip open a service tab above and use the map to measure your yard or driveway.";
           jobBreakdown.innerHTML = "";
         } else {
-          quoteHeading.textContent =
-            jobLines.length > 1
-              ? "COMBINED ESTIMATE REQUEST SUMMARY"
-              : "ESTIMATE REQUEST SUMMARY";
+          quoteHeading.textContent = jobLines.length > 1 ? "COMBINED ESTIMATE REQUEST SUMMARY" : "ESTIMATE REQUEST SUMMARY";
           ballparkRange.textContent = "Estimate Request";
           ballparkSubline.textContent = `${formatLotFull(lawnSq)} • Joe reviews your selections, measurements & photos for your estimate request`;
           jobBreakdown.innerHTML = jobLines
-            .map(
-              (j) => `
+            .map((j) => `
               <div class="service-quote-box">
                 <div class="service-quote-top"><span>${j.name}</span><span>Estimate Request</span></div>
                 <div class="service-quote-note">${j.summary}</div>
                 <div class="service-quote-note">Note: ${j.note}</div>
               </div>
-            `
-            )
+            `)
             .join("");
         }
 
@@ -2377,23 +2261,19 @@
         const custPhone = customerPhone.value.trim();
         const custEmail = customerEmail.value.trim();
         const custAddress = addressInput.value.trim();
-        const areaSourceLabel = lotSizeSelect.value
-          ? "Selected Lot Size"
-          : drawnYardSqFt > 100
-          ? "Measured Outline on Map"
-          : parcelSource;
+        const areaSourceLabel = lotSizeSelect.value ? "Selected Lot Size" : drawnYardSqFt > 100 ? "Measured Outline on Map" : parcelSource;
 
         emailSubjectField.value = `New Estimate Request - ${custName}`;
         aiLotSummaryField.value = `Lawn: ${formatLotFull(lawnSq)} (${areaSourceLabel}) | Snow: ${snowSummary}`;
         aiMowerMatchField.value = `${equip.name} (${equip.reason})`;
         candiceBgField.value = `Private reference: ~$${internalLow}-$${internalHigh} minus ~$${estCosts} est. fuel/haul allowance = ~$${netBeforeLabor} before labor`;
-        ballparkSummaryField.value =
-          jobLines.length > 0
-            ? `Estimate Request (${jobLines.map((j) => `${j.name}: ${j.summary}`).join(" | ")})`
-            : "No services selected";
+        ballparkSummaryField.value = jobLines.length > 0
+          ? `Estimate Request (${jobLines.map((j) => `${j.name}: ${j.summary}`).join(" | ")})`
+          : "No services selected";
         perServiceDetailField.value = jobLines.length
           ? jobLines.map((j) => `[${j.name}] ${j.summary} | Note: ${j.note}`).join(" || ")
           : "No services selected";
+
         formattedEmailField.value = buildCleanEmailSummary({
           custName,
           custPhone,
@@ -2419,20 +2299,12 @@
         addMoreDismissed = false;
         lastPetsTriggerState = false;
 
-        document.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
-          cb.checked = false;
-        });
-        if (mowMulchDefaultCheck) {
-          mowMulchDefaultCheck.checked = true;
-        }
+        document.querySelectorAll('input[type="checkbox"]').forEach((cb) => { cb.checked = false; });
+        if (mowMulchDefaultCheck) { mowMulchDefaultCheck.checked = true; }
         mulchYardsNumber.value = "";
-        if (mulchDeliverySelect) {
-          mulchDeliverySelect.value = "Pick Up";
-        }
+        if (mulchDeliverySelect) { mulchDeliverySelect.value = "Pick Up"; }
         snowDrivewaySelect.value = "";
-        if (snowSaltSelect) {
-          snowSaltSelect.value = "No";
-        }
+        if (snowSaltSelect) { snowSaltSelect.value = "No"; }
 
         addressInput.value = "";
         addressSuggestions.style.display = "none";
@@ -2476,17 +2348,16 @@
               if (other !== el) other.checked = false;
             });
           }
-          if (el === snowDrivewaySelect) {
+          if (el === lotSizeSelect || el === snowDrivewaySelect) {
             renderMapAndMiniBox();
           }
           recalculate(el === mowObstaclesPetsCheck);
         });
-        el.addEventListener("input", () => recalculate(false));
       });
 
-      lotSizeSelect.addEventListener("change", function () {
-        renderMapAndMiniBox();
-        recalculate(false);
+      [mowingNoteInput, mulchNoteInput, cleanupNoteInput, snowNoteInput, customerNotes, mulchYardsNumber].forEach((el) => {
+        if (!el) return;
+        el.addEventListener("input", () => recalculate(false));
       });
 
       getRoughEstimateBtn.addEventListener("click", function () {
@@ -2501,45 +2372,62 @@
         if (isSubmitting) return;
         recalculate(false);
 
-        if (getSelectedServices().length === 0) {
+        const addrVal = addressInput.value.trim();
+        const nameVal = customerName.value.trim();
+        const phoneVal = customerPhone.value.trim();
+        const selected = getSelectedServices();
+
+        if (!addrVal) {
           formStatus.className = "status-msg status-err";
-          formStatus.textContent = "Please flip open and select at least one service above before sending your estimate request.";
+          formStatus.textContent = "Please enter your property street address, city & ZIP before sending your estimate request.";
+          addressInput.focus();
           return;
         }
-
-        const cleanName = customerName.value.trim();
-        const cleanPhone = customerPhone.value.trim();
-        const cleanAddress = addressInput.value.trim();
-        if (!cleanAddress || !cleanName || !cleanPhone) {
+        if (!selected.length) {
           formStatus.className = "status-msg status-err";
-          formStatus.textContent = "Please enter your address, name, and best phone number before sending.";
+          formStatus.textContent = "Please flip open at least one service tab (Lawn Mowing, Mulch, Spring / Fall Cleanup, or Residential Snow) before sending.";
+          return;
+        }
+        if (!nameVal) {
+          formStatus.className = "status-msg status-err";
+          formStatus.textContent = "Please enter your name before sending your estimate request.";
+          customerName.focus();
+          return;
+        }
+        if (!phoneVal) {
+          formStatus.className = "status-msg status-err";
+          formStatus.textContent = "Please enter your best phone number so Joe can follow up.";
+          customerPhone.focus();
           return;
         }
 
         isSubmitting = true;
         submitBtn.disabled = true;
-        submitBtn.textContent = "Sending...";
-        formStatus.className = "status-msg status-ok";
-        formStatus.textContent = "Sending your estimate request and map check to Joe...";
+        submitBtn.textContent = "Sending Estimate Request...";
+        formStatus.className = "status-msg";
+        formStatus.textContent = "";
 
         try {
           const payload = {
             access_key: WEB3FORMS_ACCESS_KEY,
             subject: emailSubjectField.value,
             from_name: "Joey Joe's Lawn Care Website",
-            name: cleanName,
-            phone: cleanPhone,
-            email: customerEmail.value.trim() || "not-provided@joeyjoeslawncare.com",
-            address: cleanAddress,
-            ballpark_estimate: ballparkSummaryField.value,
-            per_service_estimates_and_notes: perServiceDetailField.value,
+            name: nameVal,
+            phone: phoneVal,
+            email: customerEmail.value.trim(),
+            address: addrVal,
+            services_selected: selected.map((s) => SERVICE_TITLES[s] || s).join(", "),
             ai_lot_measurement: aiLotSummaryField.value,
             ai_auto_mower_match: aiMowerMatchField.value,
             candice_background_notes: candiceBgField.value,
+            ballpark_estimate: ballparkSummaryField.value,
+            per_service_estimates_and_notes: perServiceDetailField.value,
+            notes: customerNotes.value.trim(),
+            photos_attached_count: String(selectedPhotoFiles.length),
             message: formattedEmailField.value
           };
 
-          const resp = await fetch(WEB3FORMS_ENDPOINT, {
+          const res = await fetch(WEB3FORMS_ENDPOINT, {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
@@ -2548,24 +2436,24 @@
             body: JSON.stringify(payload)
           });
 
-          const rawText = await resp.text();
-          let data = null;
+          const rawText = await res.text();
+          let data = {};
           try {
             data = JSON.parse(rawText);
           } catch (parseErr) {
-            data = null;
+            data = { success: res.ok };
           }
 
-          if (resp.ok && data && data.success) {
+          if (res.ok && data.success !== false) {
             formStatus.className = "status-msg status-ok";
-            formStatus.textContent = "Estimate request sent to Joey Joe's Lawn Care! Check your Gmail inbox (Updates or Primary tab).";
+            formStatus.textContent = "Estimate request sent to Joey Joe's Lawn Care! Joe will review your property details and follow up shortly.";
           } else {
             formStatus.className = "status-msg status-err";
-            formStatus.textContent = (data && data.message) || "Could not send automatically—text Joe at (724) 321-1833.";
+            formStatus.textContent = data.message || "Could not send estimate request online. Please call or text Joe at (724) 321-1833.";
           }
         } catch (err) {
           formStatus.className = "status-msg status-err";
-          formStatus.textContent = "Network issue submitting estimate request—text or call Joe directly at (724) 321-1833.";
+          formStatus.textContent = "Network issue sending estimate request. Please call or text Joe at (724) 321-1833.";
         } finally {
           isSubmitting = false;
           submitBtn.textContent = "Send Estimate Request";
