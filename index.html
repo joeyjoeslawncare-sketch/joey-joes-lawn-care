@@ -1,1351 +1,2466 @@
-(function () {
-  if (window.__JOEY_JOE_APP_LOADED__) return;
-  window.__JOEY_JOE_APP_LOADED__ = true;
-
-  const HOME_LAT = 40.6317;
-  const HOME_LON = -80.0562;
-  const SQFT_PER_ACRE = 43560;
-  const WEB3FORMS_ACCESS_KEY = "0e458b0d-e463-4d04-b140-12e613e7ea4a";
-  const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
-
-  const SERVICE_ORDER = ["mowing", "mulch", "cleanup", "snow"];
-  const SERVICE_TITLES = {
-    mowing: "Lawn Mowing",
-    mulch: "Mulch",
-    cleanup: "Spring / Fall Cleanup",
-    snow: "Residential Snow"
-  };
-
-  const weatherDaysContainer = document.getElementById("weatherDaysContainer");
-  const addressInput = document.getElementById("propertyAddress");
-  const addressSuggestions = document.getElementById("addressSuggestions");
-  const toggleMapBtn = document.getElementById("toggleMapBtn");
-  const mapShell = document.getElementById("mapShell");
-  const lotSizeSelect = document.getElementById("lotSizeSelect");
-  const lookupStatus = document.getElementById("lookupStatus");
-  const dropPinModeBtn = document.getElementById("dropPinModeBtn");
-  const savePinBtn = document.getElementById("savePinBtn");
-  const drawOutlineBtn = document.getElementById("drawOutlineBtn");
-  const finishOutlineBtn = document.getElementById("finishOutlineBtn");
-  const clearOutlineBtn = document.getElementById("clearOutlineBtn");
-  const findAddressOnMapBtn = document.getElementById("findAddressOnMapBtn");
-  const miniLawnVal = document.getElementById("miniLawnVal");
-  const miniLawnSub = document.getElementById("miniLawnSub");
-  const miniSnowVal = document.getElementById("miniSnowVal");
-  const miniSnowSub = document.getElementById("miniSnowSub");
-
-  const flipTabs = Array.from(document.querySelectorAll(".flip-tab"));
-  const serviceCheckboxes = Array.from(document.querySelectorAll('input[name="service_option"]'));
-  const mowObstacleCheckboxes = Array.from(document.querySelectorAll('input[name="mow_obstacle"]'));
-  const cleanupObstacleCheckboxes = Array.from(document.querySelectorAll('input[name="cleanup_obstacle"]'));
-  const cleanupDetailCheckboxes = Array.from(document.querySelectorAll('input[name="cleanup_detail"]'));
-  const mulchExtraCheckboxes = Array.from(document.querySelectorAll('input[name="mulch_extra"]'));
-
-  const panels = {
-    mowing: document.getElementById("mowingOptionsPanel"),
-    mulch: document.getElementById("mulchOptionsPanel"),
-    cleanup: document.getElementById("cleanupOptionsPanel"),
-    snow: document.getElementById("snowOptionsPanel")
-  };
-  const badgeEls = {
-    mowing: document.getElementById("badge-mowing"),
-    mulch: document.getElementById("badge-mulch"),
-    cleanup: document.getElementById("badge-cleanup"),
-    snow: document.getElementById("badge-snow")
-  };
-  const doneServicesBox = document.getElementById("doneServicesBox");
-  const doneChipsList = document.getElementById("doneChipsList");
-  const addMorePrompt = document.getElementById("addMorePrompt");
-  const addMoreButtons = document.getElementById("addMoreButtons");
-
-  const mowSideDischargeCheck = document.getElementById("mowSideDischargeCheck");
-  const mowMulchDefaultCheck = document.getElementById("mowMulchDefaultCheck");
-  const mowBagCheck = document.getElementById("mowBagCheck");
-  const mowTallCheck = document.getElementById("mowTallCheck");
-  const mowObstaclesPetsCheck = document.getElementById("mowObstaclesPetsCheck");
-  const mowingNoteBox = document.getElementById("mowingNoteBox");
-  const mowingNoteInput = document.getElementById("mowingNoteInput");
-
-  const mulchYardsNumber = document.getElementById("mulchYardsNumber");
-  const mulchDontKnowCheck = document.getElementById("mulchDontKnowCheck");
-  const mulchDeliverySelect = document.getElementById("mulchDeliverySelect");
-  const mulchNoteInput = document.getElementById("mulchNoteInput");
-
-  const cleanupSeasonChecks = Array.from(document.querySelectorAll(".cleanup-season-check"));
-  const cleanupLevelChecks = Array.from(document.querySelectorAll(".cleanup-level-check"));
-  const cleanupNoteInput = document.getElementById("cleanupNoteInput");
-
-  const snowDrivewaySelect = document.getElementById("snowDrivewaySelect");
-  const snowGravelCheck = document.getElementById("snowGravelCheck");
-  const snowSaltSelect = document.getElementById("snowSaltSelect");
-  const snowStepsCheck = document.getElementById("snowStepsCheck");
-  const snowExtraAccessCheck = document.getElementById("snowExtraAccessCheck");
-  const snowNoteInput = document.getElementById("snowNoteInput");
-
-  const customerName = document.getElementById("customerName");
-  const customerPhone = document.getElementById("customerPhone");
-  const customerEmail = document.getElementById("customerEmail");
-  const customerNotes = document.getElementById("customerNotes");
-
-  const photoInput = document.getElementById("photoFiles");
-  const addPhotosBtn = document.getElementById("addPhotosBtn");
-  const clearPhotosBtn = document.getElementById("clearPhotosBtn");
-  const photoCountNote = document.getElementById("photoCountNote");
-  const photoThumbs = document.getElementById("photoThumbs");
-
-  const crewToggleBtn = document.getElementById("crewToggleBtn");
-  const crewToggleIcon = document.getElementById("crewToggleIcon");
-  const crewDrawerBody = document.getElementById("crewDrawerBody");
-  const qaToggleBtn = document.getElementById("qaToggleBtn");
-  const qaToggleIcon = document.getElementById("qaToggleIcon");
-  const qaDrawerBody = document.getElementById("qaDrawerBody");
-
-  const getRoughEstimateBtn = document.getElementById("getRoughEstimateBtn");
-  const clearStartOverBtn = document.getElementById("clearStartOverBtn");
-  const form = document.getElementById("estimateForm");
-  const submitBtn = document.getElementById("submitBtn");
-  const formStatus = document.getElementById("formStatus");
-  const gravelNoticeBox = document.getElementById("gravelNoticeBox");
-
-  const quoteHeading = document.getElementById("quoteHeading");
-  const ballparkRange = document.getElementById("ballparkRange");
-  const ballparkSubline = document.getElementById("ballparkSubline");
-  const jobBreakdown = document.getElementById("jobBreakdown");
-
-  const emailSubjectField = document.getElementById("emailSubject");
-  const aiLotSummaryField = document.getElementById("ai_lot_summary");
-  const aiMowerMatchField = document.getElementById("ai_mower_match");
-  const candiceBgField = document.getElementById("candice_background_check");
-  const ballparkSummaryField = document.getElementById("ballpark_estimate_summary");
-  const perServiceDetailField = document.getElementById("per_service_estimates_detail");
-  const formattedEmailField = document.getElementById("formatted_email_summary");
-
-  let activeFlipService = null;
-  let doneServices = new Set();
-  let committedServices = new Set();
-  let addMoreDismissed = false;
-  let isResetting = false;
-  let isSubmitting = false;
-  const formLoadedAt = Date.now();
-  let lastPetsTriggerState = false;
-
-  function setupDrawer(btn, body, icon, openLabel, closedLabel) {
-    if (!btn || !body || !icon) return;
-    btn.addEventListener("click", function () {
-      const isOpen = body.classList.toggle("open");
-      btn.setAttribute("aria-expanded", String(isOpen));
-      icon.textContent = isOpen ? openLabel : closedLabel;
-    });
-  }
-  setupDrawer(crewToggleBtn, crewDrawerBody, crewToggleIcon, "Close Details", "Open Details");
-  setupDrawer(qaToggleBtn, qaDrawerBody, qaToggleIcon, "Close Q&A", "Open Q&A");
-
-  function setMapShellOpen(open) {
-    mapShell.classList.toggle("open", open);
-    toggleMapBtn.setAttribute("aria-expanded", String(open));
-    toggleMapBtn.classList.toggle("active-mode", open);
-    toggleMapBtn.textContent = open ? "Hide Map" : "Measure Map";
-    if (open) {
-      setTimeout(() => map.invalidateSize(), 60);
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Joey Joe's Lawn Care — Estimate &amp; Lot Check</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <style>
+    :root {
+      --bg: #0c0d0f;
+      --card: #16181d;
+      --panel: #1d2027;
+      --input: #232730;
+      --ink: #f4f5f7;
+      --muted: #aeb5c2;
+      --line: #2e333e;
+      --gold: #f7b500;
+      --gold-bright: #ffd24c;
+      --gold-soft: rgba(247, 181, 0, 0.14);
+      --danger-bg: rgba(239, 68, 68, 0.14);
+      --danger-line: #ef4444;
+      --danger-ink: #fca5a5;
+      --ok-bg: rgba(46, 160, 67, 0.15);
+      --ok-line: #2ea043;
     }
-  }
-  toggleMapBtn.addEventListener("click", function () {
-    setMapShellOpen(!mapShell.classList.contains("open"));
-  });
 
-  function formatLotLabel(sqFt) {
-    const ac = sqFt / SQFT_PER_ACRE;
-    if (ac < 0.18) return "Compact Lot";
-    if (ac < 0.31) return "Quarter-Acre Lot";
-    if (ac < 0.44) return "Medium Lot";
-    if (ac < 0.75) return "Half-Acre Lot";
-    if (ac < 1.35) return "One-Acre Property";
-    return "Acreage Property";
-  }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
 
-  function formatLotFull(sqFt) {
-    const ac = (sqFt / SQFT_PER_ACRE).toFixed(2);
-    return `${formatLotLabel(sqFt)} • ${ac} ac (${Math.round(sqFt).toLocaleString()} sq ft)`;
-  }
+    header.site-header {
+      background: linear-gradient(180deg, #070809 0%, #121418 100%);
+      border-bottom: 4px solid var(--gold);
+      padding: 20px 24px 18px;
+    }
+    .header-inner { max-width: 1180px; margin: 0 auto; }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .brand-title {
+      margin: 0;
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--gold-bright);
+      line-height: 1.25;
+    }
+    .brand-sub {
+      margin: 4px 0 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
 
-  async function loadWexfordWeather() {
-    try {
-      const url = `https://api.open-meteo.com/v1/forecast?latitude=${HOME_LAT}&longitude=${HOME_LON}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&temperature_unit=fahrenheit&timezone=America%2FNew_York&forecast_days=3`;
-      const res = await fetch(url);
-      const data = await res.json();
-      if (!data || !data.daily || !Array.isArray(data.daily.time)) throw new Error("No weather");
+    .weather-strip {
+      margin-top: 16px;
+      padding: 11px 16px;
+      background: #14171d;
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--gold);
+      border-radius: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.85rem;
+    }
+    .weather-title { font-weight: 800; color: var(--gold-bright); white-space: nowrap; }
+    .weather-days { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .weather-pill {
+      background: #1c2029;
+      border: 1px solid #2f3542;
+      border-radius: 6px;
+      padding: 5px 12px;
+      color: var(--ink);
+      line-height: 1.35;
+    }
 
-      const codeLabel = (code) => {
-        if (code === 0) return "Clear";
-        if (code <= 3) return "Partly Cloudy";
-        if (code <= 48) return "Fog / Mist";
-        if (code <= 67) return "Rain";
-        if (code <= 77) return "Snow";
-        if (code <= 86) return "Snow Showers";
-        return "Storms";
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 15px;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-decoration: none;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      line-height: 1.25;
+      gap: 6px;
+    }
+    .btn-gold { background: var(--gold); color: #111111; border-color: var(--gold); }
+    .btn-gold:hover { background: var(--gold-bright); border-color: var(--gold-bright); }
+    .btn-outline { background: transparent; color: var(--gold); border-color: var(--gold); }
+    .btn-outline:hover { background: var(--gold-soft); }
+    .btn-subtle { background: var(--panel); color: var(--ink); border-color: var(--line); }
+    .btn-subtle:hover, .btn-subtle.active-mode { border-color: var(--gold); background: var(--gold-soft); color: var(--gold-bright); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .page-wrap { max-width: 1180px; margin: 22px auto 32px; padding: 0 18px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--gold);
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    }
+    .card h2 { margin: 0 0 6px; font-size: 1.22rem; color: var(--gold-bright); line-height: 1.3; }
+    .section-divider { border: 0; border-top: 1px solid var(--line); margin: 20px 0; }
+    .sub-heading { margin: 0 0 6px; font-size: 1.06rem; font-weight: 800; color: var(--gold-bright); line-height: 1.35; }
+    .hint { margin: 0 0 14px; color: var(--muted); font-size: 0.89rem; line-height: 1.5; }
+
+    .field { margin-bottom: 16px; }
+    .field-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+    @media (max-width: 680px) { .field-row-2 { grid-template-columns: 1fr; } }
+
+    .address-row { display: flex; gap: 10px; align-items: stretch; }
+    .address-row input { flex: 1 1 auto; min-width: 0; }
+    .address-map-btn { white-space: nowrap; padding: 8px 14px; font-size: 0.85rem; }
+
+    label.field-lbl { display: block; font-weight: 700; font-size: 0.86rem; margin-bottom: 6px; color: var(--ink); line-height: 1.35; }
+    input[type="text"], input[type="tel"], input[type="email"], input[type="number"], select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #3c424e;
+      border-radius: 7px;
+      font-size: 0.93rem;
+      font-family: inherit;
+      background: var(--input);
+      color: var(--ink);
+      line-height: 1.4;
+    }
+    input:focus, select:focus, textarea:focus { outline: 2px solid var(--gold); border-color: var(--gold); }
+    textarea { min-height: 70px; resize: vertical; }
+
+    .unified-map-shell {
+      display: none;
+      background: #121418;
+      border: 1px solid var(--gold);
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 16px;
+    }
+    .unified-map-shell.open { display: block; }
+    .map-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; align-items: center; }
+    .map-controls .btn { padding: 6px 11px; font-size: 0.8rem; }
+    #integratedMap { width: 100%; height: 220px; border-radius: 6px; border: 1px solid var(--line); z-index: 1; }
+    .mini-lot-strip { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+    @media (max-width: 600px) { .mini-lot-strip { grid-template-columns: 1fr; } }
+    .mini-lot-card { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--gold); border-radius: 6px; padding: 8px 12px; }
+    .mini-lot-card.snow-card { border-left-color: #58a6ff; }
+    .mini-lot-lbl { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--gold); font-weight: 800; }
+    .mini-lot-card.snow-card .mini-lot-lbl { color: #58a6ff; }
+    .mini-lot-val { font-size: 0.9rem; font-weight: 800; color: var(--ink); margin-top: 2px; }
+    .mini-lot-sub { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+
+    .autocomplete-wrap { position: relative; }
+    .suggestions-dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: #1b1f28;
+      border: 1px solid var(--gold);
+      border-radius: 7px;
+      margin-top: 4px;
+      z-index: 60;
+      display: none;
+      max-height: 210px;
+      overflow-y: auto;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.6);
+    }
+    .suggestion-row { padding: 9px 12px; font-size: 0.85rem; cursor: pointer; border-bottom: 1px solid #2a303c; }
+    .suggestion-row:last-child { border-bottom: none; }
+    .suggestion-row:hover { background: var(--gold-soft); color: var(--gold-bright); }
+
+    .flip-bar {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 820px) { .flip-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 480px) { .flip-bar { grid-template-columns: 1fr; } }
+
+    .flip-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 4px;
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: var(--panel);
+      border: 1.5px solid var(--line);
+      color: var(--ink);
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .flip-tab:hover { border-color: rgba(247, 181, 0, 0.65); background: #232731; }
+    .flip-tab.is-active {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      box-shadow: inset 0 0 0 1px rgba(247, 181, 0, 0.35);
+    }
+    .flip-tab.is-done:not(.is-active) {
+      border-color: rgba(46, 160, 67, 0.7);
+      background: rgba(46, 160, 67, 0.08);
+    }
+    .flip-tab-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--gold-bright);
+    }
+    .flip-tab-badge {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #14171d;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      white-space: nowrap;
+    }
+    .flip-tab.is-active .flip-tab-badge { background: var(--gold); color: #111111; border-color: var(--gold); }
+    .flip-tab.is-done:not(.is-active) .flip-tab-badge { background: var(--ok-bg); color: #86efac; border-color: var(--ok-line); }
+    .flip-tab-sub { font-size: 0.78rem; color: var(--muted); line-height: 1.35; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .snow-top-row { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; align-items: stretch; }
+    .mulch-top-row { display: grid; grid-template-columns: 1.2fr 1fr; gap: 10px; align-items: stretch; }
+    @media (max-width: 780px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .snow-top-row, .mulch-top-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) { .grid-3, .grid-4 { grid-template-columns: 1fr; } }
+
+    .yard-input-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+    .yard-input-card label.field-lbl { margin-bottom: 0; font-size: 0.84rem; color: var(--gold-bright); }
+    .yard-input-card small { color: var(--muted); font-size: 0.78rem; line-height: 1.35; }
+
+    .active-options-stage { margin-bottom: 16px; }
+    .pill-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 10px 12px;
+      cursor: pointer;
+      font-size: 0.86rem;
+      line-height: 1.42;
+      user-select: none;
+    }
+    .pill-check input[type="checkbox"] {
+      margin-top: 2px;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--gold);
+      flex: 0 0 auto;
+      cursor: pointer;
+    }
+    .pill-check.active { border-color: var(--gold); background: var(--gold-soft); }
+
+    .sub-panel {
+      display: none;
+      background: #121418;
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--gold);
+      border-radius: 8px;
+      padding: 16px;
+    }
+    .sub-panel.visible { display: block; }
+    .sub-panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .sub-panel-title { font-size: 0.92rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--gold-bright); }
+    .sub-panel-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      background: var(--gold-soft);
+      border: 1px solid rgba(247, 181, 0, 0.35);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .panel-season-note { font-size: 0.84rem; color: var(--muted); margin: 0 0 12px; line-height: 1.48; }
+    .row-group-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--gold);
+      margin: 14px 0 7px;
+    }
+    .panel-note-box {
+      margin-top: 14px;
+      padding: 12px;
+      border: 1px solid #262b35;
+      border-radius: 7px;
+      background: #161920;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .panel-footer-bar {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid #262b35;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .done-services-box {
+      display: none;
+      margin-bottom: 14px;
+      padding: 12px 14px;
+      background: #121418;
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--ok-line);
+      border-radius: 8px;
+    }
+    .done-services-box.visible { display: block; }
+    .done-services-heading {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #86efac;
+      margin-bottom: 8px;
+    }
+    .done-chip-list { display: flex; flex-direction: column; gap: 8px; }
+    .done-chip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 9px 12px;
+      font-size: 0.86rem;
+    }
+    .done-chip-main { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .done-chip-title { font-weight: 800; color: var(--ink); }
+    .done-chip-meta { color: var(--muted); font-size: 0.82rem; }
+    .done-chip-actions { display: flex; gap: 8px; align-items: center; }
+
+    .add-more-prompt {
+      display: none;
+      margin-bottom: 16px;
+      padding: 14px 16px;
+      background: #14171e;
+      border: 1.5px solid var(--gold);
+      border-radius: 8px;
+    }
+    .add-more-prompt.visible { display: block; }
+    .add-more-title { font-size: 0.95rem; font-weight: 800; color: var(--gold-bright); margin: 0 0 4px; }
+    .add-more-sub { font-size: 0.84rem; color: var(--muted); margin: 0 0 12px; }
+    .add-more-btns { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+    .photo-box { background: #121418; border: 1px solid var(--gold); border-radius: 7px; padding: 12px 14px; font-size: 0.86rem; }
+    .photo-toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 8px; }
+    .photo-box a { color: var(--gold-bright); font-weight: 700; }
+    .photo-thumbs { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+    .photo-thumb-card {
+      position: relative;
+      width: 78px;
+      height: 78px;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--gold);
+      background: #1c2029;
+    }
+    .photo-thumb-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .photo-remove-btn {
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(12, 13, 15, 0.88);
+      color: var(--gold-bright);
+      font-weight: 800;
+      font-size: 0.78rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .photo-count-note { font-size: 0.82rem; color: var(--muted); }
+
+    .summary-banner {
+      background: #0d0e11;
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--gold);
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin: 16px 0;
+    }
+    .ballpark-price { font-size: 1.45rem; font-weight: 800; color: var(--gold-bright); margin: 4px 0; line-height: 1.25; }
+    .job-breakdown { margin-top: 12px; padding-top: 12px; border-top: 1px solid #262a34; display: flex; flex-direction: column; gap: 10px; }
+    .service-quote-box {
+      background: #15181f;
+      border: 1px solid #2c323e;
+      border-left: 3px solid var(--gold);
+      border-radius: 7px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+    }
+    .service-quote-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-weight: 700; }
+    .service-quote-note { margin-top: 4px; font-size: 0.8rem; color: var(--muted); }
+
+    .gravel-notice-box {
+      display: none;
+      background: rgba(247, 181, 0, 0.12);
+      border: 1px solid var(--gold);
+      border-left: 4px solid var(--gold-bright);
+      color: var(--gold-bright);
+      border-radius: 7px;
+      padding: 11px 14px;
+      margin-bottom: 14px;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .status-msg { margin-top: 12px; padding: 11px 14px; border-radius: 7px; font-size: 0.86rem; display: none; }
+    .status-ok { display: block; background: var(--ok-bg); border: 1px solid var(--ok-line); color: #dcfce7; }
+    .status-err { display: block; background: var(--danger-bg); border: 1px solid var(--danger-line); color: var(--danger-ink); }
+
+    .drawer-toggle-btn {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: transparent;
+      border: none;
+      color: var(--gold-bright);
+      font-size: 1.15rem;
+      font-weight: 800;
+      padding: 0;
+      cursor: pointer;
+      text-align: left;
+    }
+    .drawer-toggle-icon {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--gold);
+      background: var(--gold-soft);
+      border: 1px solid rgba(247, 181, 0, 0.35);
+      border-radius: 6px;
+      padding: 5px 11px;
+      white-space: nowrap;
+    }
+    .drawer-body { display: none; margin-top: 14px; }
+    .drawer-body.open { display: block; }
+
+    .crew-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    @media (max-width: 900px) { .crew-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 580px) { .crew-grid { grid-template-columns: 1fr; } }
+
+    .qa-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 780px) { .qa-grid { grid-template-columns: 1fr; } }
+
+    .qa-item, .crew-item {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--gold);
+      border-radius: 8px;
+      padding: 13px 15px;
+    }
+    .qa-q, .crew-name { font-weight: 800; font-size: 0.94rem; color: var(--gold-bright); margin-bottom: 5px; }
+    .qa-a, .crew-desc { font-size: 0.86rem; color: var(--ink); margin: 0; line-height: 1.48; }
+    .crew-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--gold);
+      background: var(--gold-soft);
+      border: 1px solid rgba(247, 181, 0, 0.35);
+      border-radius: 4px;
+      padding: 2px 7px;
+      margin-bottom: 6px;
+    }
+
+    footer.site-footer {
+      max-width: 1180px;
+      margin: 0 auto 44px;
+      padding: 16px 20px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--gold);
+      border-radius: 10px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .footer-copyrights {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      color: var(--gold-bright);
+      font-weight: 700;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div>
+          <h1 class="brand-title">JOEY JOE'S LAWN CARE</h1>
+          <p class="brand-sub">Wexford &amp; Cranberry, PA &bull; Solo Operator &bull; 7-Mile Radius</p>
+        </div>
+        <div class="header-actions">
+          <a class="btn btn-gold" href="sms:+17243211833">Text Joe: (724) 321-1833</a>
+          <a class="btn btn-outline" href="tel:+17243211833">Call (724) 321-1833</a>
+        </div>
+      </div>
+      <div class="weather-strip" id="weatherStrip">
+        <div class="weather-title">&#9729;&#65039; Wexford / Cranberry Local Forecast</div>
+        <div class="weather-days" id="weatherDaysContainer">
+          <span class="weather-pill">Wexford &amp; Cranberry Local Forecast</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <section class="card">
+      <form id="estimateForm" autocomplete="off" novalidate>
+        <input type="hidden" name="access_key" value="0e458b0d-e463-4d04-b140-12e613e7ea4a" />
+        <input type="hidden" name="subject" id="emailSubject" value="New Estimate Request — Joey Joe's Lawn Care" />
+        <input type="hidden" name="from_name" value="Joey Joe's Lawn Care Website" />
+        <input type="checkbox" name="botcheck" style="display:none;" tabindex="-1" autocomplete="off" />
+
+        <input type="hidden" id="ai_lot_summary" name="ai_lot_measurement" value="" />
+        <input type="hidden" id="ai_mower_match" name="ai_auto_mower_match" value="" />
+        <input type="hidden" id="candice_background_check" name="candice_background_notes" value="" />
+        <input type="hidden" id="ballpark_estimate_summary" name="ballpark_estimate" value="" />
+        <input type="hidden" id="per_service_estimates_detail" name="per_service_estimates_and_notes" value="" />
+        <textarea id="formatted_email_summary" name="message" style="display:none;"></textarea>
+
+        <h2>Estimate Request &amp; Lot Check — One Service at a Time</h2>
+        <p class="hint">
+          Enter your address, use the map to measure your yard or driveway if needed, flip through one service tab at a time, and hit <strong>Done</strong> when finished. Joe reviews your estimate request.
+        </p>
+
+        <div class="field-row-2">
+          <div class="autocomplete-wrap">
+            <label class="field-lbl" for="propertyAddress">Street Address, City &amp; ZIP *</label>
+            <div class="address-row">
+              <input id="propertyAddress" name="address" type="text" required autocomplete="off" placeholder="Start typing address, e.g., Limerick Rd, Wexford, PA" />
+              <button type="button" class="btn btn-outline address-map-btn" id="toggleMapBtn" aria-expanded="false" aria-controls="mapShell">
+                Measure Map
+              </button>
+            </div>
+            <div class="suggestions-dropdown" id="addressSuggestions" role="listbox"></div>
+          </div>
+          <div>
+            <label class="field-lbl" for="lotSizeSelect">Lot Size (Optional)</label>
+            <select id="lotSizeSelect" name="selected_lot_size" autocomplete="off">
+              <option value="" selected>-- Auto (Pin / Outline / 0.25 ac) --</option>
+              <option value="5000">Compact Lot (0.11 ac &bull; 5,000 sq ft)</option>
+              <option value="10890">Quarter-Acre Lot (0.25 ac &bull; 10,890 sq ft)</option>
+              <option value="16553">Medium Lot (0.38 ac &bull; 16,553 sq ft)</option>
+              <option value="21780">Half-Acre Lot (0.50 ac &bull; 21,780 sq ft)</option>
+              <option value="43560">One-Acre Property (1.00 ac &bull; 43,560 sq ft)</option>
+              <option value="75000">Large Acreage Property (1.72 ac &bull; 75,000 sq ft)</option>
+              <option value="108900">Extended Acreage Property (2.50 ac &bull; 108,900 sq ft)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="unified-map-shell" id="mapShell">
+          <div class="map-controls">
+            <button type="button" class="btn btn-subtle" id="dropPinModeBtn">Move Single Pin</button>
+            <button type="button" class="btn btn-gold" id="savePinBtn">Save Pin</button>
+            <button type="button" class="btn btn-subtle" id="drawOutlineBtn">Measure / Draw Outline</button>
+            <button type="button" class="btn btn-gold" id="finishOutlineBtn" style="display:none;">Finish Outline</button>
+            <button type="button" class="btn btn-subtle" id="clearOutlineBtn" style="display:none;">Clear Outline</button>
+            <button type="button" class="btn btn-subtle" id="findAddressOnMapBtn">Find Address on Map</button>
+            <span id="lookupStatus" style="font-size: 0.78rem; color: var(--muted); align-self: center; margin-left: auto;">
+              Satellite View &bull; Pin location or trace yard / driveway outline to measure
+            </span>
+          </div>
+          <div id="integratedMap" role="region" aria-label="Satellite property pin and yard measurement map"></div>
+          <div class="mini-lot-strip">
+            <div class="mini-lot-card">
+              <div class="mini-lot-lbl">Lawn / Lot Measurement</div>
+              <div class="mini-lot-val" id="miniLawnVal">Quarter-Acre Lot &bull; 0.25 ac (10,890 sq ft)</div>
+              <div class="mini-lot-sub" id="miniLawnSub">Save pin or draw yard outline to measure</div>
+            </div>
+            <div class="mini-lot-card snow-card">
+              <div class="mini-lot-lbl">Driveway Measurement</div>
+              <div class="mini-lot-val" id="miniSnowVal">2-Car Driveway (~850 sq ft)</div>
+              <div class="mini-lot-sub" id="miniSnowSub">Select driveway size or trace on map for your estimate request</div>
+            </div>
+          </div>
+        </div>
+
+        <hr class="section-divider" />
+
+        <div class="sub-heading">Flip Between Services</div>
+        <p class="hint">
+          Click a service tab to open its options. Hit <strong>Done</strong> when finished.
+        </p>
+
+        <div class="flip-bar" id="serviceFlipBar" role="tablist" aria-label="Services">
+          <button type="button" class="flip-tab" data-service="mowing" role="tab" aria-selected="false">
+            <span class="flip-tab-top">
+              <span>Lawn Mowing</span>
+              <span class="flip-tab-badge" id="badge-mowing">Flip</span>
+            </span>
+            <span class="flip-tab-sub">Cut, trim, edge &amp; blow</span>
+          </button>
+          <button type="button" class="flip-tab" data-service="mulch" role="tab" aria-selected="false">
+            <span class="flip-tab-top">
+              <span>Mulch</span>
+              <span class="flip-tab-badge" id="badge-mulch">Flip</span>
+            </span>
+            <span class="flip-tab-sub">Yards, delivery &amp; mulch extras</span>
+          </button>
+          <button type="button" class="flip-tab" data-service="cleanup" role="tab" aria-selected="false">
+            <span class="flip-tab-top">
+              <span>Spring / Fall Cleanup</span>
+              <span class="flip-tab-badge" id="badge-cleanup">Flip</span>
+            </span>
+            <span class="flip-tab-sub">Season, leaves &amp; yard details</span>
+          </button>
+          <button type="button" class="flip-tab" data-service="snow" role="tab" aria-selected="false">
+            <span class="flip-tab-top">
+              <span>Residential Snow</span>
+              <span class="flip-tab-badge" id="badge-snow">Flip</span>
+            </span>
+            <span class="flip-tab-sub">Driveway, salt, steps &amp; access</span>
+          </button>
+        </div>
+
+        <div style="display:none;" aria-hidden="true">
+          <input type="checkbox" name="service_option" value="mowing" id="masterService-mowing" autocomplete="off" />
+          <input type="checkbox" name="service_option" value="mulch" id="masterService-mulch" autocomplete="off" />
+          <input type="checkbox" name="service_option" value="cleanup" id="masterService-cleanup" autocomplete="off" />
+          <input type="checkbox" name="service_option" value="snow" id="masterService-snow" autocomplete="off" />
+        </div>
+
+        <div class="active-options-stage" id="activeOptionsStage">
+          <div id="mowingOptionsPanel" class="sub-panel">
+            <div class="sub-panel-header">
+              <div class="sub-panel-title">Lawn Mowing</div>
+              <div class="sub-panel-tag">Estimate Request</div>
+            </div>
+            <p class="panel-season-note">
+              <strong>Includes:</strong> Cut, trim, edge &amp; blow within our 7-mile service area.
+            </p>
+
+            <div class="row-group-label">Mowing Schedule</div>
+            <div class="grid-3">
+              <label class="pill-check">
+                <input type="checkbox" class="mow-freq-check single-group" data-group="mow-freq" data-freq="weekly" name="mow_weekly" value="Weekly" autocomplete="off" />
+                <span><strong>Weekly</strong><br /><small>Standard weekly cut</small></span>
+              </label>
+              <label class="pill-check">
+                <input type="checkbox" class="mow-freq-check single-group" data-group="mow-freq" data-freq="biweekly" id="mowBiweeklyCheck" name="mow_biweekly" value="Bi-Weekly" autocomplete="off" />
+                <span><strong>Bi-Weekly</strong><br /><small>Every two weeks</small></span>
+              </label>
+              <label class="pill-check">
+                <input type="checkbox" class="mow-freq-check single-group" data-group="mow-freq" data-freq="onetime" id="mowOnetimeCheck" name="mow_onetime" value="One-Time / Overgrown" autocomplete="off" />
+                <span><strong>One-Time / Overgrown</strong><br /><small>Single or taller cut (starts at $150.00)</small></span>
+              </label>
+            </div>
+
+            <div class="row-group-label">Clippings</div>
+            <div class="grid-3">
+              <label class="pill-check">
+                <input type="checkbox" class="mow-clip-check single-group" data-group="mow-clip" data-clip="sidedischarge" id="mowSideDischargeCheck" name="mow_side_discharge" value="Side Discharge" autocomplete="off" />
+                <span><strong>Side Discharge</strong><br /><small>Standard side discharge</small></span>
+              </label>
+              <label class="pill-check">
+                <input type="checkbox" class="mow-clip-check single-group" data-group="mow-clip" data-clip="mulch" id="mowMulchDefaultCheck" name="mow_mulch_blow" value="Mulch" autocomplete="off" />
+                <span><strong>Mulch</strong><br /><small>Fine-chopped grass clippings into the turf</small></span>
+              </label>
+              <label class="pill-check">
+                <input type="checkbox" class="mow-clip-check single-group" data-group="mow-clip" data-clip="bag" id="mowBagCheck" name="mow_bag_clippings" value="Bag" autocomplete="off" />
+                <span><strong>Bag</strong><br /><small>Bag &amp; haul grass clippings</small></span>
+              </label>
+            </div>
+
+            <div class="row-group-label">Terrain, Gate &amp; Yard Access</div>
+            <div class="grid-4">
+              <label class="pill-check">
+                <input type="checkbox" id="mowTallCheck" name="mow_tall_turf" value="Extra Tall / Thick Turf" autocomplete="off" />
+                <span><strong>Extra Tall / Thick Turf</strong><br /><small>Needs extra pass or taller cut</small></span>
+              </label>
+              <label class="pill-check">
+                <input type="checkbox" name="mow_obstacle" value="hill_slope" autocomplete="off" />
+                <span><strong>Hill / Slope</strong><br /><small>Sloped yard or bank</small></span>
+              </label>
+              <label class="pill-check">
+                <input type="checkbox" name="mow_obstacle" value="small_gate" autocomplete="off" />
+                <span><strong>Narrow Gate</strong><br /><small>Tighter than standard gate</small></span>
+              </label>
+              <label class="pill-check">
+                <input type="checkbox" id="mowObstaclesPetsCheck" name="mow_obstacle" value="fence_pets" autocomplete="off" />
+                <span><strong>Fence / Pets / Obstacles</strong><br /><small>Gate latch, fence, pool, play set or pets</small></span>
+              </label>
+            </div>
+
+            <div class="panel-note-box" id="mowingNoteBox">
+              <label class="field-lbl" for="mowingNoteInput">Lawn Mowing Note</label>
+              <textarea id="mowingNoteInput" name="mowing_note" autocomplete="off" placeholder="Gate codes, slope details, turf condition, or pet info..."></textarea>
+            </div>
+
+            <div class="panel-footer-bar">
+              <button type="button" class="btn btn-subtle remove-service-btn" data-service="mowing">Remove Service</button>
+              <button type="button" class="btn btn-gold done-service-btn" data-service="mowing">Done &#10003;</button>
+            </div>
+          </div>
+
+          <div id="mulchOptionsPanel" class="sub-panel">
+            <div class="sub-panel-header">
+              <div class="sub-panel-title">Mulch</div>
+              <div class="sub-panel-tag">Estimate Request</div>
+            </div>
+            <p class="panel-season-note">
+              <strong>Mulch &amp; Bed Work:</strong> Enter how many yards you want—or check <em>I Don't Know — Measure for Me</em>. Larger loads can be subcontracted.
+            </p>
+
+            <div class="row-group-label">Load Size</div>
+            <div class="mulch-top-row">
+              <div class="yard-input-card">
+                <label class="field-lbl" for="mulchYardsNumber">Number of Yards</label>
+                <input id="mulchYardsNumber" name="mulch_yards_count" type="number" min="1" step="1" autocomplete="off" placeholder="Enter yards (e.g., 2, 4, 8)" />
+                <small>Any yard amount welcome; larger loads can be subcontracted.</small>
+              </div>
+              <label class="pill-check">
+                <input type="checkbox" id="mulchDontKnowCheck" name="mulch_measure_for_me" value="I Don't Know — Measure for Me" autocomplete="off" />
+                <span><strong>I Don't Know — Measure for Me</strong><br /><small>Use map or measure beds for your estimate request</small></span>
+              </label>
+            </div>
+
+            <div class="row-group-label">Delivery &amp; Mulch Extras</div>
+            <div class="grid-4">
+              <div class="yard-input-card">
+                <label class="field-lbl" for="mulchDeliverySelect">Pick Up or Deliver</label>
+                <select id="mulchDeliverySelect" name="mulch_delivery_mode" autocomplete="off">
+                  <option value="Pick Up" selected>Pick Up</option>
+                  <option value="Deliver">Deliver</option>
+                  <option value="Not Sure">Not Sure</option>
+                </select>
+                <small>Pick Up, Deliver, or Not Sure</small>
+              </div>
+              <label class="pill-check">
+                <input type="checkbox" name="mulch_extra" value="Weed Barrier" autocomplete="off" />
+                <span><strong>Weed Barrier</strong><br /><small>Landscape fabric / weed suppression in beds</small></span>
+              </label>
+              <label class="pill-check">
+                <input type="checkbox" name="mulch_extra" value="Pruning" autocomplete="off" />
+                <span><strong>Pruning</strong><br /><small>Trimming back shrubs, perennials &amp; bed plants</small></span>
+              </label>
+              <label class="pill-check">
+                <input type="checkbox" name="mulch_extra" value="Debris Haul Off" autocomplete="off" />
+                <span><strong>Debris Haul Off</strong><br /><small>Hauling away pulled weeds, clippings &amp; yard debris</small></span>
+              </label>
+            </div>
+
+            <div class="panel-note-box">
+              <label class="field-lbl" for="mulchNoteInput">Mulch Note</label>
+              <textarea id="mulchNoteInput" name="mulch_note" autocomplete="off" placeholder="Mulch color, bed areas, or yard access details..."></textarea>
+            </div>
+
+            <div class="panel-footer-bar">
+              <button type="button" class="btn btn-subtle remove-service-btn" data-service="mulch">Remove Service</button>
+              <button type="button" class="btn btn-gold done-service-btn" data-service="mulch">Done &#10003;</button>
+            </div>
+          </div>
+
+          <div id="cleanupOptionsPanel" class="sub-panel">
+            <div class="sub-panel-header">
+              <div class="sub-panel-title">Spring / Fall Cleanup</div>
+              <div class="sub-panel-tag">Estimate Request</div>
+            </div>
+            <p class="panel-season-note">
+              <strong>Simple Yard Cleanup:</strong> Pick the season, leaf/debris level, and yard details—Joe reviews your estimate request from your map and photos.
+            </p>
+
+            <div class="row-group-label">Season</div>
+            <div class="grid-3">
+              <label class="pill-check">
+                <input type="checkbox" class="cleanup-season-check single-group" data-group="cleanup-season" name="cleanup_spring" value="Spring Cleanup" autocomplete="off" />
+                <span><strong>Spring Cleanup</strong><br /><small>Winter twigs &amp; spring tidy-up</small></span>
+              </label>
+              <label class="pill-check">
+                <input type="checkbox" class="cleanup-season-check single-group" data-group="cleanup-season" name="cleanup_fall" value="Fall Cleanup" autocomplete="off" />
+                <span><strong>Fall Cleanup</strong><br /><small>Fall leaves &amp; yard blow-out</small></span>
+              </label>
+              <label class="pill-check">
+                <input type="checkbox" class="cleanup-season-check single-group" data-group="cleanup-season" name="cleanup_both" value="Both" autocomplete="off" />
+                <span><strong>Both</strong><br /><small>Spring &amp; fall yard cleanups</small></span>
+              </label>
+            </div>
+
+            <div class="row-group-label">Leaf &amp; Debris Level</div>
+            <div class="grid-3">
+              <label class="pill-check">
+                <input type="checkbox" class="cleanup-level-check single-group" data-group="cleanup-level" data-level="Light" name="cleanup_light" value="Light" autocomplete="off" />
+                <span><strong>Light</strong><br /><small>Scattered leaves &amp; twigs</small></span>
+              </label>
+              <label class="pill-check">
+                <input type="checkbox" class="cleanup-level-check single-group" data-group="cleanup-level" data-level="Moderate" name="cleanup_moderate" value="Moderate" autocomplete="off" />
+                <span><strong>Moderate</strong><br /><small>Average leaf &amp; yard debris</small></span>
+              </label>
+              <label class="pill-check">
+                <input type="checkbox" class="cleanup-level-check single-group" data-group="cleanup-level" data-level="Heavy" name="cleanup_heavy" value="Heavy" autocomplete="off" />
+                <span><strong>Heavy</strong><br /><small>Thick leaves &amp; heavy yard debris</small></span>
+              </label>
+            </div>
+
+            <div class="row-group-label">Where Leaves Go &amp; Yard Details</div>
+            <div class="grid-4">
+              <label class="pill-check">
+                <input type="checkbox" name="cleanup_detail" value="Blow to Woods / Curb" autocomplete="off" />
+                <span><strong>Blow to Woods / Curb</strong><br /><small>Tree line or curb placement</small></span>
+              </label>
+              <label class="pill-check">
+                <input type="checkbox" name="cleanup_detail" value="Bag / Haul Away" autocomplete="off" />
+                <span><strong>Bag / Haul Away</strong><br /><small>May require loader/truck ($300–$500+ by load &amp; access)</small></span>
+              </label>
+              <label class="pill-check">
+                <input type="checkbox" name="cleanup_detail" value="Mulch Up the Leaves" autocomplete="off" />
+                <span><strong>Mulch Up the Leaves</strong><br /><small>Chop/mulch leaves into the turf</small></span>
+              </label>
+              <label class="pill-check">
+                <input type="checkbox" name="cleanup_obstacle" value="hill_slope_gate" autocomplete="off" />
+                <span><strong>Hill / Slope / Narrow Gate</strong><br /><small>Slope or tight gate access</small></span>
+              </label>
+            </div>
+
+            <div class="panel-note-box">
+              <label class="field-lbl" for="cleanupNoteInput">Spring / Fall Cleanup Note</label>
+              <textarea id="cleanupNoteInput" name="cleanup_note" autocomplete="off" placeholder="Any extra details about leaves, trees, beds, or yard access..."></textarea>
+            </div>
+
+            <div class="panel-footer-bar">
+              <button type="button" class="btn btn-subtle remove-service-btn" data-service="cleanup">Remove Service</button>
+              <button type="button" class="btn btn-gold done-service-btn" data-service="cleanup">Done &#10003;</button>
+            </div>
+          </div>
+
+          <div id="snowOptionsPanel" class="sub-panel">
+            <div class="sub-panel-header">
+              <div class="sub-panel-title">Residential Snow Removal</div>
+              <div class="sub-panel-tag">Estimate Request</div>
+            </div>
+            <p class="panel-season-note">
+              <strong>Snow Removal:</strong> Walks are included; check <em>Steps</em> if you have steps (often a full set). Joe reviews your estimate request from your driveway and conditions.
+            </p>
+
+            <div class="row-group-label">Driveway Size &amp; Gravel Check</div>
+            <div class="snow-top-row">
+              <div class="yard-input-card">
+                <label class="field-lbl" for="snowDrivewaySelect">Driveway Size</label>
+                <select id="snowDrivewaySelect" name="snow_driveway_size" autocomplete="off">
+                  <option value="" selected>-- Select Driveway Size --</option>
+                  <option value="1–2 Car Driveway">1–2 Car Driveway</option>
+                  <option value="3–4 Car Driveway">3–4 Car Driveway</option>
+                  <option value="5–6 Car Driveway">5–6 Car Driveway</option>
+                  <option value="7–8+ Car Driveway">7–8+ Car Driveway</option>
+                  <option value="Not Sure — Measure on Map">Not Sure — Measure on Map</option>
+                </select>
+                <small>Pick driveway size or use Measure Map above.</small>
+              </div>
+              <label class="pill-check">
+                <input type="checkbox" id="snowGravelCheck" name="snow_gravel_checkbox" value="Gravel Driveway" autocomplete="off" />
+                <span><strong>Gravel Driveway</strong><br /><small>Backpack blower or shovel</small></span>
+              </label>
+            </div>
+
+            <div class="row-group-label">Salt, Steps &amp; Extra Access</div>
+            <div class="grid-3">
+              <div class="yard-input-card">
+                <label class="field-lbl" for="snowSaltSelect">Salt</label>
+                <select id="snowSaltSelect" name="snow_salt_option" autocomplete="off">
+                  <option value="No" selected>No</option>
+                  <option value="Ice Melt">Ice Melt</option>
+                  <option value="Pet-Friendly">Pet-Friendly</option>
+                </select>
+                <small>Defaults to No; choose Ice Melt or Pet-Friendly</small>
+              </div>
+              <label class="pill-check">
+                <input type="checkbox" id="snowStepsCheck" name="snow_steps_checkbox" value="Steps" autocomplete="off" />
+                <span><strong>Steps</strong><br /><small>Walks included; check for steps (often a full set)</small></span>
+              </label>
+              <label class="pill-check">
+                <input type="checkbox" id="snowExtraAccessCheck" name="snow_extra_access" value="Extra Walkways / Deck / Rear Garage" autocomplete="off" />
+                <span><strong>Extra Walkways / Deck / Rear Garage</strong><br /><small>Back deck, side paths, or rear garage walk</small></span>
+              </label>
+            </div>
+
+            <div class="panel-note-box">
+              <label class="field-lbl" for="snowNoteInput">Snow Removal Note</label>
+              <textarea id="snowNoteInput" name="snow_note" autocomplete="off" placeholder="Steps details, extra walkways/deck/garage, gravel notes, or access info..."></textarea>
+            </div>
+
+            <div class="panel-footer-bar">
+              <button type="button" class="btn btn-subtle remove-service-btn" data-service="snow">Remove Service</button>
+              <button type="button" class="btn btn-gold done-service-btn" data-service="snow">Done &#10003;</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="done-services-box" id="doneServicesBox">
+          <div class="done-services-heading">Completed Services in Your Estimate Request</div>
+          <div class="done-chip-list" id="doneChipsList"></div>
+        </div>
+
+        <div class="add-more-prompt" id="addMorePrompt">
+          <div class="add-more-title">Would you like to add another service to your estimate request?</div>
+          <p class="add-more-sub">Pick another service below or head straight to your contact info and send.</p>
+          <div class="add-more-btns" id="addMoreButtons"></div>
+        </div>
+
+        <div class="field">
+          <label class="field-lbl" for="photoFiles">Add Yard, Tree, Slope, Driveway or Debris Photos (Optional)</label>
+          <input id="photoFiles" type="file" accept="image/*" multiple style="display: none;" />
+          <div class="photo-box">
+            <div class="photo-toolbar">
+              <button type="button" class="btn btn-outline" id="addPhotosBtn" style="padding: 7px 12px; font-size: 0.84rem;">
+                + Add Photos
+              </button>
+              <button type="button" class="btn btn-subtle" id="clearPhotosBtn" style="padding: 7px 11px; font-size: 0.8rem; display: none;">
+                Clear All
+              </button>
+              <span>
+                <strong>Fast camera-roll option:</strong> <a href="sms:+17243211833">Text photos straight to Joe at (724) 321-1833</a>
+              </span>
+            </div>
+            <div class="photo-count-note" id="photoCountNote">
+              No photos added yet — tap &quot;+ Add Photos&quot; or text photos directly to Joe at (724) 321-1833.
+            </div>
+            <div class="photo-thumbs" id="photoThumbs"></div>
+          </div>
+        </div>
+
+        <div id="gravelNoticeBox" class="gravel-notice-box">
+          GRAVEL DRIVEWAY NOTE: Backpack blower or shovel is used on gravel—Joe will review your estimate request based on driveway size and conditions.
+        </div>
+
+        <div class="summary-banner" id="ballparkBox">
+          <div style="font-size: 0.78rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted);" id="quoteHeading">
+            ESTIMATE REQUEST SUMMARY
+          </div>
+          <div id="ballparkRange" class="ballpark-price">Estimate Request</div>
+          <div id="ballparkSubline" style="font-size: 0.84rem; color: var(--muted);">
+            Flip open a service tab above and use the map to measure your yard or driveway.
+          </div>
+          <div id="jobBreakdown" class="job-breakdown"></div>
+        </div>
+
+        <div class="field-row-2">
+          <div>
+            <label class="field-lbl" for="customerName">Your Name *</label>
+            <input id="customerName" name="name" type="text" required placeholder="Your name" />
+          </div>
+          <div>
+            <label class="field-lbl" for="customerPhone">Best Phone Number (Call or Text) *</label>
+            <input id="customerPhone" name="phone" type="tel" required placeholder="Your phone number" />
+          </div>
+        </div>
+
+        <div class="field-row-2">
+          <div>
+            <label class="field-lbl" for="customerEmail">Email Address (Optional)</label>
+            <input id="customerEmail" name="email" type="email" placeholder="Your email address" />
+          </div>
+          <div>
+            <label class="field-lbl" for="customerNotes">General Property Notes (Optional)</label>
+            <input id="customerNotes" name="notes" type="text" placeholder="Any general property notes..." />
+          </div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
+          <button type="button" class="btn btn-outline" id="getRoughEstimateBtn">Refresh Summary</button>
+          <button type="submit" id="submitBtn" class="btn btn-gold">Send Estimate Request</button>
+          <button type="button" class="btn btn-subtle" id="clearStartOverBtn">Clear / Start Over</button>
+          <a class="btn btn-subtle" href="sms:+17243211833">Text Joe Directly</a>
+        </div>
+
+        <div id="formStatus" class="status-msg" role="status"></div>
+      </form>
+    </section>
+
+    <section class="card">
+      <button type="button" class="drawer-toggle-btn" id="crewToggleBtn" aria-expanded="false" aria-controls="crewDrawerBody">
+        <span>Equipment &amp; Solo Setup</span>
+        <span class="drawer-toggle-icon" id="crewToggleIcon">Open Details</span>
+      </button>
+      <div class="drawer-body" id="crewDrawerBody">
+        <p class="hint">
+          Solo operator setup across Wexford and Cranberry—matched internally to your yard, terrain, and driveway surface.
+        </p>
+        <div class="crew-grid">
+          <div class="crew-item">
+            <span class="crew-tag">Stand-On Mower</span>
+            <div class="crew-name">Boomer — Commercial Stand-On</div>
+            <p class="crew-desc">Built for open turf and acreage with clean stripes and steady speed.</p>
+          </div>
+          <div class="crew-item">
+            <span class="crew-tag">Compact Stand-On</span>
+            <div class="crew-name">Claptrap — Commercial Stand-On</div>
+            <p class="crew-desc">Handles tight gates and navigates cleanly around fences, pools, and play sets.</p>
+          </div>
+          <div class="crew-item">
+            <span class="crew-tag">Walk-Behind Slope</span>
+            <div class="crew-name">Mr. Meow — Commercial Walk-Behind</div>
+            <p class="crew-desc">Built for steep slopes and banks where stand-on traction is limited.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <button type="button" class="drawer-toggle-btn" id="qaToggleBtn" aria-expanded="false" aria-controls="qaDrawerBody">
+        <span>Homeowner Questions &amp; Lawn Facts</span>
+        <span class="drawer-toggle-icon" id="qaToggleIcon">Open Q&amp;A</span>
+      </button>
+      <div class="drawer-body" id="qaDrawerBody">
+        <p class="hint">
+          Straight answers on how turf, slopes, snow, and driveway surfaces affect your job.
+        </p>
+        <div class="qa-grid">
+          <div class="qa-item">
+            <div class="qa-q">Why do steep hills require special handling?</div>
+            <p class="qa-a">Slopes call for controlled passes, walk-behind mowing where needed, and extra trimming along banks.</p>
+          </div>
+          <div class="qa-item">
+            <div class="qa-q">Why wait to mow when grass or soil is wet?</div>
+            <p class="qa-a">Wet grass tears instead of cutting cleanly, clumps under decks, spreads turf disease, and risks ruts.</p>
+          </div>
+          <div class="qa-item">
+            <div class="qa-q">Side Discharge, Mulch, or Bag?</div>
+            <p class="qa-a"><strong>Side Discharge</strong> is standard side discharge, <strong>Mulch</strong> chops clippings into the turf, and <strong>Bag</strong> bags and hauls grass clippings.</p>
+          </div>
+          <div class="qa-item">
+            <div class="qa-q">How do snow, salt, steps, and gravel driveways work?</div>
+            <p class="qa-a">Walks are included; check <em>Steps</em> if you have steps. Salt defaults to <em>No</em> unless you choose <em>Ice Melt</em> or <em>Pet-Friendly</em>, and extra walkways/deck/rear garage can be checked in one block.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <strong>Payment &amp; Terms:</strong> Payment due upon completion via Clover Go, cash, check, or debit. Approved exception invoices require a card on file with a 3-day payment window. Service area covers our 7-mile radius and includes cut, trim, edge &amp; blow on mowing jobs.
+    <div class="footer-copyrights">
+      <span>&copy; Joey Joe's Lawn Care. All rights reserved.</span>
+      <span>&copy; Joey Joe's Lawn Care LLC. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script>
+    (function () {
+      if (window.__JOEY_JOE_APP_LOADED__) return;
+      window.__JOEY_JOE_APP_LOADED__ = true;
+
+      const HOME_LAT = 40.6317;
+      const HOME_LON = -80.0562;
+      const SQFT_PER_ACRE = 43560;
+      const WEB3FORMS_ACCESS_KEY = "0e458b0d-e463-4d04-b140-12e613e7ea4a";
+      const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
+
+      const SERVICE_ORDER = ["mowing", "mulch", "cleanup", "snow"];
+      const SERVICE_TITLES = {
+        mowing: "Lawn Mowing",
+        mulch: "Mulch",
+        cleanup: "Spring / Fall Cleanup",
+        snow: "Residential Snow"
       };
 
-      weatherDaysContainer.innerHTML = data.daily.time
-        .map((dateStr, idx) => {
-          const d = new Date(dateStr + "T12:00:00");
-          const dayName = idx === 0 ? "Today" : d.toLocaleDateString("en-US", { weekday: "short" });
-          const hi = Math.round(data.daily.temperature_2m_max[idx]);
-          const lo = Math.round(data.daily.temperature_2m_min[idx]);
-          const pop = data.daily.precipitation_probability_max[idx] || 0;
-          const cond = codeLabel(data.daily.weather_code[idx]);
-          return `<span class="weather-pill"><strong>${dayName}:</strong> ${cond} ${hi}°/${lo}° (${pop}%)</span>`;
-        })
-        .join("");
-    } catch (err) {
-      weatherDaysContainer.innerHTML = '<span class="weather-pill">Wexford &amp; Cranberry • Local Weather Ready</span>';
-    }
-  }
+      const weatherDaysContainer = document.getElementById("weatherDaysContainer");
+      const addressInput = document.getElementById("propertyAddress");
+      const addressSuggestions = document.getElementById("addressSuggestions");
+      const toggleMapBtn = document.getElementById("toggleMapBtn");
+      const mapShell = document.getElementById("mapShell");
+      const lotSizeSelect = document.getElementById("lotSizeSelect");
+      const lookupStatus = document.getElementById("lookupStatus");
+      const dropPinModeBtn = document.getElementById("dropPinModeBtn");
+      const savePinBtn = document.getElementById("savePinBtn");
+      const drawOutlineBtn = document.getElementById("drawOutlineBtn");
+      const finishOutlineBtn = document.getElementById("finishOutlineBtn");
+      const clearOutlineBtn = document.getElementById("clearOutlineBtn");
+      const findAddressOnMapBtn = document.getElementById("findAddressOnMapBtn");
+      const miniLawnVal = document.getElementById("miniLawnVal");
+      const miniLawnSub = document.getElementById("miniLawnSub");
+      const miniSnowVal = document.getElementById("miniSnowVal");
+      const miniSnowSub = document.getElementById("miniSnowSub");
 
-  const map = L.map("integratedMap").setView([HOME_LAT, HOME_LON], 18);
-  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
-    maxZoom: 20,
-    attribution: "Tiles &copy; Esri"
-  }).addTo(map);
+      const flipTabs = Array.from(document.querySelectorAll(".flip-tab"));
+      const serviceCheckboxes = Array.from(document.querySelectorAll('input[name="service_option"]'));
+      const mowObstacleCheckboxes = Array.from(document.querySelectorAll('input[name="mow_obstacle"]'));
+      const cleanupObstacleCheckboxes = Array.from(document.querySelectorAll('input[name="cleanup_obstacle"]'));
+      const cleanupDetailCheckboxes = Array.from(document.querySelectorAll('input[name="cleanup_detail"]'));
+      const mulchExtraCheckboxes = Array.from(document.querySelectorAll('input[name="mulch_extra"]'));
 
-  let pinLatLng = L.latLng(HOME_LAT, HOME_LON);
-  let dropPinMode = false;
-  let drawOutlineMode = false;
-  let outlinePoints = [];
-  let outlineDots = [];
-  let outlineLayer = null;
-  let drawnYardSqFt = 0;
-  let parcelSqFt = 10890;
-  let parcelSource = "Default 0.25 ac";
-  let suggestTimer = null;
+      const panels = {
+        mowing: document.getElementById("mowingOptionsPanel"),
+        mulch: document.getElementById("mulchOptionsPanel"),
+        cleanup: document.getElementById("cleanupOptionsPanel"),
+        snow: document.getElementById("snowOptionsPanel")
+      };
+      const badgeEls = {
+        mowing: document.getElementById("badge-mowing"),
+        mulch: document.getElementById("badge-mulch"),
+        cleanup: document.getElementById("badge-cleanup"),
+        snow: document.getElementById("badge-snow")
+      };
+      const doneServicesBox = document.getElementById("doneServicesBox");
+      const doneChipsList = document.getElementById("doneChipsList");
+      const addMorePrompt = document.getElementById("addMorePrompt");
+      const addMoreButtons = document.getElementById("addMoreButtons");
 
-  const pinMarker = L.marker(pinLatLng, { draggable: true }).addTo(map);
+      const mowSideDischargeCheck = document.getElementById("mowSideDischargeCheck");
+      const mowMulchDefaultCheck = document.getElementById("mowMulchDefaultCheck");
+      const mowBagCheck = document.getElementById("mowBagCheck");
+      const mowTallCheck = document.getElementById("mowTallCheck");
+      const mowObstaclesPetsCheck = document.getElementById("mowObstaclesPetsCheck");
+      const mowingNoteBox = document.getElementById("mowingNoteBox");
+      const mowingNoteInput = document.getElementById("mowingNoteInput");
 
-  function moveSinglePin(latLng) {
-    pinLatLng = L.latLng(latLng.lat, latLng.lng);
-    pinMarker.setLatLng(pinLatLng);
-  }
+      const mulchYardsNumber = document.getElementById("mulchYardsNumber");
+      const mulchDontKnowCheck = document.getElementById("mulchDontKnowCheck");
+      const mulchDeliverySelect = document.getElementById("mulchDeliverySelect");
+      const mulchNoteInput = document.getElementById("mulchNoteInput");
 
-  function ringToSqFt(ring) {
-    if (!Array.isArray(ring) || ring.length < 3) return 0;
-    const latLngs = ring.map((pt) => L.latLng(pt[1], pt[0]));
-    const avgLatRad = (latLngs.reduce((sum, p) => sum + p.lat, 0) / latLngs.length) * (Math.PI / 180);
-    const mPerLat = 111132.92 - 559.82 * Math.cos(2 * avgLatRad) + 1.175 * Math.cos(4 * avgLatRad);
-    const mPerLng = 111412.84 * Math.cos(avgLatRad) - 93.5 * Math.cos(3 * avgLatRad);
-    const origin = latLngs[0];
-    const pts = latLngs.map((p) => [(p.lng - origin.lng) * mPerLng, (p.lat - origin.lat) * mPerLat]);
-    let twice = 0;
-    for (let i = 0; i < pts.length; i++) {
-      const [x1, y1] = pts[i];
-      const [x2, y2] = pts[(i + 1) % pts.length];
-      twice += x1 * y2 - x2 * y1;
-    }
-    return Math.abs(twice) * 0.5 * 10.7639104;
-  }
+      const cleanupSeasonChecks = Array.from(document.querySelectorAll(".cleanup-season-check"));
+      const cleanupLevelChecks = Array.from(document.querySelectorAll(".cleanup-level-check"));
+      const cleanupNoteInput = document.getElementById("cleanupNoteInput");
 
-  function clearYardOutline(resetStatus) {
-    drawOutlineMode = false;
-    drawOutlineBtn.classList.remove("active-mode");
-    finishOutlineBtn.style.display = "none";
-    outlinePoints = [];
-    outlineDots.forEach((dot) => map.removeLayer(dot));
-    outlineDots = [];
-    if (outlineLayer) {
-      map.removeLayer(outlineLayer);
-      outlineLayer = null;
-    }
-    drawnYardSqFt = 0;
-    clearOutlineBtn.style.display = "none";
-    if (resetStatus) {
-      lookupStatus.textContent = "Satellite View • Pin location or trace yard / driveway outline to measure";
-    }
-  }
+      const snowDrivewaySelect = document.getElementById("snowDrivewaySelect");
+      const snowGravelCheck = document.getElementById("snowGravelCheck");
+      const snowSaltSelect = document.getElementById("snowSaltSelect");
+      const snowStepsCheck = document.getElementById("snowStepsCheck");
+      const snowExtraAccessCheck = document.getElementById("snowExtraAccessCheck");
+      const snowNoteInput = document.getElementById("snowNoteInput");
 
-  function redrawOutlineShape(closePolygon) {
-    if (outlineLayer) {
-      map.removeLayer(outlineLayer);
-      outlineLayer = null;
-    }
-    if (outlinePoints.length < 2) return;
-    if (closePolygon && outlinePoints.length >= 3) {
-      outlineLayer = L.polygon(outlinePoints, {
-        color: "#f7b500",
-        weight: 3,
-        fillColor: "#f7b500",
-        fillOpacity: 0.22
-      }).addTo(map);
-    } else {
-      outlineLayer = L.polyline(outlinePoints, { color: "#f7b500", weight: 3 }).addTo(map);
-    }
-  }
+      const customerName = document.getElementById("customerName");
+      const customerPhone = document.getElementById("customerPhone");
+      const customerEmail = document.getElementById("customerEmail");
+      const customerNotes = document.getElementById("customerNotes");
 
-  function updateLiveOutlineMeasurement() {
-    if (outlinePoints.length >= 3) {
-      const ring = outlinePoints.map((ll) => [ll.lng, ll.lat]);
-      const measured = Math.round(ringToSqFt(ring));
-      if (measured > 100) {
-        drawnYardSqFt = measured;
-        lotSizeSelect.value = "";
-        renderMapAndMiniBox();
-        recalculate();
+      const photoInput = document.getElementById("photoFiles");
+      const addPhotosBtn = document.getElementById("addPhotosBtn");
+      const clearPhotosBtn = document.getElementById("clearPhotosBtn");
+      const photoCountNote = document.getElementById("photoCountNote");
+      const photoThumbs = document.getElementById("photoThumbs");
+
+      const crewToggleBtn = document.getElementById("crewToggleBtn");
+      const crewToggleIcon = document.getElementById("crewToggleIcon");
+      const crewDrawerBody = document.getElementById("crewDrawerBody");
+      const qaToggleBtn = document.getElementById("qaToggleBtn");
+      const qaToggleIcon = document.getElementById("qaToggleIcon");
+      const qaDrawerBody = document.getElementById("qaDrawerBody");
+
+      const getRoughEstimateBtn = document.getElementById("getRoughEstimateBtn");
+      const clearStartOverBtn = document.getElementById("clearStartOverBtn");
+      const form = document.getElementById("estimateForm");
+      const submitBtn = document.getElementById("submitBtn");
+      const formStatus = document.getElementById("formStatus");
+      const gravelNoticeBox = document.getElementById("gravelNoticeBox");
+
+      const quoteHeading = document.getElementById("quoteHeading");
+      const ballparkRange = document.getElementById("ballparkRange");
+      const ballparkSubline = document.getElementById("ballparkSubline");
+      const jobBreakdown = document.getElementById("jobBreakdown");
+
+      const emailSubjectField = document.getElementById("emailSubject");
+      const aiLotSummaryField = document.getElementById("ai_lot_summary");
+      const aiMowerMatchField = document.getElementById("ai_mower_match");
+      const candiceBgField = document.getElementById("candice_background_check");
+      const ballparkSummaryField = document.getElementById("ballpark_estimate_summary");
+      const perServiceDetailField = document.getElementById("per_service_estimates_and_notes");
+      const formattedEmailField = document.getElementById("formatted_email_summary");
+
+      let activeFlipService = null;
+      let doneServices = new Set();
+      let committedServices = new Set();
+      let addMoreDismissed = false;
+      let isResetting = false;
+      let isSubmitting = false;
+      const formLoadedAt = Date.now();
+      let lastPetsTriggerState = false;
+
+      function setupDrawer(btn, body, icon, openLabel, closedLabel) {
+        if (!btn || !body || !icon) return;
+        btn.addEventListener("click", function () {
+          const isOpen = body.classList.toggle("open");
+          btn.setAttribute("aria-expanded", String(isOpen));
+          icon.textContent = isOpen ? openLabel : closedLabel;
+        });
       }
-    }
-  }
+      setupDrawer(crewToggleBtn, crewDrawerBody, crewToggleIcon, "Close Details", "Open Details");
+      setupDrawer(qaToggleBtn, qaDrawerBody, qaToggleIcon, "Close Q&A", "Open Q&A");
 
-  async function finishYardOutline() {
-    if (outlinePoints.length < 3) {
-      lookupStatus.textContent = "Tap at least 3 corners around your yard or driveway before clicking Finish Outline.";
-      return;
-    }
-    drawOutlineMode = false;
-    drawOutlineBtn.classList.remove("active-mode");
-    finishOutlineBtn.style.display = "none";
-    clearOutlineBtn.style.display = "inline-flex";
-    redrawOutlineShape(true);
-    updateLiveOutlineMeasurement();
-
-    const boundsCenter = outlineLayer ? outlineLayer.getBounds().getCenter() : outlinePoints[0];
-    moveSinglePin(boundsCenter);
-    const rev = await reverseGeocodePin(pinLatLng.lat, pinLatLng.lng);
-    if (rev) {
-      addressInput.value = rev;
-      lookupStatus.textContent = `Measured: ${(drawnYardSqFt / SQFT_PER_ACRE).toFixed(2)} ac (${drawnYardSqFt.toLocaleString()} sq ft) • ${rev}`;
-    } else {
-      lookupStatus.textContent = `Measured: ${(drawnYardSqFt / SQFT_PER_ACRE).toFixed(2)} ac (${drawnYardSqFt.toLocaleString()} sq ft)`;
-    }
-    renderMapAndMiniBox();
-    recalculate();
-  }
-
-  function getSelectedSnowDrivewayLabel() {
-    return snowDrivewaySelect.value || "";
-  }
-
-  function getEffectiveLawnSqFt() {
-    if (lotSizeSelect.value) return Number(lotSizeSelect.value);
-    if (drawnYardSqFt > 100) return drawnYardSqFt;
-    return parcelSqFt || 10890;
-  }
-
-  function getEffectiveSnowSummary() {
-    const sel = getSelectedSnowDrivewayLabel();
-    if (sel && sel !== "Not Sure — Measure on Map") {
-      return sel;
-    }
-    if (drawnYardSqFt > 100) {
-      return `Measured on Map (${drawnYardSqFt.toLocaleString()} sq ft)`;
-    }
-    return sel || "2-Car Driveway (~850 sq ft)";
-  }
-
-  function renderMapAndMiniBox() {
-    const lSq = getEffectiveLawnSqFt();
-    miniLawnVal.textContent = formatLotFull(lSq);
-    if (lotSizeSelect.value) {
-      miniLawnSub.textContent = "From selected lot size";
-    } else if (drawnYardSqFt > 100) {
-      miniLawnSub.textContent = "Measured from traced outline on map";
-    } else {
-      miniLawnSub.textContent = `${parcelSource} • use Measure / Draw Outline for custom size`;
-    }
-
-    const snowSummary = getEffectiveSnowSummary();
-    miniSnowVal.textContent = snowSummary;
-    miniSnowSub.textContent = "Joe reviews your estimate request from driveway size & conditions";
-  }
-
-  async function reverseGeocodePin(lat, lng) {
-    try {
-      const url = `https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/reverseGeocode?f=pjson&location=${encodeURIComponent(`${lng},${lat}`)}`;
-      const res = await fetch(url);
-      const data = await res.json();
-      if (data && data.address && data.address.Match_addr) {
-        return data.address.Match_addr;
-      }
-    } catch (err) {}
-    try {
-      const nomUrl = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lng)}`;
-      const res = await fetch(nomUrl);
-      const data = await res.json();
-      if (data && data.address) {
-        const a = data.address;
-        const street = [a.house_number, a.road].filter(Boolean).join(" ");
-        const city = a.city || a.town || a.village || a.suburb || "Wexford";
-        const state = a.state || "PA";
-        const zip = a.postcode || "";
-        return [street, city, `${state} ${zip}`.trim()].filter(Boolean).join(", ");
-      }
-    } catch (err) {}
-    return "";
-  }
-
-  async function saveCurrentPin(latLng, label, syncAddressBox) {
-    moveSinglePin(latLng);
-    map.panTo(pinLatLng);
-
-    let resolvedLabel = label || "";
-    if (syncAddressBox || !resolvedLabel) {
-      const rev = await reverseGeocodePin(pinLatLng.lat, pinLatLng.lng);
-      if (rev) {
-        resolvedLabel = rev;
-        addressInput.value = rev;
-      }
-    } else if (resolvedLabel) {
-      addressInput.value = resolvedLabel;
-    }
-
-    lotSizeSelect.value = "";
-    lookupStatus.textContent = resolvedLabel
-      ? `Saved pin: ${resolvedLabel}`
-      : `Saved pin: ${pinLatLng.lat.toFixed(5)}, ${pinLatLng.lng.toFixed(5)}`;
-
-    try {
-      const parcelBase = "https://gisdata.alleghenycounty.us/arcgis/rest/services/OPENDATA/Parcels/MapServer";
-      const metaRes = await fetch(`${parcelBase}?f=json`);
-      const meta = await metaRes.json();
-      const layerId = meta.layers && meta.layers.length ? meta.layers[0].id : 0;
-      const qUrl = `${parcelBase}/${layerId}/query?f=geojson&outSR=4326&returnGeometry=true&spatialRel=esriSpatialRelIntersects&geometryType=esriGeometryPoint&geometry=${encodeURIComponent(`${pinLatLng.lng},${pinLatLng.lat}`)}&inSR=4326`;
-      const pRes = await fetch(qUrl);
-      const pGeo = await pRes.json();
-      if (pGeo && Array.isArray(pGeo.features) && pGeo.features.length) {
-        const geom = pGeo.features[0].geometry;
-        const ring = geom.type === "Polygon" ? geom.coordinates[0] : geom.type === "MultiPolygon" && geom.coordinates[0] ? geom.coordinates[0][0] : null;
-        const measured = ring ? Math.round(ringToSqFt(ring)) : 0;
-        if (measured > 1000) {
-          parcelSqFt = measured;
-          parcelSource = "Allegheny County GIS";
+      function setMapShellOpen(open) {
+        mapShell.classList.toggle("open", open);
+        toggleMapBtn.setAttribute("aria-expanded", String(open));
+        toggleMapBtn.classList.toggle("active-mode", open);
+        toggleMapBtn.textContent = open ? "Hide Map" : "Measure Map";
+        if (open) {
+          setTimeout(() => map.invalidateSize(), 60);
         }
       }
-    } catch (err) {
-      parcelSource = "Saved pin location";
-    }
+      toggleMapBtn.addEventListener("click", function () {
+        setMapShellOpen(!mapShell.classList.contains("open"));
+      });
 
-    renderMapAndMiniBox();
-    recalculate();
-  }
-
-  dropPinModeBtn.addEventListener("click", function () {
-    if (drawOutlineMode) {
-      drawOutlineMode = false;
-      drawOutlineBtn.classList.remove("active-mode");
-      finishOutlineBtn.style.display = "none";
-    }
-    dropPinMode = !dropPinMode;
-    dropPinModeBtn.classList.toggle("active-mode", dropPinMode);
-    lookupStatus.textContent = dropPinMode
-      ? "Click on the satellite map to move the single pin, then click Save Pin."
-      : "Satellite View • Pin location or trace yard / driveway outline to measure";
-  });
-
-  drawOutlineBtn.addEventListener("click", function () {
-    dropPinMode = false;
-    dropPinModeBtn.classList.remove("active-mode");
-    clearYardOutline(false);
-    drawOutlineMode = true;
-    drawOutlineBtn.classList.add("active-mode");
-    finishOutlineBtn.style.display = "inline-flex";
-    clearOutlineBtn.style.display = "inline-flex";
-    lookupStatus.textContent = "Tap corners on the map to measure area, then click Finish Outline.";
-  });
-
-  finishOutlineBtn.addEventListener("click", finishYardOutline);
-  clearOutlineBtn.addEventListener("click", function () {
-    clearYardOutline(true);
-    renderMapAndMiniBox();
-    recalculate();
-  });
-
-  map.on("click", function (e) {
-    if (drawOutlineMode) {
-      outlinePoints.push(e.latlng);
-      const dot = L.circleMarker(e.latlng, {
-        radius: 5,
-        color: "#111111",
-        weight: 2,
-        fillColor: "#ffd24c",
-        fillOpacity: 1
-      }).addTo(map);
-      outlineDots.push(dot);
-      redrawOutlineShape(false);
-      updateLiveOutlineMeasurement();
-      lookupStatus.textContent = outlinePoints.length < 3
-        ? `Corner ${outlinePoints.length} placed — tap at least 3 corners...`
-        : `${outlinePoints.length} corners • ${(drawnYardSqFt / SQFT_PER_ACRE).toFixed(2)} ac (${drawnYardSqFt.toLocaleString()} sq ft) — tap more or click Finish Outline.`;
-      return;
-    }
-    if (!dropPinMode) return;
-    moveSinglePin(e.latlng);
-    dropPinMode = false;
-    dropPinModeBtn.classList.remove("active-mode");
-    lookupStatus.textContent = `Single pin moved (${e.latlng.lat.toFixed(5)}, ${e.latlng.lng.toFixed(5)}) — click Save Pin to update address.`;
-  });
-
-  pinMarker.on("dragend", function () {
-    const pos = pinMarker.getLatLng();
-    pinLatLng = pos;
-    lookupStatus.textContent = `Single pin moved (${pos.lat.toFixed(5)}, ${pos.lng.toFixed(5)}) — click Save Pin to update address.`;
-  });
-
-  savePinBtn.addEventListener("click", function () {
-    saveCurrentPin(pinMarker.getLatLng(), "", true);
-  });
-
-  async function queryGeocodeCandidates(rawQuery) {
-    const q = (rawQuery || "").trim();
-    if (q.length < 3) return [];
-    const biased = /pa\b|pennsylvania|wexford|pittsburgh|cranberry|warrendale|gibsonia|allison/i.test(q) ? q : `${q}, Wexford, PA`;
-    try {
-      const arcUrl = `https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates?f=pjson&SingleLine=${encodeURIComponent(biased)}&countryCode=USA&location=-80.0562,40.6317&maxLocations=5`;
-      const res = await fetch(arcUrl);
-      const data = await res.json();
-      if (data && Array.isArray(data.candidates) && data.candidates.length) {
-        return data.candidates.map((c) => ({ label: c.address, lat: c.location.y, lon: c.location.x }));
+      function formatLotLabel(sqFt) {
+        const ac = sqFt / SQFT_PER_ACRE;
+        if (ac < 0.18) return "Compact Lot";
+        if (ac < 0.31) return "Quarter-Acre Lot";
+        if (ac < 0.44) return "Medium Lot";
+        if (ac < 0.75) return "Half-Acre Lot";
+        if (ac < 1.35) return "One-Acre Property";
+        return "Acreage Property";
       }
-    } catch (err) {}
-    try {
-      const phUrl = `https://photon.komoot.io/api/?q=${encodeURIComponent(biased)}&lat=40.6317&lon=-80.0562&limit=5`;
-      const res = await fetch(phUrl);
-      const data = await res.json();
-      if (data && Array.isArray(data.features) && data.features.length) {
-        return data.features.map((f) => {
-          const p = f.properties || {};
-          const parts = [[p.housenumber, p.street].filter(Boolean).join(" ") || p.name, p.city || p.locality, p.state, p.postcode].filter(Boolean);
-          return { label: parts.join(", "), lat: f.geometry.coordinates[1], lon: f.geometry.coordinates[0] };
+
+      function formatLotFull(sqFt) {
+        const ac = (sqFt / SQFT_PER_ACRE).toFixed(2);
+        return `${formatLotLabel(sqFt)} • ${ac} ac (${Math.round(sqFt).toLocaleString()} sq ft)`;
+      }
+
+      async function loadWexfordWeather() {
+        try {
+          const url = `https://api.open-meteo.com/v1/forecast?latitude=${HOME_LAT}&longitude=${HOME_LON}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&temperature_unit=fahrenheit&timezone=America%2FNew_York&forecast_days=3`;
+          const res = await fetch(url);
+          const data = await res.json();
+          if (!data || !data.daily || !Array.isArray(data.daily.time)) throw new Error("No weather");
+
+          const codeLabel = (code) => {
+            if (code === 0) return "Clear";
+            if (code <= 3) return "Partly Cloudy";
+            if (code <= 48) return "Fog / Mist";
+            if (code <= 67) return "Rain";
+            if (code <= 77) return "Snow";
+            if (code <= 86) return "Snow Showers";
+            return "Storms";
+          };
+
+          weatherDaysContainer.innerHTML = data.daily.time
+            .map((dateStr, idx) => {
+              const d = new Date(dateStr + "T12:00:00");
+              const dayName = idx === 0 ? "Today" : d.toLocaleDateString("en-US", { weekday: "short" });
+              const hi = Math.round(data.daily.temperature_2m_max[idx]);
+              const lo = Math.round(data.daily.temperature_2m_min[idx]);
+              const pop = data.daily.precipitation_probability_max[idx] || 0;
+              const cond = codeLabel(data.daily.weather_code[idx]);
+              return `<span class="weather-pill"><strong>${dayName}:</strong> ${cond} ${hi}°/${lo}° (${pop}%)</span>`;
+            })
+            .join("");
+        } catch (err) {
+          weatherDaysContainer.innerHTML = '<span class="weather-pill">Wexford &amp; Cranberry • Local Weather Ready</span>';
+        }
+      }
+
+      const map = L.map("integratedMap").setView([HOME_LAT, HOME_LON], 18);
+      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
+        maxZoom: 20,
+        attribution: "Tiles &copy; Esri"
+      }).addTo(map);
+
+      let pinLatLng = L.latLng(HOME_LAT, HOME_LON);
+      let dropPinMode = false;
+      let drawOutlineMode = false;
+      let outlinePoints = [];
+      let outlineDots = [];
+      let outlineLayer = null;
+      let drawnYardSqFt = 0;
+      let parcelSqFt = 10890;
+      let parcelSource = "Default 0.25 ac";
+      let suggestTimer = null;
+
+      const pinMarker = L.marker(pinLatLng, { draggable: true }).addTo(map);
+
+      function moveSinglePin(latLng) {
+        pinLatLng = L.latLng(latLng.lat, latLng.lng);
+        pinMarker.setLatLng(pinLatLng);
+      }
+
+      function ringToSqFt(ring) {
+        if (!Array.isArray(ring) || ring.length < 3) return 0;
+        const latLngs = ring.map((pt) => L.latLng(pt[1], pt[0]));
+        const avgLatRad = (latLngs.reduce((sum, p) => sum + p.lat, 0) / latLngs.length) * (Math.PI / 180);
+        const mPerLat = 111132.92 - 559.82 * Math.cos(2 * avgLatRad) + 1.175 * Math.cos(4 * avgLatRad);
+        const mPerLng = 111412.84 * Math.cos(avgLatRad) - 93.5 * Math.cos(3 * avgLatRad);
+        const origin = latLngs[0];
+        const pts = latLngs.map((p) => [(p.lng - origin.lng) * mPerLng, (p.lat - origin.lat) * mPerLat]);
+        let twice = 0;
+        for (let i = 0; i < pts.length; i++) {
+          const [x1, y1] = pts[i];
+          const [x2, y2] = pts[(i + 1) % pts.length];
+          twice += x1 * y2 - x2 * y1;
+        }
+        return Math.abs(twice) * 0.5 * 10.7639104;
+      }
+
+      function clearYardOutline(resetStatus) {
+        drawOutlineMode = false;
+        drawOutlineBtn.classList.remove("active-mode");
+        finishOutlineBtn.style.display = "none";
+        outlinePoints = [];
+        outlineDots.forEach((dot) => map.removeLayer(dot));
+        outlineDots = [];
+        if (outlineLayer) {
+          map.removeLayer(outlineLayer);
+          outlineLayer = null;
+        }
+        drawnYardSqFt = 0;
+        clearOutlineBtn.style.display = "none";
+        if (resetStatus) {
+          lookupStatus.textContent = "Satellite View • Pin location or trace yard / driveway outline to measure";
+        }
+      }
+
+      function redrawOutlineShape(closePolygon) {
+        if (outlineLayer) {
+          map.removeLayer(outlineLayer);
+          outlineLayer = null;
+        }
+        if (outlinePoints.length < 2) return;
+        if (closePolygon && outlinePoints.length >= 3) {
+          outlineLayer = L.polygon(outlinePoints, {
+            color: "#f7b500",
+            weight: 3,
+            fillColor: "#f7b500",
+            fillOpacity: 0.22
+          }).addTo(map);
+        } else {
+          outlineLayer = L.polyline(outlinePoints, { color: "#f7b500", weight: 3 }).addTo(map);
+        }
+      }
+
+      function updateLiveOutlineMeasurement() {
+        if (outlinePoints.length >= 3) {
+          const ring = outlinePoints.map((ll) => [ll.lng, ll.lat]);
+          const measured = Math.round(ringToSqFt(ring));
+          if (measured > 100) {
+            drawnYardSqFt = measured;
+            lotSizeSelect.value = "";
+            renderMapAndMiniBox();
+            recalculate();
+          }
+        }
+      }
+
+      async function finishYardOutline() {
+        if (outlinePoints.length < 3) {
+          lookupStatus.textContent = "Tap at least 3 corners around your yard or driveway before clicking Finish Outline.";
+          return;
+        }
+        drawOutlineMode = false;
+        drawOutlineBtn.classList.remove("active-mode");
+        finishOutlineBtn.style.display = "none";
+        clearOutlineBtn.style.display = "inline-flex";
+        redrawOutlineShape(true);
+        updateLiveOutlineMeasurement();
+
+        const boundsCenter = outlineLayer ? outlineLayer.getBounds().getCenter() : outlinePoints[0];
+        moveSinglePin(boundsCenter);
+        const rev = await reverseGeocodePin(pinLatLng.lat, pinLatLng.lng);
+        if (rev) {
+          addressInput.value = rev;
+          lookupStatus.textContent = `Measured: ${(drawnYardSqFt / SQFT_PER_ACRE).toFixed(2)} ac (${drawnYardSqFt.toLocaleString()} sq ft) • ${rev}`;
+        } else {
+          lookupStatus.textContent = `Measured: ${(drawnYardSqFt / SQFT_PER_ACRE).toFixed(2)} ac (${drawnYardSqFt.toLocaleString()} sq ft)`;
+        }
+        renderMapAndMiniBox();
+        recalculate();
+      }
+
+      function getSelectedSnowDrivewayLabel() {
+        return snowDrivewaySelect.value || "";
+      }
+
+      function getEffectiveLawnSqFt() {
+        if (lotSizeSelect.value) return Number(lotSizeSelect.value);
+        if (drawnYardSqFt > 100) return drawnYardSqFt;
+        return parcelSqFt || 10890;
+      }
+
+      function getEffectiveSnowSummary() {
+        const sel = getSelectedSnowDrivewayLabel();
+        if (sel && sel !== "Not Sure — Measure on Map") {
+          return sel;
+        }
+        if (drawnYardSqFt > 100) {
+          return `Measured on Map (${drawnYardSqFt.toLocaleString()} sq ft)`;
+        }
+        return sel || "2-Car Driveway (~850 sq ft)";
+      }
+
+      function renderMapAndMiniBox() {
+        const lSq = getEffectiveLawnSqFt();
+        miniLawnVal.textContent = formatLotFull(lSq);
+        if (lotSizeSelect.value) {
+          miniLawnSub.textContent = "From selected lot size";
+        } else if (drawnYardSqFt > 100) {
+          miniLawnSub.textContent = "Measured from traced outline on map";
+        } else {
+          miniLawnSub.textContent = `${parcelSource} • use Measure / Draw Outline for custom size`;
+        }
+
+        const snowSummary = getEffectiveSnowSummary();
+        miniSnowVal.textContent = snowSummary;
+        miniSnowSub.textContent = "Joe reviews your estimate request from driveway size & conditions";
+      }
+
+      async function reverseGeocodePin(lat, lng) {
+        try {
+          const url = `https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/reverseGeocode?f=pjson&location=${encodeURIComponent(`${lng},${lat}`)}`;
+          const res = await fetch(url);
+          const data = await res.json();
+          if (data && data.address && data.address.Match_addr) {
+            return data.address.Match_addr;
+          }
+        } catch (err) {}
+        try {
+          const nomUrl = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lng)}`;
+          const res = await fetch(nomUrl);
+          const data = await res.json();
+          if (data && data.address) {
+            const a = data.address;
+            const street = [a.house_number, a.road].filter(Boolean).join(" ");
+            const city = a.city || a.town || a.village || a.suburb || "Wexford";
+            const state = a.state || "PA";
+            const zip = a.postcode || "";
+            return [street, city, `${state} ${zip}`.trim()].filter(Boolean).join(", ");
+          }
+        } catch (err) {}
+        return "";
+      }
+
+      async function saveCurrentPin(latLng, label, syncAddressBox) {
+        moveSinglePin(latLng);
+        map.panTo(pinLatLng);
+
+        let resolvedLabel = label || "";
+        if (syncAddressBox || !resolvedLabel) {
+          const rev = await reverseGeocodePin(pinLatLng.lat, pinLatLng.lng);
+          if (rev) {
+            resolvedLabel = rev;
+            addressInput.value = rev;
+          }
+        } else if (resolvedLabel) {
+          addressInput.value = resolvedLabel;
+        }
+
+        lotSizeSelect.value = "";
+        lookupStatus.textContent = resolvedLabel
+          ? `Saved pin: ${resolvedLabel}`
+          : `Saved pin: ${pinLatLng.lat.toFixed(5)}, ${pinLatLng.lng.toFixed(5)}`;
+
+        try {
+          const parcelBase = "https://gisdata.alleghenycounty.us/arcgis/rest/services/OPENDATA/Parcels/MapServer";
+          const metaRes = await fetch(`${parcelBase}?f=json`);
+          const meta = await metaRes.json();
+          const layerId = meta.layers && meta.layers.length ? meta.layers[0].id : 0;
+          const qUrl = `${parcelBase}/${layerId}/query?f=geojson&outSR=4326&returnGeometry=true&spatialRel=esriSpatialRelIntersects&geometryType=esriGeometryPoint&geometry=${encodeURIComponent(`${pinLatLng.lng},${pinLatLng.lat}`)}&inSR=4326`;
+          const pRes = await fetch(qUrl);
+          const pGeo = await pRes.json();
+          if (pGeo && Array.isArray(pGeo.features) && pGeo.features.length) {
+            const geom = pGeo.features[0].geometry;
+            const ring = geom.type === "Polygon" ? geom.coordinates[0] : geom.type === "MultiPolygon" && geom.coordinates[0] ? geom.coordinates[0][0] : null;
+            const measured = ring ? Math.round(ringToSqFt(ring)) : 0;
+            if (measured > 1000) {
+              parcelSqFt = measured;
+              parcelSource = "Allegheny County GIS";
+            }
+          }
+        } catch (err) {
+          parcelSource = "Saved pin location";
+        }
+
+        renderMapAndMiniBox();
+        recalculate();
+      }
+
+      dropPinModeBtn.addEventListener("click", function () {
+        if (drawOutlineMode) {
+          drawOutlineMode = false;
+          drawOutlineBtn.classList.remove("active-mode");
+          finishOutlineBtn.style.display = "none";
+        }
+        dropPinMode = !dropPinMode;
+        dropPinModeBtn.classList.toggle("active-mode", dropPinMode);
+        lookupStatus.textContent = dropPinMode
+          ? "Click on the satellite map to move the single pin, then click Save Pin."
+          : "Satellite View • Pin location or trace yard / driveway outline to measure";
+      });
+
+      drawOutlineBtn.addEventListener("click", function () {
+        dropPinMode = false;
+        dropPinModeBtn.classList.remove("active-mode");
+        clearYardOutline(false);
+        drawOutlineMode = true;
+        drawOutlineBtn.classList.add("active-mode");
+        finishOutlineBtn.style.display = "inline-flex";
+        clearOutlineBtn.style.display = "inline-flex";
+        lookupStatus.textContent = "Tap corners on the map to measure area, then click Finish Outline.";
+      });
+
+      finishOutlineBtn.addEventListener("click", finishYardOutline);
+      clearOutlineBtn.addEventListener("click", function () {
+        clearYardOutline(true);
+        renderMapAndMiniBox();
+        recalculate();
+      });
+
+      map.on("click", function (e) {
+        if (drawOutlineMode) {
+          outlinePoints.push(e.latlng);
+          const dot = L.circleMarker(e.latlng, {
+            radius: 5,
+            color: "#111111",
+            weight: 2,
+            fillColor: "#ffd24c",
+            fillOpacity: 1
+          }).addTo(map);
+          outlineDots.push(dot);
+          redrawOutlineShape(false);
+          updateLiveOutlineMeasurement();
+          lookupStatus.textContent = outlinePoints.length < 3
+            ? `Corner ${outlinePoints.length} placed — tap at least 3 corners...`
+            : `${outlinePoints.length} corners • ${(drawnYardSqFt / SQFT_PER_ACRE).toFixed(2)} ac (${drawnYardSqFt.toLocaleString()} sq ft) — tap more or click Finish Outline.`;
+          return;
+        }
+        if (!dropPinMode) return;
+        moveSinglePin(e.latlng);
+        dropPinMode = false;
+        dropPinModeBtn.classList.remove("active-mode");
+        lookupStatus.textContent = `Single pin moved (${e.latlng.lat.toFixed(5)}, ${e.latlng.lng.toFixed(5)}) — click Save Pin to update address.`;
+      });
+
+      pinMarker.on("dragend", function () {
+        const pos = pinMarker.getLatLng();
+        pinLatLng = pos;
+        lookupStatus.textContent = `Single pin moved (${pos.lat.toFixed(5)}, ${pos.lng.toFixed(5)}) — click Save Pin to update address.`;
+      });
+
+      savePinBtn.addEventListener("click", function () {
+        saveCurrentPin(pinMarker.getLatLng(), "", true);
+      });
+
+      async function queryGeocodeCandidates(rawQuery) {
+        const q = (rawQuery || "").trim();
+        if (q.length < 3) return [];
+        const biased = /pa\b|pennsylvania|wexford|pittsburgh|cranberry|warrendale|gibsonia|allison/i.test(q) ? q : `${q}, Wexford, PA`;
+        try {
+          const arcUrl = `https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates?f=pjson&SingleLine=${encodeURIComponent(biased)}&countryCode=USA&location=-80.0562,40.6317&maxLocations=5`;
+          const res = await fetch(arcUrl);
+          const data = await res.json();
+          if (data && Array.isArray(data.candidates) && data.candidates.length) {
+            return data.candidates.map((c) => ({ label: c.address, lat: c.location.y, lon: c.location.x }));
+          }
+        } catch (err) {}
+        try {
+          const phUrl = `https://photon.komoot.io/api/?q=${encodeURIComponent(biased)}&lat=40.6317&lon=-80.0562&limit=5`;
+          const res = await fetch(phUrl);
+          const data = await res.json();
+          if (data && Array.isArray(data.features) && data.features.length) {
+            return data.features.map((f) => {
+              const p = f.properties || {};
+              const parts = [[p.housenumber, p.street].filter(Boolean).join(" ") || p.name, p.city || p.locality, p.state, p.postcode].filter(Boolean);
+              return { label: parts.join(", "), lat: f.geometry.coordinates[1], lon: f.geometry.coordinates[0] };
+            });
+          }
+        } catch (err) {}
+        return [];
+      }
+
+      async function fetchAddressSuggestions(rawQuery, autoPickFirst) {
+        const candidates = await queryGeocodeCandidates(rawQuery);
+        if (!candidates.length) {
+          addressSuggestions.style.display = "none";
+          if (autoPickFirst) lookupStatus.textContent = "Address not found — try adding city or open Measure Map to move pin.";
+          return;
+        }
+        if (autoPickFirst) {
+          const first = candidates[0];
+          addressInput.value = first.label;
+          addressSuggestions.style.display = "none";
+          setMapShellOpen(true);
+          map.setView([first.lat, first.lon], 18);
+          saveCurrentPin(L.latLng(first.lat, first.lon), first.label, false);
+          return;
+        }
+        addressSuggestions.innerHTML = candidates
+          .map((r) => `
+            <div class="suggestion-row" data-lat="${r.lat}" data-lon="${r.lon}" data-name="${r.label.replace(/"/g, "&quot;")}">
+              ${r.label}
+            </div>
+          `)
+          .join("");
+        addressSuggestions.style.display = "block";
+      }
+
+      addressSuggestions.addEventListener("click", function (e) {
+        const row = e.target.closest(".suggestion-row");
+        if (!row) return;
+        const name = row.getAttribute("data-name");
+        const lat = parseFloat(row.getAttribute("data-lat"));
+        const lon = parseFloat(row.getAttribute("data-lon"));
+        addressInput.value = name;
+        addressSuggestions.style.display = "none";
+        setMapShellOpen(true);
+        map.setView([lat, lon], 18);
+        saveCurrentPin(L.latLng(lat, lon), name, false);
+      });
+
+      document.addEventListener("click", function (e) {
+        if (!e.target.closest(".autocomplete-wrap")) {
+          addressSuggestions.style.display = "none";
+        }
+      });
+
+      addressInput.addEventListener("input", function () {
+        clearTimeout(suggestTimer);
+        suggestTimer = setTimeout(() => fetchAddressSuggestions(addressInput.value, false), 300);
+      });
+
+      addressInput.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          clearTimeout(suggestTimer);
+          fetchAddressSuggestions(addressInput.value, true);
+        }
+      });
+
+      findAddressOnMapBtn.addEventListener("click", function () {
+        clearTimeout(suggestTimer);
+        fetchAddressSuggestions(addressInput.value, true);
+      });
+
+      let selectedPhotoFiles = [];
+
+      function renderPhotoThumbs() {
+        photoThumbs.querySelectorAll("img").forEach((oldImg) => URL.revokeObjectURL(oldImg.src));
+        photoThumbs.innerHTML = "";
+        if (!selectedPhotoFiles.length) {
+          photoCountNote.textContent = 'No photos added yet — tap "+ Add Photos" or text photos directly to Joe at (724) 321-1833.';
+          clearPhotosBtn.style.display = "none";
+          return;
+        }
+        clearPhotosBtn.style.display = "inline-flex";
+        photoCountNote.textContent = `${selectedPhotoFiles.length} photo${selectedPhotoFiles.length > 1 ? "s" : ""} selected (${selectedPhotoFiles.map((f) => f.name).join(", ")}) — text photos to (724) 321-1833 for instant delivery`;
+
+        selectedPhotoFiles.forEach((file, idx) => {
+          const card = document.createElement("div");
+          card.className = "photo-thumb-card";
+          const img = document.createElement("img");
+          img.alt = file.name;
+          img.src = URL.createObjectURL(file);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "photo-remove-btn";
+          btn.title = "Remove photo";
+          btn.textContent = "×";
+          btn.addEventListener("click", function () {
+            selectedPhotoFiles.splice(idx, 1);
+            renderPhotoThumbs();
+          });
+          card.appendChild(img);
+          card.appendChild(btn);
+          photoThumbs.appendChild(card);
         });
       }
-    } catch (err) {}
-    return [];
-  }
 
-  async function fetchAddressSuggestions(rawQuery, autoPickFirst) {
-    const candidates = await queryGeocodeCandidates(rawQuery);
-    if (!candidates.length) {
-      addressSuggestions.style.display = "none";
-      if (autoPickFirst) lookupStatus.textContent = "Address not found — try adding city or open Measure Map to move pin.";
-      return;
-    }
-    if (autoPickFirst) {
-      const first = candidates[0];
-      addressInput.value = first.label;
-      addressSuggestions.style.display = "none";
-      setMapShellOpen(true);
-      map.setView([first.lat, first.lon], 18);
-      saveCurrentPin(L.latLng(first.lat, first.lon), first.label, false);
-      return;
-    }
-    addressSuggestions.innerHTML = candidates
-      .map((r) => `
-        <div class="suggestion-row" data-lat="${r.lat}" data-lon="${r.lon}" data-name="${r.label.replace(/"/g, "&quot;")}">
-          ${r.label}
-        </div>
-      `)
-      .join("");
-    addressSuggestions.style.display = "block";
-  }
-
-  addressSuggestions.addEventListener("click", function (e) {
-    const row = e.target.closest(".suggestion-row");
-    if (!row) return;
-    const name = row.getAttribute("data-name");
-    const lat = parseFloat(row.getAttribute("data-lat"));
-    const lon = parseFloat(row.getAttribute("data-lon"));
-    addressInput.value = name;
-    addressSuggestions.style.display = "none";
-    setMapShellOpen(true);
-    map.setView([lat, lon], 18);
-    saveCurrentPin(L.latLng(lat, lon), name, false);
-  });
-
-  document.addEventListener("click", function (e) {
-    if (!e.target.closest(".autocomplete-wrap")) {
-      addressSuggestions.style.display = "none";
-    }
-  });
-
-  addressInput.addEventListener("input", function () {
-    clearTimeout(suggestTimer);
-    suggestTimer = setTimeout(() => fetchAddressSuggestions(addressInput.value, false), 300);
-  });
-
-  addressInput.addEventListener("keydown", function (e) {
-    if (e.key === "Enter") {
-      e.preventDefault();
-      clearTimeout(suggestTimer);
-      fetchAddressSuggestions(addressInput.value, true);
-    }
-  });
-
-  findAddressOnMapBtn.addEventListener("click", function () {
-    clearTimeout(suggestTimer);
-    fetchAddressSuggestions(addressInput.value, true);
-  });
-
-  let selectedPhotoFiles = [];
-
-  function renderPhotoThumbs() {
-    photoThumbs.querySelectorAll("img").forEach((oldImg) => URL.revokeObjectURL(oldImg.src));
-    photoThumbs.innerHTML = "";
-    if (!selectedPhotoFiles.length) {
-      photoCountNote.textContent = 'No photos added yet — tap "+ Add Photos" or text photos directly to Joe at (724) 321-1833.';
-      clearPhotosBtn.style.display = "none";
-      return;
-    }
-    clearPhotosBtn.style.display = "inline-flex";
-    photoCountNote.textContent = `${selectedPhotoFiles.length} photo${selectedPhotoFiles.length > 1 ? "s" : ""} selected (${selectedPhotoFiles.map((f) => f.name).join(", ")}) — text photos to (724) 321-1833 for instant delivery`;
-
-    selectedPhotoFiles.forEach((file, idx) => {
-      const card = document.createElement("div");
-      card.className = "photo-thumb-card";
-      const img = document.createElement("img");
-      img.alt = file.name;
-      img.src = URL.createObjectURL(file);
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "photo-remove-btn";
-      btn.title = "Remove photo";
-      btn.textContent = "×";
-      btn.addEventListener("click", function () {
-        selectedPhotoFiles.splice(idx, 1);
+      addPhotosBtn.addEventListener("click", () => photoInput.click());
+      photoInput.addEventListener("change", function () {
+        const incoming = Array.from(photoInput.files || []);
+        incoming.forEach((f) => {
+          const exists = selectedPhotoFiles.some((existing) => existing.name === f.name && existing.size === f.size);
+          if (!exists) selectedPhotoFiles.push(f);
+        });
+        photoInput.value = "";
         renderPhotoThumbs();
       });
-      card.appendChild(img);
-      card.appendChild(btn);
-      photoThumbs.appendChild(card);
-    });
-  }
 
-  addPhotosBtn.addEventListener("click", () => photoInput.click());
-  photoInput.addEventListener("change", function () {
-    const incoming = Array.from(photoInput.files || []);
-    incoming.forEach((f) => {
-      const exists = selectedPhotoFiles.some((existing) => existing.name === f.name && existing.size === f.size);
-      if (!exists) selectedPhotoFiles.push(f);
-    });
-    photoInput.value = "";
-    renderPhotoThumbs();
-  });
+      clearPhotosBtn.addEventListener("click", function () {
+        selectedPhotoFiles = [];
+        photoInput.value = "";
+        renderPhotoThumbs();
+      });
 
-  clearPhotosBtn.addEventListener("click", function () {
-    selectedPhotoFiles = [];
-    photoInput.value = "";
-    renderPhotoThumbs();
-  });
+      function setServiceChecked(serviceKey, checked) {
+        const cb = document.getElementById(`masterService-${serviceKey}`);
+        if (cb) cb.checked = checked;
+      }
 
-  function setServiceChecked(serviceKey, checked) {
-    const cb = document.getElementById(`masterService-${serviceKey}`);
-    if (cb) cb.checked = checked;
-  }
+      function serviceHasAnyInput(serviceKey) {
+        const panel = panels[serviceKey];
+        if (!panel) return false;
+        const checkedInPanel = Array.from(panel.querySelectorAll('input[type="checkbox"]')).some((cb) => cb.checked);
+        const noteInPanel = Array.from(panel.querySelectorAll("textarea")).some((ta) => ta.value.trim().length > 0);
+        const numInPanel = Array.from(panel.querySelectorAll('input[type="number"]')).some((num) => num.value && Number(num.value) > 0);
+        const selectInPanel = Array.from(panel.querySelectorAll("select")).some((sel) => {
+          if (sel === snowSaltSelect) return sel.value && sel.value !== "No";
+          if (sel === mulchDeliverySelect) return sel.value && sel.value !== "Pick Up";
+          return sel.value && sel.value !== "";
+        });
+        return checkedInPanel || noteInPanel || numInPanel || selectInPanel;
+      }
 
-  function serviceHasAnyInput(serviceKey) {
-    const panel = panels[serviceKey];
-    if (!panel) return false;
-    if (serviceKey === "mowing") {
-      const nonDefaultChecked = Array.from(panel.querySelectorAll('input[type="checkbox"]')).some(
-        (cb) => cb !== mowMulchDefaultCheck && cb.checked
-      );
-      const noteInPanel = Array.from(panel.querySelectorAll("textarea")).some((ta) => ta.value.trim().length > 0);
-      return nonDefaultChecked || noteInPanel;
-    }
-    const checkedInPanel = Array.from(panel.querySelectorAll('input[type="checkbox"]')).some((cb) => cb.checked);
-    const noteInPanel = Array.from(panel.querySelectorAll("textarea")).some((ta) => ta.value.trim().length > 0);
-    const numInPanel = Array.from(panel.querySelectorAll('input[type="number"]')).some((num) => num.value && Number(num.value) > 0);
-    const selectInPanel = Array.from(panel.querySelectorAll("select")).some((sel) => {
-      if (sel === snowSaltSelect) return sel.value && sel.value !== "No";
-      if (sel === mulchDeliverySelect) return sel.value && sel.value !== "Pick Up";
-      return sel.value && sel.value !== "";
-    });
-    return checkedInPanel || noteInPanel || numInPanel || selectInPanel;
-  }
+      function syncCommittedServices() {
+        SERVICE_ORDER.forEach((key) => {
+          const shouldInclude = doneServices.has(key) || committedServices.has(key) || serviceHasAnyInput(key);
+          setServiceChecked(key, shouldInclude);
+        });
+      }
 
-  function syncCommittedServices() {
-    SERVICE_ORDER.forEach((key) => {
-      const shouldInclude = doneServices.has(key) || committedServices.has(key) || serviceHasAnyInput(key);
-      setServiceChecked(key, shouldInclude);
-    });
-  }
-
-  function flipToService(serviceKey) {
-    if (!SERVICE_ORDER.includes(serviceKey)) return;
-    activeFlipService = serviceKey;
-    doneServices.delete(serviceKey);
-    addMoreDismissed = false;
-    recalculate();
-  }
-
-  function markServiceDone(serviceKey) {
-    if (!SERVICE_ORDER.includes(serviceKey)) return;
-    committedServices.add(serviceKey);
-    doneServices.add(serviceKey);
-    if (activeFlipService === serviceKey) {
-      activeFlipService = null;
-    }
-    addMoreDismissed = false;
-    recalculate();
-  }
-
-  function clearServiceInputs(serviceKey) {
-    const panel = panels[serviceKey];
-    if (!panel) return;
-    panel.querySelectorAll('input[type="checkbox"]').forEach((cb) => { cb.checked = false; });
-    panel.querySelectorAll('input[type="number"]').forEach((num) => { num.value = ""; });
-    panel.querySelectorAll("textarea").forEach((ta) => { ta.value = ""; });
-    panel.querySelectorAll("select").forEach((sel) => { sel.value = ""; });
-    if (serviceKey === "mowing" && mowMulchDefaultCheck) {
-      mowMulchDefaultCheck.checked = true;
-    }
-    if (serviceKey === "mulch" && mulchDeliverySelect) {
-      mulchDeliverySelect.value = "Pick Up";
-    }
-    if (serviceKey === "snow" && snowSaltSelect) {
-      snowSaltSelect.value = "No";
-    }
-  }
-
-  function removeServiceCompletely(serviceKey) {
-    clearServiceInputs(serviceKey);
-    committedServices.delete(serviceKey);
-    doneServices.delete(serviceKey);
-    setServiceChecked(serviceKey, false);
-    if (activeFlipService === serviceKey) {
-      activeFlipService = null;
-    }
-    recalculate();
-  }
-
-  flipTabs.forEach((tab) => {
-    tab.addEventListener("click", function () {
-      const key = tab.getAttribute("data-service");
-      if (activeFlipService === key) {
-        activeFlipService = null;
+      function flipToService(serviceKey) {
+        if (!SERVICE_ORDER.includes(serviceKey)) return;
+        activeFlipService = serviceKey;
+        doneServices.delete(serviceKey);
+        addMoreDismissed = false;
         recalculate();
-      } else {
-        flipToService(key);
       }
-    });
-  });
 
-  document.querySelectorAll(".done-service-btn").forEach((btn) => {
-    btn.addEventListener("click", function () {
-      markServiceDone(btn.getAttribute("data-service"));
-    });
-  });
-
-  document.querySelectorAll(".remove-service-btn").forEach((btn) => {
-    btn.addEventListener("click", function () {
-      removeServiceCompletely(btn.getAttribute("data-service"));
-    });
-  });
-
-  function getSelectedServices() {
-    return serviceCheckboxes.filter((cb) => cb.checked).map((cb) => cb.value);
-  }
-
-  function getMowingFrequencyMode() {
-    if (document.getElementById("mowOnetimeCheck").checked) return "onetime";
-    if (document.getElementById("mowBiweeklyCheck").checked) return "biweekly";
-    return "weekly";
-  }
-
-  function getMowingClippingsLabel() {
-    if (mowBagCheck && mowBagCheck.checked) return "Bag";
-    if (mowSideDischargeCheck && mowSideDischargeCheck.checked) return "Side Discharge";
-    return "Mulch";
-  }
-
-  function getCleanupSeason() {
-    const checked = cleanupSeasonChecks.find((cb) => cb.checked);
-    return checked ? checked.value : "Seasonal Cleanup";
-  }
-
-  function getCleanupLevel() {
-    const checked = cleanupLevelChecks.find((cb) => cb.checked);
-    return checked ? checked.dataset.level : "Light";
-  }
-
-  function syncObstaclesPetsNoteTrigger(forceFocus) {
-    const triggered = Boolean(mowObstaclesPetsCheck && mowObstaclesPetsCheck.checked);
-    if (mowingNoteBox) {
-      mowingNoteBox.style.borderColor = triggered ? "var(--gold)" : "#262b35";
-      mowingNoteBox.style.boxShadow = triggered ? "0 0 0 1px var(--gold)" : "none";
-    }
-    if (mowingNoteInput) {
-      mowingNoteInput.placeholder = triggered
-        ? "Gate latch, fence, pet info (dogs/fenced yard), or yard obstacles to watch for..."
-        : "Gate codes, slope details, turf condition, or pet info...";
-      if (triggered && forceFocus && !lastPetsTriggerState && document.activeElement !== mowingNoteInput && !mowingNoteInput.value.trim()) {
-        mowingNoteInput.focus();
+      function markServiceDone(serviceKey) {
+        if (!SERVICE_ORDER.includes(serviceKey)) return;
+        committedServices.add(serviceKey);
+        doneServices.add(serviceKey);
+        if (activeFlipService === serviceKey) {
+          activeFlipService = null;
+        }
+        addMoreDismissed = false;
+        recalculate();
       }
-    }
-    lastPetsTriggerState = triggered;
-  }
 
-  function syncPillUI() {
-    document.querySelectorAll(".pill-check").forEach((pill) => {
-      const cb = pill.querySelector('input[type="checkbox"]');
-      if (cb) pill.classList.toggle("active", cb.checked);
-    });
-  }
-
-  function determineEquipment(selected, mowObstacles, cleanupObstacles, scopedNotes, acres, isGravelSnow) {
-    const text = scopedNotes.toLowerCase();
-    const hasMowing = selected.includes("mowing");
-    const hasCleanup = selected.includes("cleanup");
-
-    if (isGravelSnow) {
-      return { name: "Backpack Blower / Shovel (Gravel)", reason: "used on gravel driveways instead of snow blower", surcharge: 25 };
-    }
-    if (selected.length === 1 && selected[0] === "snow") {
-      return { name: "Snow Blower (Paved / Concrete)", reason: "matched for paved / concrete snow removal", surcharge: 0 };
-    }
-    if (
-      (hasMowing && mowObstacles.includes("hill_slope")) ||
-      (hasCleanup && cleanupObstacles.includes("hill_slope_gate")) ||
-      text.includes("steep") ||
-      text.includes("hill")
-    ) {
-      return { name: "Mr. Meow (Walk-Behind Slope Mower)", reason: "assigned for hills / slopes", surcharge: 12 };
-    }
-    if (hasMowing && (mowObstacles.includes("small_gate") || mowObstacles.includes("fence_pets"))) {
-      return { name: "Claptrap (Compact Stand-On Mower)", reason: "matched for narrow gates, fences, or yard obstacles", surcharge: 6 };
-    }
-    return {
-      name: "Boomer (Commercial Stand-On Mower)",
-      reason: acres >= 0.5 ? "matched for larger Wexford / Cranberry acreage" : "matched for standard residential turf",
-      surcharge: acres >= 0.5 ? 8 : 0
-    };
-  }
-
-  function buildCleanEmailSummary({ custName, custPhone, custEmail, custAddress, lawnAcres, lawnSq, snowSummary, selected, jobLines, internalLow, internalHigh, equip, generalNoteRaw }) {
-    const serviceLabels = {
-      mowing: "Lawn Mowing",
-      mulch: "Mulch",
-      cleanup: "Spring / Fall Cleanup",
-      snow: "Residential Snow Removal"
-    };
-    const blocks = [];
-
-    const headerLines = [
-      "JOEY JOE'S LAWN CARE - ESTIMATE REQUEST",
-      custName ? `Customer: ${custName}` : null,
-      custPhone ? `Phone: ${custPhone}` : null,
-      custEmail ? `Email: ${custEmail}` : null,
-      custAddress ? `Address: ${custAddress}` : null
-    ].filter(Boolean);
-    if (headerLines.length) blocks.push(headerLines.join("\n"));
-
-    const areaSource = lotSizeSelect.value ? "Selected Lot Size" : drawnYardSqFt > 100 ? "Measured Outline on Map" : parcelSource;
-    const propertyLines = [
-      `Pin Location: ${pinLatLng.lat.toFixed(5)}, ${pinLatLng.lng.toFixed(5)}`,
-      `Lawn Area: ${formatLotLabel(lawnSq)} — ${lawnAcres} ac (${lawnSq.toLocaleString()} sq ft • ${areaSource})`,
-      `Snow / Driveway: ${snowSummary}`,
-      `Internal Equipment Note: ${equip.name}`,
-      internalLow > 0 ? `Private Reference Range (Joe Only): $${internalLow} - $${internalHigh}` : null
-    ].filter(Boolean);
-    if (propertyLines.length) blocks.push(propertyLines.join("\n"));
-
-    if (selected.length) {
-      blocks.push(["Services Selected:", ...selected.map((s) => `- ${serviceLabels[s] || s}`)].join("\n"));
-    }
-
-    if (jobLines.length) {
-      blocks.push([
-        "Selections & Notes:",
-        ...jobLines.map((j) => `- ${j.name}: ${j.summary}${j.note && j.note !== "None" ? ` | Note: ${j.note}` : ""}`)
-      ].join("\n"));
-    }
-
-    const extraLines = [
-      generalNoteRaw ? `General Notes: ${generalNoteRaw}` : null,
-      selectedPhotoFiles.length ? `Photos Selected on Form: ${selectedPhotoFiles.map((f) => f.name).join(", ")}` : null
-    ].filter(Boolean);
-    if (extraLines.length) blocks.push(extraLines.join("\n"));
-
-    return blocks.join("\n\n");
-  }
-
-  function renderFlipTabsAndPrompts(jobByService) {
-    const includedList = getSelectedServices();
-    flipTabs.forEach((tab) => {
-      const key = tab.getAttribute("data-service");
-      const isOpen = activeFlipService === key;
-      const isDone = doneServices.has(key);
-      const isIncluded = includedList.includes(key);
-
-      tab.classList.toggle("is-active", isOpen);
-      tab.classList.toggle("is-done", isDone && !isOpen);
-      tab.setAttribute("aria-selected", String(isOpen));
-
-      if (isOpen) {
-        badgeEls[key].textContent = "Open";
-      } else if (isDone) {
-        badgeEls[key].textContent = "Done";
-      } else if (isIncluded) {
-        badgeEls[key].textContent = "Selected";
-      } else {
-        badgeEls[key].textContent = "Flip";
+      function clearServiceInputs(serviceKey) {
+        const panel = panels[serviceKey];
+        if (!panel) return;
+        panel.querySelectorAll('input[type="checkbox"]').forEach((cb) => { cb.checked = false; });
+        panel.querySelectorAll('input[type="number"]').forEach((num) => { num.value = ""; });
+        panel.querySelectorAll("textarea").forEach((ta) => { ta.value = ""; });
+        panel.querySelectorAll("select").forEach((sel) => { sel.value = ""; });
+        if (serviceKey === "mulch" && mulchDeliverySelect) {
+          mulchDeliverySelect.value = "Pick Up";
+        }
+        if (serviceKey === "snow" && snowSaltSelect) {
+          snowSaltSelect.value = "No";
+        }
       }
-    });
 
-    SERVICE_ORDER.forEach((key) => {
-      panels[key].classList.toggle("visible", activeFlipService === key);
-    });
+      function removeServiceCompletely(serviceKey) {
+        clearServiceInputs(serviceKey);
+        committedServices.delete(serviceKey);
+        doneServices.delete(serviceKey);
+        setServiceChecked(serviceKey, false);
+        if (activeFlipService === serviceKey) {
+          activeFlipService = null;
+        }
+        recalculate();
+      }
 
-    const foldedKeys = SERVICE_ORDER.filter((key) => doneServices.has(key) && activeFlipService !== key);
-    doneServicesBox.classList.toggle("visible", foldedKeys.length > 0);
-    if (foldedKeys.length > 0) {
-      doneChipsList.innerHTML = foldedKeys
-        .map((key) => {
-          const item = jobByService[key] || { name: SERVICE_TITLES[key], summary: "Ready for estimate request", note: "None" };
-          return `
-            <div class="done-chip">
-              <div class="done-chip-main">
-                <span class="done-chip-title">${SERVICE_TITLES[key]}</span>
-                <span class="done-chip-meta">${item.summary}</span>
-              </div>
-              <div class="done-chip-actions">
-                <button type="button" class="btn btn-subtle edit-done-btn" data-service="${key}" style="padding: 5px 10px; font-size: 0.78rem;">Edit</button>
-              </div>
-            </div>
-          `;
-        })
-        .join("");
-
-      doneChipsList.querySelectorAll(".edit-done-btn").forEach((btn) => {
-        btn.addEventListener("click", function () {
-          flipToService(btn.getAttribute("data-service"));
+      flipTabs.forEach((tab) => {
+        tab.addEventListener("click", function () {
+          const key = tab.getAttribute("data-service");
+          if (activeFlipService === key) {
+            activeFlipService = null;
+            recalculate();
+          } else {
+            flipToService(key);
+          }
         });
       });
-    } else {
-      doneChipsList.innerHTML = "";
-    }
 
-    const remainingKeys = SERVICE_ORDER.filter((key) => !doneServices.has(key) && activeFlipService !== key);
-    const showAddMore = doneServices.size > 0 && activeFlipService === null && !addMoreDismissed && remainingKeys.length > 0;
-    addMorePrompt.classList.toggle("visible", showAddMore);
-    if (showAddMore) {
-      addMoreButtons.innerHTML =
-        remainingKeys
-          .map((key) => `
-            <button type="button" class="btn btn-outline add-remaining-btn" data-service="${key}">
-              + ${SERVICE_TITLES[key]}
-            </button>
-          `)
-          .join("") + `<button type="button" class="btn btn-subtle" id="dismissAddMoreBtn">No, Ready to Send</button>`;
-
-      addMoreButtons.querySelectorAll(".add-remaining-btn").forEach((btn) => {
+      document.querySelectorAll(".done-service-btn").forEach((btn) => {
         btn.addEventListener("click", function () {
-          flipToService(btn.getAttribute("data-service"));
+          markServiceDone(btn.getAttribute("data-service"));
         });
       });
-      const dismissBtn = document.getElementById("dismissAddMoreBtn");
-      if (dismissBtn) {
-        dismissBtn.addEventListener("click", function () {
-          addMoreDismissed = true;
-          addMorePrompt.classList.remove("visible");
-          customerName.focus();
+
+      document.querySelectorAll(".remove-service-btn").forEach((btn) => {
+        btn.addEventListener("click", function () {
+          removeServiceCompletely(btn.getAttribute("data-service"));
+        });
+      });
+
+      function getSelectedServices() {
+        return serviceCheckboxes.filter((cb) => cb.checked).map((cb) => cb.value);
+      }
+
+      function getMowingFrequencyMode() {
+        if (document.getElementById("mowOnetimeCheck").checked) return "onetime";
+        if (document.getElementById("mowBiweeklyCheck").checked) return "biweekly";
+        return "weekly";
+      }
+
+      function getMowingClippingsLabel() {
+        if (mowBagCheck && mowBagCheck.checked) return "Bag";
+        if (mowSideDischargeCheck && mowSideDischargeCheck.checked) return "Side Discharge";
+        if (mowMulchDefaultCheck && mowMulchDefaultCheck.checked) return "Mulch";
+        return "Standard";
+      }
+
+      function getCleanupSeason() {
+        const checked = cleanupSeasonChecks.find((cb) => cb.checked);
+        return checked ? checked.value : "Seasonal Cleanup";
+      }
+
+      function getCleanupLevel() {
+        const checked = cleanupLevelChecks.find((cb) => cb.checked);
+        return checked ? checked.dataset.level : "Light";
+      }
+
+      function syncObstaclesPetsNoteTrigger(forceFocus) {
+        const triggered = Boolean(mowObstaclesPetsCheck && mowObstaclesPetsCheck.checked);
+        if (mowingNoteBox) {
+          mowingNoteBox.style.borderColor = triggered ? "var(--gold)" : "#262b35";
+          mowingNoteBox.style.boxShadow = triggered ? "0 0 0 1px var(--gold)" : "none";
+        }
+        if (mowingNoteInput) {
+          mowingNoteInput.placeholder = triggered
+            ? "Gate latch, fence, pet info (dogs/fenced yard), or yard obstacles to watch for..."
+            : "Gate codes, slope details, turf condition, or pet info...";
+          if (triggered && forceFocus && !lastPetsTriggerState && document.activeElement !== mowingNoteInput && !mowingNoteInput.value.trim()) {
+            mowingNoteInput.focus();
+          }
+        }
+        lastPetsTriggerState = triggered;
+      }
+
+      function syncPillUI() {
+        document.querySelectorAll(".pill-check").forEach((pill) => {
+          const cb = pill.querySelector('input[type="checkbox"]');
+          if (cb) pill.classList.toggle("active", cb.checked);
         });
       }
-    } else {
-      addMoreButtons.innerHTML = "";
-    }
-  }
 
-  function recalculate(allowPetsFocus) {
-    if (isResetting) return;
-    syncCommittedServices();
-    syncPillUI();
-    syncObstaclesPetsNoteTrigger(Boolean(allowPetsFocus));
+      function determineEquipment(selected, mowObstacles, cleanupObstacles, scopedNotes, acres, isGravelSnow) {
+        const text = scopedNotes.toLowerCase();
+        const hasMowing = selected.includes("mowing");
+        const hasCleanup = selected.includes("cleanup");
 
-    const selected = getSelectedServices();
-    const hasMowing = selected.includes("mowing");
-    const hasMulch = selected.includes("mulch");
-    const hasCleanup = selected.includes("cleanup");
-    const hasSnow = selected.includes("snow");
-
-    const mowObstacles = hasMowing ? mowObstacleCheckboxes.filter((cb) => cb.checked).map((cb) => cb.value) : [];
-    const cleanupObstacles = hasCleanup ? cleanupObstacleCheckboxes.filter((cb) => cb.checked).map((cb) => cb.value) : [];
-    const cleanupDetails = hasCleanup ? cleanupDetailCheckboxes.filter((cb) => cb.checked).map((cb) => cb.value) : [];
-    const mulchExtras = hasMulch ? mulchExtraCheckboxes.filter((cb) => cb.checked).map((cb) => cb.value) : [];
-
-    const cleanupSeasonVal = getCleanupSeason();
-    const cleanupDebrisVal = getCleanupLevel();
-    const isHeavyCleanup = hasCleanup && cleanupDebrisVal === "Heavy";
-    const isModerateCleanup = hasCleanup && cleanupDebrisVal === "Moderate";
-    const cleanupNoteRaw = hasCleanup ? cleanupNoteInput.value.trim() : "";
-    const cleanupNoteText = cleanupNoteRaw.toLowerCase();
-
-    const lawnSq = getEffectiveLawnSqFt();
-    const lawnAcres = +(lawnSq / SQFT_PER_ACRE).toFixed(2);
-    const snowSummary = getEffectiveSnowSummary();
-
-    const mowNoteRaw = hasMowing ? mowingNoteInput.value.trim() : "";
-    const mulchNoteRaw = hasMulch ? mulchNoteInput.value.trim() : "";
-    const snowNoteRaw = hasSnow ? snowNoteInput.value.trim() : "";
-    const mowNoteText = mowNoteRaw.toLowerCase();
-    const mulchNoteText = mulchNoteRaw.toLowerCase();
-    const snowNoteText = snowNoteRaw.toLowerCase();
-    const generalNoteRaw = customerNotes.value.trim();
-    const generalNoteText = generalNoteRaw.toLowerCase();
-    const scopedNotes = `${mowNoteText} ${mulchNoteText} ${cleanupNoteText} ${snowNoteText} ${generalNoteText}`;
-
-    const isGravelSnow = hasSnow && (snowGravelCheck.checked || snowNoteText.includes("gravel"));
-    const hasSnowSteps = hasSnow && snowStepsCheck.checked;
-    const snowSaltVal = hasSnow && snowSaltSelect ? snowSaltSelect.value || "No" : "No";
-    const hasSnowExtraAccess = hasSnow && snowExtraAccessCheck && snowExtraAccessCheck.checked;
-
-    gravelNoticeBox.style.display = isGravelSnow ? "block" : "none";
-    submitBtn.disabled = isSubmitting || selected.length === 0;
-
-    const equip = determineEquipment(selected, mowObstacles, cleanupObstacles, scopedNotes, lawnAcres, isGravelSnow);
-
-    const freqMode = getMowingFrequencyMode();
-    const isOneTimeMow = freqMode === "onetime";
-    const clipLabel = getMowingClippingsLabel();
-
-    const jobLines = [];
-    const jobByService = {};
-    let internalLow = 0;
-    let internalHigh = 0;
-    let estCosts = 8;
-
-    if (hasMowing) {
-      const lotTierAdd = Math.max(0, (lawnSq / 1000 - 10) * 1.15);
-      const accessAdd = mowObstacles.length * 3 + (mowTallCheck.checked ? 12 : 0);
-      const clipAdd = clipLabel === "Bag" ? 16 + lawnAcres * 10 : clipLabel === "Side Discharge" ? 6 : 0;
-
-      let mowLow;
-      if (isOneTimeMow) {
-        const oneTimeCalc = Math.round(150 + lotTierAdd * 1.2 + accessAdd + clipAdd + equip.surcharge);
-        mowLow = Math.max(150, oneTimeCalc);
-      } else {
-        const mult = freqMode === "biweekly" ? 1.15 : 1.0;
-        mowLow = Math.round((48 + lotTierAdd + accessAdd) * mult + equip.surcharge + clipAdd);
+        if (isGravelSnow) {
+          return { name: "Backpack Blower / Shovel (Gravel)", reason: "used on gravel driveways instead of snow blower", surcharge: 25 };
+        }
+        if (selected.length === 1 && selected[0] === "snow") {
+          return { name: "Snow Blower (Paved / Concrete)", reason: "matched for paved / concrete snow removal", surcharge: 0 };
+        }
+        if (
+          (hasMowing && mowObstacles.includes("hill_slope")) ||
+          (hasCleanup && cleanupObstacles.includes("hill_slope_gate")) ||
+          text.includes("steep") ||
+          text.includes("hill")
+        ) {
+          return { name: "Mr. Meow (Walk-Behind Slope Mower)", reason: "assigned for hills / slopes", surcharge: 12 };
+        }
+        if (hasMowing && (mowObstacles.includes("small_gate") || mowObstacles.includes("fence_pets"))) {
+          return { name: "Claptrap (Compact Stand-On Mower)", reason: "matched for narrow gates, fences, or yard obstacles", surcharge: 6 };
+        }
+        return {
+          name: "Boomer (Commercial Stand-On Mower)",
+          reason: acres >= 0.5 ? "matched for larger Wexford / Cranberry acreage" : "matched for standard residential turf",
+          surcharge: acres >= 0.5 ? 8 : 0
+        };
       }
-      const mowHigh = mowLow + (isOneTimeMow ? 30 : 18);
 
-      internalLow += mowLow;
-      internalHigh += mowHigh;
-      estCosts += 6 + (clipLabel === "Bag" ? 8 : 0);
+      function buildCleanEmailSummary({ custName, custPhone, custEmail, custAddress, lawnAcres, lawnSq, snowSummary, selected, jobLines, internalLow, internalHigh, equip, generalNoteRaw }) {
+        const serviceLabels = {
+          mowing: "Lawn Mowing",
+          mulch: "Mulch",
+          cleanup: "Spring / Fall Cleanup",
+          snow: "Residential Snow Removal"
+        };
+        const blocks = [];
 
-      const freqLabel = isOneTimeMow ? "One-Time / Overgrown (Starts at $150.00)" : freqMode === "biweekly" ? "Bi-Weekly" : "Weekly";
-      const mowParts = [freqLabel, clipLabel];
-      if (mowTallCheck.checked) mowParts.push("Extra Tall / Thick Turf");
-      if (mowObstacles.includes("hill_slope")) mowParts.push("Hill / Slope");
-      if (mowObstacles.includes("small_gate")) mowParts.push("Narrow Gate");
-      if (mowObstacles.includes("fence_pets")) mowParts.push("Fence / Pets / Obstacles");
+        const headerLines = [
+          "JOEY JOE'S LAWN CARE - ESTIMATE REQUEST",
+          custName ? `Customer: ${custName}` : null,
+          custPhone ? `Phone: ${custPhone}` : null,
+          custEmail ? `Email: ${custEmail}` : null,
+          custAddress ? `Address: ${custAddress}` : null
+        ].filter(Boolean);
+        if (headerLines.length) blocks.push(headerLines.join("\n"));
 
-      const entry = { name: "Lawn Mowing", summary: mowParts.join(" • "), note: mowNoteRaw || "No extra mowing note" };
-      jobLines.push(entry);
-      jobByService.mowing = entry;
-    }
+        const areaSource = lotSizeSelect.value ? "Selected Lot Size" : drawnYardSqFt > 100 ? "Measured Outline on Map" : parcelSource;
+        const propertyLines = [
+          `Pin Location: ${pinLatLng.lat.toFixed(5)}, ${pinLatLng.lng.toFixed(5)}`,
+          `Lawn Area: ${formatLotLabel(lawnSq)} — ${lawnAcres} ac (${lawnSq.toLocaleString()} sq ft • ${areaSource})`,
+          `Snow / Driveway: ${snowSummary}`,
+          `Internal Equipment Note: ${equip.name}`,
+          internalLow > 0 ? `Private Reference Range (Joe Only): $${internalLow} - $${internalHigh}` : null
+        ].filter(Boolean);
+        if (propertyLines.length) blocks.push(propertyLines.join("\n"));
 
-    if (hasMulch) {
-      const rawYards = mulchYardsNumber.value ? Math.max(1, parseInt(mulchYardsNumber.value, 10) || 1) : 0;
-      const measureForMe = mulchDontKnowCheck.checked;
-      const deliveryMode = mulchDeliverySelect ? mulchDeliverySelect.value || "Pick Up" : "Pick Up";
-      const baseYards = rawYards > 0 ? rawYards : 2;
-      const extrasAdd = mulchExtras.length * 20 + (deliveryMode === "Deliver" ? 35 : 0);
-      const mLow = Math.round(70 + baseYards * 55 + extrasAdd);
-      const mHigh = mLow + 35 + baseYards * 5;
+        if (selected.length) {
+          blocks.push(["Services Selected:", ...selected.map((s) => `- ${serviceLabels[s] || s}`)].join("\n"));
+        }
 
-      internalLow += mLow;
-      internalHigh += mHigh;
-      estCosts += 10 + baseYards * 6;
+        if (jobLines.length) {
+          blocks.push([
+            "Selections & Notes:",
+            ...jobLines.map((j) => `- ${j.name}: ${j.summary}${j.note && j.note !== "None" ? ` | Note: ${j.note}` : ""}`)
+          ].join("\n"));
+        }
 
-      const loadDesc = measureForMe ? "I Don't Know — Measure for Me" : rawYards > 0 ? `${rawYards} Yard${rawYards > 1 ? "s" : ""}` : "Yards To Be Confirmed";
-      const mulchParts = [loadDesc, deliveryMode];
-      if (mulchExtras.length) mulchParts.push(...mulchExtras);
+        const extraLines = [
+          generalNoteRaw ? `General Notes: ${generalNoteRaw}` : null,
+          selectedPhotoFiles.length ? `Photos Selected on Form: ${selectedPhotoFiles.map((f) => f.name).join(", ")}` : null
+        ].filter(Boolean);
+        if (extraLines.length) blocks.push(extraLines.join("\n"));
 
-      const entry = { name: "Mulch", summary: mulchParts.join(" • "), note: mulchNoteRaw || "No extra mulch note" };
-      jobLines.push(entry);
-      jobByService.mulch = entry;
-    }
+        return blocks.join("\n\n");
+      }
 
-    if (hasCleanup) {
-      const volBase = isHeavyCleanup ? 210 : isModerateCleanup ? 155 : 110;
-      const acreAdd = lawnAcres <= 0.25 ? 0 : lawnAcres <= 0.5 ? 40 : Math.round((lawnAcres - 0.5) * 90 + 40);
-      const detailAdd = cleanupDetails.length * 25 + cleanupObstacles.length * 20;
-      const cLow = Math.round(volBase + acreAdd + detailAdd);
-      const cHigh = cLow + 35;
+      function renderFlipTabsAndPrompts(jobByService) {
+        const includedList = getSelectedServices();
+        flipTabs.forEach((tab) => {
+          const key = tab.getAttribute("data-service");
+          const isOpen = activeFlipService === key;
+          const isDone = doneServices.has(key);
+          const isIncluded = includedList.includes(key);
 
-      internalLow += cLow;
-      internalHigh += cHigh;
-      estCosts += 8 + (cleanupDetails.includes("Bag / Haul Away") ? 20 : 0);
+          tab.classList.toggle("is-active", isOpen);
+          tab.classList.toggle("is-done", isDone && !isOpen);
+          tab.setAttribute("aria-selected", String(isOpen));
 
-      const cParts = [cleanupSeasonVal, cleanupDebrisVal, ...cleanupDetails];
-      if (cleanupObstacles.includes("hill_slope_gate")) cParts.push("Hill / Slope / Narrow Gate");
+          if (isOpen) {
+            badgeEls[key].textContent = "Open";
+          } else if (isDone) {
+            badgeEls[key].textContent = "Done";
+          } else if (isIncluded) {
+            badgeEls[key].textContent = "Selected";
+          } else {
+            badgeEls[key].textContent = "Flip";
+          }
+        });
 
-      const entry = { name: "Spring / Fall Cleanup", summary: cParts.join(" • "), note: cleanupNoteRaw || "No extra cleanup note" };
-      jobLines.push(entry);
-      jobByService.cleanup = entry;
-    }
+        SERVICE_ORDER.forEach((key) => {
+          panels[key].classList.toggle("visible", activeFlipService === key);
+        });
 
-    if (hasSnow) {
-      const dLabel = snowSummary;
-      let sLow = 55;
-      if (dLabel.includes("3–4")) sLow = 75;
-      else if (dLabel.includes("5–6")) sLow = 95;
-      else if (dLabel.includes("7–8+")) sLow = 120;
-      if (hasSnowSteps) sLow += 20;
-      if (snowSaltVal === "Ice Melt") sLow += 15;
-      else if (snowSaltVal === "Pet-Friendly") sLow += 20;
-      if (hasSnowExtraAccess) sLow += 20;
-      if (isGravelSnow) sLow += 25;
-      const sHigh = sLow + 25;
+        const foldedKeys = SERVICE_ORDER.filter((key) => doneServices.has(key) && activeFlipService !== key);
+        doneServicesBox.classList.toggle("visible", foldedKeys.length > 0);
+        if (foldedKeys.length > 0) {
+          doneChipsList.innerHTML = foldedKeys
+            .map((key) => {
+              const item = jobByService[key] || { name: SERVICE_TITLES[key], summary: "Ready for estimate request", note: "None" };
+              return `
+                <div class="done-chip">
+                  <div class="done-chip-main">
+                    <span class="done-chip-title">${SERVICE_TITLES[key]}</span>
+                    <span class="done-chip-meta">${item.summary}</span>
+                  </div>
+                  <div class="done-chip-actions">
+                    <button type="button" class="btn btn-subtle edit-done-btn" data-service="${key}" style="padding: 5px 10px; font-size: 0.78rem;">Edit</button>
+                  </div>
+                </div>
+              `;
+            })
+            .join("");
 
-      internalLow += sLow;
-      internalHigh += sHigh;
-      estCosts += 10;
+          doneChipsList.querySelectorAll(".edit-done-btn").forEach((btn) => {
+            btn.addEventListener("click", function () {
+              flipToService(btn.getAttribute("data-service"));
+            });
+          });
+        } else {
+          doneChipsList.innerHTML = "";
+        }
 
-      const sParts = [dLabel, "Walks Included", `Salt: ${snowSaltVal}`];
-      if (isGravelSnow) sParts.push("Gravel Driveway");
-      if (hasSnowSteps) sParts.push("Steps");
-      if (hasSnowExtraAccess) sParts.push("Extra Walkways / Deck / Rear Garage");
+        const remainingKeys = SERVICE_ORDER.filter((key) => !doneServices.has(key) && activeFlipService !== key);
+        const showAddMore = doneServices.size > 0 && activeFlipService === null && !addMoreDismissed && remainingKeys.length > 0;
+        addMorePrompt.classList.toggle("visible", showAddMore);
+        if (showAddMore) {
+          addMoreButtons.innerHTML =
+            remainingKeys
+              .map((key) => `
+                <button type="button" class="btn btn-outline add-remaining-btn" data-service="${key}">
+                  + ${SERVICE_TITLES[key]}
+                </button>
+              `)
+              .join("") + `<button type="button" class="btn btn-subtle" id="dismissAddMoreBtn">No, Ready to Send</button>`;
 
-      const entry = { name: "Residential Snow Removal", summary: sParts.join(" • "), note: snowNoteRaw || "No extra snow note" };
-      jobLines.push(entry);
-      jobByService.snow = entry;
-    }
+          addMoreButtons.querySelectorAll(".add-remaining-btn").forEach((btn) => {
+            btn.addEventListener("click", function () {
+              flipToService(btn.getAttribute("data-service"));
+            });
+          });
+          const dismissBtn = document.getElementById("dismissAddMoreBtn");
+          if (dismissBtn) {
+            dismissBtn.addEventListener("click", function () {
+              addMoreDismissed = true;
+              addMorePrompt.classList.remove("visible");
+              customerName.focus();
+            });
+          }
+        } else {
+          addMoreButtons.innerHTML = "";
+        }
+      }
 
-    renderFlipTabsAndPrompts(jobByService);
+      function recalculate(allowPetsFocus) {
+        if (isResetting) return;
+        syncCommittedServices();
+        syncPillUI();
+        syncObstaclesPetsNoteTrigger(Boolean(allowPetsFocus));
 
-    if (!jobLines.length) {
-      quoteHeading.textContent = "ESTIMATE REQUEST SUMMARY";
-      ballparkRange.textContent = "Estimate Request";
-      ballparkSubline.textContent = "Flip open a service tab above and use the map to measure your yard or driveway.";
-      jobBreakdown.innerHTML = "";
-    } else {
-      quoteHeading.textContent = jobLines.length > 1 ? "COMBINED ESTIMATE REQUEST SUMMARY" : "ESTIMATE REQUEST SUMMARY";
-      ballparkRange.textContent = "Estimate Request";
-      ballparkSubline.textContent = `${formatLotFull(lawnSq)} • Joe reviews your selections, measurements & photos for your estimate request`;
-      jobBreakdown.innerHTML = jobLines
-        .map((j) => `
-          <div class="service-quote-box">
-            <div class="service-quote-top"><span>${j.name}</span><span>Estimate Request</span></div>
-            <div class="service-quote-note">${j.summary}</div>
-            <div class="service-quote-note">Note: ${j.note}</div>
-          </div>
-        `)
-        .join("");
-    }
+        const selected = getSelectedServices();
+        const hasMowing = selected.includes("mowing");
+        const hasMulch = selected.includes("mulch");
+        const hasCleanup = selected.includes("cleanup");
+        const hasSnow = selected.includes("snow");
 
-    const netBeforeLabor = Math.max(0, internalLow - estCosts);
-    const custName = customerName.value.trim() || "Customer";
-    const custPhone = customerPhone.value.trim();
-    const custEmail = customerEmail.value.trim();
-    const custAddress = addressInput.value.trim();
-    const areaSourceLabel = lotSizeSelect.value ? "Selected Lot Size" : drawnYardSqFt > 100 ? "Measured Outline on Map" : parcelSource;
+        const mowObstacles = hasMowing ? mowObstacleCheckboxes.filter((cb) => cb.checked).map((cb) => cb.value) : [];
+        const cleanupObstacles = hasCleanup ? cleanupObstacleCheckboxes.filter((cb) => cb.checked).map((cb) => cb.value) : [];
+        const cleanupDetails = hasCleanup ? cleanupDetailCheckboxes.filter((cb) => cb.checked).map((cb) => cb.value) : [];
+        const mulchExtras = hasMulch ? mulchExtraCheckboxes.filter((cb) => cb.checked).map((cb) => cb.value) : [];
 
-    emailSubjectField.value = `New Estimate Request - ${custName}`;
-    aiLotSummaryField.value = `Lawn: ${formatLotFull(lawnSq)} (${areaSourceLabel}) | Snow: ${snowSummary}`;
-    aiMowerMatchField.value = `${equip.name} (${equip.reason})`;
-    candiceBgField.value = `Private reference: ~$${internalLow}-$${internalHigh} minus ~$${estCosts} est. fuel/haul allowance = ~$${netBeforeLabor} before labor`;
-    ballparkSummaryField.value = jobLines.length > 0
-      ? `Estimate Request (${jobLines.map((j) => `${j.name}: ${j.summary}`).join(" | ")})`
-      : "No services selected";
-    perServiceDetailField.value = jobLines.length
-      ? jobLines.map((j) => `[${j.name}] ${j.summary} | Note: ${j.note}`).join(" || ")
-      : "No services selected";
+        const cleanupSeasonVal = getCleanupSeason();
+        const cleanupDebrisVal = getCleanupLevel();
+        const isHeavyCleanup = hasCleanup && cleanupDebrisVal === "Heavy";
+        const isModerateCleanup = hasCleanup && cleanupDebrisVal === "Moderate";
+        const cleanupNoteRaw = hasCleanup ? cleanupNoteInput.value.trim() : "";
+        const cleanupNoteText = cleanupNoteRaw.toLowerCase();
 
-    formattedEmailField.value = buildCleanEmailSummary({
-      custName,
-      custPhone,
-      custEmail,
-      custAddress,
-      lawnAcres,
-      lawnSq,
-      snowSummary,
-      selected,
-      jobLines,
-      internalLow,
-      internalHigh,
-      equip,
-      generalNoteRaw
-    });
-  }
+        const lawnSq = getEffectiveLawnSqFt();
+        const lawnAcres = +(lawnSq / SQFT_PER_ACRE).toFixed(2);
+        const snowSummary = getEffectiveSnowSummary();
 
-  function clearAndStartOver() {
-    isResetting = true;
-    activeFlipService = null;
-    doneServices.clear();
-    committedServices.clear();
-    addMoreDismissed = false;
-    lastPetsTriggerState = false;
+        const mowNoteRaw = hasMowing ? mowingNoteInput.value.trim() : "";
+        const mulchNoteRaw = hasMulch ? mulchNoteInput.value.trim() : "";
+        const snowNoteRaw = hasSnow ? snowNoteInput.value.trim() : "";
+        const mowNoteText = mowNoteRaw.toLowerCase();
+        const mulchNoteText = mulchNoteRaw.toLowerCase();
+        const snowNoteText = snowNoteRaw.toLowerCase();
+        const generalNoteRaw = customerNotes.value.trim();
+        const generalNoteText = generalNoteRaw.toLowerCase();
+        const scopedNotes = `${mowNoteText} ${mulchNoteText} ${cleanupNoteText} ${snowNoteText} ${generalNoteText}`;
 
-    document.querySelectorAll('input[type="checkbox"]').forEach((cb) => { cb.checked = false; });
-    if (mowMulchDefaultCheck) { mowMulchDefaultCheck.checked = true; }
-    mulchYardsNumber.value = "";
-    if (mulchDeliverySelect) { mulchDeliverySelect.value = "Pick Up"; }
-    snowDrivewaySelect.value = "";
-    if (snowSaltSelect) { snowSaltSelect.value = "No"; }
+        const isGravelSnow = hasSnow && (snowGravelCheck.checked || snowNoteText.includes("gravel"));
+        const hasSnowSteps = hasSnow && snowStepsCheck.checked;
+        const snowSaltVal = hasSnow && snowSaltSelect ? snowSaltSelect.value || "No" : "No";
+        const hasSnowExtraAccess = hasSnow && snowExtraAccessCheck && snowExtraAccessCheck.checked;
 
-    addressInput.value = "";
-    addressSuggestions.style.display = "none";
-    lotSizeSelect.value = "";
-    mowingNoteInput.value = "";
-    mulchNoteInput.value = "";
-    cleanupNoteInput.value = "";
-    snowNoteInput.value = "";
-    customerName.value = "";
-    customerPhone.value = "";
-    customerEmail.value = "";
-    customerNotes.value = "";
+        gravelNoticeBox.style.display = isGravelSnow ? "block" : "none";
+        submitBtn.disabled = isSubmitting || selected.length === 0;
 
-    selectedPhotoFiles = [];
-    photoInput.value = "";
-    renderPhotoThumbs();
+        const equip = determineEquipment(selected, mowObstacles, cleanupObstacles, scopedNotes, lawnAcres, isGravelSnow);
 
-    clearYardOutline(false);
-    moveSinglePin(L.latLng(HOME_LAT, HOME_LON));
-    map.setView(pinLatLng, 18);
-    parcelSqFt = 10890;
-    parcelSource = "Default 0.25 ac";
-    dropPinMode = false;
-    dropPinModeBtn.classList.remove("active-mode");
-    lookupStatus.textContent = "Satellite View • Pin location or trace yard / driveway outline to measure";
-    setMapShellOpen(false);
+        const freqMode = getMowingFrequencyMode();
+        const isOneTimeMow = freqMode === "onetime";
+        const clipLabel = getMowingClippingsLabel();
 
-    formStatus.className = "status-msg";
-    formStatus.textContent = "";
+        const jobLines = [];
+        const jobByService = {};
+        let internalLow = 0;
+        let internalHigh = 0;
+        let estCosts = 8;
 
-    isResetting = false;
-    renderMapAndMiniBox();
-    recalculate(false);
-  }
+        if (hasMowing) {
+          const lotTierAdd = Math.max(0, (lawnSq / 1000 - 10) * 1.15);
+          const accessAdd = mowObstacles.length * 3 + (mowTallCheck.checked ? 12 : 0);
+          const clipAdd = clipLabel === "Bag" ? 16 + lawnAcres * 10 : clipLabel === "Side Discharge" ? 6 : 0;
 
-  document.querySelectorAll("input, select, textarea").forEach((el) => {
-    el.addEventListener("change", () => {
-      if (el.classList.contains("single-group") && el.checked) {
-        const group = el.dataset.group;
-        document.querySelectorAll(`.single-group[data-group="${group}"]`).forEach((other) => {
-          if (other !== el) other.checked = false;
+          let mowLow;
+          if (isOneTimeMow) {
+            const oneTimeCalc = Math.round(150 + lotTierAdd * 1.2 + accessAdd + clipAdd + equip.surcharge);
+            mowLow = Math.max(150, oneTimeCalc);
+          } else {
+            const mult = freqMode === "biweekly" ? 1.15 : 1.0;
+            mowLow = Math.round((48 + lotTierAdd + accessAdd) * mult + equip.surcharge + clipAdd);
+          }
+          const mowHigh = mowLow + (isOneTimeMow ? 30 : 18);
+
+          internalLow += mowLow;
+          internalHigh += mowHigh;
+          estCosts += 6 + (clipLabel === "Bag" ? 8 : 0);
+
+          const freqLabel = isOneTimeMow ? "One-Time / Overgrown (Starts at $150.00)" : freqMode === "biweekly" ? "Bi-Weekly" : "Weekly";
+          const mowParts = [freqLabel];
+          if (clipLabel !== "Standard") mowParts.push(clipLabel);
+          if (mowTallCheck.checked) mowParts.push("Extra Tall / Thick Turf");
+          if (mowObstacles.includes("hill_slope")) mowParts.push("Hill / Slope");
+          if (mowObstacles.includes("small_gate")) mowParts.push("Narrow Gate");
+          if (mowObstacles.includes("fence_pets")) mowParts.push("Fence / Pets / Obstacles");
+
+          const entry = { name: "Lawn Mowing", summary: mowParts.join(" • "), note: mowNoteRaw || "No extra mowing note" };
+          jobLines.push(entry);
+          jobByService.mowing = entry;
+        }
+
+        if (hasMulch) {
+          const rawYards = mulchYardsNumber.value ? Math.max(1, parseInt(mulchYardsNumber.value, 10) || 1) : 0;
+          const measureForMe = mulchDontKnowCheck.checked;
+          const deliveryMode = mulchDeliverySelect ? mulchDeliverySelect.value || "Pick Up" : "Pick Up";
+          const baseYards = rawYards > 0 ? rawYards : 2;
+          const extrasAdd = mulchExtras.length * 20 + (deliveryMode === "Deliver" ? 35 : 0);
+          const mLow = Math.round(70 + baseYards * 55 + extrasAdd);
+          const mHigh = mLow + 35 + baseYards * 5;
+
+          internalLow += mLow;
+          internalHigh += mHigh;
+          estCosts += 10 + baseYards * 6;
+
+          const loadDesc = measureForMe ? "I Don't Know — Measure for Me" : rawYards > 0 ? `${rawYards} Yard${rawYards > 1 ? "s" : ""}` : "Yards To Be Confirmed";
+          const mulchParts = [loadDesc, deliveryMode];
+          if (mulchExtras.length) mulchParts.push(...mulchExtras);
+
+          const entry = { name: "Mulch", summary: mulchParts.join(" • "), note: mulchNoteRaw || "No extra mulch note" };
+          jobLines.push(entry);
+          jobByService.mulch = entry;
+        }
+
+        if (hasCleanup) {
+          const volBase = isHeavyCleanup ? 210 : isModerateCleanup ? 155 : 110;
+          const acreAdd = lawnAcres <= 0.25 ? 0 : lawnAcres <= 0.5 ? 40 : Math.round((lawnAcres - 0.5) * 90 + 40);
+          const detailAdd = cleanupDetails.length * 25 + cleanupObstacles.length * 20;
+          const cLow = Math.round(volBase + acreAdd + detailAdd);
+          const cHigh = cLow + 35;
+
+          internalLow += cLow;
+          internalHigh += cHigh;
+          estCosts += 8 + (cleanupDetails.includes("Bag / Haul Away") ? 20 : 0);
+
+          const cParts = [cleanupSeasonVal, cleanupDebrisVal, ...cleanupDetails];
+          if (cleanupObstacles.includes("hill_slope_gate")) cParts.push("Hill / Slope / Narrow Gate");
+
+          const entry = { name: "Spring / Fall Cleanup", summary: cParts.join(" • "), note: cleanupNoteRaw || "No extra cleanup note" };
+          jobLines.push(entry);
+          jobByService.cleanup = entry;
+        }
+
+        if (hasSnow) {
+          const dLabel = snowSummary;
+          let sLow = 55;
+          if (dLabel.includes("3–4")) sLow = 75;
+          else if (dLabel.includes("5–6")) sLow = 95;
+          else if (dLabel.includes("7–8+")) sLow = 120;
+          if (hasSnowSteps) sLow += 20;
+          if (snowSaltVal === "Ice Melt") sLow += 15;
+          else if (snowSaltVal === "Pet-Friendly") sLow += 20;
+          if (hasSnowExtraAccess) sLow += 20;
+          if (isGravelSnow) sLow += 25;
+          const sHigh = sLow + 25;
+
+          internalLow += sLow;
+          internalHigh += sHigh;
+          estCosts += 10;
+
+          const sParts = [dLabel, "Walks Included", `Salt: ${snowSaltVal}`];
+          if (isGravelSnow) sParts.push("Gravel Driveway");
+          if (hasSnowSteps) sParts.push("Steps");
+          if (hasSnowExtraAccess) sParts.push("Extra Walkways / Deck / Rear Garage");
+
+          const entry = { name: "Residential Snow Removal", summary: sParts.join(" • "), note: snowNoteRaw || "No extra snow note" };
+          jobLines.push(entry);
+          jobByService.snow = entry;
+        }
+
+        renderFlipTabsAndPrompts(jobByService);
+
+        if (!jobLines.length) {
+          quoteHeading.textContent = "ESTIMATE REQUEST SUMMARY";
+          ballparkRange.textContent = "Estimate Request";
+          ballparkSubline.textContent = "Flip open a service tab above and use the map to measure your yard or driveway.";
+          jobBreakdown.innerHTML = "";
+        } else {
+          quoteHeading.textContent = jobLines.length > 1 ? "COMBINED ESTIMATE REQUEST SUMMARY" : "ESTIMATE REQUEST SUMMARY";
+          ballparkRange.textContent = "Estimate Request";
+          ballparkSubline.textContent = `${formatLotFull(lawnSq)} • Joe reviews your selections, measurements & photos for your estimate request`;
+          jobBreakdown.innerHTML = jobLines
+            .map((j) => `
+              <div class="service-quote-box">
+                <div class="service-quote-top"><span>${j.name}</span><span>Estimate Request</span></div>
+                <div class="service-quote-note">${j.summary}</div>
+                <div class="service-quote-note">Note: ${j.note}</div>
+              </div>
+            `)
+            .join("");
+        }
+
+        const netBeforeLabor = Math.max(0, internalLow - estCosts);
+        const custName = customerName.value.trim() || "Customer";
+        const custPhone = customerPhone.value.trim();
+        const custEmail = customerEmail.value.trim();
+        const custAddress = addressInput.value.trim();
+        const areaSourceLabel = lotSizeSelect.value ? "Selected Lot Size" : drawnYardSqFt > 100 ? "Measured Outline on Map" : parcelSource;
+
+        emailSubjectField.value = `New Estimate Request - ${custName}`;
+        aiLotSummaryField.value = `Lawn: ${formatLotFull(lawnSq)} (${areaSourceLabel}) | Snow: ${snowSummary}`;
+        aiMowerMatchField.value = `${equip.name} (${equip.reason})`;
+        candiceBgField.value = `Private reference: ~$${internalLow}-$${internalHigh} minus ~$${estCosts} est. fuel/haul allowance = ~$${netBeforeLabor} before labor`;
+        ballparkSummaryField.value = jobLines.length > 0
+          ? `Estimate Request (${jobLines.map((j) => `${j.name}: ${j.summary}`).join(" | ")})`
+          : "No services selected";
+        perServiceDetailField.value = jobLines.length
+          ? jobLines.map((j) => `[${j.name}] ${j.summary} | Note: ${j.note}`).join(" || ")
+          : "No services selected";
+
+        formattedEmailField.value = buildCleanEmailSummary({
+          custName,
+          custPhone,
+          custEmail,
+          custAddress,
+          lawnAcres,
+          lawnSq,
+          snowSummary,
+          selected,
+          jobLines,
+          internalLow,
+          internalHigh,
+          equip,
+          generalNoteRaw
         });
       }
-      if (el === lotSizeSelect || el === snowDrivewaySelect) {
+
+      function clearAndStartOver() {
+        isResetting = true;
+        activeFlipService = null;
+        doneServices.clear();
+        committedServices.clear();
+        addMoreDismissed = false;
+        lastPetsTriggerState = false;
+
+        document.querySelectorAll('input[type="checkbox"]').forEach((cb) => { cb.checked = false; });
+        mulchYardsNumber.value = "";
+        if (mulchDeliverySelect) { mulchDeliverySelect.value = "Pick Up"; }
+        snowDrivewaySelect.value = "";
+        if (snowSaltSelect) { snowSaltSelect.value = "No"; }
+
+        addressInput.value = "";
+        addressSuggestions.style.display = "none";
+        lotSizeSelect.value = "";
+        mowingNoteInput.value = "";
+        mulchNoteInput.value = "";
+        cleanupNoteInput.value = "";
+        snowNoteInput.value = "";
+        customerName.value = "";
+        customerPhone.value = "";
+        customerEmail.value = "";
+        customerNotes.value = "";
+
+        selectedPhotoFiles = [];
+        photoInput.value = "";
+        renderPhotoThumbs();
+
+        clearYardOutline(false);
+        moveSinglePin(L.latLng(HOME_LAT, HOME_LON));
+        map.setView(pinLatLng, 18);
+        parcelSqFt = 10890;
+        parcelSource = "Default 0.25 ac";
+        dropPinMode = false;
+        dropPinModeBtn.classList.remove("active-mode");
+        lookupStatus.textContent = "Satellite View • Pin location or trace yard / driveway outline to measure";
+        setMapShellOpen(false);
+
+        formStatus.className = "status-msg";
+        formStatus.textContent = "";
+
+        isResetting = false;
         renderMapAndMiniBox();
+        recalculate(false);
       }
-      recalculate(el === mowObstaclesPetsCheck);
-    });
-  });
 
-  [mowingNoteInput, mulchNoteInput, cleanupNoteInput, snowNoteInput, customerNotes, mulchYardsNumber].forEach((el) => {
-    if (!el) return;
-    el.addEventListener("input", () => recalculate(false));
-  });
-
-  getRoughEstimateBtn.addEventListener("click", function () {
-    recalculate(false);
-    document.getElementById("ballparkBox").scrollIntoView({ behavior: "smooth", block: "nearest" });
-  });
-
-  clearStartOverBtn.addEventListener("click", clearAndStartOver);
-
-  form.addEventListener("submit", async function (e) {
-    e.preventDefault();
-    if (isSubmitting) return;
-    recalculate(false);
-
-    const botcheckInput = form.querySelector('input[name="botcheck"]');
-    const isBotCheckTriggered = Boolean(botcheckInput && botcheckInput.checked);
-    const submittedTooFast = Date.now() - formLoadedAt < 1500;
-    const phoneDigits = customerPhone.value.replace(/\D/g, "");
-    const looksLikeJunkPhone = phoneDigits.length < 7 || /^(\d)\1+$/.test(phoneDigits);
-
-    if (isBotCheckTriggered || (submittedTooFast && looksLikeJunkPhone)) {
-      formStatus.className = "status-msg status-err";
-      formStatus.textContent = "Please double-check your details or call/text Joe at (724) 321-1833.";
-      return;
-    }
-
-    const addrVal = addressInput.value.trim();
-    const nameVal = customerName.value.trim();
-    const phoneVal = customerPhone.value.trim();
-    const selected = getSelectedServices();
-
-    if (!addrVal) {
-      formStatus.className = "status-msg status-err";
-      formStatus.textContent = "Please enter your property street address, city & ZIP before sending your estimate request.";
-      addressInput.focus();
-      return;
-    }
-    if (!selected.length) {
-      formStatus.className = "status-msg status-err";
-      formStatus.textContent = "Please flip open at least one service tab (Lawn Mowing, Mulch, Spring / Fall Cleanup, or Residential Snow) before sending.";
-      return;
-    }
-    if (!nameVal) {
-      formStatus.className = "status-msg status-err";
-      formStatus.textContent = "Please enter your name before sending your estimate request.";
-      customerName.focus();
-      return;
-    }
-    if (!phoneVal) {
-      formStatus.className = "status-msg status-err";
-      formStatus.textContent = "Please enter your best phone number so Joe can follow up.";
-      customerPhone.focus();
-      return;
-    }
-
-    isSubmitting = true;
-    submitBtn.disabled = true;
-    submitBtn.textContent = "Sending Estimate Request...";
-    formStatus.className = "status-msg";
-    formStatus.textContent = "";
-
-    try {
-      const payload = {
-        access_key: WEB3FORMS_ACCESS_KEY,
-        subject: emailSubjectField.value,
-        from_name: "Joey Joe's Lawn Care Website",
-        name: nameVal,
-        phone: phoneVal,
-        email: customerEmail.value.trim(),
-        address: addrVal,
-        services_selected: selected.map((s) => SERVICE_TITLES[s] || s).join(", "),
-        ai_lot_measurement: aiLotSummaryField.value,
-        ai_auto_mower_match: aiMowerMatchField.value,
-        candice_background_notes: candiceBgField.value,
-        ballpark_estimate: ballparkSummaryField.value,
-        per_service_estimates_and_notes: perServiceDetailField.value,
-        notes: customerNotes.value.trim(),
-        photos_attached_count: String(selectedPhotoFiles.length),
-        message: formattedEmailField.value
-      };
-
-      const res = await fetch(WEB3FORMS_ENDPOINT, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Accept": "application/json"
-        },
-        body: JSON.stringify(payload)
+      document.querySelectorAll("input, select, textarea").forEach((el) => {
+        el.addEventListener("change", () => {
+          if (el.classList.contains("single-group") && el.checked) {
+            const group = el.dataset.group;
+            document.querySelectorAll(`.single-group[data-group="${group}"]`).forEach((other) => {
+              if (other !== el) other.checked = false;
+            });
+          }
+          if (el === lotSizeSelect || el === snowDrivewaySelect) {
+            renderMapAndMiniBox();
+          }
+          recalculate(el === mowObstaclesPetsCheck);
+        });
       });
 
-      const rawText = await res.text();
-      let data = {};
-      try {
-        data = JSON.parse(rawText);
-      } catch (parseErr) {
-        data = { success: res.ok };
-      }
+      [mowingNoteInput, mulchNoteInput, cleanupNoteInput, snowNoteInput, customerNotes, mulchYardsNumber].forEach((el) => {
+        if (!el) return;
+        el.addEventListener("input", () => recalculate(false));
+      });
 
-      if (res.ok && data.success !== false) {
-        formStatus.className = "status-msg status-ok";
-        formStatus.textContent = "Estimate request sent to Joey Joe's Lawn Care! Joe will review your property details and follow up shortly.";
-      } else {
-        formStatus.className = "status-msg status-err";
-        formStatus.textContent = data.message || "Could not send estimate request online. Please call or text Joe at (724) 321-1833.";
-      }
-    } catch (err) {
-      formStatus.className = "status-msg status-err";
-      formStatus.textContent = "Network issue sending estimate request. Please call or text Joe at (724) 321-1833.";
-    } finally {
-      isSubmitting = false;
-      submitBtn.textContent = "Send Estimate Request";
-      recalculate(false);
-    }
-  });
+      getRoughEstimateBtn.addEventListener("click", function () {
+        recalculate(false);
+        document.getElementById("ballparkBox").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
 
-  loadWexfordWeather();
-  renderMapAndMiniBox();
-  recalculate(false);
-})();
+      clearStartOverBtn.addEventListener("click", clearAndStartOver);
+
+      form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        if (isSubmitting) return;
+        recalculate(false);
+
+        const addrVal = addressInput.value.trim();
+        const nameVal = customerName.value.trim();
+        const phoneVal = customerPhone.value.trim();
+        const selected = getSelectedServices();
+
+        const botcheckInput = form.querySelector('input[name="botcheck"]');
+        const isBotCheckTriggered = Boolean(botcheckInput && botcheckInput.checked);
+        const submittedTooFast = Date.now() - formLoadedAt < 2500;
+        const phoneDigits = phoneVal.replace(/\D/g, "");
+        const looksLikeJunkPhone = phoneDigits.length < 10 || /^(\d)\1+$/.test(phoneDigits);
+        const spamPattern = /(https?:\/\/|www\.|crypto|bitcoin|casino|viagra|seo\s+service|backlink)/i;
+        const hasSpamText = spamPattern.test(`${nameVal} ${addrVal} ${customerNotes.value} ${mowingNoteInput.value} ${mulchNoteInput.value} ${cleanupNoteInput.value} ${snowNoteInput.value}`);
+
+        if (isBotCheckTriggered || submittedTooFast || hasSpamText) {
+          formStatus.className = "status-msg status-err";
+          formStatus.textContent = "Please take a moment to review your details before sending, or call/text Joe at (724) 321-1833.";
+          return;
+        }
+
+        if (!addrVal) {
+          formStatus.className = "status-msg status-err";
+          formStatus.textContent = "Please enter your property street address, city & ZIP before sending your estimate request.";
+          addressInput.focus();
+          return;
+        }
+        if (!selected.length) {
+          formStatus.className = "status-msg status-err";
+          formStatus.textContent = "Please flip open at least one service tab (Lawn Mowing, Mulch, Spring / Fall Cleanup, or Residential Snow) before sending.";
+          return;
+        }
+        if (!nameVal) {
+          formStatus.className = "status-msg status-err";
+          formStatus.textContent = "Please enter your name before sending your estimate request.";
+          customerName.focus();
+          return;
+        }
+        if (!phoneVal || looksLikeJunkPhone) {
+          formStatus.className = "status-msg status-err";
+          formStatus.textContent = "Please enter a valid 10-digit phone number so Joe can follow up.";
+          customerPhone.focus();
+          return;
+        }
+
+        isSubmitting = true;
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Sending Estimate Request...";
+        formStatus.className = "status-msg";
+        formStatus.textContent = "";
+
+        try {
+          const payload = {
+            access_key: WEB3FORMS_ACCESS_KEY,
+            subject: emailSubjectField.value,
+            from_name: "Joey Joe's Lawn Care Website",
+            name: nameVal,
+            phone: phoneVal,
+            email: customerEmail.value.trim(),
+            address: addrVal,
+            services_selected: selected.map((s) => SERVICE_TITLES[s] || s).join(", "),
+            ai_lot_measurement: aiLotSummaryField.value,
+            ai_auto_mower_match: aiMowerMatchField.value,
+            candice_background_notes: candiceBgField.value,
+            ballpark_estimate: ballparkSummaryField.value,
+            per_service_estimates_and_notes: perServiceDetailField.value,
+            notes: customerNotes.value.trim(),
+            photos_attached_count: String(selectedPhotoFiles.length),
+            message: formattedEmailField.value
+          };
+
+          const res = await fetch(WEB3FORMS_ENDPOINT, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Accept": "application/json"
+            },
+            body: JSON.stringify(payload)
+          });
+
+          const rawText = await res.text();
+          let data = {};
+          try {
+            data = JSON.parse(rawText);
+          } catch (parseErr) {
+            data = { success: res.ok };
+          }
+
+          if (res.ok && data.success !== false) {
+            formStatus.className = "status-msg status-ok";
+            formStatus.textContent = "Estimate request sent to Joey Joe's Lawn Care! Joe will review your property details and follow up shortly.";
+          } else {
+            formStatus.className = "status-msg status-err";
+            formStatus.textContent = data.message || "Could not send estimate request online. Please call or text Joe at (724) 321-1833.";
+          }
+        } catch (err) {
+          formStatus.className = "status-msg status-err";
+          formStatus.textContent = "Network issue sending estimate request. Please call or text Joe at (724) 321-1833.";
+        } finally {
+          isSubmitting = false;
+          submitBtn.textContent = "Send Estimate Request";
+          recalculate(false);
+        }
+      });
+
+      window.addEventListener("pageshow", function () {
+        clearAndStartOver();
+      });
+
+      clearAndStartOver();
+      loadWexfordWeather();
+    })();
+  </script>
+</body>
+</html>
