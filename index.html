@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Joey Joe's Lawn Care &amp; Snow Removal — Estimate &amp; Lot Check</title>
+  <title>Joey Joe's Lawn Care — Estimate &amp; Lot Check</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <style>
     :root {
@@ -30,21 +30,44 @@
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.48;
+      line-height: 1.55;
     }
     header.site-header {
       background: linear-gradient(180deg, #070809 0%, #121418 100%);
       border-bottom: 4px solid var(--gold);
-      padding: 16px 20px 14px;
+      padding: 20px 24px 18px;
     }
     .header-inner { max-width: 1180px; margin: 0 auto; }
-    .header-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
-    .brand-title { margin: 0; font-size: 1.55rem; font-weight: 800; letter-spacing: 0.04em; color: var(--gold-bright); }
-    .brand-sub { margin: 3px 0 0; font-size: 0.88rem; color: var(--muted); }
-    .header-actions { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .brand-title {
+      margin: 0;
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--gold-bright);
+      line-height: 1.25;
+    }
+    .brand-sub {
+      margin: 4px 0 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
     .weather-strip {
-      margin-top: 12px;
-      padding: 9px 12px;
+      margin-top: 16px;
+      padding: 11px 16px;
       background: #14171d;
       border: 1px solid var(--line);
       border-left: 4px solid var(--gold);
@@ -53,23 +76,32 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      font-size: 0.84rem;
+      gap: 12px;
+      font-size: 0.85rem;
     }
     .weather-title { font-weight: 800; color: var(--gold-bright); white-space: nowrap; }
     .weather-days { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    .weather-pill { background: #1c2029; border: 1px solid #2f3542; border-radius: 6px; padding: 4px 10px; color: var(--ink); }
+    .weather-pill {
+      background: #1c2029;
+      border: 1px solid #2f3542;
+      border-radius: 6px;
+      padding: 5px 12px;
+      color: var(--ink);
+      line-height: 1.35;
+    }
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 9px 14px;
+      padding: 9px 15px;
       border-radius: 7px;
       font-weight: 700;
       font-size: 0.88rem;
       text-decoration: none;
       border: 1.5px solid transparent;
       cursor: pointer;
+      line-height: 1.25;
+      gap: 6px;
     }
     .btn-gold { background: var(--gold); color: #111111; border-color: var(--gold); }
     .btn-gold:hover { background: var(--gold-bright); border-color: var(--gold-bright); }
@@ -78,59 +110,60 @@
     .btn-subtle { background: var(--panel); color: var(--ink); border-color: var(--line); }
     .btn-subtle:hover, .btn-subtle.active-mode { border-color: var(--gold); background: var(--gold-soft); color: var(--gold-bright); }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-    .page-wrap { max-width: 1180px; margin: 20px auto 28px; padding: 0 16px; }
+    .page-wrap { max-width: 1180px; margin: 22px auto 32px; padding: 0 18px; }
     .card {
       background: var(--card);
       border: 1px solid var(--line);
       border-top: 4px solid var(--gold);
       border-radius: 10px;
-      padding: 18px;
+      padding: 20px;
       margin-bottom: 20px;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
     }
-    .card h2 { margin: 0 0 6px; font-size: 1.2rem; color: var(--gold-bright); }
-    .section-divider { border: 0; border-top: 1px solid var(--line); margin: 18px 0; }
-    .sub-heading { margin: 0 0 6px; font-size: 1.05rem; font-weight: 800; color: var(--gold-bright); }
-    .hint { margin: 0 0 12px; color: var(--muted); font-size: 0.88rem; }
-    .field { margin-bottom: 13px; }
-    .field-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 13px; }
+    .card h2 { margin: 0 0 6px; font-size: 1.22rem; color: var(--gold-bright); line-height: 1.3; }
+    .section-divider { border: 0; border-top: 1px solid var(--line); margin: 20px 0; }
+    .sub-heading { margin: 0 0 6px; font-size: 1.06rem; font-weight: 800; color: var(--gold-bright); line-height: 1.35; }
+    .hint { margin: 0 0 14px; color: var(--muted); font-size: 0.89rem; line-height: 1.5; }
+    .field { margin-bottom: 16px; }
+    .field-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
     @media (max-width: 680px) { .field-row-2 { grid-template-columns: 1fr; } }
-    .address-row { display: flex; gap: 8px; align-items: stretch; }
+    .address-row { display: flex; gap: 10px; align-items: stretch; }
     .address-row input { flex: 1 1 auto; min-width: 0; }
-    .address-map-btn { white-space: nowrap; padding: 8px 12px; font-size: 0.84rem; }
-    label.field-lbl { display: block; font-weight: 700; font-size: 0.86rem; margin-bottom: 5px; color: var(--ink); }
+    .address-map-btn { white-space: nowrap; padding: 8px 14px; font-size: 0.85rem; }
+    label.field-lbl { display: block; font-weight: 700; font-size: 0.86rem; margin-bottom: 6px; color: var(--ink); line-height: 1.35; }
     input[type="text"], input[type="tel"], input[type="email"], input[type="number"], select, textarea {
       width: 100%;
-      padding: 9px 12px;
+      padding: 10px 12px;
       border: 1px solid #3c424e;
       border-radius: 7px;
       font-size: 0.93rem;
       font-family: inherit;
       background: var(--input);
       color: var(--ink);
+      line-height: 1.4;
     }
     input:focus, select:focus, textarea:focus { outline: 2px solid var(--gold); border-color: var(--gold); }
-    textarea { min-height: 68px; resize: vertical; }
+    textarea { min-height: 70px; resize: vertical; }
     .unified-map-shell {
       display: none;
       background: #121418;
       border: 1px solid var(--gold);
       border-radius: 8px;
-      padding: 10px;
-      margin-bottom: 12px;
+      padding: 12px;
+      margin-bottom: 16px;
     }
     .unified-map-shell.open { display: block; }
-    .map-controls { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 8px; align-items: center; }
-    .map-controls .btn { padding: 6px 10px; font-size: 0.8rem; }
+    .map-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; align-items: center; }
+    .map-controls .btn { padding: 6px 11px; font-size: 0.8rem; }
     #integratedMap { width: 100%; height: 220px; border-radius: 6px; border: 1px solid var(--line); z-index: 1; }
-    .mini-lot-strip { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 9px; }
+    .mini-lot-strip { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
     @media (max-width: 600px) { .mini-lot-strip { grid-template-columns: 1fr; } }
-    .mini-lot-card { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--gold); border-radius: 6px; padding: 7px 10px; }
+    .mini-lot-card { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--gold); border-radius: 6px; padding: 8px 12px; }
     .mini-lot-card.snow-card { border-left-color: #58a6ff; }
-    .mini-lot-lbl { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--gold); font-weight: 800; }
+    .mini-lot-lbl { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--gold); font-weight: 800; }
     .mini-lot-card.snow-card .mini-lot-lbl { color: #58a6ff; }
-    .mini-lot-val { font-size: 0.9rem; font-weight: 800; color: var(--ink); margin-top: 1px; }
-    .mini-lot-sub { font-size: 0.75rem; color: var(--muted); }
+    .mini-lot-val { font-size: 0.9rem; font-weight: 800; color: var(--ink); margin-top: 2px; }
+    .mini-lot-sub { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
     .autocomplete-wrap { position: relative; }
     .suggestions-dropdown {
       position: absolute;
@@ -147,36 +180,134 @@
       overflow-y: auto;
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.6);
     }
-    .suggestion-row { padding: 8px 12px; font-size: 0.85rem; cursor: pointer; border-bottom: 1px solid #2a303c; }
+    .suggestion-row { padding: 9px 12px; font-size: 0.85rem; cursor: pointer; border-bottom: 1px solid #2a303c; }
     .suggestion-row:last-child { border-bottom: none; }
     .suggestion-row:hover { background: var(--gold-soft); color: var(--gold-bright); }
-    .service-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
-    @media (max-width: 560px) { .service-grid { grid-template-columns: 1fr; } }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-    .check-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    /* 4-ACROSS FLIP BAR */
+    .flip-bar {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 820px) {
+      .flip-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 480px) {
+      .flip-bar { grid-template-columns: 1fr; }
+    }
+    .flip-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 4px;
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: var(--panel);
+      border: 1.5px solid var(--line);
+      color: var(--ink);
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .flip-tab:hover {
+      border-color: rgba(247, 181, 0, 0.65);
+      background: #232731;
+    }
+    .flip-tab.is-active {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      box-shadow: inset 0 0 0 1px rgba(247, 181, 0, 0.35);
+    }
+    .flip-tab.is-done:not(.is-active) {
+      border-color: rgba(46, 160, 67, 0.7);
+      background: rgba(46, 160, 67, 0.08);
+    }
+    .flip-tab-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--gold-bright);
+    }
+    .flip-tab-badge {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #14171d;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      white-space: nowrap;
+    }
+    .flip-tab.is-active .flip-tab-badge {
+      background: var(--gold);
+      color: #111111;
+      border-color: var(--gold);
+    }
+    .flip-tab.is-done:not(.is-active) .flip-tab-badge {
+      background: var(--ok-bg);
+      color: #86efac;
+      border-color: var(--ok-line);
+    }
+    .flip-tab-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .check-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     @media (max-width: 780px) { .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 640px) { .grid-3, .grid-4, .check-grid-2 { grid-template-columns: 1fr; } }
-    .active-options-stage { display: flex; flex-direction: column; gap: 12px; margin-bottom: 14px; }
+
+    .active-options-stage { margin-bottom: 16px; }
     .pill-check {
       display: flex;
       align-items: flex-start;
-      gap: 8px;
+      gap: 9px;
       background: var(--panel);
       border: 1px solid var(--line);
       border-radius: 7px;
-      padding: 9px 11px;
+      padding: 10px 12px;
       cursor: pointer;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
+      line-height: 1.42;
       user-select: none;
     }
     .pill-check input[type="checkbox"] { margin-top: 2px; width: 17px; height: 17px; accent-color: var(--gold); flex: 0 0 auto; cursor: pointer; }
     .pill-check.active { border-color: var(--gold); background: var(--gold-soft); }
-    .sub-panel { display: none; background: #121418; border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 7px; padding: 13px; }
+    .sub-panel {
+      display: none;
+      background: #121418;
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--gold);
+      border-radius: 8px;
+      padding: 16px;
+    }
     .sub-panel.visible { display: block; }
-    .sub-panel-title { font-size: 0.85rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--gold-bright); margin-bottom: 6px; }
-    .panel-season-note { font-size: 0.82rem; color: var(--muted); margin: 0 0 10px; }
-    .row-group-label { font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--gold); margin: 10px 0 6px; }
+    .sub-panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .sub-panel-title { font-size: 0.92rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--gold-bright); }
+    .sub-panel-live { font-size: 0.88rem; font-weight: 800; color: var(--gold-bright); background: var(--gold-soft); border: 1px solid rgba(247, 181, 0, 0.35); padding: 3px 10px; border-radius: 999px; }
+    .panel-season-note { font-size: 0.84rem; color: var(--muted); margin: 0 0 12px; line-height: 1.48; }
+    .row-group-label { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--gold); margin: 14px 0 7px; }
     .conditional-dropdown-box {
       display: none;
       margin-top: 8px;
@@ -186,24 +317,101 @@
       border-radius: 7px;
     }
     .conditional-dropdown-box.visible { display: block; }
-    .panel-note-box { margin-top: 12px; padding-top: 10px; border-top: 1px solid #262b35; }
+    .panel-note-box { margin-top: 14px; padding-top: 12px; border-top: 1px solid #262b35; }
+    .panel-footer-bar {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid #262b35;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
     .loader-alert {
       display: none;
-      margin-top: 9px;
-      padding: 9px 11px;
+      margin-top: 10px;
+      padding: 10px 12px;
       border-radius: 7px;
       background: rgba(247, 181, 0, 0.12);
       border: 1px solid var(--gold);
       border-left: 4px solid var(--gold-bright);
       color: var(--gold-bright);
-      font-size: 0.82rem;
+      font-size: 0.83rem;
       font-weight: 600;
     }
     .loader-alert.visible { display: block; }
-    .photo-box { background: #121418; border: 1px dashed var(--gold); border-radius: 7px; padding: 11px 12px; font-size: 0.85rem; }
-    .photo-toolbar { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; margin-bottom: 8px; }
+
+    /* COMPLETED / FOLDED SERVICE CHIPS */
+    .done-services-box {
+      display: none;
+      margin-bottom: 14px;
+      padding: 12px 14px;
+      background: #121418;
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--ok-line);
+      border-radius: 8px;
+    }
+    .done-services-box.visible { display: block; }
+    .done-services-heading {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #86efac;
+      margin-bottom: 8px;
+    }
+    .done-chip-list { display: flex; flex-direction: column; gap: 8px; }
+    .done-chip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 9px 12px;
+      font-size: 0.86rem;
+    }
+    .done-chip-main { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .done-chip-title { font-weight: 800; color: var(--ink); }
+    .done-chip-meta { color: var(--muted); font-size: 0.82rem; }
+    .done-chip-price { font-weight: 800; color: var(--gold-bright); }
+    .done-chip-actions { display: flex; gap: 8px; align-items: center; }
+
+    /* ADD ANOTHER SERVICE PROMPT */
+    .add-more-prompt {
+      display: none;
+      margin-bottom: 16px;
+      padding: 14px 16px;
+      background: #14171e;
+      border: 1.5px solid var(--gold);
+      border-radius: 8px;
+    }
+    .add-more-prompt.visible { display: block; }
+    .add-more-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+      margin: 0 0 4px;
+    }
+    .add-more-sub {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin: 0 0 12px;
+    }
+    .add-more-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .photo-box { background: #121418; border: 1px dashed var(--gold); border-radius: 7px; padding: 12px 14px; font-size: 0.86rem; }
+    .photo-toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 8px; }
     .photo-box a { color: var(--gold-bright); font-weight: 700; }
-    .photo-thumbs { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 8px; }
+    .photo-thumbs { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
     .photo-thumb-card {
       position: relative;
       width: 78px;
@@ -229,20 +437,20 @@
       line-height: 1;
       cursor: pointer;
     }
-    .photo-count-note { font-size: 0.8rem; color: var(--muted); }
+    .photo-count-note { font-size: 0.82rem; color: var(--muted); }
     .summary-banner {
       background: #0d0e11;
       border: 1px solid var(--line);
       border-left: 5px solid var(--gold);
       border-radius: 8px;
-      padding: 14px 16px;
-      margin: 14px 0;
+      padding: 16px 18px;
+      margin: 16px 0;
     }
-    .ballpark-price { font-size: 1.75rem; font-weight: 800; color: var(--gold-bright); margin: 4px 0; }
-    .job-breakdown { margin-top: 10px; padding-top: 10px; border-top: 1px solid #262a34; display: flex; flex-direction: column; gap: 8px; }
-    .service-quote-box { background: #15181f; border: 1px solid #2c323e; border-left: 3px solid var(--gold); border-radius: 7px; padding: 9px 12px; font-size: 0.85rem; }
+    .ballpark-price { font-size: 1.75rem; font-weight: 800; color: var(--gold-bright); margin: 4px 0; line-height: 1.25; }
+    .job-breakdown { margin-top: 12px; padding-top: 12px; border-top: 1px solid #262a34; display: flex; flex-direction: column; gap: 10px; }
+    .service-quote-box { background: #15181f; border: 1px solid #2c323e; border-left: 3px solid var(--gold); border-radius: 7px; padding: 10px 12px; font-size: 0.86rem; }
     .service-quote-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-weight: 700; }
-    .service-quote-note { margin-top: 4px; font-size: 0.79rem; color: var(--muted); }
+    .service-quote-note { margin-top: 4px; font-size: 0.8rem; color: var(--muted); }
     .gravel-notice-box {
       display: none;
       background: rgba(247, 181, 0, 0.12);
@@ -250,12 +458,12 @@
       border-left: 4px solid var(--gold-bright);
       color: var(--gold-bright);
       border-radius: 7px;
-      padding: 10px 12px;
-      margin-bottom: 12px;
+      padding: 11px 14px;
+      margin-bottom: 14px;
       font-size: 0.86rem;
       font-weight: 700;
     }
-    .status-msg { margin-top: 11px; padding: 10px 12px; border-radius: 7px; font-size: 0.86rem; display: none; }
+    .status-msg { margin-top: 12px; padding: 11px 14px; border-radius: 7px; font-size: 0.86rem; display: none; }
     .status-ok { display: block; background: var(--ok-bg); border: 1px solid var(--ok-line); color: #dcfce7; }
     .status-err { display: block; background: var(--danger-bg); border: 1px solid var(--danger-line); color: var(--danger-ink); }
     .drawer-toggle-btn {
@@ -274,25 +482,25 @@
       text-align: left;
     }
     .drawer-toggle-icon {
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       font-weight: 800;
       color: var(--gold);
       background: var(--gold-soft);
       border: 1px solid rgba(247, 181, 0, 0.35);
       border-radius: 6px;
-      padding: 4px 10px;
+      padding: 5px 11px;
       white-space: nowrap;
     }
-    .drawer-body { display: none; margin-top: 12px; }
+    .drawer-body { display: none; margin-top: 14px; }
     .drawer-body.open { display: block; }
-    .crew-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .crew-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
     @media (max-width: 900px) { .crew-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 580px) { .crew-grid { grid-template-columns: 1fr; } }
-    .qa-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .qa-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     @media (max-width: 780px) { .qa-grid { grid-template-columns: 1fr; } }
-    .qa-item, .crew-item { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--gold); border-radius: 8px; padding: 12px 14px; }
-    .qa-q, .crew-name { font-weight: 800; font-size: 0.94rem; color: var(--gold-bright); margin-bottom: 4px; }
-    .qa-a, .crew-desc { font-size: 0.86rem; color: var(--ink); margin: 0; }
+    .qa-item, .crew-item { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--gold); border-radius: 8px; padding: 13px 15px; }
+    .qa-q, .crew-name { font-weight: 800; font-size: 0.94rem; color: var(--gold-bright); margin-bottom: 5px; }
+    .qa-a, .crew-desc { font-size: 0.86rem; color: var(--ink); margin: 0; line-height: 1.48; }
     .crew-tag {
       display: inline-block;
       font-size: 0.72rem;
@@ -303,29 +511,30 @@
       background: var(--gold-soft);
       border: 1px solid rgba(247, 181, 0, 0.35);
       border-radius: 4px;
-      padding: 1px 6px;
-      margin-bottom: 5px;
+      padding: 2px 7px;
+      margin-bottom: 6px;
     }
     footer.site-footer {
       max-width: 1180px;
       margin: 0 auto 44px;
-      padding: 14px 20px;
+      padding: 16px 20px;
       background: var(--card);
       border: 1px solid var(--line);
       border-top: 3px solid var(--gold);
       border-radius: 10px;
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       color: var(--muted);
+      line-height: 1.55;
     }
     .footer-copyrights {
-      margin-top: 10px;
-      padding-top: 10px;
+      margin-top: 12px;
+      padding-top: 12px;
       border-top: 1px solid var(--line);
       color: var(--gold-bright);
       font-weight: 700;
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 16px;
     }
   </style>
 </head>
@@ -334,13 +543,12 @@
     <div class="header-inner">
       <div class="header-top">
         <div>
-          <h1 class="brand-title">JOEY JOE'S LAWN CARE &amp; SNOW REMOVAL</h1>
-          <p class="brand-sub">Wexford &amp; Cranberry, PA • Solo Operator • Local Area Estimator</p>
+          <h1 class="brand-title">JOEY JOE'S LAWN CARE</h1>
+          <p class="brand-sub">Wexford &amp; Cranberry, PA • Solo Operator • 7-Mile Radius</p>
         </div>
         <div class="header-actions">
           <a class="btn btn-gold" href="sms:+17243211833">Text Joe: (724) 321-1833</a>
           <a class="btn btn-outline" href="tel:+17243211833">Call (724) 321-1833</a>
-          <a class="btn btn-subtle" href="https://www.google.com/search?q=Joey+Joe%27s+Lawn+Care+Wexford+PA+reviews" target="_blank" rel="noopener">&#9733; Leave a Review</a>
         </div>
       </div>
       <div class="weather-strip" id="weatherStrip">
@@ -366,9 +574,9 @@
         <input type="hidden" id="per_service_estimates_detail" name="per_service_estimates_and_notes" value="" />
         <textarea id="formatted_email_summary" name="message" style="display:none;"></textarea>
 
-        <h2>Estimate Builder — Services, Lot Check &amp; Quote</h2>
+        <h2>Estimate Builder — One Service at a Time</h2>
         <p class="hint">
-          Enter your address and pick your services below. Click Map next to the address anytime to open the satellite pin/outline check and override lot size.
+          Enter your address, flip through one service tab at a time, and hit <strong>Done</strong> when finished.
         </p>
 
         <div class="field-row-2">
@@ -383,9 +591,9 @@
             <div class="suggestions-dropdown" id="addressSuggestions" role="listbox"></div>
           </div>
           <div>
-            <label class="field-lbl" for="lotSizeSelect">Select Lot Size (Starts Unselected)</label>
+            <label class="field-lbl" for="lotSizeSelect">Lot Size (Optional)</label>
             <select id="lotSizeSelect" name="selected_lot_size">
-              <option value="" selected>-- Unselected (Uses saved pin parcel, traced outline, or default 0.25 ac) --</option>
+              <option value="" selected>-- Auto (Pin / Outline / 0.25 ac) --</option>
               <option value="5000">Compact Lot (0.11 ac • 5,000 sq ft)</option>
               <option value="10890">Quarter-Acre Lot (0.25 ac • 10,890 sq ft)</option>
               <option value="16553">Medium Lot (0.38 ac • 16,553 sq ft)</option>
@@ -426,36 +634,61 @@
 
         <hr class="section-divider" />
 
-        <div class="sub-heading">Select Services</div>
+        <div class="sub-heading">Flip Between Services</div>
         <p class="hint">
-          Lawn Mowing starts top-left in the side-by-side grid. Check any service to open its options and quote line below.
+          Click a service tab to flip open only that one page below. Hit <strong>Done</strong> when finished.
         </p>
 
-        <div class="service-grid" id="serviceGrid">
-          <label class="pill-check">
-            <input type="checkbox" name="service_option" value="mowing" />
-            <span><strong>Lawn Mowing</strong><br /><small>Spring–Late Fall • Cut, trim, edge &amp; blow</small></span>
-          </label>
-          <label class="pill-check">
-            <input type="checkbox" name="service_option" value="mulch" />
-            <span><strong>Mulch</strong><br /><small>Mainly Spring (light fall) • Solo mulch option</small></span>
-          </label>
-          <label class="pill-check">
-            <input type="checkbox" name="service_option" value="cleanup" />
-            <span><strong>Spring / Fall Cleanup</strong><br /><small>Seasonal turnovers • Woods/curb or haul away</small></span>
-          </label>
-          <label class="pill-check">
-            <input type="checkbox" name="service_option" value="snow" />
-            <span><strong>Residential Snow Removal</strong><br /><small>Up to 6 inches; prices may vary</small></span>
-          </label>
+        <!-- 4-ACROSS FLIP BAR -->
+        <div class="flip-bar" id="serviceFlipBar" role="tablist" aria-label="Services">
+          <button type="button" class="flip-tab" data-service="mowing" role="tab" aria-selected="false">
+            <span class="flip-tab-top">
+              <span>Lawn Mowing</span>
+              <span class="flip-tab-badge" id="badge-mowing">Flip</span>
+            </span>
+            <span class="flip-tab-sub">Cut, trim, edge &amp; blow</span>
+          </button>
+          <button type="button" class="flip-tab" data-service="mulch" role="tab" aria-selected="false">
+            <span class="flip-tab-top">
+              <span>Mulch</span>
+              <span class="flip-tab-badge" id="badge-mulch">Flip</span>
+            </span>
+            <span class="flip-tab-sub">1–3 yd solo loads &amp; beds</span>
+          </button>
+          <button type="button" class="flip-tab" data-service="cleanup" role="tab" aria-selected="false">
+            <span class="flip-tab-top">
+              <span>Spring / Fall Cleanup</span>
+              <span class="flip-tab-badge" id="badge-cleanup">Flip</span>
+            </span>
+            <span class="flip-tab-sub">Leaves, debris &amp; placement</span>
+          </button>
+          <button type="button" class="flip-tab" data-service="snow" role="tab" aria-selected="false">
+            <span class="flip-tab-top">
+              <span>Residential Snow</span>
+              <span class="flip-tab-badge" id="badge-snow">Flip</span>
+            </span>
+            <span class="flip-tab-sub">Up to 6 in; prices may vary</span>
+          </button>
         </div>
 
+        <!-- Hidden master checkboxes so existing form logic stays wired -->
+        <div style="display:none;" aria-hidden="true">
+          <input type="checkbox" name="service_option" value="mowing" id="masterService-mowing" />
+          <input type="checkbox" name="service_option" value="mulch" id="masterService-mulch" />
+          <input type="checkbox" name="service_option" value="cleanup" id="masterService-cleanup" />
+          <input type="checkbox" name="service_option" value="snow" id="masterService-snow" />
+        </div>
+
+        <!-- SINGLE ACTIVE SERVICE PAGE AT A TIME -->
         <div class="active-options-stage" id="activeOptionsStage">
           <!-- 1. LAWN MOWING -->
           <div id="mowingOptionsPanel" class="sub-panel">
-            <div class="sub-panel-title">Lawn Mowing</div>
+            <div class="sub-panel-header">
+              <div class="sub-panel-title">Lawn Mowing</div>
+              <div class="sub-panel-live" id="livePrice-mowing"></div>
+            </div>
             <p class="panel-season-note">
-              <strong>Season:</strong> Spring through Late Fall for cool-season grass at proper mowing height. Includes cut, trim, edge &amp; blow. Standard gate clearance is required.
+              <strong>Includes:</strong> Cut, trim, edge &amp; blow within our 7-mile service area. Standard gate clearance required.
             </p>
             <div class="row-group-label">Mowing Schedule</div>
             <div class="grid-3">
@@ -484,7 +717,7 @@
               </label>
               <label class="pill-check">
                 <input type="checkbox" class="mow-clip-check single-group" data-group="mow-clip" data-clip="mulchgo" id="mowMulchGoCheck" name="mow_mulch_and_go" value="Mulch and Go" />
-                <span><strong>Mulch and Go</strong><br /><small>Standard mow + light leaf mulching (for heavy leaves or full bed turnovers, check Spring / Fall Cleanup)</small></span>
+                <span><strong>Mulch and Go</strong><br /><small>Standard mow + light leaf mulching</small></span>
               </label>
             </div>
             <div class="row-group-label">Terrain, Gate &amp; Yard Access</div>
@@ -508,15 +741,22 @@
             </div>
             <div class="panel-note-box">
               <label class="field-lbl" for="mowingNoteInput">Lawn Mowing Note</label>
-              <textarea id="mowingNoteInput" name="mowing_note" placeholder="Gate codes, steep bank details, light leaf mulch notes, pet info, or mowing notes..."></textarea>
+              <textarea id="mowingNoteInput" name="mowing_note" placeholder="Gate codes, slope details, light leaf mulch notes, or pet info..."></textarea>
+            </div>
+            <div class="panel-footer-bar">
+              <button type="button" class="btn btn-subtle remove-service-btn" data-service="mowing">Remove Service</button>
+              <button type="button" class="btn btn-gold done-service-btn" data-service="mowing">Done &#10003;</button>
             </div>
           </div>
 
           <!-- 2. MULCH -->
           <div id="mulchOptionsPanel" class="sub-panel">
-            <div class="sub-panel-title">Mulch</div>
+            <div class="sub-panel-header">
+              <div class="sub-panel-title">Mulch</div>
+              <div class="sub-panel-live" id="livePrice-mulch"></div>
+            </div>
             <p class="panel-season-note">
-              <strong>Season:</strong> Primarily Spring after yard and bed cleanup, with occasional light Fall bed refresh. Solo jobs cover small to moderate solo loads; larger volume requires an in-person estimate.
+              <strong>Scope:</strong> Solo mulch loads cover 1–3 yards; larger volume over 3 yards requires an in-person estimate.
             </p>
             <div class="row-group-label">Solo Mulch Load Size</div>
             <div class="grid-3">
@@ -563,15 +803,22 @@
               <label class="field-lbl" for="mulchNoteInput">Mulch Note</label>
               <textarea id="mulchNoteInput" name="mulch_note" placeholder="Mulch color or style, specific beds, or yard access details..."></textarea>
             </div>
+            <div class="panel-footer-bar">
+              <button type="button" class="btn btn-subtle remove-service-btn" data-service="mulch">Remove Service</button>
+              <button type="button" class="btn btn-gold done-service-btn" data-service="mulch">Done &#10003;</button>
+            </div>
           </div>
 
           <!-- 3. SPRING / FALL CLEANUP -->
           <div id="cleanupOptionsPanel" class="sub-panel">
-            <div class="sub-panel-title">Spring / Fall Cleanup</div>
+            <div class="sub-panel-header">
+              <div class="sub-panel-title">Spring / Fall Cleanup</div>
+              <div class="sub-panel-live" id="livePrice-cleanup"></div>
+            </div>
             <p class="panel-season-note">
-              <strong>Season:</strong> Spring and Fall turnovers and seasonal leaf or debris cleanups. Includes blowing out beds, blowing out property areas, and normal downed branches or twigs.
+              <strong>Scope:</strong> Seasonal leaf and debris cleanup, bed/property blow-outs, and normal downed branches or twigs.
             </p>
-            <div class="row-group-label">Debris &amp; Placement Dropdowns</div>
+            <div class="row-group-label">Debris &amp; Placement</div>
             <div class="field-row-2">
               <div>
                 <label class="field-lbl" for="cleanupDebrisSelect">Debris Level</label>
@@ -608,7 +855,7 @@
                 <span><strong>Hill / Slope</strong><br /><small>Sloped yard terrain</small></span>
               </label>
             </div>
-            <div class="check-grid-2" style="margin-top: 8px;">
+            <div class="check-grid-2" style="margin-top: 10px;">
               <label class="pill-check" style="grid-column: 1 / -1;">
                 <input type="checkbox" id="cleanupLoaderCheck" name="cleanup_loader_truck_requested" value="Loader-truck removal requested" />
                 <span><strong>Loader-Truck Option</strong><br /><small>May be required from Moderate debris up or for heavy piles</small></span>
@@ -619,15 +866,22 @@
             </div>
             <div class="panel-note-box">
               <label class="field-lbl" for="cleanupNoteInput">Spring / Fall Cleanup Note</label>
-              <textarea id="cleanupNoteInput" name="cleanup_note" placeholder="Tree types, shrub trim notes, brush piles, gate access, or cleanup details..."></textarea>
+              <textarea id="cleanupNoteInput" name="cleanup_note" placeholder="Tree types, shrub trim notes, brush piles, or gate access..."></textarea>
+            </div>
+            <div class="panel-footer-bar">
+              <button type="button" class="btn btn-subtle remove-service-btn" data-service="cleanup">Remove Service</button>
+              <button type="button" class="btn btn-gold done-service-btn" data-service="cleanup">Done &#10003;</button>
             </div>
           </div>
 
           <!-- 4. RESIDENTIAL SNOW REMOVAL -->
           <div id="snowOptionsPanel" class="sub-panel">
-            <div class="sub-panel-title">Residential Snow Removal — Up to 6 inches; prices may vary</div>
+            <div class="sub-panel-header">
+              <div class="sub-panel-title">Residential Snow Removal</div>
+              <div class="sub-panel-live" id="livePrice-snow"></div>
+            </div>
             <p class="panel-season-note">
-              <strong>Scope &amp; Surface:</strong> Up to 6 inches; prices may vary. Paved and concrete driveways use <strong>Snowzilla</strong>; gravel driveways are cleared carefully by backpack blower or shovel.
+              <strong>Scope &amp; Surface:</strong> Up to 6 inches; prices may vary. Paved/concrete uses snow blower; gravel driveways use backpack blower or shovel.
             </p>
             <div class="row-group-label">Driveway Size</div>
             <div class="grid-4">
@@ -668,9 +922,26 @@
             </div>
             <div class="panel-note-box">
               <label class="field-lbl" for="snowNoteInput">Snow Removal Note</label>
-              <textarea id="snowNoteInput" name="snow_note" placeholder="Sloped driveway details, gravel blower or shovel notes, snowfall depth, walkway or step details, or salt notes..."></textarea>
+              <textarea id="snowNoteInput" name="snow_note" placeholder="Sloped driveway details, gravel blower/shovel notes, snowfall depth, or walkways..."></textarea>
+            </div>
+            <div class="panel-footer-bar">
+              <button type="button" class="btn btn-subtle remove-service-btn" data-service="snow">Remove Service</button>
+              <button type="button" class="btn btn-gold done-service-btn" data-service="snow">Done &#10003;</button>
             </div>
           </div>
+        </div>
+
+        <!-- FOLDED / DONE SERVICE STRIP -->
+        <div class="done-services-box" id="doneServicesBox">
+          <div class="done-services-heading">Completed Services in Your Estimate</div>
+          <div class="done-chip-list" id="doneChipsList"></div>
+        </div>
+
+        <!-- "WOULD YOU LIKE TO ADD ANOTHER SERVICE TO YOUR ESTIMATE?" PROMPT -->
+        <div class="add-more-prompt" id="addMorePrompt">
+          <div class="add-more-title">Would you like to add another service to your estimate?</div>
+          <p class="add-more-sub">Pick another service below or head straight to your contact info and send.</p>
+          <div class="add-more-btns" id="addMoreButtons"></div>
         </div>
 
         <!-- MULTI-PHOTO UPLOAD WITH ACCUMULATOR & THUMBNAIL PREVIEWS -->
@@ -706,7 +977,7 @@
           </div>
           <div id="ballparkRange" class="ballpark-price">Ready for Selection</div>
           <div id="ballparkSubline" style="font-size: 0.84rem; color: var(--muted);">
-            Select a service above to build your estimate summary.
+            Flip open a service tab above to build your estimate summary.
           </div>
           <div id="jobBreakdown" class="job-breakdown"></div>
         </div>
@@ -733,7 +1004,7 @@
           </div>
         </div>
 
-        <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
           <button type="button" class="btn btn-outline" id="getRoughEstimateBtn">Update Estimate</button>
           <button type="submit" id="submitBtn" class="btn btn-gold">Send Request to Joe</button>
           <button type="button" class="btn btn-subtle" id="clearStartOverBtn">Clear / Start Over</button>
@@ -745,55 +1016,28 @@
 
     <section class="card">
       <button type="button" class="drawer-toggle-btn" id="crewToggleBtn" aria-expanded="false" aria-controls="crewDrawerBody">
-        <span>Meet the Equipment Crew &amp; Why</span>
-        <span class="drawer-toggle-icon" id="crewToggleIcon">Open Crew</span>
+        <span>Equipment &amp; Solo Setup</span>
+        <span class="drawer-toggle-icon" id="crewToggleIcon">Open Details</span>
       </button>
       <div class="drawer-body" id="crewDrawerBody">
         <p class="hint">
-          Joey Joe runs solo so there is zero crew drama—just Cub Cadet equipment, a four-wheel-drive Tundra, a trailer built for rough roads, and a wheeled snow blower built for winter driveways.
+          Solo operator setup across Wexford and Cranberry—matched internally to your yard, terrain, and driveway surface.
         </p>
         <div class="crew-grid">
           <div class="crew-item">
-            <span class="crew-tag">Open Yards &amp; Stripes</span>
-            <div class="crew-name">Boomer — Cub Cadet Pro X Stand-On</div>
-            <p class="crew-desc">
-              Commercial stand-on built for open turf and acreage with clean stripes and steady speed.
-            </p>
+            <span class="crew-tag">Stand-On Mower</span>
+            <div class="crew-name">Boomer — Commercial Stand-On</div>
+            <p class="crew-desc">Built for open turf and acreage with clean stripes and steady speed.</p>
           </div>
           <div class="crew-item">
-            <span class="crew-tag">Tight Gates &amp; Obstacles</span>
-            <div class="crew-name">Claptrap — Cub Cadet Pro X Stand-On</div>
-            <p class="crew-desc">
-              Compact stand-on mower that fits through tight gates and weaves cleanly around fences, pools, and play sets.
-            </p>
+            <span class="crew-tag">Compact Stand-On</span>
+            <div class="crew-name">Claptrap — Commercial Stand-On</div>
+            <p class="crew-desc">Handles tight gates and navigates cleanly around fences, pools, and play sets.</p>
           </div>
           <div class="crew-item">
-            <span class="crew-tag">Steep-Hill Equipment</span>
-            <div class="crew-name">Mr. Meow — Cub Cadet Pro HW Walk-Behind</div>
-            <p class="crew-desc">
-              Commercial walk-behind mower built for steep slopes and banks where stand-on traction is limited.
-            </p>
-          </div>
-          <div class="crew-item">
-            <span class="crew-tag">Tow Rig</span>
-            <div class="crew-name">Tank — Toyota Tundra</div>
-            <p class="crew-desc">
-              Four-wheel-drive truck that hauls equipment across Wexford and Cranberry hills and winter slush.
-            </p>
-          </div>
-          <div class="crew-item">
-            <span class="crew-tag">Equipment Hauler</span>
-            <div class="crew-name">Pothole Pogo — Utility Trailer</div>
-            <p class="crew-desc">
-              Handles bumpy roads and rough driveways while transporting mowers and yard cleanup loads.
-            </p>
-          </div>
-          <div class="crew-item">
-            <span class="crew-tag">Wheeled Snow Blower</span>
-            <div class="crew-name">Snowzilla — Cub Cadet Two-Stage Snow Blower</div>
-            <p class="crew-desc">
-              Wheeled two-stage snow blower for paved and concrete driveways—while gravel driveways are cleared with a backpack blower or shovel.
-            </p>
+            <span class="crew-tag">Walk-Behind Slope</span>
+            <div class="crew-name">Mr. Meow — Commercial Walk-Behind</div>
+            <p class="crew-desc">Built for steep slopes and banks where stand-on traction is limited.</p>
           </div>
         </div>
       </div>
@@ -806,44 +1050,24 @@
       </button>
       <div class="drawer-body" id="qaDrawerBody">
         <p class="hint">
-          Straight answers on how Joe cares for local yards and why turf, slope, snow depth, and weather rules protect your property.
+          Straight answers on how turf, slopes, snow depth, and driveway surfaces affect your estimate.
         </p>
         <div class="qa-grid">
           <div class="qa-item">
             <div class="qa-q">Why do steep hills require special handling?</div>
-            <p class="qa-a">
-              Slopes call for controlled passes, walk-behind equipment like <strong>Mr. Meow</strong>, and extra string-trimming where ride-on or stand-on wheels should not go.
-            </p>
+            <p class="qa-a">Slopes call for controlled passes, walk-behind mowing where needed, and extra trimming along banks.</p>
           </div>
           <div class="qa-item">
             <div class="qa-q">Why wait to mow when grass or soil is wet?</div>
-            <p class="qa-a">
-              Wet grass tears rather than cutting cleanly, clumps under decks, spreads turf disease, and can leave ruts in soft soil.
-            </p>
-          </div>
-          <div class="qa-item">
-            <div class="qa-q">How tall should grass be kept?</div>
-            <p class="qa-a">
-              Keeping cool-season grass taller helps shade out weeds, protects roots during warm spells, and prevents scalping.
-            </p>
-          </div>
-          <div class="qa-item">
-            <div class="qa-q">Why does mowing interval affect the job?</div>
-            <p class="qa-a">
-              Following the one-third rule keeps turf healthy; longer gaps between cuts mean thicker grass that takes more time and care to cut cleanly.
-            </p>
+            <p class="qa-a">Wet grass tears instead of cutting cleanly, clumps under decks, spreads turf disease, and risks ruts.</p>
           </div>
           <div class="qa-item">
             <div class="qa-q">Mulch and Blow, Mulch and Go, or Bagging?</div>
-            <p class="qa-a">
-              <strong>Mulch &amp; Blow</strong> chops standard grass clippings fine, <strong>Mulch and Go</strong> adds light leaf mulching to a mow, and <strong>Bag Clippings</strong> removes clippings cleanly.
-            </p>
+            <p class="qa-a"><strong>Mulch &amp; Blow</strong> chops standard grass fine, <strong>Mulch and Go</strong> adds light leaf mulching, and <strong>Bag Clippings</strong> hauls grass away.</p>
           </div>
           <div class="qa-item">
             <div class="qa-q">How do snow depth and gravel driveways work?</div>
-            <p class="qa-a">
-              Standard snow removal covers up to 6 inches; prices may vary. Paved and concrete use <strong>Snowzilla</strong>, while gravel driveways use a <strong>backpack blower or shovel</strong>.
-            </p>
+            <p class="qa-a">Snow removal covers up to 6 inches; prices may vary. Paved/concrete uses a snow blower; gravel uses a backpack blower or shovel.</p>
           </div>
         </div>
       </div>
@@ -851,7 +1075,7 @@
   </main>
 
   <footer class="site-footer">
-    <strong>Payment &amp; Terms:</strong> Payment due upon completion via Clover Go, cash, check, or debit. Approved exception invoices require a card on file with a payment window. Spring / Fall Cleanup scales by debris level, lot size, and curb or woods placement. Solo mulch jobs cover standard loads, and larger volume requires an in-person estimate. Snow removal covers up to 6 inches; prices may vary, and gravel driveways use a backpack blower or shovel.
+    <strong>Payment &amp; Terms:</strong> Payment due upon completion via Clover Go, cash, check, or debit. Approved exception invoices require a card on file with a 3-day payment window. Estimates cover our 7-mile radius and include cut, trim, edge &amp; blow on mowing jobs.
     <div class="footer-copyrights">
       <span>&copy; Joey Joe's Lawn Care. All rights reserved.</span>
       <span>&copy; Joey Joe's Lawn Care LLC. All rights reserved.</span>
@@ -867,6 +1091,14 @@
       const HOME_LAT = 40.6317;
       const HOME_LON = -80.0562;
       const SQFT_PER_ACRE = 43560;
+
+      const SERVICE_ORDER = ["mowing", "mulch", "cleanup", "snow"];
+      const SERVICE_TITLES = {
+        mowing: "Lawn Mowing",
+        mulch: "Mulch",
+        cleanup: "Spring / Fall Cleanup",
+        snow: "Residential Snow"
+      };
 
       const weatherDaysContainer = document.getElementById("weatherDaysContainer");
       const addressInput = document.getElementById("propertyAddress");
@@ -886,13 +1118,36 @@
       const miniSnowVal = document.getElementById("miniSnowVal");
       const miniSnowSub = document.getElementById("miniSnowSub");
 
+      const flipTabs = Array.from(document.querySelectorAll(".flip-tab"));
       const serviceCheckboxes = Array.from(document.querySelectorAll('input[name="service_option"]'));
       const mowObstacleCheckboxes = Array.from(document.querySelectorAll('input[name="mow_obstacle"]'));
       const cleanupObstacleCheckboxes = Array.from(document.querySelectorAll('input[name="cleanup_obstacle"]'));
-      const mowingOptionsPanel = document.getElementById("mowingOptionsPanel");
-      const mulchOptionsPanel = document.getElementById("mulchOptionsPanel");
-      const cleanupOptionsPanel = document.getElementById("cleanupOptionsPanel");
-      const snowOptionsPanel = document.getElementById("snowOptionsPanel");
+
+      const panels = {
+        mowing: document.getElementById("mowingOptionsPanel"),
+        mulch: document.getElementById("mulchOptionsPanel"),
+        cleanup: document.getElementById("cleanupOptionsPanel"),
+        snow: document.getElementById("snowOptionsPanel")
+      };
+
+      const livePriceEls = {
+        mowing: document.getElementById("livePrice-mowing"),
+        mulch: document.getElementById("livePrice-mulch"),
+        cleanup: document.getElementById("livePrice-cleanup"),
+        snow: document.getElementById("livePrice-snow")
+      };
+
+      const badgeEls = {
+        mowing: document.getElementById("badge-mowing"),
+        mulch: document.getElementById("badge-mulch"),
+        cleanup: document.getElementById("badge-cleanup"),
+        snow: document.getElementById("badge-snow")
+      };
+
+      const doneServicesBox = document.getElementById("doneServicesBox");
+      const doneChipsList = document.getElementById("doneChipsList");
+      const addMorePrompt = document.getElementById("addMorePrompt");
+      const addMoreButtons = document.getElementById("addMoreButtons");
 
       const mowMulchGoCheck = document.getElementById("mowMulchGoCheck");
       const mowTallCheck = document.getElementById("mowTallCheck");
@@ -958,6 +1213,9 @@
       const perServiceDetailField = document.getElementById("per_service_estimates_detail");
       const formattedEmailField = document.getElementById("formatted_email_summary");
 
+      let activeFlipService = null;
+      let doneServices = new Set();
+      let addMoreDismissed = false;
       let isResetting = false;
       let isSubmitting = false;
 
@@ -969,7 +1227,7 @@
           icon.textContent = isOpen ? openLabel : closedLabel;
         });
       }
-      setupDrawer(crewToggleBtn, crewDrawerBody, crewToggleIcon, "Close Crew", "Open Crew");
+      setupDrawer(crewToggleBtn, crewDrawerBody, crewToggleIcon, "Close Details", "Open Details");
       setupDrawer(qaToggleBtn, qaDrawerBody, qaToggleIcon, "Close Q&A", "Open Q&A");
 
       function setMapShellOpen(open) {
@@ -983,8 +1241,7 @@
       }
 
       toggleMapBtn.addEventListener("click", function () {
-        const nextOpen = !mapShell.classList.contains("open");
-        setMapShellOpen(nextOpen);
+        setMapShellOpen(!mapShell.classList.contains("open"));
       });
 
       function formatLotLabel(sqFt) {
@@ -1483,6 +1740,64 @@
         renderPhotoThumbs();
       });
 
+      function setServiceChecked(serviceKey, checked) {
+        const cb = document.getElementById(`masterService-${serviceKey}`);
+        if (cb) cb.checked = checked;
+      }
+
+      function flipToService(serviceKey) {
+        if (!SERVICE_ORDER.includes(serviceKey)) return;
+        activeFlipService = serviceKey;
+        doneServices.delete(serviceKey);
+        addMoreDismissed = false;
+        setServiceChecked(serviceKey, true);
+        recalculate();
+      }
+
+      function markServiceDone(serviceKey) {
+        if (!SERVICE_ORDER.includes(serviceKey)) return;
+        setServiceChecked(serviceKey, true);
+        doneServices.add(serviceKey);
+        if (activeFlipService === serviceKey) {
+          activeFlipService = null;
+        }
+        addMoreDismissed = false;
+        recalculate();
+      }
+
+      function removeServiceCompletely(serviceKey) {
+        setServiceChecked(serviceKey, false);
+        doneServices.delete(serviceKey);
+        if (activeFlipService === serviceKey) {
+          activeFlipService = null;
+        }
+        recalculate();
+      }
+
+      flipTabs.forEach((tab) => {
+        tab.addEventListener("click", function () {
+          const key = tab.getAttribute("data-service");
+          if (activeFlipService === key) {
+            activeFlipService = null;
+            recalculate();
+          } else {
+            flipToService(key);
+          }
+        });
+      });
+
+      document.querySelectorAll(".done-service-btn").forEach((btn) => {
+        btn.addEventListener("click", function () {
+          markServiceDone(btn.getAttribute("data-service"));
+        });
+      });
+
+      document.querySelectorAll(".remove-service-btn").forEach((btn) => {
+        btn.addEventListener("click", function () {
+          removeServiceCompletely(btn.getAttribute("data-service"));
+        });
+      });
+
       function getSelectedServices() {
         return serviceCheckboxes.filter((cb) => cb.checked).map((cb) => cb.value);
       }
@@ -1513,13 +1828,13 @@
         if (isGravelSnow) {
           return {
             name: "Backpack Blower / Shovel (Gravel Adjustment)",
-            reason: "used on gravel driveways instead of Snowzilla to avoid throwing stone",
+            reason: "used on gravel driveways instead of snow blower to avoid throwing stone",
             surcharge: 25
           };
         }
         if (selected.length === 1 && selected[0] === "snow") {
           return {
-            name: "Snowzilla (Cub Cadet Two-Stage Wheeled Snow Blower)",
+            name: "Snow Blower (Paved / Concrete)",
             reason: "matched for paved / concrete snow removal",
             surcharge: 0
           };
@@ -1531,7 +1846,7 @@
           text.includes("hill")
         ) {
           return {
-            name: "Mr. Meow (Cub Cadet Pro HW Walk-Behind)",
+            name: "Mr. Meow (Walk-Behind Slope Mower)",
             reason: "assigned for hills / slopes",
             surcharge: 12
           };
@@ -1541,13 +1856,13 @@
           (hasCleanup && cleanupObstacles.includes("small_gate"))
         ) {
           return {
-            name: "Claptrap (Cub Cadet Pro X Stand-On)",
+            name: "Claptrap (Compact Stand-On Mower)",
             reason: "matched for narrow gates, fences, or yard obstacles",
             surcharge: 6
           };
         }
         return {
-          name: "Boomer (Cub Cadet Pro X Stand-On)",
+          name: "Boomer (Commercial Stand-On Mower)",
           reason: acres >= 0.5 ? "matched for larger Wexford / Cranberry acreage" : "matched for standard residential turf",
           surcharge: acres >= 0.5 ? 8 : 0
         };
@@ -1611,6 +1926,99 @@
         return blocks.join("\n\n");
       }
 
+      function renderFlipTabsAndPrompts(jobByService) {
+        flipTabs.forEach((tab) => {
+          const key = tab.getAttribute("data-service");
+          const isOpen = activeFlipService === key;
+          const isDone = doneServices.has(key);
+          const isIncluded = getSelectedServices().includes(key);
+          tab.classList.toggle("is-active", isOpen);
+          tab.classList.toggle("is-done", isDone && !isOpen);
+          tab.setAttribute("aria-selected", String(isOpen));
+
+          if (isOpen) {
+            badgeEls[key].textContent = "Open";
+          } else if (isDone) {
+            badgeEls[key].textContent = "Done ✓";
+          } else if (isIncluded) {
+            badgeEls[key].textContent = "Active";
+          } else {
+            badgeEls[key].textContent = "Flip";
+          }
+        });
+
+        SERVICE_ORDER.forEach((key) => {
+          panels[key].classList.toggle("visible", activeFlipService === key);
+          if (livePriceEls[key] && jobByService[key]) {
+            livePriceEls[key].textContent = jobByService[key].range;
+          }
+        });
+
+        const foldedKeys = SERVICE_ORDER.filter((key) => doneServices.has(key) && activeFlipService !== key);
+        doneServicesBox.classList.toggle("visible", foldedKeys.length > 0);
+        if (foldedKeys.length > 0) {
+          doneChipsList.innerHTML = foldedKeys
+            .map((key) => {
+              const item = jobByService[key] || { name: SERVICE_TITLES[key], range: "Included", note: "None" };
+              return `
+                <div class="done-chip">
+                  <div class="done-chip-main">
+                    <span class="done-chip-title">&#10003; ${SERVICE_TITLES[key]}</span>
+                    <span class="done-chip-meta">${item.name}</span>
+                    <span class="done-chip-price">${item.range}</span>
+                  </div>
+                  <div class="done-chip-actions">
+                    <button type="button" class="btn btn-subtle edit-done-btn" data-service="${key}" style="padding: 5px 10px; font-size: 0.78rem;">Edit</button>
+                  </div>
+                </div>
+              `;
+            })
+            .join("");
+
+          doneChipsList.querySelectorAll(".edit-done-btn").forEach((btn) => {
+            btn.addEventListener("click", function () {
+              flipToService(btn.getAttribute("data-service"));
+            });
+          });
+        } else {
+          doneChipsList.innerHTML = "";
+        }
+
+        const remainingKeys = SERVICE_ORDER.filter((key) => !doneServices.has(key) && activeFlipService !== key);
+        const showAddMore = doneServices.size > 0 && activeFlipService === null && !addMoreDismissed && remainingKeys.length > 0;
+        addMorePrompt.classList.toggle("visible", showAddMore);
+        if (showAddMore) {
+          addMoreButtons.innerHTML =
+            remainingKeys
+              .map(
+                (key) => `
+                <button type="button" class="btn btn-outline add-remaining-btn" data-service="${key}">
+                  + ${SERVICE_TITLES[key]}
+                </button>
+              `
+              )
+              .join("") +
+            `<button type="button" class="btn btn-subtle" id="dismissAddMoreBtn">No, Ready to Send</button>`;
+
+          addMoreButtons.querySelectorAll(".add-remaining-btn").forEach((btn) => {
+            btn.addEventListener("click", function () {
+              flipToService(btn.getAttribute("data-service"));
+            });
+          });
+
+          const dismissBtn = document.getElementById("dismissAddMoreBtn");
+          if (dismissBtn) {
+            dismissBtn.addEventListener("click", function () {
+              addMoreDismissed = true;
+              addMorePrompt.classList.remove("visible");
+              customerName.focus();
+            });
+          }
+        } else {
+          addMoreButtons.innerHTML = "";
+        }
+      }
+
       function recalculate() {
         if (isResetting) return;
         syncPillUI();
@@ -1622,11 +2030,6 @@
 
         const mowObstacles = hasMowing ? mowObstacleCheckboxes.filter((cb) => cb.checked).map((cb) => cb.value) : [];
         const cleanupObstacles = hasCleanup ? cleanupObstacleCheckboxes.filter((cb) => cb.checked).map((cb) => cb.value) : [];
-
-        mowingOptionsPanel.classList.toggle("visible", hasMowing);
-        mulchOptionsPanel.classList.toggle("visible", hasMulch);
-        cleanupOptionsPanel.classList.toggle("visible", hasCleanup);
-        snowOptionsPanel.classList.toggle("visible", hasSnow);
 
         const hasBedCleanOut = hasMulch && mulchBedCleanOutCheck.checked;
         bedCleanOutDropdownBox.classList.toggle("visible", hasBedCleanOut);
@@ -1695,6 +2098,7 @@
           (cleanupNoteText.includes("pin oak") || cleanupNoteText.includes("oak") ? 1 : 0);
 
         const jobLines = [];
+        const jobByService = {};
         let totalLow = 0;
         let totalHigh = 0;
         let estCosts = 8;
@@ -1722,11 +2126,13 @@
           totalLow += low;
           totalHigh += high;
           estCosts += 6 + (bagClippings ? 8 : 0) + (isMulchAndGo ? 4 : 0);
-          jobLines.push({
+          const entry = {
             name: isMulchAndGo ? "Lawn Mowing + Mulch and Go" : "Lawn Mowing",
             range: `$${low} – $${high}`,
             note: mowNoteRaw || "None"
-          });
+          };
+          jobLines.push(entry);
+          jobByService.mowing = entry;
         }
 
         if (hasMulch) {
@@ -1751,11 +2157,13 @@
           estCosts += 12 + yds * 8 + (mulchOver3 ? 20 : 0);
           const bedTag = hasBedCleanOut ? ` + Bed Clean Out (${bedLevel || "Selected"})` : "";
           const mulchLabel = mulchOver3 ? `Mulch (Over 3 Yards${bedTag} — In-Person Estimate)` : `Mulch (${yds} Yard${yds > 1 ? "s" : ""}${bedTag})`;
-          jobLines.push({
+          const entry = {
             name: mulchLabel,
             range: mulchOver3 ? `$${low} – $${high} (In-person estimate)` : `$${low} – $${high}`,
             note: mulchNoteRaw || "None"
-          });
+          };
+          jobLines.push(entry);
+          jobByService.mulch = entry;
         }
 
         if (hasCleanup) {
@@ -1806,11 +2214,13 @@
           estCosts += 10 + dumpAllowance + loaderAdd;
 
           const shrubTag = cleanupShrubTrimCheck.checked ? " • Shrub Trim" : "";
-          jobLines.push({
+          const entry = {
             name: `Spring / Fall Cleanup (${cleanupDebrisVal} • ${cleanupPlacementVal}${shrubTag})`,
             range: `$${low} – $${high}`,
             note: cleanupNoteRaw || "None"
-          });
+          };
+          jobLines.push(entry);
+          jobByService.cleanup = entry;
         }
 
         if (hasSnow) {
@@ -1831,17 +2241,21 @@
           const surfaceLabel = isGravelSnow ? "Gravel Blower/Shovel" : "Paved/Concrete";
           const slopeLabel = isSlopedSnow ? " • Sloped" : "";
           const depthLabel = snowOver6 ? " • Up to 6 in; prices may vary" : " • Up to 6 in";
-          jobLines.push({
+          const entry = {
             name: `Residential Snow (${effectiveCars}-Car • ${surfaceLabel}${slopeLabel}${depthLabel})`,
             range: snowOver6 ? `$${low} – $${high} (Prices may vary)` : `$${low} – $${high}`,
             note: snowNoteRaw || "None"
-          });
+          };
+          jobLines.push(entry);
+          jobByService.snow = entry;
         }
+
+        renderFlipTabsAndPrompts(jobByService);
 
         if (!jobLines.length) {
           quoteHeading.textContent = "ESTIMATE SUMMARY (WEXFORD & CRANBERRY AREA)";
           ballparkRange.textContent = "Ready for Selection";
-          ballparkSubline.textContent = "Select a service above to build your estimate summary.";
+          ballparkSubline.textContent = "Flip open a service tab above to build your estimate summary.";
           jobBreakdown.innerHTML = "";
         } else {
           quoteHeading.textContent =
@@ -1907,6 +2321,10 @@
 
       function clearAndStartOver() {
         isResetting = true;
+        activeFlipService = null;
+        doneServices.clear();
+        addMoreDismissed = false;
+
         document.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
           cb.checked = false;
         });
@@ -1982,7 +2400,7 @@
         recalculate();
         if (getSelectedServices().length === 0) {
           formStatus.className = "status-msg status-err";
-          formStatus.textContent = "Please check at least one service above before sending.";
+          formStatus.textContent = "Please flip open and select at least one service above before sending.";
           return;
         }
         isSubmitting = true;
