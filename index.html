@@ -582,11 +582,11 @@
 
   <main class="page-wrap">
     <section class="card">
-      <form id="estimateForm" novalidate>
+      <form id="estimateForm" autocomplete="off" novalidate>
         <input type="hidden" name="access_key" value="0e458b0d-e463-4d04-b140-12e613e7ea4a" />
         <input type="hidden" name="subject" id="emailSubject" value="New Estimate Request — Joey Joe's Lawn Care" />
         <input type="hidden" name="from_name" value="Joey Joe's Lawn Care Website" />
-        <input type="checkbox" name="botcheck" style="display:none;" />
+        <input type="checkbox" name="botcheck" style="display:none;" tabindex="-1" autocomplete="off" />
 
         <input type="hidden" id="ai_lot_summary" name="ai_lot_measurement" value="" />
         <input type="hidden" id="ai_mower_match" name="ai_auto_mower_match" value="" />
@@ -613,7 +613,7 @@
           </div>
           <div>
             <label class="field-lbl" for="lotSizeSelect">Lot Size (Optional)</label>
-            <select id="lotSizeSelect" name="selected_lot_size">
+            <select id="lotSizeSelect" name="selected_lot_size" autocomplete="off">
               <option value="" selected>-- Auto (Pin / Outline / 0.25 ac) --</option>
               <option value="5000">Compact Lot (0.11 ac &bull; 5,000 sq ft)</option>
               <option value="10890">Quarter-Acre Lot (0.25 ac &bull; 10,890 sq ft)</option>
@@ -692,10 +692,10 @@
         </div>
 
         <div style="display:none;" aria-hidden="true">
-          <input type="checkbox" name="service_option" value="mowing" id="masterService-mowing" />
-          <input type="checkbox" name="service_option" value="mulch" id="masterService-mulch" />
-          <input type="checkbox" name="service_option" value="cleanup" id="masterService-cleanup" />
-          <input type="checkbox" name="service_option" value="snow" id="masterService-snow" />
+          <input type="checkbox" name="service_option" value="mowing" id="masterService-mowing" autocomplete="off" />
+          <input type="checkbox" name="service_option" value="mulch" id="masterService-mulch" autocomplete="off" />
+          <input type="checkbox" name="service_option" value="cleanup" id="masterService-cleanup" autocomplete="off" />
+          <input type="checkbox" name="service_option" value="snow" id="masterService-snow" autocomplete="off" />
         </div>
 
         <div class="active-options-stage" id="activeOptionsStage">
@@ -711,15 +711,15 @@
             <div class="row-group-label">Mowing Schedule</div>
             <div class="grid-3">
               <label class="pill-check">
-                <input type="checkbox" class="mow-freq-check single-group" data-group="mow-freq" data-freq="weekly" name="mow_weekly" value="Weekly" />
+                <input type="checkbox" class="mow-freq-check single-group" data-group="mow-freq" data-freq="weekly" name="mow_weekly" value="Weekly" autocomplete="off" />
                 <span><strong>Weekly</strong><br /><small>Standard weekly cut</small></span>
               </label>
               <label class="pill-check">
-                <input type="checkbox" class="mow-freq-check single-group" data-group="mow-freq" data-freq="biweekly" id="mowBiweeklyCheck" name="mow_biweekly" value="Bi-Weekly" />
+                <input type="checkbox" class="mow-freq-check single-group" data-group="mow-freq" data-freq="biweekly" id="mowBiweeklyCheck" name="mow_biweekly" value="Bi-Weekly" autocomplete="off" />
                 <span><strong>Bi-Weekly</strong><br /><small>Every two weeks</small></span>
               </label>
               <label class="pill-check">
-                <input type="checkbox" class="mow-freq-check single-group" data-group="mow-freq" data-freq="onetime" id="mowOnetimeCheck" name="mow_onetime" value="One-Time / Overgrown" />
+                <input type="checkbox" class="mow-freq-check single-group" data-group="mow-freq" data-freq="onetime" id="mowOnetimeCheck" name="mow_onetime" value="One-Time / Overgrown" autocomplete="off" />
                 <span><strong>One-Time / Overgrown</strong><br /><small>Single or taller cut (starts at $150.00)</small></span>
               </label>
             </div>
@@ -727,15 +727,15 @@
             <div class="row-group-label">Clippings</div>
             <div class="grid-3">
               <label class="pill-check">
-                <input type="checkbox" class="mow-clip-check single-group" data-group="mow-clip" data-clip="sidedischarge" id="mowSideDischargeCheck" name="mow_side_discharge" value="Side Discharge" />
+                <input type="checkbox" class="mow-clip-check single-group" data-group="mow-clip" data-clip="sidedischarge" id="mowSideDischargeCheck" name="mow_side_discharge" value="Side Discharge" autocomplete="off" />
                 <span><strong>Side Discharge</strong><br /><small>Standard side discharge</small></span>
               </label>
-              <label class="pill-check active">
-                <input type="checkbox" class="mow-clip-check single-group" data-group="mow-clip" data-clip="mulch" id="mowMulchDefaultCheck" name="mow_mulch_blow" value="Mulch" checked />
+              <label class="pill-check">
+                <input type="checkbox" class="mow-clip-check single-group" data-group="mow-clip" data-clip="mulch" id="mowMulchDefaultCheck" name="mow_mulch_blow" value="Mulch" autocomplete="off" />
                 <span><strong>Mulch</strong><br /><small>Fine-chopped grass clippings into the turf</small></span>
               </label>
               <label class="pill-check">
-                <input type="checkbox" class="mow-clip-check single-group" data-group="mow-clip" data-clip="bag" id="mowBagCheck" name="mow_bag_clippings" value="Bag" />
+                <input type="checkbox" class="mow-clip-check single-group" data-group="mow-clip" data-clip="bag" id="mowBagCheck" name="mow_bag_clippings" value="Bag" autocomplete="off" />
                 <span><strong>Bag</strong><br /><small>Bag &amp; haul grass clippings</small></span>
               </label>
             </div>
@@ -743,26 +743,26 @@
             <div class="row-group-label">Terrain, Gate &amp; Yard Access</div>
             <div class="grid-4">
               <label class="pill-check">
-                <input type="checkbox" id="mowTallCheck" name="mow_tall_turf" value="Extra Tall / Thick Turf" />
+                <input type="checkbox" id="mowTallCheck" name="mow_tall_turf" value="Extra Tall / Thick Turf" autocomplete="off" />
                 <span><strong>Extra Tall / Thick Turf</strong><br /><small>Needs extra pass or taller cut</small></span>
               </label>
               <label class="pill-check">
-                <input type="checkbox" name="mow_obstacle" value="hill_slope" />
+                <input type="checkbox" name="mow_obstacle" value="hill_slope" autocomplete="off" />
                 <span><strong>Hill / Slope</strong><br /><small>Sloped yard or bank</small></span>
               </label>
               <label class="pill-check">
-                <input type="checkbox" name="mow_obstacle" value="small_gate" />
+                <input type="checkbox" name="mow_obstacle" value="small_gate" autocomplete="off" />
                 <span><strong>Narrow Gate</strong><br /><small>Tighter than standard gate</small></span>
               </label>
               <label class="pill-check">
-                <input type="checkbox" id="mowObstaclesPetsCheck" name="mow_obstacle" value="fence_pets" />
+                <input type="checkbox" id="mowObstaclesPetsCheck" name="mow_obstacle" value="fence_pets" autocomplete="off" />
                 <span><strong>Fence / Pets / Obstacles</strong><br /><small>Gate latch, fence, pool, play set or pets</small></span>
               </label>
             </div>
 
             <div class="panel-note-box" id="mowingNoteBox">
               <label class="field-lbl" for="mowingNoteInput">Lawn Mowing Note</label>
-              <textarea id="mowingNoteInput" name="mowing_note" placeholder="Gate codes, slope details, turf condition, or pet info..."></textarea>
+              <textarea id="mowingNoteInput" name="mowing_note" autocomplete="off" placeholder="Gate codes, slope details, turf condition, or pet info..."></textarea>
             </div>
 
             <div class="panel-footer-bar">
@@ -784,11 +784,11 @@
             <div class="mulch-top-row">
               <div class="yard-input-card">
                 <label class="field-lbl" for="mulchYardsNumber">Number of Yards</label>
-                <input id="mulchYardsNumber" name="mulch_yards_count" type="number" min="1" step="1" placeholder="Enter yards (e.g., 2, 4, 8)" />
+                <input id="mulchYardsNumber" name="mulch_yards_count" type="number" min="1" step="1" autocomplete="off" placeholder="Enter yards (e.g., 2, 4, 8)" />
                 <small>Any yard amount welcome; larger loads can be subcontracted.</small>
               </div>
               <label class="pill-check">
-                <input type="checkbox" id="mulchDontKnowCheck" name="mulch_measure_for_me" value="I Don't Know — Measure for Me" />
+                <input type="checkbox" id="mulchDontKnowCheck" name="mulch_measure_for_me" value="I Don't Know — Measure for Me" autocomplete="off" />
                 <span><strong>I Don't Know — Measure for Me</strong><br /><small>Use map or measure beds for your estimate request</small></span>
               </label>
             </div>
@@ -797,7 +797,7 @@
             <div class="grid-4">
               <div class="yard-input-card">
                 <label class="field-lbl" for="mulchDeliverySelect">Pick Up or Deliver</label>
-                <select id="mulchDeliverySelect" name="mulch_delivery_mode">
+                <select id="mulchDeliverySelect" name="mulch_delivery_mode" autocomplete="off">
                   <option value="Pick Up" selected>Pick Up</option>
                   <option value="Deliver">Deliver</option>
                   <option value="Not Sure">Not Sure</option>
@@ -805,22 +805,22 @@
                 <small>Pick Up, Deliver, or Not Sure</small>
               </div>
               <label class="pill-check">
-                <input type="checkbox" name="mulch_extra" value="Weed Barrier" />
+                <input type="checkbox" name="mulch_extra" value="Weed Barrier" autocomplete="off" />
                 <span><strong>Weed Barrier</strong><br /><small>Landscape fabric / weed suppression in beds</small></span>
               </label>
               <label class="pill-check">
-                <input type="checkbox" name="mulch_extra" value="Pruning" />
+                <input type="checkbox" name="mulch_extra" value="Pruning" autocomplete="off" />
                 <span><strong>Pruning</strong><br /><small>Trimming back shrubs, perennials &amp; bed plants</small></span>
               </label>
               <label class="pill-check">
-                <input type="checkbox" name="mulch_extra" value="Debris Haul Off" />
+                <input type="checkbox" name="mulch_extra" value="Debris Haul Off" autocomplete="off" />
                 <span><strong>Debris Haul Off</strong><br /><small>Hauling away pulled weeds, clippings &amp; yard debris</small></span>
               </label>
             </div>
 
             <div class="panel-note-box">
               <label class="field-lbl" for="mulchNoteInput">Mulch Note</label>
-              <textarea id="mulchNoteInput" name="mulch_note" placeholder="Mulch color, bed areas, or yard access details..."></textarea>
+              <textarea id="mulchNoteInput" name="mulch_note" autocomplete="off" placeholder="Mulch color, bed areas, or yard access details..."></textarea>
             </div>
 
             <div class="panel-footer-bar">
@@ -841,15 +841,15 @@
             <div class="row-group-label">Season</div>
             <div class="grid-3">
               <label class="pill-check">
-                <input type="checkbox" class="cleanup-season-check single-group" data-group="cleanup-season" name="cleanup_spring" value="Spring Cleanup" />
+                <input type="checkbox" class="cleanup-season-check single-group" data-group="cleanup-season" name="cleanup_spring" value="Spring Cleanup" autocomplete="off" />
                 <span><strong>Spring Cleanup</strong><br /><small>Winter twigs &amp; spring tidy-up</small></span>
               </label>
               <label class="pill-check">
-                <input type="checkbox" class="cleanup-season-check single-group" data-group="cleanup-season" name="cleanup_fall" value="Fall Cleanup" />
+                <input type="checkbox" class="cleanup-season-check single-group" data-group="cleanup-season" name="cleanup_fall" value="Fall Cleanup" autocomplete="off" />
                 <span><strong>Fall Cleanup</strong><br /><small>Fall leaves &amp; yard blow-out</small></span>
               </label>
               <label class="pill-check">
-                <input type="checkbox" class="cleanup-season-check single-group" data-group="cleanup-season" name="cleanup_both" value="Both" />
+                <input type="checkbox" class="cleanup-season-check single-group" data-group="cleanup-season" name="cleanup_both" value="Both" autocomplete="off" />
                 <span><strong>Both</strong><br /><small>Spring &amp; fall yard cleanups</small></span>
               </label>
             </div>
@@ -857,15 +857,15 @@
             <div class="row-group-label">Leaf &amp; Debris Level</div>
             <div class="grid-3">
               <label class="pill-check">
-                <input type="checkbox" class="cleanup-level-check single-group" data-group="cleanup-level" data-level="Light" name="cleanup_light" value="Light" />
+                <input type="checkbox" class="cleanup-level-check single-group" data-group="cleanup-level" data-level="Light" name="cleanup_light" value="Light" autocomplete="off" />
                 <span><strong>Light</strong><br /><small>Scattered leaves &amp; twigs</small></span>
               </label>
               <label class="pill-check">
-                <input type="checkbox" class="cleanup-level-check single-group" data-group="cleanup-level" data-level="Moderate" name="cleanup_moderate" value="Moderate" />
+                <input type="checkbox" class="cleanup-level-check single-group" data-group="cleanup-level" data-level="Moderate" name="cleanup_moderate" value="Moderate" autocomplete="off" />
                 <span><strong>Moderate</strong><br /><small>Average leaf &amp; yard debris</small></span>
               </label>
               <label class="pill-check">
-                <input type="checkbox" class="cleanup-level-check single-group" data-group="cleanup-level" data-level="Heavy" name="cleanup_heavy" value="Heavy" />
+                <input type="checkbox" class="cleanup-level-check single-group" data-group="cleanup-level" data-level="Heavy" name="cleanup_heavy" value="Heavy" autocomplete="off" />
                 <span><strong>Heavy</strong><br /><small>Thick leaves &amp; heavy yard debris</small></span>
               </label>
             </div>
@@ -873,26 +873,26 @@
             <div class="row-group-label">Where Leaves Go &amp; Yard Details</div>
             <div class="grid-4">
               <label class="pill-check">
-                <input type="checkbox" name="cleanup_detail" value="Blow to Woods / Curb" />
+                <input type="checkbox" name="cleanup_detail" value="Blow to Woods / Curb" autocomplete="off" />
                 <span><strong>Blow to Woods / Curb</strong><br /><small>Tree line or curb placement</small></span>
               </label>
               <label class="pill-check">
-                <input type="checkbox" name="cleanup_detail" value="Bag / Haul Away" />
+                <input type="checkbox" name="cleanup_detail" value="Bag / Haul Away" autocomplete="off" />
                 <span><strong>Bag / Haul Away</strong><br /><small>May require loader/truck ($300–$500+ by load &amp; access)</small></span>
               </label>
               <label class="pill-check">
-                <input type="checkbox" name="cleanup_detail" value="Mulch Up the Leaves" />
+                <input type="checkbox" name="cleanup_detail" value="Mulch Up the Leaves" autocomplete="off" />
                 <span><strong>Mulch Up the Leaves</strong><br /><small>Chop/mulch leaves into the turf</small></span>
               </label>
               <label class="pill-check">
-                <input type="checkbox" name="cleanup_obstacle" value="hill_slope_gate" />
+                <input type="checkbox" name="cleanup_obstacle" value="hill_slope_gate" autocomplete="off" />
                 <span><strong>Hill / Slope / Narrow Gate</strong><br /><small>Slope or tight gate access</small></span>
               </label>
             </div>
 
             <div class="panel-note-box">
               <label class="field-lbl" for="cleanupNoteInput">Spring / Fall Cleanup Note</label>
-              <textarea id="cleanupNoteInput" name="cleanup_note" placeholder="Any extra details about leaves, trees, beds, or yard access..."></textarea>
+              <textarea id="cleanupNoteInput" name="cleanup_note" autocomplete="off" placeholder="Any extra details about leaves, trees, beds, or yard access..."></textarea>
             </div>
 
             <div class="panel-footer-bar">
@@ -914,7 +914,7 @@
             <div class="snow-top-row">
               <div class="yard-input-card">
                 <label class="field-lbl" for="snowDrivewaySelect">Driveway Size</label>
-                <select id="snowDrivewaySelect" name="snow_driveway_size">
+                <select id="snowDrivewaySelect" name="snow_driveway_size" autocomplete="off">
                   <option value="" selected>-- Select Driveway Size --</option>
                   <option value="1–2 Car Driveway">1–2 Car Driveway</option>
                   <option value="3–4 Car Driveway">3–4 Car Driveway</option>
@@ -925,7 +925,7 @@
                 <small>Pick driveway size or use Measure Map above.</small>
               </div>
               <label class="pill-check">
-                <input type="checkbox" id="snowGravelCheck" name="snow_gravel_checkbox" value="Gravel Driveway" />
+                <input type="checkbox" id="snowGravelCheck" name="snow_gravel_checkbox" value="Gravel Driveway" autocomplete="off" />
                 <span><strong>Gravel Driveway</strong><br /><small>Backpack blower or shovel</small></span>
               </label>
             </div>
@@ -934,7 +934,7 @@
             <div class="grid-3">
               <div class="yard-input-card">
                 <label class="field-lbl" for="snowSaltSelect">Salt</label>
-                <select id="snowSaltSelect" name="snow_salt_option">
+                <select id="snowSaltSelect" name="snow_salt_option" autocomplete="off">
                   <option value="No" selected>No</option>
                   <option value="Ice Melt">Ice Melt</option>
                   <option value="Pet-Friendly">Pet-Friendly</option>
@@ -942,18 +942,18 @@
                 <small>Defaults to No; choose Ice Melt or Pet-Friendly</small>
               </div>
               <label class="pill-check">
-                <input type="checkbox" id="snowStepsCheck" name="snow_steps_checkbox" value="Steps" />
+                <input type="checkbox" id="snowStepsCheck" name="snow_steps_checkbox" value="Steps" autocomplete="off" />
                 <span><strong>Steps</strong><br /><small>Walks included; check for steps (often a full set)</small></span>
               </label>
               <label class="pill-check">
-                <input type="checkbox" id="snowExtraAccessCheck" name="snow_extra_access" value="Extra Walkways / Deck / Rear Garage" />
+                <input type="checkbox" id="snowExtraAccessCheck" name="snow_extra_access" value="Extra Walkways / Deck / Rear Garage" autocomplete="off" />
                 <span><strong>Extra Walkways / Deck / Rear Garage</strong><br /><small>Back deck, side paths, or rear garage walk</small></span>
               </label>
             </div>
 
             <div class="panel-note-box">
               <label class="field-lbl" for="snowNoteInput">Snow Removal Note</label>
-              <textarea id="snowNoteInput" name="snow_note" placeholder="Steps details, extra walkways/deck/garage, gravel notes, or access info..."></textarea>
+              <textarea id="snowNoteInput" name="snow_note" autocomplete="off" placeholder="Steps details, extra walkways/deck/garage, gravel notes, or access info..."></textarea>
             </div>
 
             <div class="panel-footer-bar">
@@ -1233,7 +1233,7 @@
       const aiMowerMatchField = document.getElementById("ai_mower_match");
       const candiceBgField = document.getElementById("candice_background_check");
       const ballparkSummaryField = document.getElementById("ballpark_estimate_summary");
-      const perServiceDetailField = document.getElementById("per_service_estimates_detail");
+      const perServiceDetailField = document.getElementById("per_service_estimates_and_notes");
       const formattedEmailField = document.getElementById("formatted_email_summary");
 
       let activeFlipService = null;
@@ -1754,13 +1754,6 @@
       function serviceHasAnyInput(serviceKey) {
         const panel = panels[serviceKey];
         if (!panel) return false;
-        if (serviceKey === "mowing") {
-          const nonDefaultChecked = Array.from(panel.querySelectorAll('input[type="checkbox"]')).some(
-            (cb) => cb !== mowMulchDefaultCheck && cb.checked
-          );
-          const noteInPanel = Array.from(panel.querySelectorAll("textarea")).some((ta) => ta.value.trim().length > 0);
-          return nonDefaultChecked || noteInPanel;
-        }
         const checkedInPanel = Array.from(panel.querySelectorAll('input[type="checkbox"]')).some((cb) => cb.checked);
         const noteInPanel = Array.from(panel.querySelectorAll("textarea")).some((ta) => ta.value.trim().length > 0);
         const numInPanel = Array.from(panel.querySelectorAll('input[type="number"]')).some((num) => num.value && Number(num.value) > 0);
@@ -1805,9 +1798,6 @@
         panel.querySelectorAll('input[type="number"]').forEach((num) => { num.value = ""; });
         panel.querySelectorAll("textarea").forEach((ta) => { ta.value = ""; });
         panel.querySelectorAll("select").forEach((sel) => { sel.value = ""; });
-        if (serviceKey === "mowing" && mowMulchDefaultCheck) {
-          mowMulchDefaultCheck.checked = true;
-        }
         if (serviceKey === "mulch" && mulchDeliverySelect) {
           mulchDeliverySelect.value = "Pick Up";
         }
@@ -1864,7 +1854,8 @@
       function getMowingClippingsLabel() {
         if (mowBagCheck && mowBagCheck.checked) return "Bag";
         if (mowSideDischargeCheck && mowSideDischargeCheck.checked) return "Side Discharge";
-        return "Mulch";
+        if (mowMulchDefaultCheck && mowMulchDefaultCheck.checked) return "Mulch";
+        return "Standard";
       }
 
       function getCleanupSeason() {
@@ -2143,7 +2134,8 @@
           estCosts += 6 + (clipLabel === "Bag" ? 8 : 0);
 
           const freqLabel = isOneTimeMow ? "One-Time / Overgrown (Starts at $150.00)" : freqMode === "biweekly" ? "Bi-Weekly" : "Weekly";
-          const mowParts = [freqLabel, clipLabel];
+          const mowParts = [freqLabel];
+          if (clipLabel !== "Standard") mowParts.push(clipLabel);
           if (mowTallCheck.checked) mowParts.push("Extra Tall / Thick Turf");
           if (mowObstacles.includes("hill_slope")) mowParts.push("Hill / Slope");
           if (mowObstacles.includes("small_gate")) mowParts.push("Narrow Gate");
@@ -2288,7 +2280,6 @@
         lastPetsTriggerState = false;
 
         document.querySelectorAll('input[type="checkbox"]').forEach((cb) => { cb.checked = false; });
-        if (mowMulchDefaultCheck) { mowMulchDefaultCheck.checked = true; }
         mulchYardsNumber.value = "";
         if (mulchDeliverySelect) { mulchDeliverySelect.value = "Pick Up"; }
         snowDrivewaySelect.value = "";
@@ -2360,22 +2351,24 @@
         if (isSubmitting) return;
         recalculate(false);
 
-        const botcheckInput = form.querySelector('input[name="botcheck"]');
-        const isBotCheckTriggered = Boolean(botcheckInput && botcheckInput.checked);
-        const submittedTooFast = Date.now() - formLoadedAt < 1500;
-        const phoneDigits = customerPhone.value.replace(/\D/g, "");
-        const looksLikeJunkPhone = phoneDigits.length < 7 || /^(\d)\1+$/.test(phoneDigits);
-
-        if (isBotCheckTriggered || (submittedTooFast && looksLikeJunkPhone)) {
-          formStatus.className = "status-msg status-err";
-          formStatus.textContent = "Please double-check your details or call/text Joe at (724) 321-1833.";
-          return;
-        }
-
         const addrVal = addressInput.value.trim();
         const nameVal = customerName.value.trim();
         const phoneVal = customerPhone.value.trim();
         const selected = getSelectedServices();
+
+        const botcheckInput = form.querySelector('input[name="botcheck"]');
+        const isBotCheckTriggered = Boolean(botcheckInput && botcheckInput.checked);
+        const submittedTooFast = Date.now() - formLoadedAt < 2500;
+        const phoneDigits = phoneVal.replace(/\D/g, "");
+        const looksLikeJunkPhone = phoneDigits.length < 10 || /^(\d)\1+$/.test(phoneDigits);
+        const spamPattern = /(https?:\/\/|www\.|crypto|bitcoin|casino|viagra|seo\s+service|backlink)/i;
+        const hasSpamText = spamPattern.test(`${nameVal} ${addrVal} ${customerNotes.value} ${mowingNoteInput.value} ${mulchNoteInput.value} ${cleanupNoteInput.value} ${snowNoteInput.value}`);
+
+        if (isBotCheckTriggered || submittedTooFast || hasSpamText) {
+          formStatus.className = "status-msg status-err";
+          formStatus.textContent = "Please take a moment to review your details before sending, or call/text Joe at (724) 321-1833.";
+          return;
+        }
 
         if (!addrVal) {
           formStatus.className = "status-msg status-err";
@@ -2394,9 +2387,9 @@
           customerName.focus();
           return;
         }
-        if (!phoneVal) {
+        if (!phoneVal || looksLikeJunkPhone) {
           formStatus.className = "status-msg status-err";
-          formStatus.textContent = "Please enter your best phone number so Joe can follow up.";
+          formStatus.textContent = "Please enter a valid 10-digit phone number so Joe can follow up.";
           customerPhone.focus();
           return;
         }
@@ -2461,9 +2454,12 @@
         }
       });
 
+      window.addEventListener("pageshow", function () {
+        clearAndStartOver();
+      });
+
+      clearAndStartOver();
       loadWexfordWeather();
-      renderMapAndMiniBox();
-      recalculate(false);
     })();
   </script>
 </body>
