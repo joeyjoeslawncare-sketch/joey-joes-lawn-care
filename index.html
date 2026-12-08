@@ -194,7 +194,6 @@
     .suggestion-row:last-child { border-bottom: none; }
     .suggestion-row:hover { background: var(--gold-soft); color: var(--gold-bright); }
 
-    /* 4-ACROSS FLIP BAR */
     .flip-bar {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -359,7 +358,6 @@
       gap: 12px;
     }
 
-    /* COMPLETED / FOLDED SERVICE CHIPS */
     .done-services-box {
       display: none;
       margin-bottom: 14px;
@@ -396,7 +394,6 @@
     .done-chip-meta { color: var(--muted); font-size: 0.82rem; }
     .done-chip-actions { display: flex; gap: 8px; align-items: center; }
 
-    /* ADD ANOTHER SERVICE PROMPT */
     .add-more-prompt {
       display: none;
       margin-bottom: 16px;
@@ -663,7 +660,6 @@
           Click a service tab to open its options. Hit <strong>Done</strong> when finished.
         </p>
 
-        <!-- 4-ACROSS FLIP BAR -->
         <div class="flip-bar" id="serviceFlipBar" role="tablist" aria-label="Services">
           <button type="button" class="flip-tab" data-service="mowing" role="tab" aria-selected="false">
             <span class="flip-tab-top">
@@ -695,7 +691,6 @@
           </button>
         </div>
 
-        <!-- Hidden master checkboxes so existing form logic stays wired -->
         <div style="display:none;" aria-hidden="true">
           <input type="checkbox" name="service_option" value="mowing" id="masterService-mowing" />
           <input type="checkbox" name="service_option" value="mulch" id="masterService-mulch" />
@@ -703,9 +698,7 @@
           <input type="checkbox" name="service_option" value="snow" id="masterService-snow" />
         </div>
 
-        <!-- SINGLE ACTIVE SERVICE PAGE AT A TIME -->
         <div class="active-options-stage" id="activeOptionsStage">
-          <!-- 1. LAWN MOWING -->
           <div id="mowingOptionsPanel" class="sub-panel">
             <div class="sub-panel-header">
               <div class="sub-panel-title">Lawn Mowing</div>
@@ -778,7 +771,6 @@
             </div>
           </div>
 
-          <!-- 2. MULCH -->
           <div id="mulchOptionsPanel" class="sub-panel">
             <div class="sub-panel-header">
               <div class="sub-panel-title">Mulch</div>
@@ -837,7 +829,6 @@
             </div>
           </div>
 
-          <!-- 3. SPRING / FALL CLEANUP -->
           <div id="cleanupOptionsPanel" class="sub-panel">
             <div class="sub-panel-header">
               <div class="sub-panel-title">Spring / Fall Cleanup</div>
@@ -910,7 +901,6 @@
             </div>
           </div>
 
-          <!-- 4. RESIDENTIAL SNOW REMOVAL -->
           <div id="snowOptionsPanel" class="sub-panel">
             <div class="sub-panel-header">
               <div class="sub-panel-title">Residential Snow Removal</div>
@@ -973,20 +963,17 @@
           </div>
         </div>
 
-        <!-- FOLDED / DONE SERVICE STRIP -->
         <div class="done-services-box" id="doneServicesBox">
           <div class="done-services-heading">Completed Services in Your Estimate Request</div>
           <div class="done-chip-list" id="doneChipsList"></div>
         </div>
 
-        <!-- "WOULD YOU LIKE TO ADD ANOTHER SERVICE TO YOUR ESTIMATE?" PROMPT -->
         <div class="add-more-prompt" id="addMorePrompt">
           <div class="add-more-title">Would you like to add another service to your estimate request?</div>
           <p class="add-more-sub">Pick another service below or head straight to your contact info and send.</p>
           <div class="add-more-btns" id="addMoreButtons"></div>
         </div>
 
-        <!-- MULTI-PHOTO UPLOAD WITH ACCUMULATOR & THUMBNAIL PREVIEWS -->
         <div class="field">
           <label class="field-lbl" for="photoFiles">Add Yard, Tree, Slope, Driveway or Debris Photos (Optional)</label>
           <input id="photoFiles" type="file" accept="image/*" multiple style="display: none;" />
@@ -1255,6 +1242,7 @@
       let addMoreDismissed = false;
       let isResetting = false;
       let isSubmitting = false;
+      const formLoadedAt = Date.now();
       let lastPetsTriggerState = false;
 
       function setupDrawer(btn, body, icon, openLabel, closedLabel) {
@@ -2371,6 +2359,18 @@
         e.preventDefault();
         if (isSubmitting) return;
         recalculate(false);
+
+        const botcheckInput = form.querySelector('input[name="botcheck"]');
+        const isBotCheckTriggered = Boolean(botcheckInput && botcheckInput.checked);
+        const submittedTooFast = Date.now() - formLoadedAt < 1500;
+        const phoneDigits = customerPhone.value.replace(/\D/g, "");
+        const looksLikeJunkPhone = phoneDigits.length < 7 || /^(\d)\1+$/.test(phoneDigits);
+
+        if (isBotCheckTriggered || (submittedTooFast && looksLikeJunkPhone)) {
+          formStatus.className = "status-msg status-err";
+          formStatus.textContent = "Please double-check your details or call/text Joe at (724) 321-1833.";
+          return;
+        }
 
         const addrVal = addressInput.value.trim();
         const nameVal = customerName.value.trim();
